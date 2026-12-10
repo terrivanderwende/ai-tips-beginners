@@ -1,4 +1,4 @@
-// Offline-opslag voor de AI-tips. Eigen code (CC0).
+// Offline-opslag voor de AI-tips. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden.
 const CACHE = "ai-tips-v1";
 const BESTANDEN = [
   "./",

@@ -1,4 +1,4 @@
-// AI-tips: kopieerknoppen, installeren en offline. Eigen code (CC0).
+// AI-tips: kopieerknoppen, installeren en offline. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden.
 (function () {
   "use strict";
 
