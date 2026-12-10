@@ -115,6 +115,9 @@ th { background: var(--zacht); }
 .installeren { border: 2px solid var(--blauw); }
 .status { font-weight: 600; color: #2e7d4f; margin: 6px 0 0; }
 .bronlijst li { margin: 8px 0; }
+.tipbron { font-size: 0.85rem; color: #4a5a5f; margin: 2px 0 0; }
+.tiplijst.vervolg { counter-reset: tip 13; }
+.tiplijst.vervolg > li::before { background: #2e7d4f; }
 footer {
   max-width: 680px;
   margin: 0 auto;
