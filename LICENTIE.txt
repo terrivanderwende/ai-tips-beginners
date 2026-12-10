@@ -1,2 +1,14 @@
+Eigen tekst en eigen code van deze website: CC0 1.0 Universeel (publiek domein).
+https://creativecommons.org/publicdomain/zero/1.0/deed.nl
+
+Bronnen waarnaar gelinkt wordt (van hun eigen makers, niet meegeleverd):
+- Elements of AI (Universiteit van Helsinki en Reaktor): https://www.elementsofai.nl/
+- OpenAI Helpcentrum: https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api
+- Anthropic documentatie: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+- De Nationale AI-Cursus: https://www.ai-cursus.nl/
+- Gratis Cursus AI: https://gratiscursusai.nl/
+- Jouw AI Gids: https://jouwaigids.nl/
+
+Er zijn geen externe bibliotheken, lettertypen of afbeeldingen gebruikt. Het icoon is zelf getekend met code.
+
 Copyright (c) 2026 Terri Van der Wende
-Alle rechten voorbehouden.
