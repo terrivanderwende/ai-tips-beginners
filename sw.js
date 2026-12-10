@@ -1,5 +1,5 @@
 // Offline-opslag voor de AI-tips. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden.
-const CACHE = "ai-tips-v2";
+const CACHE = "ai-tips-v3";
 const BESTANDEN = [
   "./",
   "./index.html",
