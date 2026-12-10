@@ -1,0 +1,128 @@
+:root {
+  --blauw: #1f5e6e;
+  --donker: #163f4a;
+  --zand: #fbf7ef;
+  --kaart: #ffffff;
+  --rand: #e3dccb;
+  --oranje: #e6963c;
+  --tekst: #1d2a2e;
+  --zacht: #eef4f5;
+  --waarschuw: #fff4d6;
+  --waarschuw-rand: #e0b84a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--tekst);
+  background: var(--zand);
+}
+.kop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  background: var(--blauw);
+  color: #fff;
+}
+.koplogo { border-radius: 12px; flex: none; }
+h1 { font-size: 1.5rem; margin: 0; line-height: 1.2; }
+.onderkop { margin: 4px 0 0; font-size: 0.95rem; opacity: 0.92; }
+main { max-width: 680px; margin: 0 auto; padding: 12px 14px 24px; }
+section {
+  background: var(--kaart);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+h2 { font-size: 1.25rem; margin: 0 0 8px; color: var(--donker); }
+h3 { font-size: 1.05rem; margin: 10px 0 4px; }
+p { margin: 0 0 10px; }
+a { color: #0b5c8a; }
+.ernaast {
+  background: var(--zacht);
+  border-left: 5px solid var(--blauw);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 14px 0 0;
+  font-size: 0.98rem;
+}
+.let-op-licht { background: var(--zacht); border-radius: 8px; padding: 8px 10px; }
+.waarschuwing { background: var(--waarschuw); border-color: var(--waarschuw-rand); }
+ol, ul { padding-left: 1.3em; margin: 0 0 8px; }
+li { margin: 4px 0; }
+.tiplijst { list-style: none; padding: 0; counter-reset: tip; }
+.tiplijst > li {
+  counter-increment: tip;
+  position: relative;
+  padding: 10px 0 10px 44px;
+  border-top: 1px solid var(--rand);
+}
+.tiplijst > li::before {
+  content: counter(tip);
+  position: absolute;
+  left: 0; top: 12px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--oranje);
+  color: #fff;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.tiplijst h3 { margin-top: 0; }
+.zin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--zacht);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 6px 0 10px;
+}
+.zin q { flex: 1 1 200px; font-style: normal; quotes: "“" "”"; }
+.kopieer, .knop {
+  flex: none;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--blauw);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.kopieer.gelukt { background: #2e7d4f; }
+.knop { font-size: 1.1rem; padding: 12px 22px; margin: 4px 0 10px; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f1ece0;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-weight: 700;
+}
+.tabelwrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rand); padding: 7px 6px; }
+th { background: var(--zacht); }
+.niet li::marker { content: "✗  "; color: #b23b3b; font-weight: 700; }
+.installeren { border: 2px solid var(--blauw); }
+.status { font-weight: 600; color: #2e7d4f; margin: 6px 0 0; }
+.bronlijst li { margin: 8px 0; }
+footer {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px 16px 28px;
+  font-size: 0.9rem;
+  color: #4a5a5f;
+}
+@media (max-width: 360px) {
+  body { font-size: 17px; }
+  .tiplijst > li { padding-left: 40px; }
+}

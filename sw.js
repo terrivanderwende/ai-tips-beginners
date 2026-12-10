@@ -1,0 +1,42 @@
+// Offline-opslag voor de AI-tips. Eigen code (CC0).
+const CACHE = "ai-tips-v1";
+const BESTANDEN = [
+  "./",
+  "./index.html",
+  "./stijl.css",
+  "./app.js",
+  "./manifest.webmanifest",
+  "./iconen/icoon-32.png",
+  "./iconen/icoon-180.png",
+  "./iconen/icoon-192.png",
+  "./iconen/icoon-512.png",
+  "./iconen/icoon-maskable-512.png"
+];
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BESTANDEN); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (namen) {
+    return Promise.all(namen.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener("fetch", function (e) {
+  if (e.request.method !== "GET") return;
+  var url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return; // bronlinks gaan gewoon naar internet
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(e.request).then(function (res) {
+        if (res && res.ok) {
+          var kopie = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, kopie); });
+        }
+        return res;
+      }).catch(function () {
+        if (e.request.mode === "navigate") return caches.match("./index.html");
+        return new Response("", { status: 504 });
+      });
+    })
+  );
+});
