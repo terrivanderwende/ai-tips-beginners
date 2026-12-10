@@ -10,3 +10,5 @@ Bronnen waarnaar gelinkt wordt (van hun eigen makers, niet meegeleverd):
 - Jouw AI Gids: https://jouwaigids.nl/
 
 Er zijn geen externe bibliotheken, lettertypen of afbeeldingen gebruikt. Het icoon is zelf getekend met code.
+
+Copyright (c) 2026 Terri Van der Wende
