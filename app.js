@@ -193,8 +193,10 @@
 
   // Wat is wat?
   var UITLEG = [
-    ["Kleur kiezen", "Kies een rustige kleur voor de site. Je keuze blijft op je eigen toestel."],
-    ["Prikkelarm", "Minder beweging en zachtere kleuren, voor meer rust."],
+    ["Thema & uiterlijk", "Kies je thema, kleur, beweging en tempo in een paar klikjes. Met Meteen starten krijg je de standaard van Terri."],
+    ["Kleur kiezen", "Kies een kleur voor de site. Je keuze blijft op je eigen toestel."],
+    ["Teller", "Telt op je eigen toestel hoe vaak je iets hebt uitgeprobeerd. Gewoon voor de lol."],
+    ["Prikkelarm", "Zet met 1 klik alle beweging, lichtjes en gloed uit, voor meer rust."],
     ["Tip", "Laat een tip zien uit de lijst op deze site."],
     ["Terugblik", "Een paar rustige vragen over wat je net gelezen hebt. Zonder klok, en twijfelen mag."],
     ["Voorkeuren wissen", "Haalt je kleur, prikkelarm, tempo en voortgang weg van dit toestel."],
@@ -346,6 +348,7 @@
   });
 
   pasToe();
+  window.TipsSite = { kleur: function (id) { voorkeur.kleur = id; bewaar(); pasToe(); } };
 
   // ---------- Kopieerknoppen bij de startzinnen ----------
   function kopieerTekst(tekst) {
