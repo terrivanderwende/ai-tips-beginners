@@ -144,9 +144,9 @@
   // Terugblik: rustige vragen, zonder klok, twijfelen mag
   var VRAGEN = [
     ["Wat doe je met een belangrijk antwoord van een chatbot?", ["Zelf nakijken bij een tweede bron", "Meteen geloven", "Doorsturen naar iedereen"], 0, "Een chatbot kan fouten maken. Kijk het dus na."],
-    ["Wat typ je nooit in een chatbot?", ["Een vraag over een recept", "Je wachtwoord of pincode", "Een vraag over het weer"], 1, "Denk aan privégegevens. Die houd je voor jezelf."],
+    ["Wat typ je nooit in een chatbot?", ["Een vraag over een recept", "Je persoonlijke of geheime gegevens", "Een vraag over het weer"], 1, "Denk aan privégegevens. Die houd je voor jezelf."],
     ["Hoeveel vragen stel je het liefst per keer?", ["Tien vragen tegelijk", "Zo veel mogelijk", "Eén vraag"], 2, "Rustig aan werkt het best."],
-    ["Iemand belt met een bekende stem en vraagt met haast om geld. Wat doe je?", ["Meteen geld overmaken", "Ophangen en zelf terugbellen met een nummer dat je al kent", "Je pincode noemen"], 1, "Haast en geld samen is vaak oplichting."],
+    ["Iemand belt met een bekende stem en vraagt met haast om geld. Wat doe je?", ["Meteen geld overmaken", "Ophangen en zelf terugbellen met een nummer dat je al kent", "Je geheime gegevens noemen"], 1, "Haast en geld samen is vaak oplichting."],
     ["Voor welke chatbot is de uitgebreide hulp op deze site gemaakt?", ["Voor de betaalde Grok Bot", "Voor elke chatbot", "Voor geen enkele chatbot"], 0, "Kijk nog eens naar het vak bovenaan de site."]
   ];
   var FELICITATIE = "Gefeliciteerd, je bent geslaagd! Groetjes, Terri Van der Wende \u2014 de ontwerper.";
@@ -304,15 +304,15 @@
 
   // ---------- Software Verbeteren app (kleine controle) ----------
   var VERB_VOORBEELDEN = [
-    "Klik meteen!!! Vul hier je wachtwoord en pincode in, anders is alles weg.",
+    "Klik meteen!!! Vul hier je geheime gegevens in, anders is alles weg.",
     "Welkom. Hier kun je rustig je eigen kleur kiezen. Je kunt alles later nog veranderen.",
     "Om de gegevens te verwerken wordt de invoer na validatie via de interface naar de backend gestuurd waarna de gebruiker na een korte tijd een bevestiging krijgt van het systeem dat alles goed is gegaan."
   ];
   var VAKTAAL = ["validatie", "interface", "backend", "frontend", "input", "output", "cache", "server", "database", "configureren", "optimaliseren", "parameter", "script", "debuggen"];
   function controleer(t) {
     var veilig = [], rust = [], duidelijk = [];
-    if (/wachtwoord|pincode|inlogcode|burgerservicenummer|creditcard|bankpas/i.test(t)) veilig.push("Er wordt om geheime gegevens gevraagd. Vraag nooit om een wachtwoord of pincode.");
-    if (/\b[A-Z]{2}\d{2}[A-Z]{4}\d{6,}\b/.test(t.replace(/\s/g, ""))) veilig.push("Er staat een rekeningnummer in. Haal dat weg.");
+    if (/geheime gegevens|inlogcode|creditcard|bankpas/i.test(t)) veilig.push("Er wordt om geheime gegevens gevraagd. Deel die nooit.");
+    if (/\b[A-Z]{2}\d{2}[A-Z]{4}\d{6,}\b/.test(t.replace(/\s/g, ""))) veilig.push("Er staat een lang nummer in dat bij een rekening kan horen. Haal dat weg.");
     if (/[\w.-]+@[\w-]+\.[a-z]{2,}/i.test(t)) veilig.push("Er staat een e-mailadres in. Haal dat weg als het van iemand anders is.");
     if (/(^|\D)\d{9,}(\D|$)/.test(t)) veilig.push("Er staat een lang nummer in. Controleer of dat geen privénummer is.");
     if (/\beval\s*\(|innerHTML\s*=|document\.write/.test(t)) veilig.push("Er staat programmacode in die onveilig kan zijn. Laat dit rustig nakijken.");
@@ -387,6 +387,88 @@
 
   // ---------- Offline ----------
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    // Automatische update: altijd eerst de nieuwste versie controleren, rustig en zonder lus.
+    var hadBeheer = !!navigator.serviceWorker.controller;
+    var herladen = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadBeheer || herladen) { hadBeheer = true; return; }
+      herladen = true;
+      try { if (sessionStorage.getItem("aiTipsHerladen") === "1") return; sessionStorage.setItem("aiTipsHerladen", "1"); } catch (e) {}
+      window.location.reload();
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        function kijk() { try { reg.update().catch(function () {}); } catch (e) {} }
+        kijk();
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) kijk(); });
+      }).catch(function () {});
+    });
   }
+
+  // ---------- Makkelijk Leren app (klein gratis voorproefje) ----------
+  // De gekozen leeftijdsgroep blijft alleen even in het geheugen van deze pagina: niets wordt opgeslagen of verstuurd.
+  (function () {
+    var FEEST_ML = "Gefeliciteerd, je bent geslaagd! Groetjes, Terri Van der Wende — de ontwerper.";
+    var NIVEAUS = {
+      kind: {
+        naam: "Kind (6–12 jaar)",
+        kaarten: [
+          ["Wat is een chatbot?", "Een computerprogramma waar je gewoon tegen typt. Het geeft je een antwoord in zinnen."],
+          ["Wat doe je als je iets niet snapt?", "Dan vraag je: leg het nog eens uit, maar eenvoudiger. Dat mag altijd."],
+          ["Wat doe je als een antwoord raar klinkt?", "Dan vraag je het aan een groot mens dat je kent, zoals je papa, mama of juf."]
+        ],
+        terugblik: ["Hoeveel vragen stel je het liefst per keer?", ["Eén vraag", "Tien vragen tegelijk", "Geen enkele vraag"], 0]
+      },
+      jongere: {
+        naam: "Jongere (13–17 jaar)",
+        kaarten: [
+          ["Waarom kijk je een antwoord van een chatbot na?", "Omdat een chatbot fouten kan maken, ook als het antwoord heel zeker klinkt."],
+          ["Hoe stel je een goede vraag?", "Zeg wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een kort lijstje."],
+          ["Wat doe je met een moeilijke tekst?", "Vraag om uitleg in gewone taal, stap voor stap, met een voorbeeld erbij."]
+        ],
+        terugblik: ["Wat doe je met een belangrijk antwoord van een chatbot?", ["Zelf nakijken bij een tweede bron", "Meteen geloven", "Doorsturen zonder te lezen"], 0]
+      },
+      volwassene: {
+        naam: "Volwassene (18+)",
+        kaarten: [
+          ["Waar helpt een chatbot je bij?", "Bij uitleg, schrijven, plannen en leren. Jij blijft zelf de baas over wat je ermee doet."],
+          ["Waarom vraag je om bronnen?", "Met een bron kun je zelf nakijken of het antwoord klopt."],
+          ["Wat doe je als het eerste antwoord niet goed is?", "Je vraagt door of je stelt de vraag anders. Je hoeft niet opnieuw te beginnen."]
+        ],
+        terugblik: ["Wie beslist wat je met een antwoord van een chatbot doet?", ["Jijzelf", "De chatbot", "Niemand"], 0]
+      }
+    };
+    var ml = { groep: null, i: 0, om: false };
+    function knop(tekst, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "kopieer"; b.textContent = tekst; b.addEventListener("click", fn); return b; }
+    function toonKaart() {
+      var n = NIVEAUS[ml.groep];
+      $("mlTeller").textContent = "Kaartje " + (ml.i + 1) + " van " + n.kaarten.length + " · " + n.naam;
+      $("mlKaart").textContent = n.kaarten[ml.i][ml.om ? 1 : 0];
+      $("mlDraai").textContent = ml.om ? "Terug naar de vraag" : "Draai om";
+    }
+    function toonTerugblik() {
+      var t = NIVEAUS[ml.groep].terugblik, vak = $("mlTbOpties");
+      $("mlTbVraag").textContent = t[0]; $("mlTbTip").textContent = ""; $("mlFeest").hidden = true;
+      vak.textContent = "";
+      t[1].forEach(function (o, i) {
+        vak.appendChild(knop(o, function () {
+          if (i === t[2]) { $("mlTbTip").textContent = ""; $("mlFeest").hidden = false; $("mlFeest").textContent = FEEST_ML; }
+          else { $("mlTbTip").textContent = "Bijna. Kijk nog eens rustig, je mag opnieuw kiezen."; }
+        }));
+      });
+    }
+    var groepen = document.querySelectorAll(".mlgroep");
+    Array.prototype.forEach.call(groepen, function (b) {
+      b.addEventListener("click", function () {
+        ml.groep = b.getAttribute("data-groep"); ml.i = 0; ml.om = false;
+        Array.prototype.forEach.call(groepen, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        $("mlDeel").hidden = false;
+        toonKaart(); toonTerugblik();
+      });
+    });
+    if ($("mlDraai")) {
+      $("mlDraai").addEventListener("click", function () { if (!ml.groep) return; ml.om = !ml.om; toonKaart(); });
+      $("mlVolgende").addEventListener("click", function () { if (!ml.groep) return; ml.i = (ml.i + 1) % NIVEAUS[ml.groep].kaarten.length; ml.om = false; toonKaart(); });
+    }
+  })();
 })();

@@ -1,5 +1,5 @@
 // Offline-opslag voor de AI-tips. Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.
-const CACHE = "ai-tips-v6";
+const CACHE = "ai-tips-v7";
 const BESTANDEN = [
   "./",
   "./index.html",
@@ -26,16 +26,17 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // bronlinks gaan gewoon naar internet
+  // Eerst internet: online altijd de nieuwste versie, en die wordt bewaard. Zonder internet de bewaarde versie.
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(e.request).then(function (res) {
-        if (res && res.ok) {
-          var kopie = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(e.request, kopie); });
-        }
-        return res;
-      }).catch(function () {
+    fetch(e.request, { cache: "no-cache" }).then(function (res) {
+      if (res && res.ok) {
+        var kopie = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, kopie); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+        if (hit) return hit;
         if (e.request.mode === "navigate") return caches.match("./index.html");
         return new Response("", { status: 504 });
       });

@@ -81,6 +81,36 @@
       <button type="button" class="kopieer" id="verbKnop">Controleer</button>
       <div class="uitkomst" id="verbUit" aria-live="polite"></div>
     </div>
+    <div class="proefblok" id="leren">
+      <h3>Makkelijk Leren app</h3>
+      <p>Kies eerst rustig welke leeftijdsgroep bij je past. Daarna begint meteen een klein stukje van de Makkelijk Leren app op dat niveau.</p>
+      <p class="klein" id="mlVraag">Welke leeftijdsgroep kies je?</p>
+      <div class="mlrij" role="group" aria-labelledby="mlVraag">
+        <button type="button" class="kopieer mlgroep" data-groep="kind" aria-pressed="false">Kind (6–12 jaar)</button>
+        <button type="button" class="kopieer mlgroep" data-groep="jongere" aria-pressed="false">Jongere (13–17 jaar)</button>
+        <button type="button" class="kopieer mlgroep" data-groep="volwassene" aria-pressed="false">Volwassene (18+)</button>
+      </div>
+      <p class="klein">Wordt nergens opgeslagen of verstuurd.</p>
+      <div id="mlDeel" hidden>
+        <h4>Leerkaartjes</h4>
+        <p class="klein" id="mlTeller"></p>
+        <div class="mlkaart" id="mlKaart" aria-live="polite"></div>
+        <div class="mlrij"><button type="button" class="kopieer" id="mlDraai">Draai om</button><button type="button" class="kopieer" id="mlVolgende">Volgende kaartje</button></div>
+        <h4>Terugblik</h4>
+        <p class="klein">Eén rustige vraag. Geen klok, geen straf. Twijfel mag altijd.</p>
+        <p class="mlkaart" id="mlTbVraag"></p>
+        <div class="mlrij" id="mlTbOpties"></div>
+        <p class="klein" id="mlTbTip" aria-live="polite"></p>
+        <p class="mlfeest" id="mlFeest" hidden></p>
+      </div>
+    </div>
+    <style>
+    .mlrij{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .mlgroep[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:2px;font-weight:700}
+    .mlkaart{border:1px dashed currentColor;border-radius:14px;padding:14px;min-height:4.5rem;font-size:1.05rem;margin:8px 0}
+    .mlfeest{font-weight:700;font-size:1.1rem;margin-top:10px}
+    #leren h4{margin:14px 0 4px}
+    </style>
     <p class="klein">Typ hier geen privégegevens. Deze voorproefjes bewaren je tekst niet.</p>
   </section>
 
@@ -98,7 +128,7 @@
 
   <section class="waarschuwing">
     <h2>Eerst dit weten</h2>
-    <p>Een chatbot kan fouten maken en klinkt toch zeker. Controleer belangrijke antwoorden bij een tweede bron. Deel geen privégegevens, zoals wachtwoorden, je adres of je burgerservicenummer. Een chatbot is geen arts en geen advocaat: bij gezondheid of recht geeft een chatbot uitleg, maar een menselijke deskundige beslist.</p>
+    <p>Een chatbot kan fouten maken en klinkt toch zeker. Controleer belangrijke antwoorden bij een tweede bron. Deel geen persoonlijke of geheime gegevens in een chatbot, en ook geen foto's van andere mensen. Een chatbot is geen arts en geen advocaat: bij gezondheid of recht geeft een chatbot uitleg, maar een menselijke deskundige beslist.</p>
   </section>
 
   <section id="hoeslim">
@@ -171,7 +201,7 @@
       <li><h3>Geef de chatbot wat extra informatie</h3><p>Vertel erbij waar het over gaat en wat je al weet. Dan hoeft de chatbot niet te raden en klopt het antwoord beter.</p><div class="zin"><q>Dit is de situatie: … Dit weet ik al: … Mijn vraag is: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
       <li><h3>Vraag eerst om vragen aan jou</h3><p>Weet je niet goed hoe je moet beginnen? Laat de chatbot jou eerst een paar vragen stellen.</p><div class="zin"><q>Stel mij eerst drie vragen, zodat je precies weet wat ik bedoel. Geef daarna pas je antwoord.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
       <li><h3>Controleer feiten altijd zelf</h3><p>Een chatbot kan dingen verzinnen die echt lijken, zoals een naam, een datum of een bron die niet bestaat. Kijk belangrijke feiten na op een tweede, betrouwbare website. Open de link zelf en kijk of hij echt bestaat.</p><div class="zin"><q>Geef bij elk feit een bron met een werkende link. Zeg welke punten je niet zeker weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
-      <li><h3>Zet nooit privégegevens in een chatbot</h3><p>Typ geen wachtwoorden, pincodes, je adres, je burgerservicenummer of je bankgegevens in een chatbot. Ook geen gegevens of foto's van andere mensen. Wat je typt, kan worden opgeslagen.</p><div class="zin"><q>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://veiliginternetten.nl/privacy/">Privacy: tips van Veiliginternetten</a></p></li>
+      <li><h3>Houd je persoonlijke gegevens voor jezelf</h3><p>Deel geen persoonlijke of geheime gegevens in een chatbot, en ook geen foto's van andere mensen. Wat je typt, kan worden bewaard.</p><div class="zin"><q>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://veiliginternetten.nl/privacy/">Privacy: tips van Veiliginternetten</a></p></li>
       <li><h3>Pas op voor oplichting met kunstmatige intelligentie</h3><p>Oplichters gebruiken kunstmatige intelligentie voor nepberichten zonder taalfouten en voor nagemaakte stemmen aan de telefoon. Vraagt iemand om geld, codes of haast? Stop dan. Bel zelf terug met een nummer dat je al kent, of spreek een codewoord af met je familie.</p><div class="zin"><q>Is dit bericht echt of nep? Waar moet ik op letten? (Plak alleen de tekst, zonder je eigen gegevens.)</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.fraudehelpdesk.nl/">Fraudehelpdesk</a></p></li>
       <li><h3>Herken een deepfake</h3><p>Een deepfake is een nep-foto, nep-video of nep-stem die echt lijkt. Let op een mond die raar beweegt, wazige randen rond het gezicht of een stem die niet klopt. Geloof niet meteen wat je ziet. Zoek het nieuws op bij een bekende nieuwssite.</p><div class="zin"><q>Hoe kan ik zien of een video of foto echt is of met kunstmatige intelligentie gemaakt?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/deepfake/">Wat moet je weten over deepfakes?</a></p></li>
       <li><h3>Gebruik een chatbot om te schrijven</h3><p>Laat de chatbot een e-mail, brief of bericht voor je opstellen of verbeteren. Lees het daarna zelf na en pas het aan, zodat het klinkt zoals jij.</p><div class="zin"><q>Schrijf een korte, vriendelijke e-mail over … in eenvoudig Nederlands. Ik lees hem zelf na voordat ik hem verstuur.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a></p></li>
@@ -185,7 +215,7 @@
     <ol class="tiplijst vervolg" start="23" style="counter-reset: tip 22">
       <li><h3>Maak van een lastige taak kleine stapjes</h3><p>Zit je vast omdat alles tegelijk te veel is? Vraag om hele kleine stappen en om er maar één tegelijk te krijgen. Zo houd je rust.</p><div class="zin"><q>Ik moet mijn papieren ordenen en weet niet waar ik moet beginnen. Maak stappen van hooguit tien minuten en geef me alleen de eerste. Ik zeg wanneer ik klaar ben.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
       <li><h3>Laat een weekmenu en een boodschappenlijst maken</h3><p>Vertel voor hoeveel mensen je kookt, wat het mag kosten en wat jullie niet lusten. Dan krijg je een weekmenu en een lijst die je in de winkel kunt afvinken.</p><div class="zin"><q>Maak een weekmenu voor twee personen met avondeten voor zeven dagen, zonder vis en met een budget van 60 euro. Zet de boodschappen daarna per afdeling in de winkel op een lijst.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
-      <li><h3>Laat een moeilijke brief uitleggen in gewoon Nederlands</h3><p>Plak de tekst van de brief, maar haal eerst je naam, adres, klantnummer en burgerservicenummer weg. Vraag wat er staat, wat jij moet doen en voor wanneer. Gaat het over geld of recht? Dan beslist een menselijke deskundige, zoals een loket van de gemeente.</p><div class="zin"><q>Leg deze brief uit in gewoon Nederlands. Wat staat erin, wat moet ik doen en voor welke datum? Zeg ook wat je niet zeker weet. De tekst: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
+      <li><h3>Laat een moeilijke brief uitleggen in gewoon Nederlands</h3><p>Plak de tekst van de brief, maar haal eerst je naam, je adres en andere persoonlijke gegevens weg. Vraag wat er staat, wat jij moet doen en voor wanneer. Gaat het over geld of recht? Dan beslist een menselijke deskundige, zoals een loket van de gemeente.</p><div class="zin"><q>Leg deze brief uit in gewoon Nederlands. Wat staat erin, wat moet ik doen en voor welke datum? Zeg ook wat je niet zeker weet. De tekst: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
       <li><h3>Oefen een taal in kleine stukjes</h3><p>Praat met de chatbot in de taal die je wilt leren, over een onderwerp dat je kent. Vraag om korte zinnen en om uitleg bij je fouten.</p><div class="zin"><q>Praat met mij in eenvoudig Spaans over eten. Gebruik korte zinnen, verbeter mijn fouten na elk antwoord met één regel uitleg en stel dan een nieuwe vraag.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.welingelichtekringen.nl/tech/chatgpt-dommer-denkvermogen-onderzoek">Maakt een chatbot je dommer? Drie onderzoeken op een rij</a></p></li>
       <li><h3>Maak een plan voor een klus of een uitstapje</h3><p>Vertel waar je naartoe wilt, hoe laat je begint en hoeveel rust je nodig hebt. Vraag om een bereik voor de tijd, dan weet je wat je kunt verwachten.</p><div class="zin"><q>Plan een dagje Maastricht van 10 tot 17 uur met de trein, met een pauze om 13 uur en een rustig tempo. Zet de reistijden erbij, met bij elk onderdeel een bereik.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
       <li><h3>Laat cadeau-ideeën bedenken die echt passen</h3><p>Vertel wat de ander leuk vindt en wat het mag kosten. Laat de chatbot ook zeggen waarom een idee past.</p><div class="zin"><q>Ik zoek een cadeau van hooguit 30 euro voor iemand die graag wandelt en koffie drinkt. Geef vijf ideeën met bij elk een reden en vraag me eerst wat je nog moet weten.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
@@ -255,7 +285,7 @@
   <section id="niet">
     <h2>Wat je niet moet doen</h2>
     <ul class="niet">
-      <li>Geen privégegevens typen, zoals wachtwoorden, pincodes, je adres of je burgerservicenummer.</li>
+      <li>Geen persoonlijke of geheime gegevens in een chatbot zetten, en ook geen foto's van andere mensen.</li>
       <li>Niet alles geloven zonder na te kijken. Een chatbot kan dingen verzinnen die echt lijken.</li>
       <li>Een chatbot niet gebruiken als arts of advocaat. Vraag bij gezondheid of recht een deskundige.</li>
       <li>De chatbot niets laten versturen, kopen of verwijderen zonder dat je het zelf goedkeurt.</li>
@@ -301,6 +331,7 @@
   <p>De bronnen hierboven zijn van hun eigen makers.</p>
   <p>Deze website gebruikt geen cookies en stuurt niets naar internet. Je keuzes blijven alleen op je eigen toestel.</p>
   <p>Deze site is gemaakt met hulp van Grok Bot.</p>
+  <p>Automatische update staat aan: deze pagina werkt vanzelf bij zodra er een nieuwe versie is.</p>
   <p>Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
 </footer>
 
