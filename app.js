@@ -432,7 +432,7 @@
           if (i === t.g) {
             ml.klaar = true;
             $("mlTbTip").textContent = "Goed zo! " + t.w;
-            Array.prototype.forEach.call(vak.querySelectorAll("button"), function (b) { b.disabled = true; });
+            Array.prototype.forEach.call(vak.querySelectorAll("button"), function (b) { b.setAttribute("aria-disabled", "true"); });
             $("mlTbTwijfel").hidden = true;
             $("mlTbVolgende").textContent = ml.tb + 1 < n ? "Volgende vraag" : "Afronden";
             $("mlTbVolgende").hidden = false;
