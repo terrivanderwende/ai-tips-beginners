@@ -1,14 +1,14 @@
 {
-  "name": "AI slim gebruiken: tips voor beginners",
+  "name": "Slim een chatbot gebruiken: tips voor beginners",
   "short_name": "AI-tips",
-  "description": "Korte, praktische tips om AI slim te gebruiken, met kant-en-klare startzinnen.",
+  "description": "Korte, praktische tips in gewone taal, met kant-en-klare startzinnen en een klein voorproefje van de Taalhulp app en de Software Verbeteren app.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fbf7ef",
-  "theme_color": "#1f5e6e",
+  "theme_color": "#90D8FC",
   "icons": [
     {
       "src": "iconen/icoon-192.png",

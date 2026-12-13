@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. -->
+<!-- Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI slim gebruiken: tips voor beginners</title>
-<meta name="description" content="Korte, praktische tips om AI slim te gebruiken, met kant-en-klare startzinnen. Voor beginners, in eenvoudig Nederlands.">
-<meta name="theme-color" content="#1f5e6e">
+<title>Slim een chatbot gebruiken: tips voor beginners</title>
+<meta name="description" content="Korte, praktische tips om een chatbot slim te gebruiken, met kant-en-klare startzinnen. Voor beginners, in eenvoudig Nederlands.">
+<meta name="theme-color" content="#90D8FC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="iconen/icoon-180.png">
@@ -18,33 +18,91 @@
 <body>
 <header class="kop">
   <img src="iconen/icoon-192.png" alt="" width="56" height="56" class="koplogo">
-  <div>
-    <h1>AI slim gebruiken</h1>
-    <p class="onderkop">22 tips voor beginners · elke tip met een zin die je zo kunt typen en een bron</p>
+  <div class="kopnaam">
+    <div class="titelrij">
+      <h1>Slim een chatbot gebruiken</h1>
+      <button type="button" class="vraagknop" id="vraagknop" aria-label="Wat is deze site?">?</button>
+    </div>
+    <p class="onderkop">22 tips voor beginners in gewone taal, met zinnen die je zo kunt typen</p>
   </div>
 </header>
 
 <main>
-  <p class="ernaast">Er bestaan al goede gidsen, zoals <a href="https://www.ai-cursus.nl/">De Nationale AI-Cursus</a>, <a href="https://gratiscursusai.nl/">Gratis Cursus AI</a> en <a href="https://jouwaigids.nl/">Jouw AI Gids</a>. Deze tips zijn een extra hulp ernaast: kort, praktisch en met kant-en-klare startzinnen.</p>
+  <section id="goedomteweten" class="eerst">
+    <h2>Goed om te weten</h2>
+    <p>Er zijn veel verschillende soorten chatbots met kunstmatige intelligentie. De meeste bieden deze uitgebreide hulp niet standaard in één bot.</p>
+    <p><strong>De uitgebreide hulp en de extra hulpmiddelen op deze site zijn speciaal gemaakt voor de betaalde Grok Bot.</strong></p>
+    <p><strong>Alle andere tips en uitleg op deze site zijn voor gewone chatbots</strong> die iedereen gratis of standaard kan gebruiken.</p>
+    <p class="labels"><span class="label label-grok">Voor de betaalde Grok Bot</span> <span class="label label-gewoon">Voor elke gewone chatbot</span></p>
+  </section>
 
-  <p class="ernaast">Lukt het je AI niet om deze site te openen? Zet zoeken op internet aan of probeer het later nog eens. Of open de link gewoon in je browser.</p>
+  <nav class="knoppen" aria-label="Knoppen">
+    <button type="button" class="hulpknop" id="knopKleur"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9" r="1.8" fill="currentColor"/><circle cx="14" cy="7.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="12.5" r="1.8" fill="currentColor"/></svg><span>Kleur kiezen</span></button>
+    <button type="button" class="hulpknop" id="knopPrikkel" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 12h4l2-4 3 8 2-4h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prikkelarm</span></button>
+    <button type="button" class="hulpknop" id="knopTip"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Tip</span></button>
+    <button type="button" class="hulpknop" id="knopTerug"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Terugblik</span></button>
+    <button type="button" class="hulpknop" id="knopWat"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Wat is wat?</span></button>
+    <button type="button" class="hulpknop zacht" id="knopWis"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Voorkeuren wissen</span></button>
+  </nav>
 
-  <p class="ernaast">Deze site is gemaakt met hulp van Grok Bot, een AI-assistent.</p>
+  <section id="voorproefje" class="proef">
+    <p class="labels"><span class="label label-grok">Voor de betaalde Grok Bot</span></p>
+    <h2>Probeer het zelf: een klein voorproefje</h2>
+    <p>Hier kun je gratis een klein stukje van twee nieuwe apps proberen. Alles werkt alleen in je eigen browser. Er gaat niets naar internet.</p>
+    <div class="tempo">
+      <label for="tempo">Tempo van de uitleg:</label>
+      <select id="tempo">
+        <option value="rustig">Rustig</option>
+        <option value="gewoon">Gewoon</option>
+        <option value="snel">Snel</option>
+        <option value="meteen">Alles meteen</option>
+      </select>
+    </div>
+
+    <div class="proefblok" id="taalhulp">
+      <h3>Taalhulp app</h3>
+      <p>Kies of typ een zin met straattaal of moeilijke woorden. Je krijgt meteen uitleg in gewoon Nederlands.</p>
+      <label for="taalVoorbeeld">Kies een voorbeeld:</label>
+      <select id="taalVoorbeeld"></select>
+      <label for="taalZin">Of typ je eigen zin:</label>
+      <textarea id="taalZin" rows="2" maxlength="300"></textarea>
+      <button type="button" class="kopieer" id="taalKnop">Leg uit</button>
+      <div class="uitkomst" id="taalUit" aria-live="polite"></div>
+    </div>
+
+    <div class="proefblok" id="verbeteren">
+      <h3>Software Verbeteren app (kleine controle)</h3>
+      <p>Kies of plak een kort stukje tekst. De controle kijkt rustig in 3 stappen: is het veilig, is het rustig en is het duidelijk?</p>
+      <label for="verbVoorbeeld">Kies een voorbeeld:</label>
+      <select id="verbVoorbeeld"></select>
+      <label for="verbTekst">Of plak je eigen tekst:</label>
+      <textarea id="verbTekst" rows="3" maxlength="1500"></textarea>
+      <button type="button" class="kopieer" id="verbKnop">Controleer</button>
+      <div class="uitkomst" id="verbUit" aria-live="polite"></div>
+    </div>
+    <p class="klein">Typ hier geen privégegevens. Deze voorproefjes bewaren je tekst niet.</p>
+  </section>
+
+  <p class="labels los"><span class="label label-gewoon">Vanaf hier: voor elke gewone chatbot</span></p>
+
+  <p class="ernaast">Er bestaan al goede gidsen, zoals de <a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a>, een <a href="https://gratiscursusai.nl/">gratis cursus voor beginners</a> en <a href="https://jouwaigids.nl/">Jouw gids voor kunstmatige intelligentie</a>. Deze tips zijn een extra hulp ernaast: kort, praktisch en met kant-en-klare startzinnen.</p>
+
+  <p class="ernaast">Lukt het je chatbot niet om deze site te openen? Zet zoeken op internet aan of probeer het later nog eens. Of open de link gewoon in je browser.</p>
 
   <section id="waarom">
-    <h2>Waarom zou ik AI gebruiken?</h2>
-    <p>Met AI bespaar je tijd: je typt een vraag en krijgt snel een antwoord, een uitleg of een tekst. AI legt dingen uit op je eigen niveau, van heel simpel tot uitgebreid. AI helpt je ook bij schrijven, plannen en leren. Je kunt AI op elk moment gebruiken, dag en nacht. Controleer belangrijke antwoorden wel altijd zelf bij een tweede bron.</p>
-    <p class="let-op-licht"><strong>Deze tips onthouden niets</strong> en slaan niets op van wat je typt. Je gebruikt ze in je eigen AI.</p>
+    <h2>Waarom zou ik een chatbot gebruiken?</h2>
+    <p>Met een chatbot bespaar je tijd: je typt een vraag en krijgt snel een antwoord, een uitleg of een tekst. Een chatbot legt dingen uit op je eigen niveau, van heel simpel tot uitgebreid. Een chatbot helpt je ook bij schrijven, plannen en leren. Je kunt een chatbot op elk moment gebruiken, dag en nacht. Controleer belangrijke antwoorden wel altijd zelf bij een tweede bron.</p>
+    <p class="let-op-licht"><strong>Deze site stuurt niets door</strong> van wat je typt. Alleen je eigen keuzes, zoals je kleur, blijven op je eigen toestel. Je gebruikt de tips in je eigen chatbot.</p>
   </section>
 
   <section class="waarschuwing">
     <h2>Eerst dit weten</h2>
-    <p>AI kan fouten maken en klinkt toch zeker. Controleer belangrijke antwoorden bij een tweede bron. Deel geen privégegevens, zoals wachtwoorden, je adres of je burgerservicenummer. AI is geen arts en geen advocaat: bij gezondheid of recht geeft AI uitleg, maar een menselijke deskundige beslist.</p>
+    <p>Een chatbot kan fouten maken en klinkt toch zeker. Controleer belangrijke antwoorden bij een tweede bron. Deel geen privégegevens, zoals wachtwoorden, je adres of je burgerservicenummer. Een chatbot is geen arts en geen advocaat: bij gezondheid of recht geeft een chatbot uitleg, maar een menselijke deskundige beslist.</p>
   </section>
 
   <section id="handig">
-    <h2>Waarom AI handig is</h2>
-    <p>Een AI-assistent is een programma waar je gewoon tegen typt, in je eigen woorden. Het leest, zoekt, legt uit en schrijft mee. Deze dingen helpen in het dagelijks leven:</p>
+    <h2>Waarom een chatbot handig is</h2>
+    <p>Een chatbot is een programma waar je gewoon tegen typt, in je eigen woorden. Het leest, zoekt, legt uit en schrijft mee. Deze dingen helpen in het dagelijks leven:</p>
     <ul>
       <li>Een moeilijke brief of tekst laten uitleggen in gewone taal.</li>
       <li>Iets nieuws leren, stap voor stap en op je eigen tempo.</li>
@@ -58,35 +116,35 @@
   <section id="tips">
     <h2>De 13 tips om goed te vragen</h2>
     <ol class="tiplijst">
-      <li><h3>Laat de AI eerst goed uitzoeken</h3><p>Vraag de AI om eerst goed na te denken en uit te zoeken. Dan wordt het antwoord beter.</p><div class="zin"><q>Leer, bestudeer en zoek het tot op de bodem uit: hoe werkt een elektrische fiets?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus Elements of AI</a></p></li>
-      <li><h3>Zeg wat je wilt en voor wie</h3><p>Hoe duidelijker je vraag, hoe beter het antwoord.</p><div class="zin"><q>Leg het uit in eenvoudig Nederlands, voor iemand die er niets van weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
+      <li><h3>Laat de chatbot eerst goed uitzoeken</h3><p>Vraag de chatbot om eerst goed na te denken en uit te zoeken. Dan wordt het antwoord beter.</p><div class="zin"><q>Leer, bestudeer en zoek het tot op de bodem uit: hoe werkt een elektrische fiets?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
+      <li><h3>Zeg wat je wilt en voor wie</h3><p>Hoe duidelijker je vraag, hoe beter het antwoord.</p><div class="zin"><q>Leg het uit in eenvoudig Nederlands, voor iemand die er niets van weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
       <li><h3>Vraag om bronnen</h3><p>Met een link kun je zelf nakijken of het klopt.</p><div class="zin"><q>Geef bij elk punt een link naar een gratis, betrouwbare bron.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.isdatechtzo.nl/">Is dat echt zo?</a></p></li>
-      <li><h3>Vraag om een plan en een tijd</h3><p>Dan weet je vooraf wat er gebeurt en hoe lang het duurt.</p><div class="zin"><q>Maak eerst een kort plan en schat hoe lang het duurt, met een bereik van vroegst tot laatst.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Laat dubbel controleren</h3><p>Vraag de AI om zijn eigen antwoord na te kijken.</p><div class="zin"><q>Controleer je antwoord twee keer en zeg wat je niet hebt kunnen controleren.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
-      <li><h3>Eén vraag of wens tegelijk</h3><p>Stel één vraag per keer. Komt er later iets bij? Zeg dat er dan duidelijk bij, en vraag om de tijd opnieuw te schatten.</p><div class="zin"><q>Ik heb nog een extra wens: … Reken de tijd opnieuw uit en zeg wat er verandert.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Vertel hoe je het wilt</h3><p>Zeg hoe lang en in welke vorm je het antwoord wilt. Sommige AI-assistenten kunnen dat ook onthouden voor een volgende keer.</p><div class="zin"><q>Onthoud dat ik korte antwoorden wil, met één duidelijke optie.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Laat melden als iets niet lukt</h3><p>Dan weet je meteen waar je aan toe bent.</p><div class="zin"><q>Als iets niet lukt, zeg dat meteen, met de reden en wat wel kan.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Vraag om eerlijkheid over grenzen</h3><p>Een goede AI zegt ook wat hij niet weet.</p><div class="zin"><q>Wees eerlijk: wat weet je zeker, en wat niet?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/kunstmatigeintelligentie/">Voordelen en risico's van AI</a></p></li>
-      <li><h3>Houd het kort</h3><p>Zeg hoeveel zinnen of punten je wilt. Een kort antwoord lees je sneller.</p><div class="zin"><q>Antwoord kort, in een paar zinnen. Alleen als ik erom vraag, meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Vraag om voorbeelden</h3><p>Met een voorbeeld snap je het sneller.</p><div class="zin"><q>Geef een voorbeeld uit het dagelijks leven.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Vraag door</h3><p>Is het antwoord niet goed, zeg dan wat er anders moet. Je hoeft niet opnieuw te beginnen.</p><div class="zin"><q>Dat is te lang. Maak er een lijstje van vijf punten van.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Leer van fouten</h3><p>Ging er iets mis? Vraag wat er misging. Zo weet je hoe je het de volgende keer beter vraagt.</p><div class="zin"><q>Wat ging er mis, en wat is de les voor de volgende keer?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus Elements of AI</a></p></li>
+      <li><h3>Vraag om een plan en een tijd</h3><p>Dan weet je vooraf wat er gebeurt en hoe lang het duurt.</p><div class="zin"><q>Maak eerst een kort plan en schat hoe lang het duurt, met een bereik van vroegst tot laatst.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Laat dubbel controleren</h3><p>Vraag de chatbot om zijn eigen antwoord na te kijken.</p><div class="zin"><q>Controleer je antwoord twee keer en zeg wat je niet hebt kunnen controleren.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
+      <li><h3>Eén vraag of wens tegelijk</h3><p>Stel één vraag per keer. Komt er later iets bij? Zeg dat er dan duidelijk bij, en vraag om de tijd opnieuw te schatten.</p><div class="zin"><q>Ik heb nog een extra wens: … Reken de tijd opnieuw uit en zeg wat er verandert.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Vertel hoe je het wilt</h3><p>Zeg hoe lang en in welke vorm je het antwoord wilt. Sommige chatbots kunnen dat ook onthouden voor een volgende keer.</p><div class="zin"><q>Onthoud dat ik korte antwoorden wil, met één duidelijke optie.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Laat melden als iets niet lukt</h3><p>Dan weet je meteen waar je aan toe bent.</p><div class="zin"><q>Als iets niet lukt, zeg dat meteen, met de reden en wat wel kan.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Vraag om eerlijkheid over grenzen</h3><p>Een goede chatbot zegt ook wat hij niet weet.</p><div class="zin"><q>Wees eerlijk: wat weet je zeker, en wat niet?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/kunstmatigeintelligentie/">Voordelen en risico's van kunstmatige intelligentie</a></p></li>
+      <li><h3>Houd het kort</h3><p>Zeg hoeveel zinnen of punten je wilt. Een kort antwoord lees je sneller.</p><div class="zin"><q>Antwoord kort, in een paar zinnen. Alleen als ik erom vraag, meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Vraag om voorbeelden</h3><p>Met een voorbeeld snap je het sneller.</p><div class="zin"><q>Geef een voorbeeld uit het dagelijks leven.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Vraag door</h3><p>Is het antwoord niet goed, zeg dan wat er anders moet. Je hoeft niet opnieuw te beginnen.</p><div class="zin"><q>Dat is te lang. Maak er een lijstje van vijf punten van.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Leer van fouten</h3><p>Ging er iets mis? Vraag wat er misging. Zo weet je hoe je het de volgende keer beter vraagt.</p><div class="zin"><q>Wat ging er mis, en wat is de les voor de volgende keer?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
     </ol>
   </section>
 
   <section id="nieuwetips">
     <h2>9 nieuwe tips: veilig en slim</h2>
-    <p>Deze tips helpen je om betere vragen te stellen, feiten na te kijken en veilig om te gaan met AI.</p>
+    <p>Deze tips helpen je om betere vragen te stellen, feiten na te kijken en veilig om te gaan met chatbots.</p>
     <ol class="tiplijst vervolg" start="14">
-      <li><h3>Schrijf een goede vraag: wat, voor wie en hoe</h3><p>Een goede vraag heeft drie dingen: wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een lijstje of een korte uitleg.</p><div class="zin"><q>Ik wil weten: … Het is voor iemand die er niets van weet. Maak er een lijstje van vijf punten van.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Geef de AI wat extra informatie</h3><p>Vertel erbij waar het over gaat en wat je al weet. Dan hoeft de AI niet te raden en klopt het antwoord beter.</p><div class="zin"><q>Dit is de situatie: … Dit weet ik al: … Mijn vraag is: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Vraag eerst om vragen aan jou</h3><p>Weet je niet goed hoe je moet beginnen? Laat de AI jou eerst een paar vragen stellen.</p><div class="zin"><q>Stel mij eerst drie vragen, zodat je precies weet wat ik bedoel. Geef daarna pas je antwoord.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a></p></li>
-      <li><h3>Controleer feiten altijd zelf</h3><p>AI kan dingen verzinnen die echt lijken, zoals een naam, een datum of een bron die niet bestaat. Kijk belangrijke feiten na op een tweede, betrouwbare website. Open de link zelf en kijk of hij echt bestaat.</p><div class="zin"><q>Geef bij elk feit een bron met een werkende link. Zeg welke punten je niet zeker weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
-      <li><h3>Zet nooit privégegevens in een AI</h3><p>Typ geen wachtwoorden, pincodes, je adres, je burgerservicenummer of je bankgegevens in een AI. Ook geen gegevens of foto's van andere mensen. Wat je typt, kan worden opgeslagen.</p><div class="zin"><q>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://veiliginternetten.nl/privacy/">Privacy: tips van Veiliginternetten</a></p></li>
-      <li><h3>Pas op voor oplichting met AI</h3><p>Oplichters gebruiken AI voor nepberichten zonder taalfouten en voor nagemaakte stemmen aan de telefoon. Vraagt iemand om geld, codes of haast? Stop dan. Bel zelf terug met een nummer dat je al kent, of spreek een codewoord af met je familie.</p><div class="zin"><q>Is dit bericht echt of nep? Waar moet ik op letten? (Plak alleen de tekst, zonder je eigen gegevens.)</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.fraudehelpdesk.nl/">Fraudehelpdesk</a></p></li>
-      <li><h3>Herken een deepfake</h3><p>Een deepfake is een nep-foto, nep-video of nep-stem die echt lijkt. Let op een mond die raar beweegt, wazige randen rond het gezicht of een stem die niet klopt. Geloof niet meteen wat je ziet. Zoek het nieuws op bij een bekende nieuwssite.</p><div class="zin"><q>Hoe kan ik zien of een video of foto echt is of met AI gemaakt?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/deepfake/">Wat moet je weten over deepfakes?</a></p></li>
-      <li><h3>Gebruik AI om te schrijven</h3><p>Laat de AI een e-mail, brief of bericht voor je opstellen of verbeteren. Lees het daarna zelf na en pas het aan, zodat het klinkt zoals jij.</p><div class="zin"><q>Schrijf een korte, vriendelijke e-mail over … in eenvoudig Nederlands. Ik lees hem zelf na voordat ik hem verstuur.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.ai-cursus.nl/">De Nationale AI-Cursus</a></p></li>
-      <li><h3>Gebruik AI om te leren</h3><p>Laat de AI een leraar zijn. Vraag om uitleg op jouw niveau, met een voorbeeld, en daarna om een oefenvraag zodat je kunt kijken of je het snapt.</p><div class="zin"><q>Leg … uit alsof ik het voor het eerst hoor. Geef een voorbeeld en stel mij daarna één oefenvraag.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus Elements of AI</a></p></li>
+      <li><h3>Schrijf een goede vraag: wat, voor wie en hoe</h3><p>Een goede vraag heeft drie dingen: wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een lijstje of een korte uitleg.</p><div class="zin"><q>Ik wil weten: … Het is voor iemand die er niets van weet. Maak er een lijstje van vijf punten van.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Geef de chatbot wat extra informatie</h3><p>Vertel erbij waar het over gaat en wat je al weet. Dan hoeft de chatbot niet te raden en klopt het antwoord beter.</p><div class="zin"><q>Dit is de situatie: … Dit weet ik al: … Mijn vraag is: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Vraag eerst om vragen aan jou</h3><p>Weet je niet goed hoe je moet beginnen? Laat de chatbot jou eerst een paar vragen stellen.</p><div class="zin"><q>Stel mij eerst drie vragen, zodat je precies weet wat ik bedoel. Geef daarna pas je antwoord.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
+      <li><h3>Controleer feiten altijd zelf</h3><p>Een chatbot kan dingen verzinnen die echt lijken, zoals een naam, een datum of een bron die niet bestaat. Kijk belangrijke feiten na op een tweede, betrouwbare website. Open de link zelf en kijk of hij echt bestaat.</p><div class="zin"><q>Geef bij elk feit een bron met een werkende link. Zeg welke punten je niet zeker weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
+      <li><h3>Zet nooit privégegevens in een chatbot</h3><p>Typ geen wachtwoorden, pincodes, je adres, je burgerservicenummer of je bankgegevens in een chatbot. Ook geen gegevens of foto's van andere mensen. Wat je typt, kan worden opgeslagen.</p><div class="zin"><q>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://veiliginternetten.nl/privacy/">Privacy: tips van Veiliginternetten</a></p></li>
+      <li><h3>Pas op voor oplichting met kunstmatige intelligentie</h3><p>Oplichters gebruiken kunstmatige intelligentie voor nepberichten zonder taalfouten en voor nagemaakte stemmen aan de telefoon. Vraagt iemand om geld, codes of haast? Stop dan. Bel zelf terug met een nummer dat je al kent, of spreek een codewoord af met je familie.</p><div class="zin"><q>Is dit bericht echt of nep? Waar moet ik op letten? (Plak alleen de tekst, zonder je eigen gegevens.)</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.fraudehelpdesk.nl/">Fraudehelpdesk</a></p></li>
+      <li><h3>Herken een deepfake</h3><p>Een deepfake is een nep-foto, nep-video of nep-stem die echt lijkt. Let op een mond die raar beweegt, wazige randen rond het gezicht of een stem die niet klopt. Geloof niet meteen wat je ziet. Zoek het nieuws op bij een bekende nieuwssite.</p><div class="zin"><q>Hoe kan ik zien of een video of foto echt is of met kunstmatige intelligentie gemaakt?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/deepfake/">Wat moet je weten over deepfakes?</a></p></li>
+      <li><h3>Gebruik een chatbot om te schrijven</h3><p>Laat de chatbot een e-mail, brief of bericht voor je opstellen of verbeteren. Lees het daarna zelf na en pas het aan, zodat het klinkt zoals jij.</p><div class="zin"><q>Schrijf een korte, vriendelijke e-mail over … in eenvoudig Nederlands. Ik lees hem zelf na voordat ik hem verstuur.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a></p></li>
+      <li><h3>Gebruik een chatbot om te leren</h3><p>Laat de chatbot een leraar zijn. Vraag om uitleg op jouw niveau, met een voorbeeld, en daarna om een oefenvraag zodat je kunt kijken of je het snapt.</p><div class="zin"><q>Leg … uit alsof ik het voor het eerst hoor. Geef een voorbeeld en stel mij daarna één oefenvraag.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
     </ol>
   </section>
 
@@ -109,7 +167,7 @@
       <li>Bij <strong>Zin</strong> plak je de startzin. Bij <strong>Snelkoppeling</strong> typ je het korte woordje.</li>
       <li>Tik op <strong>Bewaar</strong>. Herhaal dit voor elk woordje dat je wilt.</li>
     </ol>
-    <p>Gebruik: typ het woordje in je AI-app en tik op de spatiebalk. Typ daarna je vraag erachter.</p>
+    <p>Gebruik: typ het woordje in je chatbot-app en tik op de spatiebalk. Typ daarna je vraag erachter.</p>
     <div class="tabelwrap">
     <table>
       <thead><tr><th>Snelwoord</th><th>Zin die het wordt</th></tr></thead>
@@ -121,7 +179,7 @@
         <tr><td><code>mldk</code></td><td>Als iets niet lukt, meld dat meteen en zeg wat je geprobeerd hebt. Mijn klus:</td></tr>
         <tr><td><code>gpvg</code></td><td>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer. Mijn vraag:</td></tr>
         <tr><td><code>ntvl</code></td><td>Leg het uit in eenvoudige taal, met korte zinnen, alsof ik het voor het eerst hoor. Mijn vraag:</td></tr>
-        <tr><td><code>stpp</code></td><td>Geef het antwoord stap voor stap, genummerd, en wacht na elke stap op mijn OK. Mijn vraag:</td></tr>
+        <tr><td><code>stpp</code></td><td>Geef het antwoord stap voor stap, genummerd, en wacht na elke stap op mijn akkoord. Mijn vraag:</td></tr>
         <tr><td><code>tgnb</code></td><td>Geef ook een argument tegen je eigen antwoord: wat kan er misgaan of fout zijn? Mijn vraag:</td></tr>
         <tr><td><code>vgsl</code></td><td>Stel mij eerst vragen als iets onduidelijk is, voordat je gaat antwoorden. Mijn vraag:</td></tr>
         <tr><td><code>smvt</code></td><td>Vat samen in maximaal 5 punten en zet het belangrijkste bovenaan. De tekst:</td></tr>
@@ -135,9 +193,9 @@
     <h2>Wat je niet moet doen</h2>
     <ul class="niet">
       <li>Geen privégegevens typen, zoals wachtwoorden, pincodes, je adres of je burgerservicenummer.</li>
-      <li>Niet alles geloven zonder na te kijken. AI kan dingen verzinnen die echt lijken.</li>
-      <li>AI niet gebruiken als arts of advocaat. Vraag bij gezondheid of recht een deskundige.</li>
-      <li>De AI niets laten versturen, kopen of verwijderen zonder dat je het zelf goedkeurt.</li>
+      <li>Niet alles geloven zonder na te kijken. Een chatbot kan dingen verzinnen die echt lijken.</li>
+      <li>Een chatbot niet gebruiken als arts of advocaat. Vraag bij gezondheid of recht een deskundige.</li>
+      <li>De chatbot niets laten versturen, kopen of verwijderen zonder dat je het zelf goedkeurt.</li>
       <li>Niet veel wensen door elkaar typen. Doe er één, of zeg duidelijk dat er iets bij komt.</li>
       <li>Niet opgeven als het eerste antwoord niet goed is. Vraag door of stel de vraag anders.</li>
     </ul>
@@ -165,12 +223,12 @@
   <section id="bronnen">
     <h2>Gratis cursussen en bronnen</h2>
     <ul class="bronlijst">
-      <li><a href="https://www.elementsofai.nl/">Elements of AI (in het Nederlands)</a><br>Gratis cursus van de Universiteit van Helsinki, zonder wiskunde of programmeren.</li>
-      <li><a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan AI</a><br>OpenAI Helpcentrum, in het Nederlands.</li>
+      <li><a href="https://www.elementsofai.nl/">Gratis cursus over kunstmatige intelligentie (in het Nederlands)</a><br>Gratis cursus van de Universiteit van Helsinki, zonder wiskunde of programmeren.</li>
+      <li><a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a><br>OpenAI Helpcentrum, in het Nederlands.</li>
       <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Prompt engineering overview</a><br>Anthropic, in het Engels en wat technischer.</li>
-      <li><a href="https://www.ai-cursus.nl/">De Nationale AI-Cursus</a><br>Gratis Nederlandse basiscursus in negen korte lessen.</li>
-      <li><a href="https://gratiscursusai.nl/">Gratis Cursus AI</a><br>Negen korte lessen voor beginners, in gewone taal, zonder account.</li>
-      <li><a href="https://jouwaigids.nl/">Jouw AI Gids</a><br>AI uitgelegd in begrijpelijke taal, voor beginners.</li>
+      <li><a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a><br>Gratis Nederlandse basiscursus in negen korte lessen.</li>
+      <li><a href="https://gratiscursusai.nl/">Gratis cursus voor beginners</a><br>Negen korte lessen voor beginners, in gewone taal, zonder account.</li>
+      <li><a href="https://jouwaigids.nl/">Jouw gids voor kunstmatige intelligentie</a><br>Kunstmatige intelligentie uitgelegd in begrijpelijke taal, voor beginners.</li>
     </ul>
     <p>Tip uit deze bronnen: wees zo specifiek mogelijk over wat je wilt, hoe lang het antwoord moet zijn en in welke vorm. Dat past bij tip 2.</p>
   </section>
@@ -178,9 +236,18 @@
 
 <footer>
   <p>De bronnen hierboven zijn van hun eigen makers.</p>
-  <p>Deze website onthoudt niets en gebruikt geen cookies.</p>
-  <p>Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
+  <p>Deze website gebruikt geen cookies en stuurt niets naar internet. Je keuzes blijven alleen op je eigen toestel.</p>
+  <p>Deze site is gemaakt met hulp van Grok Bot.</p>
+  <p>Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
 </footer>
+
+<div id="kaartScherm" class="kaartscherm" hidden>
+  <div class="kaart" role="dialog" aria-modal="true" aria-labelledby="kaartTitel">
+    <h2 id="kaartTitel"></h2>
+    <div id="kaartInhoud"></div>
+    <button type="button" class="kopieer" id="kaartSluit">Sluiten</button>
+  </div>
+</div>
 
 <script src="app.js" defer></script>
 </body>

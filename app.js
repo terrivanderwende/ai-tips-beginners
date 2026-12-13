@@ -1,61 +1,389 @@
-// AI-tips: kopieerknoppen, installeren en offline. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden.
+// Tips voor beginners: knoppen, voorproefjes, tik-ritme, installeren en offline.
+// Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.
 (function () {
   "use strict";
+  var $ = function (id) { return document.getElementById(id); };
 
-  // Kopieerknoppen bij de startzinnen
-  function kopieerTekst(tekst) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(tekst);
+  // ---------- tik: eigen voorkeuren, alleen op dit toestel ----------
+  var SLEUTEL = "tipsVoorkeuren";
+  var STANDAARD = { kleur: "babyblauw", prikkelarm: false, tempo: "rustig", terugblik: 0 };
+  function laad() {
+    try {
+      var v = JSON.parse(localStorage.getItem(SLEUTEL) || "{}");
+      var uit = {};
+      for (var k in STANDAARD) uit[k] = (v && k in v) ? v[k] : STANDAARD[k];
+      return uit;
+    } catch (e) { return Object.assign({}, STANDAARD); }
+  }
+  var voorkeur = laad();
+  function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(voorkeur)); } catch (e) {} }
+
+  var KLEUREN = [
+    ["babyblauw", "Babyblauw", "#90D8FC"],
+    ["wit", "Helder Wit", "#ffffff"],
+    ["donkerblauw", "Donkerblauw", "#16324f"],
+    ["zand", "Warm Zand", "#e9d8b4"],
+    ["groen", "Zacht Groen", "#cfe8d5"],
+    ["grijs", "Zacht Grijs", "#e3e6e8"]
+  ];
+  function pasToe() {
+    var geldig = KLEUREN.some(function (k) { return k[0] === voorkeur.kleur; });
+    if (!geldig) voorkeur.kleur = STANDAARD.kleur;
+    document.body.setAttribute("data-kleur", voorkeur.kleur);
+    document.body.classList.toggle("prikkelarm", !!voorkeur.prikkelarm);
+    $("knopPrikkel").setAttribute("aria-pressed", voorkeur.prikkelarm ? "true" : "false");
+    $("tempo").value = voorkeur.tempo;
+  }
+
+  // Rustig ritme: laat stukjes een voor een verschijnen
+  var WACHT = { rustig: 900, gewoon: 500, snel: 200, meteen: 0 };
+  var lopend = [];
+  function stopRitme() { lopend.forEach(clearTimeout); lopend = []; }
+  function toonInRitme(doos, stukjes) {
+    stopRitme();
+    doos.textContent = "";
+    var wacht = voorkeur.prikkelarm ? 0 : (WACHT[voorkeur.tempo] || 0);
+    stukjes.forEach(function (s, i) {
+      var maak = function () {
+        var p = document.createElement("p");
+        p.textContent = s.tekst;
+        if (s.soort) p.className = s.soort;
+        if (wacht) p.classList.add("verschijn");
+        doos.appendChild(p);
+      };
+      if (!wacht) maak(); else lopend.push(setTimeout(maak, i * wacht));
+    });
+  }
+
+  // ---------- kaartje ----------
+  var scherm = $("kaartScherm"), vorigeFocus = null;
+  function openKaart(titel, vul) {
+    vorigeFocus = document.activeElement;
+    $("kaartTitel").textContent = titel;
+    var inhoud = $("kaartInhoud");
+    inhoud.textContent = "";
+    vul(inhoud);
+    scherm.hidden = false;
+    $("kaartSluit").focus();
+  }
+  function sluitKaart() {
+    scherm.hidden = true;
+    if (vorigeFocus && vorigeFocus.focus) vorigeFocus.focus();
+  }
+  function el(tag, tekst, klasse) {
+    var e = document.createElement(tag);
+    if (tekst) e.textContent = tekst;
+    if (klasse) e.className = klasse;
+    return e;
+  }
+  $("kaartSluit").addEventListener("click", sluitKaart);
+  scherm.addEventListener("click", function (e) { if (e.target === scherm) sluitKaart(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !scherm.hidden) sluitKaart(); });
+
+  // ? naast de titel: precies 2 korte zinnen
+  $("vraagknop").addEventListener("click", function () {
+    openKaart("Wat is deze site?", function (d) {
+      d.appendChild(el("p", "Op deze site leer je in gewone taal hoe je slim een chatbot gebruikt."));
+      d.appendChild(el("p", "Je kunt hier ook gratis een klein voorproefje van twee nieuwe apps proberen."));
+    });
+  });
+
+  // Kleur kiezen
+  $("knopKleur").addEventListener("click", function () {
+    openKaart("Kleur kiezen", function (d) {
+      d.appendChild(el("p", "Kies de kleur die jij fijn vindt. Je kunt dit altijd weer veranderen."));
+      var lijst = el("div", "", "keuzes");
+      KLEUREN.forEach(function (k) {
+        var b = el("button", "", "keuze");
+        b.type = "button";
+        b.setAttribute("data-kleur", k[0]);
+        b.setAttribute("aria-pressed", voorkeur.kleur === k[0] ? "true" : "false");
+        var stip = el("span", "", "stip");
+        stip.style.background = k[2];
+        b.appendChild(stip);
+        b.appendChild(el("span", k[1]));
+        b.addEventListener("click", function () {
+          voorkeur.kleur = k[0]; bewaar(); pasToe();
+          lijst.querySelectorAll(".keuze").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+        });
+        lijst.appendChild(b);
+      });
+      d.appendChild(lijst);
+    });
+  });
+
+  // Prikkelarm
+  $("knopPrikkel").addEventListener("click", function () {
+    voorkeur.prikkelarm = !voorkeur.prikkelarm; bewaar(); pasToe();
+  });
+  $("tempo").addEventListener("change", function () {
+    voorkeur.tempo = this.value in WACHT ? this.value : "rustig"; bewaar();
+  });
+
+  // Tip
+  var TIPS = Array.prototype.map.call(document.querySelectorAll(".tiplijst > li"), function (li) {
+    var h = li.querySelector("h3"), p = li.querySelector("p");
+    return [h ? h.textContent : "", p ? p.textContent : ""];
+  });
+  var tipNr = -1;
+  function toonTip(d) {
+    d.textContent = "";
+    tipNr = (tipNr + 1 + Math.floor(Math.random() * (TIPS.length - 1))) % TIPS.length;
+    var t = TIPS[tipNr];
+    d.appendChild(el("h3", t[0]));
+    d.appendChild(el("p", t[1]));
+    var b = el("button", "Nog een tip", "kopieer");
+    b.type = "button";
+    b.addEventListener("click", function () { toonTip(d); });
+    d.appendChild(b);
+  }
+  $("knopTip").addEventListener("click", function () { openKaart("Tip", toonTip); });
+
+  // Terugblik: rustige vragen, zonder klok, twijfelen mag
+  var VRAGEN = [
+    ["Wat doe je met een belangrijk antwoord van een chatbot?", ["Zelf nakijken bij een tweede bron", "Meteen geloven", "Doorsturen naar iedereen"], 0, "Een chatbot kan fouten maken. Kijk het dus na."],
+    ["Wat typ je nooit in een chatbot?", ["Een vraag over een recept", "Je wachtwoord of pincode", "Een vraag over het weer"], 1, "Denk aan privégegevens. Die houd je voor jezelf."],
+    ["Hoeveel vragen stel je het liefst per keer?", ["Tien vragen tegelijk", "Zo veel mogelijk", "Eén vraag"], 2, "Rustig aan werkt het best."],
+    ["Iemand belt met een bekende stem en vraagt met haast om geld. Wat doe je?", ["Meteen geld overmaken", "Ophangen en zelf terugbellen met een nummer dat je al kent", "Je pincode noemen"], 1, "Haast en geld samen is vaak oplichting."],
+    ["Voor welke chatbot is de uitgebreide hulp op deze site gemaakt?", ["Voor de betaalde Grok Bot", "Voor elke chatbot", "Voor geen enkele chatbot"], 0, "Kijk nog eens naar het vak bovenaan de site."]
+  ];
+  var FELICITATIE = "Gefeliciteerd, je bent geslaagd! Groetjes, Terri Van der Wende \u2014 de ontwerper.";
+  function toonVraag(d) {
+    d.textContent = "";
+    var nr = Math.max(0, Math.min(voorkeur.terugblik | 0, VRAGEN.length));
+    if (nr >= VRAGEN.length) {
+      d.appendChild(el("p", FELICITATIE, "felicitatie"));
+      var opnieuw = el("button", "Nog een keer terugkijken", "kopieer");
+      opnieuw.type = "button";
+      opnieuw.addEventListener("click", function () { voorkeur.terugblik = 0; bewaar(); toonVraag(d); });
+      d.appendChild(opnieuw);
+      return;
     }
+    var v = VRAGEN[nr];
+    d.appendChild(el("p", "Vraag " + (nr + 1) + " van " + VRAGEN.length + ". Neem rustig de tijd.", "klein"));
+    d.appendChild(el("p", v[0]));
+    var lijst = el("div", "", "keuzes");
+    var bericht = el("p", "");
+    bericht.setAttribute("aria-live", "polite");
+    v[1].forEach(function (antwoord, i) {
+      var b = el("button", antwoord, "keuze");
+      b.type = "button";
+      b.addEventListener("click", function () {
+        if (i === v[2]) {
+          voorkeur.terugblik = nr + 1; bewaar();
+          bericht.textContent = "Goed zo.";
+          var verder = function () { toonVraag(d); };
+          if (voorkeur.prikkelarm || voorkeur.tempo === "meteen") verder(); else setTimeout(verder, 700);
+        } else {
+          bericht.textContent = "Nog niet helemaal. Geen probleem, probeer het rustig nog eens. Hint: " + v[3];
+        }
+      });
+      lijst.appendChild(b);
+    });
+    d.appendChild(lijst);
+    var twijfel = el("button", "Ik twijfel", "hulpknop");
+    twijfel.type = "button";
+    twijfel.addEventListener("click", function () { bericht.textContent = "Twijfelen mag. Hint: " + v[3]; });
+    d.appendChild(twijfel);
+    d.appendChild(bericht);
+  }
+  $("knopTerug").addEventListener("click", function () { openKaart("Terugblik", toonVraag); });
+
+  // Wat is wat?
+  var UITLEG = [
+    ["Kleur kiezen", "Kies een rustige kleur voor de site. Je keuze blijft op je eigen toestel."],
+    ["Prikkelarm", "Minder beweging en zachtere kleuren, voor meer rust."],
+    ["Tip", "Laat een tip zien uit de lijst op deze site."],
+    ["Terugblik", "Een paar rustige vragen over wat je net gelezen hebt. Zonder klok, en twijfelen mag."],
+    ["Voorkeuren wissen", "Haalt je kleur, prikkelarm, tempo en voortgang weg van dit toestel."],
+    ["Tempo", "Bepaalt hoe snel de uitleg in de voorproefjes verschijnt."],
+    ["tik", "Het rustige ritme van deze site. Je gaat op je eigen tempo, fouten geven geen straf en je keuzes blijven op je eigen toestel."],
+    ["Chatbot", "Een programma waar je tegen typt en dat antwoord geeft."],
+    ["Kunstmatige intelligentie", "Computerprogramma's die leren van heel veel voorbeelden, zodat ze taal en vragen kunnen begrijpen."],
+    ["Grok Bot", "Een betaalde slimme assistent. De uitgebreide hulp en extra hulpmiddelen op deze site zijn daarvoor gemaakt."],
+    ["Taalhulp app", "Legt straattaal en moeilijke woorden uit in gewoon Nederlands."],
+    ["Software Verbeteren app", "Kijkt stap voor stap of een tekst of programma veilig, rustig en duidelijk is."]
+  ];
+  $("knopWat").addEventListener("click", function () {
+    openKaart("Wat is wat?", function (d) {
+      var dl = el("dl");
+      UITLEG.forEach(function (u) { dl.appendChild(el("dt", u[0])); dl.appendChild(el("dd", u[1])); });
+      d.appendChild(dl);
+    });
+  });
+
+  // Voorkeuren wissen (eerst rustig vragen)
+  $("knopWis").addEventListener("click", function () {
+    openKaart("Voorkeuren wissen", function (d) {
+      d.appendChild(el("p", "Wil je je kleur, prikkelarm, tempo en voortgang van dit toestel weghalen?"));
+      var rij = el("div", "", "rij");
+      var ja = el("button", "Ja, wissen", "kopieer");
+      ja.type = "button";
+      var nee = el("button", "Nee, laten staan", "hulpknop");
+      nee.type = "button";
+      ja.addEventListener("click", function () {
+        try { localStorage.removeItem(SLEUTEL); } catch (e) {}
+        voorkeur = Object.assign({}, STANDAARD); pasToe();
+        d.textContent = "";
+        d.appendChild(el("p", "Klaar. Alles staat weer zoals in het begin."));
+      });
+      nee.addEventListener("click", sluitKaart);
+      rij.appendChild(ja); rij.appendChild(nee);
+      d.appendChild(rij);
+    });
+  });
+
+  // ---------- Taalhulp app (voorproefje) ----------
+  var ZINNEN = [
+    "ten behoeve van|voor", "met betrekking tot|over", "in het kader van|bij", "naar aanleiding van|door",
+    "op grond van|volgens", "te retourneren|terug te sturen"
+  ].map(function (r) { return r.split("|"); });
+  var WOORDEN = {
+    doekoe: "geld", mattie: "vriend", osso: "huis", waggie: "auto", fittie: "ruzie", skeer: "zonder geld",
+    chill: "rustig en fijn", chillen: "rustig ontspannen", flexen: "opscheppen", patta: "sportschoenen",
+    swag: "stijl", bro: "vriend", faya: "heel goed", jatten: "stelen", lit: "heel leuk", cringe: "gênant",
+    sowieso: "in elk geval", bangelijk: "geweldig", ewa: "hallo", tantoe: "heel erg", scammer: "oplichter",
+    derhalve: "daarom", middels: "met", teneinde: "om", inzake: "over", alsmede: "en ook", onverwijld: "meteen",
+    retourneren: "terugsturen", verstrekken: "geven", aanvangen: "beginnen", woonachtig: "wonend",
+    uiterlijk: "op zijn laatst", gelieve: "graag", ingevolge: "volgens", thans: "nu", tevens: "ook",
+    reeds: "al", indien: "als", omtrent: "over", trachten: "proberen", verzoeken: "vragen", nadien: "daarna",
+    aanstonds: "zo meteen"
+  };
+  var TAAL_VOORBEELDEN = [
+    "Mattie, ik ben skeer, geen doekoe voor de waggie.",
+    "Wij verzoeken u het formulier uiterlijk vrijdag te retourneren.",
+    "Indien u reeds betaald heeft, hoeft u verder niets te doen.",
+    "Die patta zijn echt faya, bro.",
+    "Wij verzoeken u middels deze brief onverwijld contact op te nemen."
+  ];
+  function hoofdletter(bron, nieuw) {
+    return bron.charAt(0) !== bron.charAt(0).toLowerCase() ? nieuw.charAt(0).toUpperCase() + nieuw.slice(1) : nieuw;
+  }
+  function legUit(zin) {
+    var uitleg = [], nieuw = zin;
+    ZINNEN.forEach(function (z) {
+      var re = new RegExp("\\b" + z[0] + "\\b", "gi");
+      if (re.test(nieuw)) {
+        uitleg.push("\u201c" + z[0] + "\u201d betekent: " + z[1]);
+        nieuw = nieuw.replace(re, function (m) { return hoofdletter(m, z[1]); });
+      }
+    });
+    nieuw = nieuw.replace(/[A-Za-zÀ-ÿ]+/g, function (w) {
+      var k = w.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(WOORDEN, k)) {
+        var tekst = "\u201c" + k + "\u201d betekent: " + WOORDEN[k];
+        if (uitleg.indexOf(tekst) < 0) uitleg.push(tekst);
+        return hoofdletter(w, WOORDEN[k]);
+      }
+      return w;
+    });
+    return { uitleg: uitleg, nieuw: nieuw };
+  }
+  var taalKeuze = $("taalVoorbeeld");
+  TAAL_VOORBEELDEN.forEach(function (z) { var o = el("option", z); o.value = z; taalKeuze.appendChild(o); });
+  $("taalZin").value = TAAL_VOORBEELDEN[0];
+  taalKeuze.addEventListener("change", function () { $("taalZin").value = taalKeuze.value; });
+  $("taalKnop").addEventListener("click", function () {
+    var zin = $("taalZin").value.trim();
+    var doos = $("taalUit");
+    if (!zin) { toonInRitme(doos, [{ tekst: "Typ eerst een zin, of kies een voorbeeld. Geen haast." }]); return; }
+    var r = legUit(zin);
+    var stukjes = [{ tekst: "Jouw zin: " + zin }];
+    if (!r.uitleg.length) {
+      stukjes.push({ tekst: "In deze zin vond ik geen lastige woorden die ik ken. Dat is niet erg: probeer een ander voorbeeld.", soort: "let" });
+    } else {
+      r.uitleg.forEach(function (u) { stukjes.push({ tekst: u }); });
+      stukjes.push({ tekst: "In gewoon Nederlands: " + r.nieuw, soort: "goed slot" });
+    }
+    toonInRitme(doos, stukjes);
+  });
+
+  // ---------- Software Verbeteren app (kleine controle) ----------
+  var VERB_VOORBEELDEN = [
+    "Klik meteen!!! Vul hier je wachtwoord en pincode in, anders is alles weg.",
+    "Welkom. Hier kun je rustig je eigen kleur kiezen. Je kunt alles later nog veranderen.",
+    "Om de gegevens te verwerken wordt de invoer na validatie via de interface naar de backend gestuurd waarna de gebruiker na een korte tijd een bevestiging krijgt van het systeem dat alles goed is gegaan."
+  ];
+  var VAKTAAL = ["validatie", "interface", "backend", "frontend", "input", "output", "cache", "server", "database", "configureren", "optimaliseren", "parameter", "script", "debuggen"];
+  function controleer(t) {
+    var veilig = [], rust = [], duidelijk = [];
+    if (/wachtwoord|pincode|inlogcode|burgerservicenummer|creditcard|bankpas/i.test(t)) veilig.push("Er wordt om geheime gegevens gevraagd. Vraag nooit om een wachtwoord of pincode.");
+    if (/\b[A-Z]{2}\d{2}[A-Z]{4}\d{6,}\b/.test(t.replace(/\s/g, ""))) veilig.push("Er staat een rekeningnummer in. Haal dat weg.");
+    if (/[\w.-]+@[\w-]+\.[a-z]{2,}/i.test(t)) veilig.push("Er staat een e-mailadres in. Haal dat weg als het van iemand anders is.");
+    if (/(^|\D)\d{9,}(\D|$)/.test(t)) veilig.push("Er staat een lang nummer in. Controleer of dat geen privénummer is.");
+    if (/\beval\s*\(|innerHTML\s*=|document\.write/.test(t)) veilig.push("Er staat programmacode in die onveilig kan zijn. Laat dit rustig nakijken.");
+    if (/http:\/\//i.test(t)) veilig.push("Er staat een link zonder beveiliging in. Gebruik liever een link die met https begint.");
+    if (/!{2,}/.test(t)) rust.push("Er staan veel uitroeptekens. Eén is genoeg, of geen.");
+    if (/\b[A-Z]{4,}\b/.test(t)) rust.push("Er staan woorden in hoofdletters. Dat voelt als schreeuwen.");
+    if (/\bmeteen\b|\bnu direct\b|\bhaast\b|laatste kans|aftellen|anders is alles weg|anders ben je/i.test(t)) rust.push("De tekst geeft druk of haast. Geef de lezer rustig de tijd.");
+    var zinnen = t.split(/[.!?]+/).map(function (z) { return z.trim(); }).filter(Boolean);
+    var lang = zinnen.filter(function (z) { return z.split(/\s+/).length > 20; }).length;
+    if (lang) duidelijk.push("Er " + (lang === 1 ? "is 1 zin" : "zijn " + lang + " zinnen") + " met meer dan 20 woorden. Maak er kortere zinnen van.");
+    var vak = VAKTAAL.filter(function (w) { return new RegExp("\\b" + w + "\\b", "i").test(t); });
+    if (vak.length) duidelijk.push("Moeilijke woorden: " + vak.join(", ") + ". Zeg het in gewone taal.");
+    if (/(^|\s)(bijv|enz|etc|ca|nr|o\.a|d\.w\.z)\.(\s|$)|\b[A-Z]{2,3}\b/.test(t)) duidelijk.push("Er staat een afkorting in. Schrijf het woord voluit.");
+    return [["Stap 1: veilig", veilig], ["Stap 2: rustig", rust], ["Stap 3: duidelijk", duidelijk]];
+  }
+  var verbKeuze = $("verbVoorbeeld");
+  ["Te veel druk", "Rustig en duidelijk", "Te lang en moeilijk"].forEach(function (naam, i) {
+    var o = el("option", naam); o.value = String(i); verbKeuze.appendChild(o);
+  });
+  $("verbTekst").value = VERB_VOORBEELDEN[0];
+  verbKeuze.addEventListener("change", function () { $("verbTekst").value = VERB_VOORBEELDEN[+verbKeuze.value] || ""; });
+  $("verbKnop").addEventListener("click", function () {
+    var t = $("verbTekst").value.trim();
+    var doos = $("verbUit");
+    if (!t) { toonInRitme(doos, [{ tekst: "Plak eerst een stukje tekst, of kies een voorbeeld. Geen haast." }]); return; }
+    var stappen = controleer(t), stukjes = [], goed = 0;
+    stappen.forEach(function (s) {
+      if (!s[1].length) { goed++; stukjes.push({ tekst: s[0] + ": in orde.", soort: "goed" }); }
+      else stukjes.push({ tekst: s[0] + ": " + s[1].join(" "), soort: "let" });
+    });
+    stukjes.push({ tekst: "Uitslag: " + goed + " van de 3 stappen in orde. Verbeter één ding tegelijk, en sla eerst je werk op.", soort: "slot" });
+    toonInRitme(doos, stukjes);
+  });
+
+  pasToe();
+
+  // ---------- Kopieerknoppen bij de startzinnen ----------
+  function kopieerTekst(tekst) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(tekst);
     return new Promise(function (ok, fout) {
       var t = document.createElement("textarea");
-      t.value = tekst;
-      t.setAttribute("readonly", "");
-      t.style.position = "fixed";
-      t.style.opacity = "0";
-      document.body.appendChild(t);
-      t.select();
+      t.value = tekst; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
       try { document.execCommand("copy") ? ok() : fout(); } catch (e) { fout(e); }
       document.body.removeChild(t);
     });
   }
-  document.querySelectorAll(".kopieer").forEach(function (knop) {
+  document.querySelectorAll(".zin .kopieer").forEach(function (knop) {
     knop.addEventListener("click", function () {
       var q = knop.parentElement.querySelector("q");
       kopieerTekst(q ? q.textContent : "").then(function () {
-        knop.textContent = "Gekopieerd";
-        knop.classList.add("gelukt");
+        knop.textContent = "Gekopieerd"; knop.classList.add("gelukt");
         setTimeout(function () { knop.textContent = "Kopieer"; knop.classList.remove("gelukt"); }, 1800);
-      }, function () {
-        knop.textContent = "Houd de zin ingedrukt om te kopiëren";
-      });
+      }, function () { knop.textContent = "Houd de zin ingedrukt om te kopiëren"; });
     });
   });
 
-  // Installeren op Android (en Chrome op de computer)
-  var instalknop = document.getElementById("instalknop");
-  var status = document.getElementById("installstatus");
-  var uitgesteld = null;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    uitgesteld = e;
-    instalknop.hidden = false;
-  });
+  // ---------- Installeren op Android ----------
+  var instalknop = $("instalknop"), status = $("installstatus"), uitgesteld = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); uitgesteld = e; instalknop.hidden = false; });
   instalknop.addEventListener("click", function () {
     if (!uitgesteld) return;
     uitgesteld.prompt();
     uitgesteld.userChoice.then(function () { uitgesteld = null; instalknop.hidden = true; });
   });
-  window.addEventListener("appinstalled", function () {
-    status.textContent = "De tips staan nu op je beginscherm.";
-  });
-  var los = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  if (los) status.textContent = "Je gebruikt de tips nu als app vanaf je beginscherm.";
+  window.addEventListener("appinstalled", function () { status.textContent = "De tips staan nu op je beginscherm."; });
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+    status.textContent = "Je gebruikt de tips nu als app vanaf je beginscherm.";
+  }
 
-  // Offline: service worker
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
-    });
+  // ---------- Offline ----------
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
 })();
