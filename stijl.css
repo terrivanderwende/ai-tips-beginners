@@ -200,3 +200,4 @@ body.prikkelarm { line-height: 1.7; }
   .koplogo { width: 44px; height: 44px; }
   h1 { font-size: 1.3rem; }
 }
+.auteursrecht-boven { margin: 0; padding: 6px 14px; text-align: center; font-size: .85rem; line-height: 1.3; color: var(--tekst); background: var(--zand); border-bottom: 1px solid var(--rand); }

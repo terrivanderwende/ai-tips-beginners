@@ -387,15 +387,8 @@
 
   // ---------- Offline ----------
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    // Automatische update: altijd eerst de nieuwste versie controleren, rustig en zonder lus.
-    var hadBeheer = !!navigator.serviceWorker.controller;
-    var herladen = false;
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (!hadBeheer || herladen) { hadBeheer = true; return; }
-      herladen = true;
-      try { if (sessionStorage.getItem("aiTipsHerladen") === "1") return; sessionStorage.setItem("aiTipsHerladen", "1"); } catch (e) {}
-      window.location.reload();
-    });
+    // Automatische update zonder te storen: de pagina herlaadt nooit zelf terwijl iemand leest.
+    // Een nieuwe versie wordt stil klaargezet en gebruikt bij het volgende openen of wanneer je terugkomt op de pagina.
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
         function kijk() { try { reg.update().catch(function () {}); } catch (e) {} }
