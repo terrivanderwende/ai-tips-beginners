@@ -1,5 +1,5 @@
 // Offline-opslag voor de AI-tips. Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.
-const CACHE = "ai-tips-v5";
+const CACHE = "ai-tips-v6";
 const BESTANDEN = [
   "./",
   "./index.html",
@@ -19,7 +19,7 @@ self.addEventListener("install", function (e) {
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (namen) {
-    return Promise.all(namen.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); }));
+    return Promise.all(namen.filter(function (n) { return n.indexOf("ai-tips-") === 0 && n !== CACHE; }).map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (e) {
