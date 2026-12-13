@@ -147,7 +147,7 @@
     ["Wat typ je nooit in een chatbot?", ["Een vraag over een recept", "Je persoonlijke of geheime gegevens", "Een vraag over het weer"], 1, "Denk aan privégegevens. Die houd je voor jezelf."],
     ["Hoeveel vragen stel je het liefst per keer?", ["Tien vragen tegelijk", "Zo veel mogelijk", "Eén vraag"], 2, "Rustig aan werkt het best."],
     ["Iemand belt met een bekende stem en vraagt met haast om geld. Wat doe je?", ["Meteen geld overmaken", "Ophangen en zelf terugbellen met een nummer dat je al kent", "Je geheime gegevens noemen"], 1, "Haast en geld samen is vaak oplichting."],
-    ["Voor welke chatbot is de uitgebreide hulp op deze site gemaakt?", ["Voor de betaalde Grok Bot", "Voor elke chatbot", "Voor geen enkele chatbot"], 0, "Kijk nog eens naar het vak bovenaan de site."]
+    ["Wat is een goede eerste stap als je iets niet snapt?", ["Vragen om uitleg in gewone woorden", "Het antwoord negeren", "Dezelfde vraag tien keer sturen"], 0, "Je mag altijd om een makkelijkere uitleg vragen."]
   ];
   var FELICITATIE = "Gefeliciteerd, je bent geslaagd! Groetjes, Terri Van der Wende \u2014 de ontwerper.";
   function toonVraag(d) {
@@ -204,7 +204,6 @@
     ["tik", "Het rustige ritme van deze site. Je gaat op je eigen tempo, fouten geven geen straf en je keuzes blijven op je eigen toestel."],
     ["Chatbot", "Een programma waar je tegen typt en dat antwoord geeft."],
     ["Kunstmatige intelligentie", "Computerprogramma's die leren van heel veel voorbeelden, zodat ze taal en vragen kunnen begrijpen."],
-    ["Grok Bot", "Een betaalde slimme assistent. De uitgebreide hulp en extra hulpmiddelen op deze site zijn daarvoor gemaakt."],
     ["Taalhulp app", "Legt straattaal en moeilijke woorden uit in gewoon Nederlands."],
     ["Software Verbeteren app", "Kijkt stap voor stap of een tekst of programma veilig, rustig en duidelijk is."]
   ];
@@ -402,58 +401,51 @@
   // De gekozen leeftijdsgroep blijft alleen even in het geheugen van deze pagina: niets wordt opgeslagen of verstuurd.
   (function () {
     var FEEST_ML = "Gefeliciteerd, je bent geslaagd! Groetjes, Terri Van der Wende — de ontwerper.";
-    var NIVEAUS = {
-      kind: {
-        naam: "Kind (6–12 jaar)",
-        kaarten: [
-          ["Wat is een chatbot?", "Een computerprogramma waar je gewoon tegen typt. Het geeft je een antwoord in zinnen."],
-          ["Wat doe je als je iets niet snapt?", "Dan vraag je: leg het nog eens uit, maar eenvoudiger. Dat mag altijd."],
-          ["Wat doe je als een antwoord raar klinkt?", "Dan vraag je het aan een groot mens dat je kent, zoals je papa, mama of juf."]
-        ],
-        terugblik: ["Hoeveel vragen stel je het liefst per keer?", ["Eén vraag", "Tien vragen tegelijk", "Geen enkele vraag"], 0]
-      },
-      jongere: {
-        naam: "Jongere (13–17 jaar)",
-        kaarten: [
-          ["Waarom kijk je een antwoord van een chatbot na?", "Omdat een chatbot fouten kan maken, ook als het antwoord heel zeker klinkt."],
-          ["Hoe stel je een goede vraag?", "Zeg wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een kort lijstje."],
-          ["Wat doe je met een moeilijke tekst?", "Vraag om uitleg in gewone taal, stap voor stap, met een voorbeeld erbij."]
-        ],
-        terugblik: ["Wat doe je met een belangrijk antwoord van een chatbot?", ["Zelf nakijken bij een tweede bron", "Meteen geloven", "Doorsturen zonder te lezen"], 0]
-      },
-      volwassene: {
-        naam: "Volwassene (18+)",
-        kaarten: [
-          ["Waar helpt een chatbot je bij?", "Bij uitleg, schrijven, plannen en leren. Jij blijft zelf de baas over wat je ermee doet."],
-          ["Waarom vraag je om bronnen?", "Met een bron kun je zelf nakijken of het antwoord klopt."],
-          ["Wat doe je als het eerste antwoord niet goed is?", "Je vraagt door of je stelt de vraag anders. Je hoeft niet opnieuw te beginnen."]
-        ],
-        terugblik: ["Wie beslist wat je met een antwoord van een chatbot doet?", ["Jijzelf", "De chatbot", "Niemand"], 0]
-      }
-    };
-    var ml = { groep: null, i: 0, om: false };
+    var NIVEAUS = {"kind": {"naam": "Kind (6–12 jaar)", "k": [{"v": "Wat is een chatbot?", "h": "Denk aan een gesprek, maar dan met een computer.", "a": "Een chatbot is een computerprogramma waar je gewoon tegen typt. Het leest wat jij schrijft en geeft een antwoord in gewone zinnen.", "vb": "Het is net een berichtje sturen naar een vriend. Alleen praat je nu met een slim computerprogramma en niet met een echt mens.", "o": "Een chatbot is een computer waar je tegen typt."}, {"v": "Wat doe je als je iets niet snapt?", "h": "Je mag altijd nog een keer vragen.", "a": "Dan typ je: leg het nog eens uit, maar makkelijker. Een chatbot wordt niet boos en heeft alle tijd voor je.", "vb": "Als je een som op school niet snapt, vraag je de juf om het nog een keer te laten zien. Dat mag hier ook.", "o": "Nog een keer vragen mag altijd."}, {"v": "Wat doe je als een antwoord raar klinkt?", "h": "Je hoeft het niet alleen uit te zoeken.", "a": "Dan vraag je het aan een groot mens dat je kent, zoals papa, mama of de juf. Een chatbot kan namelijk ook fouten maken.", "vb": "Stel dat de chatbot zegt dat een koe vijf poten heeft. Dan lach je even en vraag je aan mama of dat klopt.", "o": "Klinkt het raar? Vraag een groot mens."}], "t": [{"v": "Hoeveel vragen stel je het liefst per keer?", "o": ["Eén vraag", "Tien vragen tegelijk", "Geen enkele vraag"], "g": 0, "w": "Eén vraag per keer is het makkelijkst. Dan krijg je een kort antwoord dat je goed kunt lezen.", "h": "Denk aan een gesprek: je praat ook niet over tien dingen tegelijk. Kijk nog eens rustig en kies opnieuw."}, {"v": "Een antwoord klinkt heel gek. Wat doe je?", "o": ["Ik vraag een groot mens om mee te kijken", "Ik geloof het meteen", "Ik zeg tegen niemand iets"], "g": 0, "w": "Een groot mens kan met je meekijken. Dan weet je zeker of het klopt.", "h": "Je hoeft het niet alleen te weten. Wie kan er met je meekijken?"}]}, "jongere": {"naam": "Jongere (13–17 jaar)", "k": [{"v": "Waarom kijk je een antwoord van een chatbot na?", "h": "Zelfs slimme programma's vergissen zich weleens.", "a": "Een chatbot kan fouten maken, ook als het antwoord heel zeker klinkt. Daarom kijk je belangrijke dingen na bij een tweede bron, zoals een officiële website of je schoolboek.", "vb": "Je wilt voor een spreekbeurt weten hoe hoog een berg is. De chatbot noemt een getal. Jij zoekt het ook op in je schoolboek, voor de zekerheid.", "o": "Belangrijk? Kijk het na bij een tweede bron."}, {"v": "Hoe stel je een goede vraag?", "h": "Zeg wat je wilt, voor wie het is en hoe het eruit moet zien.", "a": "Zeg wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een kort lijstje. Hoe duidelijker je vraag, hoe beter het antwoord.", "vb": "Niet: Vertel iets over vulkanen. Maar wel: Leg in vijf korte punten uit hoe een vulkaan werkt, voor een klasgenoot van veertien.", "o": "Zeg wat, voor wie en hoe, dan wordt het antwoord beter."}, {"v": "Wat doe je met een moeilijke tekst?", "h": "Je mag om een makkelijkere versie vragen.", "a": "Je vraagt om uitleg in gewone taal, stap voor stap, met een voorbeeld erbij. Snap je het dan nog niet, dan vraag je het gewoon nog een keer.", "vb": "Je krijgt een lastige tekst voor geschiedenis. Je typt: leg dit uit alsof ik twaalf ben, in drie stappen. Nu snap je het wel.", "o": "Lastige tekst? Vraag om gewone taal en een voorbeeld."}], "t": [{"v": "Wat doe je met een belangrijk antwoord van een chatbot?", "o": ["Zelf nakijken bij een tweede bron", "Meteen geloven", "Doorsturen zonder te lezen"], "g": 0, "w": "Een tweede bron geeft je zekerheid. Zo houd jij zelf de leiding over wat je gelooft en doorstuurt.", "h": "Een chatbot kan zich vergissen. Wat zou jij doen voordat je het gelooft?"}, {"v": "Je vraag is vaag en het antwoord past niet. Wat helpt het best?", "o": ["Meer vertellen: voor wie en hoe het moet zijn", "Dezelfde vraag tien keer sturen", "Opgeven"], "g": 0, "w": "Met meer uitleg snapt de chatbot beter wat je bedoelt. Dan past het antwoord meestal veel beter.", "h": "Een vage vraag geeft een vaag antwoord. Wat kun je erbij vertellen?"}]}, "volwassene": {"naam": "Volwassene (18+)", "k": [{"v": "Waar helpt een chatbot je bij?", "h": "Denk aan uitleg, schrijven, plannen en leren.", "a": "Een chatbot helpt bij uitleg, schrijven, plannen en leren. Jij blijft zelf de baas over wat je ermee doet.", "vb": "Je wilt een nette brief aan de gemeente schrijven. De chatbot maakt een eerste opzet. Jij leest hem door, past hem aan en bepaalt of je hem verstuurt.", "o": "De chatbot helpt, jij beslist."}, {"v": "Waarom vraag je om bronnen?", "h": "Met een bron kun je het zelf controleren.", "a": "Met een bron kun je zelf nakijken of het antwoord klopt. Een antwoord zonder bron is lastiger te controleren.", "vb": "Je leest een gezondheidstip. Je vraagt: op welke website staat dit? Dan open je die site en kijk je zelf.", "o": "Vraag om een bron, dan kun je het zelf nakijken."}, {"v": "Wat doe je als het eerste antwoord niet goed is?", "h": "Je hoeft niet helemaal opnieuw te beginnen.", "a": "Je vraagt door of je stelt de vraag anders. Je mag vertellen wat er niet klopte. Je hoeft niet opnieuw te beginnen.", "vb": "De chatbot maakt een reisplan dat te druk is. Je typt: maak het rustiger, met meer pauzes. Het plan wordt meteen beter.", "o": "Niet goed? Vraag door, begin niet opnieuw."}], "t": [{"v": "Wie beslist wat je met een antwoord van een chatbot doet?", "o": ["Jijzelf", "De chatbot", "Niemand"], "g": 0, "w": "Jij beslist. De chatbot geeft een voorstel en jij bepaalt wat je ermee doet.", "h": "Een chatbot geeft alleen een voorstel. Wie mag er kiezen?"}, {"v": "Je krijgt een antwoord met een getal of datum die je belangrijk vindt. Wat doe je?", "o": ["Controleren bij een betrouwbare bron", "Het zo opschrijven", "Het aan iedereen doorvertellen"], "g": 0, "w": "Getallen en data kunnen verkeerd zijn. Even controleren kost weinig tijd en voorkomt fouten.", "h": "Wat is verstandig voordat je iets belangrijks opschrijft of doorvertelt?"}]}};
+    var ml = { groep: null, i: 0, om: false, tb: 0, klaar: false };
+    function alinea(tekst, klas) { var p = document.createElement("p"); p.textContent = tekst; if (klas) { p.className = klas; } return p; }
     function knop(tekst, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "kopieer"; b.textContent = tekst; b.addEventListener("click", fn); return b; }
     function toonKaart() {
-      var n = NIVEAUS[ml.groep];
-      $("mlTeller").textContent = "Kaartje " + (ml.i + 1) + " van " + n.kaarten.length + " · " + n.naam;
-      $("mlKaart").textContent = n.kaarten[ml.i][ml.om ? 1 : 0];
+      var n = NIVEAUS[ml.groep], k = n.k[ml.i], el = $("mlKaart");
+      $("mlTeller").textContent = "Kaartje " + (ml.i + 1) + " van " + n.k.length + " · " + n.naam;
+      el.textContent = ""; $("mlHintTekst").textContent = "";
+      if (ml.om) {
+        el.appendChild(alinea(k.a));
+        el.appendChild(alinea("Een voorbeeld uit het gewone leven: " + k.vb));
+        el.appendChild(alinea("Om te onthouden: " + k.o, "mlonthoud"));
+      } else {
+        el.appendChild(alinea(k.v));
+      }
+      $("mlHint").hidden = ml.om;
       $("mlDraai").textContent = ml.om ? "Terug naar de vraag" : "Draai om";
     }
     function toonTerugblik() {
-      var t = NIVEAUS[ml.groep].terugblik, vak = $("mlTbOpties");
-      $("mlTbVraag").textContent = t[0]; $("mlTbTip").textContent = ""; $("mlFeest").hidden = true;
+      var t = NIVEAUS[ml.groep].t[ml.tb], vak = $("mlTbOpties"), n = NIVEAUS[ml.groep].t.length;
+      ml.klaar = false;
+      $("mlTbTeller").textContent = "Vraag " + (ml.tb + 1) + " van " + n + ". Rustig aan.";
+      $("mlTbVraag").textContent = t.v; $("mlTbTip").textContent = ""; $("mlFeest").hidden = true;
+      $("mlTbVolgende").hidden = true; $("mlTbTwijfel").hidden = false;
       vak.textContent = "";
-      t[1].forEach(function (o, i) {
+      t.o.forEach(function (o, i) {
         vak.appendChild(knop(o, function () {
-          if (i === t[2]) { $("mlTbTip").textContent = ""; $("mlFeest").hidden = false; $("mlFeest").textContent = FEEST_ML; }
-          else { $("mlTbTip").textContent = "Bijna. Kijk nog eens rustig, je mag opnieuw kiezen."; }
+          if (ml.klaar) { return; }
+          if (i === t.g) {
+            ml.klaar = true;
+            $("mlTbTip").textContent = "Goed zo! " + t.w;
+            Array.prototype.forEach.call(vak.querySelectorAll("button"), function (b) { b.disabled = true; });
+            $("mlTbTwijfel").hidden = true;
+            $("mlTbVolgende").textContent = ml.tb + 1 < n ? "Volgende vraag" : "Afronden";
+            $("mlTbVolgende").hidden = false;
+          } else {
+            $("mlTbTip").textContent = "Bijna. Kijk nog eens rustig, je mag opnieuw kiezen. Tip: " + t.h;
+          }
         }));
       });
     }
     var groepen = document.querySelectorAll(".mlgroep");
     Array.prototype.forEach.call(groepen, function (b) {
       b.addEventListener("click", function () {
-        ml.groep = b.getAttribute("data-groep"); ml.i = 0; ml.om = false;
+        ml.groep = b.getAttribute("data-groep"); ml.i = 0; ml.om = false; ml.tb = 0;
         Array.prototype.forEach.call(groepen, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
         $("mlDeel").hidden = false;
         toonKaart(); toonTerugblik();
@@ -461,7 +453,14 @@
     });
     if ($("mlDraai")) {
       $("mlDraai").addEventListener("click", function () { if (!ml.groep) return; ml.om = !ml.om; toonKaart(); });
-      $("mlVolgende").addEventListener("click", function () { if (!ml.groep) return; ml.i = (ml.i + 1) % NIVEAUS[ml.groep].kaarten.length; ml.om = false; toonKaart(); });
+      $("mlVolgende").addEventListener("click", function () { if (!ml.groep) return; ml.i = (ml.i + 1) % NIVEAUS[ml.groep].k.length; ml.om = false; toonKaart(); });
+      $("mlHint").addEventListener("click", function () { if (!ml.groep) return; $("mlHintTekst").textContent = "Hint: " + NIVEAUS[ml.groep].k[ml.i].h; });
+      $("mlTbTwijfel").addEventListener("click", function () { if (!ml.groep || ml.klaar) return; $("mlTbTip").textContent = "Geen probleem, twijfelen mag altijd. Tip: " + NIVEAUS[ml.groep].t[ml.tb].h + " Kies daarna rustig een antwoord."; });
+      $("mlTbVolgende").addEventListener("click", function () {
+        if (!ml.groep) return;
+        if (ml.tb + 1 < NIVEAUS[ml.groep].t.length) { ml.tb++; toonTerugblik(); }
+        else { $("mlTbVolgende").hidden = true; $("mlTbOpties").textContent = ""; $("mlTbVraag").textContent = "Je hebt alle vragen gehad."; $("mlTbTip").textContent = ""; $("mlTbTeller").textContent = ""; $("mlFeest").hidden = false; $("mlFeest").textContent = FEEST_ML; }
+      });
     }
   })();
 })();

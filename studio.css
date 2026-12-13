@@ -163,7 +163,6 @@ html[data-thema="dag"] .niet li::before,html[data-thema="dag"] .niet li::after{b
 .installeren{border:2px solid var(--s-rand2)}
 .tipbron,.klein,footer{color:var(--s-zacht)}
 footer{max-width:760px}
-.label-grok{background:var(--s-knop);color:var(--s-op);box-shadow:0 0 14px rgba(var(--s-a-rgb),.35)}
 .label-gewoon{background:var(--s-glas2);color:var(--s-tekst);border:2px solid var(--s-rand2)}
 select,textarea{background:var(--s-glas2);color:var(--s-tekst);border:1px solid var(--s-rand);border-top-color:var(--s-rand2);border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.2) inset}
 select:focus,textarea:focus{outline:3px solid rgba(var(--s-a-rgb),.6);outline-offset:1px}
@@ -184,8 +183,7 @@ select option{background:var(--s-bg2);color:var(--s-tekst)}
 body.prikkelarm .kop,body.prikkelarm section,body.prikkelarm .kaart{background:var(--s-glas-vast);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 body.prikkelarm .kop::after,body.prikkelarm h2::before,body.prikkelarm .kopieer::after,body.prikkelarm .knop::after,body.prikkelarm .hulpknop::after{display:none}
 body.prikkelarm h1{text-shadow:none}
-body.prikkelarm .koplogo,body.prikkelarm .vraagknop,body.prikkelarm .kopieer,body.prikkelarm .knop,body.prikkelarm .hulpknop,body.prikkelarm .label-grok,body.prikkelarm .tiplijst > li::before{box-shadow:none}
+body.prikkelarm .koplogo,body.prikkelarm .vraagknop,body.prikkelarm .kopieer,body.prikkelarm .knop,body.prikkelarm .hulpknop,body.prikkelarm .tiplijst > li::before{box-shadow:none}
 body.prikkelarm .kopieer,body.prikkelarm .knop,body.prikkelarm .vraagknop{background:var(--s-knop)}
 body.prikkelarm .tiplijst > li::before{background:var(--s-zacht);color:var(--s-bg1)}
-body.prikkelarm .label-grok{background:var(--s-zacht);color:var(--s-bg1)}
 body.prikkelarm .kaartscherm{-webkit-backdrop-filter:none;backdrop-filter:none}

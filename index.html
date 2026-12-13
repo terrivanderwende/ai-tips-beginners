@@ -32,10 +32,11 @@
 <main>
   <section id="goedomteweten" class="eerst">
     <h2>Goed om te weten</h2>
-    <p>Er zijn veel verschillende soorten chatbots met kunstmatige intelligentie. De meeste bieden deze uitgebreide hulp niet standaard in één bot.</p>
-    <p><strong>De uitgebreide hulp en de extra hulpmiddelen op deze site zijn speciaal gemaakt voor de betaalde Grok Bot.</strong></p>
+    <p>Er zijn veel verschillende soorten chatbots met kunstmatige intelligentie. Op deze site vind je rustige tips om er slim en veilig mee te beginnen.</p>
+    <p><strong>Nieuw: de Makkelijk Leren app.</strong> Deze app is ontworpen door Terri Van der Wende. Je leert er rustig, stap voor stap, in gewoon Nederlands. Er is een niveau voor kinderen, jongeren en volwassenen. Er is geen klok en geen druk. Je krijgt hints als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je rustig terug op wat je geleerd hebt. Je hebt geen account nodig en er wordt niets van je opgeslagen.</p>
+    <p><a href="#leren">Probeer hier meteen het gratis voorproefje van de Makkelijk Leren app</a>. De andere voorproefjes zijn ook gratis en werken alleen in je eigen browser.</p>
     <p><strong>Alle andere tips en uitleg op deze site zijn voor gewone chatbots</strong> die iedereen gratis of standaard kan gebruiken.</p>
-    <p class="labels"><span class="label label-grok">Voor de betaalde Grok Bot</span> <span class="label label-gewoon">Voor elke gewone chatbot</span></p>
+    <p class="labels"><span class="label label-gewoon">Voor elke gewone chatbot</span></p>
   </section>
 
   <nav class="knoppen" aria-label="Knoppen">
@@ -48,7 +49,7 @@
   </nav>
 
   <section id="voorproefje" class="proef">
-    <p class="labels"><span class="label label-grok">Voor de betaalde Grok Bot</span></p>
+    <p class="labels"><span class="label label-gewoon">Gratis voorproefjes, ook van de nieuwe Makkelijk Leren app</span></p>
     <h2>Probeer het zelf: een klein voorproefje</h2>
     <p>Hier kun je gratis een klein stukje van twee nieuwe apps proberen. Alles werkt alleen in je eigen browser. Er gaat niets naar internet.</p>
     <div class="tempo">
@@ -84,8 +85,15 @@
     </div>
     <div class="proefblok" id="leren">
       <h3>Makkelijk Leren app</h3>
-      <p>Kies eerst rustig welke leeftijdsgroep bij je past. Daarna begint meteen een klein stukje van de Makkelijk Leren app op dat niveau.</p>
-      <p class="klein" id="mlVraag">Welke leeftijdsgroep kies je?</p>
+      <p>Wat doe je hier? Je leert hier rustig een paar kleine dingen over chatbots, met kaartjes. Er is geen klok en geen cijfer. Je mag zo lang doen als je wilt.</p>
+      <p><strong>Hoe werkt dit?</strong></p>
+      <ol>
+        <li>Stap 1: Kies welke leeftijdsgroep bij je past.</li>
+        <li>Stap 2: Lees de leerkaartjes. Even spieken mag altijd.</li>
+        <li>Stap 3: Doe de Terugblik: een paar rustige vragen om te kijken wat je nog weet.</li>
+      </ol>
+      <h4>Stap 1: Kies je leeftijdsgroep</h4>
+      <p class="klein" id="mlVraag">Wat doe je hier? Tik op de groep die bij jou past. Dan krijg je kaartjes op jouw niveau. Welke leeftijdsgroep kies je?</p>
       <div class="mlrij" role="group" aria-labelledby="mlVraag">
         <button type="button" class="kopieer mlgroep" data-groep="kind" aria-pressed="false">Kind (6–12 jaar)</button>
         <button type="button" class="kopieer mlgroep" data-groep="jongere" aria-pressed="false">Jongere (13–17 jaar)</button>
@@ -93,15 +101,19 @@
       </div>
       <p class="klein">Wordt nergens opgeslagen of verstuurd.</p>
       <div id="mlDeel" hidden>
-        <h4>Leerkaartjes</h4>
+        <h4>Stap 2: Leerkaartjes</h4>
+        <p class="klein">Wat doe je hier? Lees de vraag en denk even na. Weet je het niet? Tik op Even spieken (hint). Tik daarna op Draai om voor het antwoord, een voorbeeld en een korte zin om te onthouden.</p>
         <p class="klein" id="mlTeller"></p>
         <div class="mlkaart" id="mlKaart" aria-live="polite"></div>
-        <div class="mlrij"><button type="button" class="kopieer" id="mlDraai">Draai om</button><button type="button" class="kopieer" id="mlVolgende">Volgende kaartje</button></div>
-        <h4>Terugblik</h4>
-        <p class="klein">Eén rustige vraag. Geen klok, geen straf. Twijfel mag altijd.</p>
+        <p class="klein" id="mlHintTekst" aria-live="polite"></p>
+        <div class="mlrij"><button type="button" class="kopieer" id="mlHint">Even spieken (hint)</button><button type="button" class="kopieer" id="mlDraai">Draai om</button><button type="button" class="kopieer" id="mlVolgende">Volgende kaartje</button></div>
+        <h4>Stap 3: Terugblik</h4>
+        <p class="klein">Wat gaat er gebeuren? Je krijgt een paar rustige vragen. Geen klok, geen cijfer, twijfel mag altijd: kies gewoon rustig een antwoord. Kies je een ander antwoord? Dan krijg je een vriendelijke tip en mag je opnieuw kiezen.</p>
+        <p class="klein" id="mlTbTeller"></p>
         <p class="mlkaart" id="mlTbVraag"></p>
         <div class="mlrij" id="mlTbOpties"></div>
         <p class="klein" id="mlTbTip" aria-live="polite"></p>
+        <div class="mlrij"><button type="button" class="kopieer" id="mlTbTwijfel">Ik twijfel</button><button type="button" class="kopieer" id="mlTbVolgende" hidden>Volgende vraag</button></div>
         <p class="mlfeest" id="mlFeest" hidden></p>
       </div>
     </div>
@@ -109,6 +121,8 @@
     .mlrij{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
     .mlgroep[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:2px;font-weight:700}
     .mlkaart{border:1px dashed currentColor;border-radius:14px;padding:14px;min-height:4.5rem;font-size:1.05rem;margin:8px 0}
+    .mlkaart p{margin:0 0 8px}
+    .mlonthoud{font-weight:700}
     .mlfeest{font-weight:700;font-size:1.1rem;margin-top:10px}
     #leren h4{margin:14px 0 4px}
     </style>
@@ -331,7 +345,7 @@
 <footer>
   <p>De bronnen hierboven zijn van hun eigen makers.</p>
   <p>Deze website gebruikt geen cookies en stuurt niets naar internet. Je keuzes blijven alleen op je eigen toestel.</p>
-  <p>Deze site is gemaakt met hulp van Grok Bot.</p>
+  <p>Deze site is gemaakt met hulp van een AI-assistent.</p>
   <p>Automatische update staat aan: een nieuwe versie wordt rustig klaargezet en gebruikt zodra je de pagina opnieuw opent of terugkomt. De pagina herlaadt nooit zelf terwijl je leest.</p>
   <p>Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
 </footer>

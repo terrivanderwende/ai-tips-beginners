@@ -153,7 +153,6 @@ body[data-kleur="grijs"] { --kop: #e3e6e8; --koptekst: #22292d; --blauw: #4a5a64
 .labels { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .labels.los { margin: 18px 0 0; }
 .label { display: inline-block; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
-.label-grok { background: var(--blauw); color: #fff; }
 .label-gewoon { background: #fff; color: var(--donker); border: 2px solid var(--blauw); }
 .knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .hulpknop { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.95rem; font-weight: 600; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--blauw); background: var(--kaart); color: var(--donker); cursor: pointer; }
@@ -192,7 +191,6 @@ textarea { resize: vertical; }
 body.prikkelarm * { animation: none !important; transition: none !important; }
 body.prikkelarm .kaart { box-shadow: none; border: 2px solid var(--rand); }
 body.prikkelarm .tiplijst > li::before { background: #8a959a; }
-body.prikkelarm .label-grok { background: #5b6b72; }
 body.prikkelarm .eerst { border-width: 2px; }
 body.prikkelarm { line-height: 1.7; }
 @media (max-width: 480px) {
