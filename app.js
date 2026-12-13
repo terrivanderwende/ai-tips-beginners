@@ -324,7 +324,7 @@
     var lang = zinnen.filter(function (z) { return z.split(/\s+/).length > 20; }).length;
     if (lang) duidelijk.push("Er " + (lang === 1 ? "is 1 zin" : "zijn " + lang + " zinnen") + " met meer dan 20 woorden. Maak er kortere zinnen van.");
     var vak = VAKTAAL.filter(function (w) { return new RegExp("\\b" + w + "\\b", "i").test(t); });
-    if (vak.length) duidelijk.push("Moeilijke woorden: " + vak.join(", ") + ". Zeg het in gewone taal.");
+    if (vak.length) duidelijk.push("Lastige woorden: " + vak.join(", ") + ". Zeg het in gewone taal.");
     if (/(^|\s)(bijv|enz|etc|ca|nr|o\.a|d\.w\.z)\.(\s|$)|\b[A-Z]{2,3}\b/.test(t)) duidelijk.push("Er staat een afkorting in. Schrijf het woord voluit.");
     return [["Stap 1: veilig", veilig], ["Stap 2: rustig", rust], ["Stap 3: duidelijk", duidelijk]];
   }
