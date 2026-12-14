@@ -2896,6 +2896,13 @@ var SlimVak = (function () {
   var GROOTTE_PX = {"heel klein":30, klein:50, middel:100, groot:150, "heel groot":200};
   var STDKLEUR = {hart:"rood", ster:"geel", cirkel:"blauw", vierkant:"groen", roos:"roze"};
   var VORMKLEUR = {zon:"geel", maan:"goud"};
+  function vormKleurVan(w) {
+    if (!w) return null;
+    if (VORMKLEUR[w]) return VORMKLEUR[w];
+    var ks = Object.keys(VORMKLEUR), i, k;
+    for (i = 0; i < ks.length; i++) { k = ks[i]; if (Math.abs(k.length - w.length) <= 1 && w.charAt(0) === k.charAt(0) && ((Betekenis.sleutel && Betekenis.sleutel(k) === Betekenis.sleutel(w)) || (k.length >= 3 && osa(k, w) <= 1))) return VORMKLEUR[k]; }
+    return null;
+  }
   var OPTIES = {kleur: Object.keys(TAAL.KLEUREN), vorm: ["hart", "ster", "cirkel", "vierkant", "roos"], plek: ["midden", "links", "rechts", "boven", "onder", "linksboven", "rechtsboven", "linksonder", "rechtsonder"],
     grootte: ["heel klein", "klein", "middel", "groot", "heel groot"], emotie: TAAL.EMOTIES.slice(), geluid: TAAL.GELUIDEN.slice(), karakter: TAAL.KARAKTERS.slice()};
   function osa(a, b) {
@@ -2975,7 +2982,7 @@ var SlimVak = (function () {
   }
   function getalWoorden(alle) { return alle.filter(function (t) { return t.num !== undefined; }); }
   function tekenRegels(p) {
-    var uit = [], n = p.aantal || 1, kl = p.kleur || VORMKLEUR[p.woord] || STDKLEUR[p.vorm] || "blauw", pl = p.plek || "midden", i, x, y, g;
+    var uit = [], n = p.aantal || 1, kl = p.kleur || vormKleurVan(p.woord) || STDKLEUR[p.vorm] || "blauw", pl = p.plek || "midden", i, x, y, g;
     if (n === 1 && p.vorm !== "roos") return ["teken " + p.vorm + " " + kl + " " + pl + (p.groot ? " " + p.groot : "")];
     var xy = PLEK_XY[pl], gp = p.groot ? GROOTTE_PX[p.groot] : (n > 1 ? (n > 5 ? 40 : 60) : 100);
     var lo = /links/.test(pl) ? 70 : (/rechts/.test(pl) ? 340 : 80), hi = /links/.test(pl) ? 260 : (/rechts/.test(pl) ? 530 : 520);
@@ -3098,7 +3105,7 @@ var SlimVak = (function () {
       var nt = N.filter(function (t) { return t.num >= 2 && Math.abs(t.i - (vt ? vt.i : 0)) < 40; })[0];
       if (nt) aantal = Math.min(nt.num, 8); else if (plural) aantal = 3; else if (/\b(paar|meerdere)\b/.test(zin.toLowerCase())) aantal = 3;
       var p = {vorm: vorm === "roos" ? "roos" : vorm, woord: vt ? vt.w : "", kleur: kleurT ? kleurT.val : null, plek: plekVan(pT), groot: grootteVan(G, w), aantal: aantal};
-      if (!p.kleur) cx.std.push("kleur " + (VORMKLEUR[p.woord] || STDKLEUR[p.vorm] || "blauw"));
+      if (!p.kleur) cx.std.push("kleur " + (vormKleurVan(p.woord) || STDKLEUR[p.vorm] || "blauw"));
       var res = {soort: "teken", params: p, regels: []};
       if (achtK) { gebruik(cx, achtK); res.bg = achtK.val; }
       return res;
@@ -3219,6 +3226,14 @@ var SlimVak = (function () {
     else if (v.weg) { cx.gok = true; notitie = "Een stukje kon ik niet in een blok zetten. Dat heb ik weggelaten."; }
     if (regels.some(function (r) { return TekstControle.controleer(r); })) return {soort: "geweigerd"};
     if (cx.gok && !notitie) notitie = "Ik snapte niet alles, dus ik koos het blok zeg. Je kunt het hieronder aanpassen of anders typen.";
+    if (cx.soorten.length && cx.soorten.every(function (s) { return s === "teken" || s === "achtergrond" || s === "mod"; })) {
+      var tmpcx = {kennis: cx.kennis, over: cx.over, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: []};
+      tokens(zin).forEach(function (t) {
+        if (t.q !== undefined || !/^[a-zà-ÿ]+$/.test(t.w)) return;
+        classificeer(t, tmpcx);
+        if (!t.cat && !STOP[t.w] && t.num === undefined && cx.skip.indexOf(t.w) < 0) cx.skip.push(t.w);
+      });
+    }
     var gok = cx.gok || cx.gis.length > 0 || cx.skip.length > 0 || v.weg > 0 || !!notitie;
     return {soort: "ok", regels: regels, gis: cx.gis.slice(0, 6), std: cx.std, skip: cx.skip, gok: gok, notitie: notitie, soorten: cx.soorten};
   }
@@ -4047,7 +4062,7 @@ var TypHulp = (function () {
     v = SlimVak.vertaal(kaal, kennis, {});
     if (v.soort !== "ok" || v.notitie || !v.regels.length || (v.skip && v.skip.length)) return null;
     if (v.gis.some(function (x) { return x.bron === "gok"; }) || v.std.indexOf("vorm hart") >= 0) return null;
-    if (kaal.split(/\s+/).length === 1 && v.soorten.indexOf("voorwerp") < 0) return null;
+    if (kaal.split(/\s+/).length === 1 && v.soorten.indexOf("voorwerp") < 0 && !(v.gis.length === 1 && v.gis[0].bron === "betekenis" && v.gis[0].cat === "vorm")) return null;
     for (i = 0; i < v.regels.length; i++) if (regelFout(v.regels[i]) !== null && !losStaand(v.regels[i])) return null;
     if (v.regels.length === 1 && v.regels[0] === kaal) return null;
     return {regels: v.regels, gis: v.gis, std: v.std.length > 0};
