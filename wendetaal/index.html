@@ -308,6 +308,132 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 html[data-prikkelarm=aan] #v-spel .spel-zelf,html[data-prikkelarm=aan] #v-spel .titel{text-shadow:none}
 html[data-prikkelarm=aan] .g-doek,html[data-prikkelarm=aan] #v-spel.neon .knop,html[data-prikkelarm=aan] .g-pijl,html[data-prikkelarm=aan] #v-spel.neon .paneel{box-shadow:none}
 @media(max-width:420px){#v-spel .spel-zelf{font-size:1.35rem}.g-hintblokken{grid-template-columns:1fr 1fr}}
+
+/* ---------- Donkerblauwe neonstijl voor de hele site (14 december 2026, v18) ---------- */
+html,html[data-modus=jong],html[data-modus=rustig]{color-scheme:dark;--papier:#07081a;--paneel:#11142e;--inkt:#e8ecff;--zacht:#b9c3ee;--balk:#0a0d26;--balkinkt:#eef1ff;--lijn:#2e3778;--accent:#19f0ff;--accentinkt:#05111d;--accent2:#ff7bd5;--goed:#7dffb0;--let:#ff8fa3;--code:#070920;--kaart:#0c0f27;--vlak:#0e1130}
+html[data-modus=jong]{--accent:#2cf3ff}
+html[data-prikkelarm=aan]{color-scheme:dark;--papier:#0d1024;--paneel:#151937;--inkt:#dde2f5;--zacht:#b3bce0;--balk:#161b3a;--balkinkt:#e6eaf8;--lijn:#39417a;--accent:#6fd3dc;--accentinkt:#06101c;--accent2:#d69ac4;--goed:#8fd9ad;--let:#eda3a3;--code:#0b0e22;--kaart:#11142c;--vlak:#131634}
+body{background-color:var(--papier);color:var(--inkt);background-image:radial-gradient(110% 55% at 50% -8%,#1a1f52 0%,rgba(26,31,82,.55) 35%,rgba(7,8,26,0) 70%),radial-gradient(60% 40% at 100% 30%,rgba(255,123,213,.09) 0%,rgba(255,123,213,0) 70%),radial-gradient(60% 40% at 0% 70%,rgba(25,240,255,.08) 0%,rgba(25,240,255,0) 70%);background-repeat:no-repeat;background-attachment:fixed}
+html[data-prikkelarm=aan] body{background-image:none}
+a{color:#7df9ff}
+::selection{background:rgba(25,240,255,.35);color:#fff}
+::placeholder{color:#a9b4e6;opacity:1}
+input,textarea,select{color-scheme:dark}
+:focus-visible{outline-color:#ff7bd5}
+header :focus-visible,.hoofdnav :focus-visible{outline-color:#ff7bd5}
+
+/* kop */
+.rechten{background:#050616;color:#cfd8ff;border-bottom:1px solid rgba(25,240,255,.18)}
+.architraaf{background:linear-gradient(180deg,#0c1030 0%,#090c24 100%);color:var(--balkinkt);border-bottom:2px solid #19f0ff;box-shadow:0 4px 22px rgba(25,240,255,.22),0 1px 0 rgba(255,123,213,.25)}
+.merk h1{color:#fff;text-shadow:0 0 14px rgba(25,240,255,.45)}
+.merk small{color:#cfd8ff;opacity:1}
+#merk-logo svg{filter:drop-shadow(0 0 6px rgba(25,240,255,.55))}
+#merk-logo svg rect{fill:#070920;stroke:#19f0ff;stroke-width:1.5}
+#merk-logo svg path[stroke="#14204a"]{stroke:#7df9ff}
+#merk-logo svg path[fill="#b8651a"]{fill:#ff7bd5}
+.kleinknop{border-color:rgba(125,249,255,.7);color:#eef1ff;background:rgba(25,240,255,.05)}
+.kleinknop[aria-pressed=true]{background:linear-gradient(180deg,#52fbff,#19d8ea);color:#05111d;border-color:#7df9ff;box-shadow:0 0 14px rgba(25,240,255,.45)}
+.hoofdnav button{color:#dfe5ff}
+.hoofdnav button[aria-current=page]{border-bottom-color:#ff7bd5;background:rgba(255,123,213,.12);color:#fff;text-shadow:0 0 10px rgba(255,123,213,.6)}
+.hoofdnav button[aria-current=page] svg{filter:drop-shadow(0 0 6px rgba(255,123,213,.7))}
+
+/* standen en stappen */
+.stand,.stappen li{background:var(--vlak);border-color:var(--lijn);color:var(--inkt)}
+.stand[aria-pressed=true]{background:linear-gradient(180deg,#52fbff,#19d8ea);border-color:#7df9ff;color:#05111d;box-shadow:0 0 16px rgba(25,240,255,.45)}
+.stappen li[aria-current=step]{background:rgba(255,123,213,.14);border-color:#ff7bd5;color:#fff;box-shadow:0 0 14px rgba(255,123,213,.35)}
+
+/* panelen */
+.paneel{background:linear-gradient(180deg,#141838,#0f1230);border-color:#2a3170;box-shadow:0 0 0 1px rgba(25,240,255,.06),0 8px 28px rgba(0,0,0,.35)}
+.scherm>h2.titel{color:#fff;text-shadow:0 0 14px rgba(25,240,255,.5)}
+.lead,.paneel .uitleg,.spel-uitleg{color:var(--zacht)}
+.live-melding{border-color:#19f0ff!important;box-shadow:0 0 14px rgba(25,240,255,.22)}
+
+/* blokken en knoppen */
+.blok{background:linear-gradient(180deg,#131741,#0c0f2b);border-color:#2e3778;border-bottom-color:#19a8c8;color:var(--inkt);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.blok .ico{color:#7df9ff;filter:drop-shadow(0 0 5px rgba(25,240,255,.5))}
+.blok .kort{color:var(--zacht)}
+html[data-modus=jong] .blok{border-color:#2aa9c9;border-bottom-color:#19f0ff}
+.blok:hover,.stand:hover,.optie:hover,.toetskaart:hover{border-color:#19f0ff}
+.meer{border-color:#4a57b8;color:#cfd8ff}
+.meer:hover{border-color:#19f0ff;color:#7df9ff}
+textarea.schrijf,.fs-veld{background:var(--code);color:var(--inkt);border-color:#2e3778;caret-color:#7df9ff}
+textarea.schrijf:focus,.fs-veld:focus{border-color:#19f0ff}
+.bord.voorbeeld textarea.schrijf{background:#0a0d26}
+.knop{background:rgba(25,240,255,.05);color:#7df9ff;border-color:#19f0ff;box-shadow:0 0 10px rgba(25,240,255,.22)}
+.knop:hover{background:rgba(25,240,255,.13)}
+.knop.vol{background:linear-gradient(180deg,#52fbff,#19d8ea);color:#05111d;border-color:#7df9ff;box-shadow:0 0 18px rgba(25,240,255,.5)}
+.knop.vol:hover{background:linear-gradient(180deg,#7dfcff,#2fe2f2)}
+.misknop{border-color:#ff7bd5;color:#ffb0e6;background:rgba(255,123,213,.06);box-shadow:0 0 10px rgba(255,123,213,.25)}
+.hulpknop{box-shadow:0 0 16px rgba(25,240,255,.35)}
+.melding,.hint,.ronde-uitleg{background:var(--code);color:var(--inkt)}
+.melding.fout{border-left-color:var(--let)}
+.melding.goed{border-left-color:var(--goed)}
+.evenaar::before,.evenaar::after{background:linear-gradient(90deg,rgba(25,240,255,0),#19f0ff);box-shadow:0 0 8px rgba(25,240,255,.45)}
+.evenaar::after{background:linear-gradient(90deg,#19f0ff,rgba(25,240,255,0))}
+
+/* tekening, karakter, badges */
+canvas.doek{background:#fff;border-color:#19f0ff;box-shadow:0 0 18px rgba(25,240,255,.3)}
+.uitkomst li{background:var(--code);color:var(--inkt)}
+.uitkomst:empty::before{color:var(--zacht)}
+.bubbel{background:#0c0f27;border-color:#3a4490;color:var(--inkt)}
+.kar-label{color:var(--zacht)}
+.kiezer button{background:var(--vlak);border-color:var(--lijn);color:var(--inkt)}
+.kiezer button[aria-pressed=true]{border-color:#ff7bd5;background:rgba(255,123,213,.16);color:#fff;box-shadow:0 0 12px rgba(255,123,213,.4)}
+.badgerij button{background:var(--vlak);border-color:var(--lijn)}
+.badgerij button[aria-current=true]{border-color:#19f0ff;background:#0c0f27;box-shadow:0 0 12px rgba(25,240,255,.4)}
+.teller,.puntenstand{background:var(--vlak);border-color:#3a4490;color:#cfd8ff}
+.chip,.tabs button,.omzet-talen button{background:var(--vlak);border-color:#3a4490;color:#dfe5ff}
+.chip[aria-pressed=true]{background:rgba(255,123,213,.16);border-color:#ff7bd5;color:#fff;box-shadow:0 0 12px rgba(255,123,213,.4)}
+.tabs button[aria-pressed=true],.omzet-talen button[aria-pressed=true]{background:linear-gradient(180deg,#52fbff,#19d8ea);border-color:#7df9ff;color:#05111d;box-shadow:0 0 14px rgba(25,240,255,.45)}
+pre.code,pre.omzet-code{background:var(--code);color:#bfe9ff;border:2px solid #232a66}
+pre.omzet-code.fout{color:var(--let);border-color:var(--let)}
+.getallen span{background:var(--code);color:#cfd8ff;border:1px solid #2a3170}
+.woord{background:var(--vlak);border-color:var(--lijn)}
+.woord code{background:var(--code);color:#bfe9ff}
+.tipkaart{color:var(--inkt)}
+
+/* toetsen */
+.toetskaart,.optie{background:linear-gradient(180deg,#131741,#0c0f2b);border-color:var(--lijn);color:var(--inkt)}
+.toetskaart span{color:var(--zacht)}
+.optie[data-staat=goed],.optie[data-staat=getoond]{border-color:var(--goed);box-shadow:0 0 12px rgba(125,255,176,.3)}
+.optie[data-staat=fout]{border-color:var(--let)}
+.feest{background:rgba(125,255,176,.08);border-color:var(--goed);color:var(--inkt)}
+.beloning{border-color:var(--goed)}
+.diploma svg{filter:drop-shadow(0 0 12px rgba(255,224,138,.25))}
+
+/* foutenschrift, kleuren, hulp */
+.fs-kaart{background:linear-gradient(180deg,#141838,#0f1230);border-color:#2a3170}
+.fs-kaart .fs-kop,.fs-kaart b.fs-l,.kleurstand{color:var(--zacht)}
+.fs-kaart pre,.misvak .mis-auto{background:var(--code);color:#bfe9ff}
+.kleurknop,.eigenkleur{background:var(--vlak);border-color:#3a4490;color:var(--inkt)}
+.kleurknop .vlak{border-color:rgba(255,255,255,.45)}
+.kleurknop[aria-pressed=true]{border-color:#ff7bd5;box-shadow:0 0 0 2px #ff7bd5,0 0 12px rgba(255,123,213,.4)}
+.typhulp{background:linear-gradient(180deg,#141838,#0f1230);border-color:#3a4490}
+.uitlegvak{background:var(--code);border-color:#2e3778}
+.uitlegvak code,.regeldelen li{background:var(--kaart);color:var(--inkt)}
+.regeldelen li{border-color:#3a4490}
+.plekraster{border-color:#3a4490}
+.plekraster div{border-color:#4a57b8}
+.lg-bevestig{border-color:#3a4490}
+summary{color:#cfd8ff}
+summary::marker{color:#7df9ff}
+.voet{color:var(--zacht)}
+.voet a{color:#7df9ff}
+
+/* vraagteken-kaart */
+#appvraag-knop{border-color:#19f0ff;background:#0c0f27;color:#7df9ff;box-shadow:0 0 10px rgba(25,240,255,.35)}
+#appvraag-knop:focus-visible{outline-color:#ff7bd5}
+#appvraag-kaart{border-color:#19f0ff;background:linear-gradient(180deg,#141838,#0f1230);color:var(--inkt);box-shadow:0 0 26px rgba(25,240,255,.3),0 12px 40px rgba(0,0,0,.6)}
+#appvraag-kaart h2{color:#fff}
+#appvraag-kaart p{color:var(--inkt)}
+#appvraag-sluiten{border-color:#7df9ff;background:linear-gradient(180deg,#52fbff,#19d8ea);color:#05111d}
+#appvraag-sluiten:focus-visible{outline-color:#ff7bd5}
+
+/* prikkelarm: geen gloed */
+html[data-prikkelarm=aan] .paneel,html[data-prikkelarm=aan] .knop,html[data-prikkelarm=aan] .architraaf,html[data-prikkelarm=aan] canvas.doek,html[data-prikkelarm=aan] .live-melding,html[data-prikkelarm=aan] #appvraag-kaart,html[data-prikkelarm=aan] #appvraag-knop,html[data-prikkelarm=aan] .stand[aria-pressed=true],html[data-prikkelarm=aan] .tabs button[aria-pressed=true]{box-shadow:none}
+html[data-prikkelarm=aan] .merk h1,html[data-prikkelarm=aan] .scherm>h2.titel,html[data-prikkelarm=aan] .hoofdnav button[aria-current=page]{text-shadow:none}
+html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{filter:none}
+
 </style></style>
 </head>
 <body>
