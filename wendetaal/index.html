@@ -4795,6 +4795,18 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 #appvraag-sluiten{display:inline-block;margin-top:.3rem;padding:.55rem 1.3rem;min-height:2.75rem;border-radius:.7rem;border:2px solid #1f5f6b;background:#1f5f6b;color:#fffdf8;font:700 1rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
 #appvraag-sluiten:focus-visible{outline:3px solid #1c2a33;outline-offset:2px}
 @media (max-width:22em){.merk h1{font-size:.84rem}}
+
+/* v20: vraagteken-knop en vraagkaart ook in de donkerblauwe neonstijl (hun eigen stijlblok staat later en won) */
+html body #appvraag-knop{border-color:#19f0ff;background:#0c0f27;color:#7df9ff;box-shadow:0 0 10px rgba(25,240,255,.35)}
+html body #appvraag-knop:focus-visible{outline-color:#ff7bd5}
+html body #appvraag-kaart{border-color:#19f0ff;background:linear-gradient(180deg,#141838,#0f1230);color:#e8ecff;box-shadow:0 0 26px rgba(25,240,255,.3),0 12px 40px rgba(0,0,0,.6)}
+html body #appvraag-kaart h2{color:#fff}
+html body #appvraag-kaart p{color:#e8ecff}
+html body #appvraag-sluiten{border-color:#7df9ff;background:linear-gradient(180deg,#52fbff,#19d8ea);color:#05111d}
+html body #appvraag-sluiten:focus-visible{outline-color:#ff7bd5}
+html[data-prikkelarm=aan] body #appvraag-knop{border-color:#6fd3dc;background:#11142c;color:#9fe3ea;box-shadow:none}
+html[data-prikkelarm=aan] body #appvraag-kaart{border-color:#6fd3dc;background:#151937;color:#dde2f5;box-shadow:none}
+html[data-prikkelarm=aan] body #appvraag-kaart h2,html[data-prikkelarm=aan] body #appvraag-kaart p{color:#dde2f5}
 </style>
 <div id="appvraag-kaart" role="dialog" aria-modal="false" aria-labelledby="appvraag-kop" hidden>
 <h2 id="appvraag-kop">Wat is deze app?</h2>
