@@ -2472,7 +2472,7 @@ var Betekenis = (function () {
     donker: {bg: "nachtblauw"}, licht: {bg: "hemelsblauw"}, woestijn: {bg: "warmgeel"}, bos: {bg: "groen"}, sterrenhemel: {bg: "nachtblauw"}
   };
   /* BIJGELEERD-BEGIN */
-  var BIJGELEERD = {};
+  var BIJGELEERD = {"vorm":{"pannenkoek":"cirkel","wafel":"vierkant","slakkenhuisje":"cirkel"}};
   /* BIJGELEERD-EINDE */
   function ok(cat, v) {
     if (cat === "kleur") return !!TAAL.KLEUREN[v];
@@ -2492,7 +2492,7 @@ var Betekenis = (function () {
   });
   Object.keys(BIJGELEERD).forEach(function (cat) {
     if (!D[cat]) return;
-    Object.keys(BIJGELEERD[cat]).forEach(function (w) { if (/^[a-z]{3,24}$/.test(w) && ok(cat, BIJGELEERD[cat][w]) && !ONGEPAST.test(w) && !Object.prototype.hasOwnProperty.call(D[cat], w)) D[cat][w] = BIJGELEERD[cat][w]; });
+    Object.keys(BIJGELEERD[cat]).forEach(function (w) { if (/^[a-z]{3,24}$/.test(w) && ok(cat, BIJGELEERD[cat][w]) && !ONGEPAST.test(w) && !gewoonNL(w) && !Object.prototype.hasOwnProperty.call(D[cat], w)) D[cat][w] = BIJGELEERD[cat][w]; });
   });
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function norm(w) {
@@ -2651,7 +2651,7 @@ var Betekenis = (function () {
     var n = 0; Object.keys(D).forEach(function (c) { n += Object.keys(D[c]).length; }); return n + Object.keys(DING).length + Object.keys(BEESTJE).length;
   }
   function telPerCat() { var o = {}; Object.keys(D).forEach(function (c) { o[c] = Object.keys(D[c]).length; }); o.ding = Object.keys(DING).length; o.beestje = Object.keys(BEESTJE).length; o.afgewezen = AFGEWEZEN; return o; }
-  return {zoek: zoek, laatsteD: function () { return LAATSTE; }, los: los, bekend: bekend, ding: ding, dingRegel: dingRegel, beestjeNorm: beestjeNorm, grootte: grootte, telPerCat: telPerCat, norm: norm, sleutel: sleutel, alleWoorden: function () { return D; }, DING: DING, PLEKKEN: PLEKKEN, GROOTTEN: GROOTTEN};
+  return {gewoon: function (w) { return gewoonNL(w); }, zoek: zoek, laatsteD: function () { return LAATSTE; }, los: los, bekend: bekend, ding: ding, dingRegel: dingRegel, beestjeNorm: beestjeNorm, grootte: grootte, telPerCat: telPerCat, norm: norm, sleutel: sleutel, alleWoorden: function () { return D; }, DING: DING, PLEKKEN: PLEKKEN, GROOTTEN: GROOTTEN};
 })();
 
 
@@ -3740,7 +3740,7 @@ var LeerGeheugen = (function () {
   return {init: init, leer: leer, meng: meng, heeftGeleerd: heeftGeleerd, geleerdeVoor: geleerdeVoor, naAfspelen: naAfspelen, noteerHint: noteerHint,
     vaakstFout: vaakstFout, lesLastig: lesLastig, tipBijLes: tipBijLes, lesCommando: lesCommando, werkWeergaven: werkWeergaven, geheugen: lees, DREMPEL: DREMPEL,
     woordKennis: woordKennis, leerWoord: leerWoord, afwijzenWoord: afwijzenWoord, opruimen: opruimen, beestjeLeer: beestjeLeer, beestjeZoek: beestjeZoek, ongepast: ongepast, woordOk: woordOk,
-    logFout: logFout, noteerTerug: noteerTerug, terugAantal: terugAantal, deelExport: deelExport, gameGeheugen: gameGeheugen, gameBewaar: gameBewaar, zetKlok: zetKlok, dag: dag, bytes: function () { return bytes(lees()); }, MAX_BYTES: MAX_BYTES, schrijfRuw: function (o) { schrijf(o); }};
+    ongepast: ongepast, woordOk: woordOk, logFout: logFout, noteerTerug: noteerTerug, terugAantal: terugAantal, deelExport: deelExport, gameGeheugen: gameGeheugen, gameBewaar: gameBewaar, zetKlok: zetKlok, dag: dag, bytes: function () { return bytes(lees()); }, MAX_BYTES: MAX_BYTES, schrijfRuw: function (o) { schrijf(o); }};
 })();
 window.LeerGeheugen = LeerGeheugen;
 
