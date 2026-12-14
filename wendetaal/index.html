@@ -665,7 +665,7 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
   <div class="knoprij"><button type="button" class="knop vol" id="mis-bewaar">Bewaren in mijn foutenschrift</button><button type="button" class="knop" id="mis-mail">Stuur naar de maker</button><button type="button" class="knop" id="mis-sluit">Sluit</button></div>
   <p class="melding" id="mis-melding" role="status" aria-live="polite"></p>
 </section>
-<footer class="voet"><p>Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p><p><a href="privacy.html">Privacyverklaring en leeftijd</a></p></footer>
+<footer class="voet"><p>Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p><p><a href="privacy.html">Privacyverklaring en leeftijd</a></p><p class="bron-voorwerpen">Tekeningen van voorwerpen: Lucide (lucide.dev), ISC-licentie, © Lucide Contributors en Cole Bemis (Feather, MIT).</p></footer>
 <script>
 var TekstControle = (function () {
   var A = [[104,117,115,115,101,108], [114,101,101,112,115,99,97,110,110,101,114]].map(function (c) { return String.fromCharCode.apply(null, c); });
@@ -742,7 +742,8 @@ if (!Math.imul) { Math.imul = function (a, b) { return ((a & 65535) * (b & 65535
 var TAAL = (function () {
   var AANH = String.fromCharCode(34);
   var MAX_STAPPEN = 2000, MAX_UITVOER = 300, MAX_ACTIES = 600, MAX_REGELS = 200, MAX_TEKENS = 6000, MAX_DIEPTE = 20;
-  var KLEUREN = {rood:"#d63c3c",blauw:"#2f6fd6",groen:"#2e9d5b",geel:"#f2cf3a",goud:"#e2b33c",roze:"#f48fb1",paars:"#8e5bd0",oranje:"#f28a2e",wit:"#ffffff",zwart:"#1d1a18",hemelsblauw:"#7ec8f2",warmgeel:"#ffe9a8",nachtblauw:"#14204a",bruin:"#8a5a3c",grijs:"#9a948c",turkoois:"#2bb3b1"};
+  var KLEUREN = {rood:"#d63c3c",blauw:"#2f6fd6",groen:"#2e9d5b",geel:"#f2cf3a",goud:"#e2b33c",roze:"#f48fb1",paars:"#8e5bd0",oranje:"#f28a2e",wit:"#ffffff",zwart:"#1d1a18",huidskleur:"#f1c19a",hemelsblauw:"#7ec8f2",warmgeel:"#ffe9a8",nachtblauw:"#14204a",bruin:"#8a5a3c",grijs:"#9a948c",turkoois:"#2bb3b1"};
+  var REL = {achter: 1, voor: 1, naast: 1, boven: 1, onder: 1, in: 1, op: 1};
   var VORMEN = ["hart","ster","cirkel","vierkant"], GELUIDEN = ["blij","lief","feest","tik"];
   var EMOTIES = ["blij","nieuwsgierig","nadenkend","trots","verrast","aanmoedigend"];
   var KARAKTERS = ["mila","joris","fenna","daan","sam"];
@@ -894,19 +895,22 @@ var TAAL = (function () {
       return {soort:"tekening", regel:nr, naam: tk[2][1], x: wtk ? wtk.x : 300, y: wtk ? wtk.y : 200, g: wtk ? wtk.g : 150};
     }
     if (w === "teken") {
-      if (VORMEN.indexOf(W(tk[1])) < 0) throw vormFout(nr, "teken", "ik ken alleen hart, ster, cirkel, vierkant en tekst.");
+      var rel = null, relZet = function (o) { if (rel) o.rel = rel; return o; };
+      for (var ri = 2; ri < tk.length - 1; ri++) { var rw = W(tk[ri]); if (REL[rw]) { var rj = ri + 1; if (rj < tk.length - 1 && /^(de|het|een|die|dat)$/.test(W(tk[rj]) || "")) rj++; var dw = W(tk[rj]); if (dw && (VORMEN.indexOf(dw) >= 0 || (window.VOORWERPEN && VOORWERPEN[dw]))) { rel = {w: rw, doel: dw}; tk = tk.slice(0, ri).concat(tk.slice(rj + 1)); n = tk.length; break; } } }
+      if (window.VOORWERPEN && VOORWERPEN[W(tk[1])]) { if (tk.length === 2 || (tk[2][0] === "w" && !KLEUREN[W(tk[2])])) tk.splice(2, 0, ["w", VOORWERPEN[W(tk[1])].k]); if (tk.length === 3) tk.push(["w", "midden"]); n = tk.length; }
+      if (VORMEN.indexOf(W(tk[1])) < 0 && !(window.VOORWERPEN && VOORWERPEN[W(tk[1])])) throw vormFout(nr, "teken", "ik ken hart, ster, cirkel, vierkant, tekst en voorwerpen zoals zonnebril, hoofd, vis of raket.");
       if (n === 6 && tk[3][0] !== "w" && tk[4][0] !== "w" && tk[5][0] !== "w")
-        return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
+        return relZet({soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")});
       if (n === 6) {
         var wv6 = woordenPlek(tk, 3);
-        if (wv6) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken"), woorden:{x:wv6.x, y:wv6.y, g:wv6.g}, vv: wv6.vervorm.length ? wv6.vervorm : null};
-        return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
+        if (wv6) return relZet({soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken"), woorden:{x:wv6.x, y:wv6.y, g:wv6.g}, vv: wv6.vervorm.length ? wv6.vervorm : null});
+        return relZet({soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")});
       }
       if (n >= 3 && n <= 12 && tk[2][0] === "w") {
         var wv = woordenPlek(tk, 3);
-        if (wv) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:["getal", wv.x], y:["getal", wv.y], g:["getal", wv.g], vv: wv.vervorm.length ? wv.vervorm : null};
+        if (wv) return relZet({soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:["getal", wv.x], y:["getal", wv.y], g:["getal", wv.g], vv: wv.vervorm.length ? wv.vervorm : null});
       }
-      throw vormFout(nr, "teken", "ik ken alleen hart, ster, cirkel, vierkant en tekst.");
+      throw vormFout(nr, "teken", "ik ken hart, ster, cirkel, vierkant, tekst en voorwerpen zoals zonnebril, hoofd, vis of raket.");
     }
     if (w === "kies") {
       if (n === 8 && W(tk[1]) === "willekeurig" && W(tk[2]) === "van" && W(tk[4]) === "tot" && W(tk[6]) === "in")
@@ -1047,6 +1051,16 @@ var TAAL = (function () {
       if (acties.length >= MAX_ACTIES) throw new Fout("Regel " + nr + ": er staan al heel veel tekeningen en geluiden klaar.", nr, "Maak je tekening wat kleiner, of begin opnieuw met maak doek schoon.");
       acties.push(a);
     }
+    function relPlaats(n, nr) {
+      if (!n.rel) return; var a = acties[acties.length - 1], i, t = -1;
+      for (i = acties.length - 2; i >= 0; i--) if (acties[i].doe === "teken" && acties[i].vorm === n.rel.doel) { t = i; break; }
+      if (t < 0) throw new Fout("Regel " + nr + ": ik zie nog geen " + n.rel.doel + " om " + n.rel.w + " te tekenen.", nr, "Teken eerst een " + n.rel.doel + ".");
+      var d = acties[t], g = d.grootte, w = n.rel.w;
+      a.grootte = Math.round(g * (w === "achter" ? 1.6 : (w === "in" ? 0.5 : (w === "op" ? 0.6 : 0.8))));
+      a.x = d.x + (w === "naast" ? (g + a.grootte) / 2 : 0); a.y = d.y + (w === "boven" ? -(g + a.grootte) / 2 : (w === "op" ? -g / 2 - a.grootte * 0.35 : (w === "onder" ? (g + a.grootte) / 2 : 0)));
+      if (w === "achter" && (a.vorm === "hoofd") && (d.vorm === "zonnebril" || d.vorm === "bril")) a.y = d.y + 0.125 * g + 0.125 * a.grootte;
+      if (w === "achter") { acties.pop(); acties.splice(t, 0, a); }
+    }
     function lijstFout(n, nr) { return new Fout("Regel " + nr + ": „" + n + "” is nog geen lijst.", nr, 'Maak hem eerst: maak lijst ' + n + ' met "iets".'); }
     // plek- of groottewoord van precies 6 stukjes: alleen als woord als geen van de namen een eigen bakje is
     function woordNamenVrij(lijst) {
@@ -1098,11 +1112,11 @@ var TAAL = (function () {
       } else if (k === "schoon") actie({doe: "schoon"}, nr);
       else if (k === "achtergrond") actie({doe: "achtergrond", kleur: kleur(n.kleur, nr)}, nr);
       else if (k === "vorm" && n.woorden && woordNamenVrij([n.x, n.y, n.g])) {
-        actie(vvZet({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y, grootte: n.woorden.g}, n), nr);
+        actie(vvZet({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y, grootte: n.woorden.g}, n), nr); relPlaats(n, nr);
       } else if (k === "vorm") {
         var g = getal(n.g, nr);
         if (!(g >= 1 && g <= 2000)) throw new Fout("Regel " + nr + ": de grootte moet tussen 1 en 2000 zijn.", nr, "Probeer bijvoorbeeld 100.");
-        actie(vvZet({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: g}, n), nr);
+        actie(vvZet({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: g}, n), nr); relPlaats(n, nr);
       } else if (k === "tekst" && n.woorden && woordNamenVrij([n.x, n.y])) {
         actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y}, nr);
       } else if (k === "tekst") actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: n.g}, nr);
@@ -1964,6 +1978,7 @@ function tekenActie(c, a) {
   if (a.doe === "tekst") { c.fillStyle = a.kleur; c.textAlign = "center"; c.font = "bold " + (a.grootte ? Math.max(12, Math.min(90, Math.round(a.grootte * 0.3))) : 30) + "px system-ui, sans-serif"; c.fillText(a.tekst, a.x, a.y); return; }
   if (a.doe === "tekening") { if (window.Tekening) Tekening.teken(c, Tekening.haal(a.naam), a.x, a.y, Math.max(20, a.grootte * 1.5)); return; }
   if (a.doe !== "teken") return;
+  if (window.VOORWERPEN && VOORWERPEN[a.vorm]) { tekenVoorwerp(c, a); return; }
   if (a.vervorm && a.vervorm.length) { tekenVervormd(c, a); return; }
   var r = a.grootte / 2, x = a.x, y = a.y;
   c.fillStyle = a.kleur; c.beginPath();
@@ -1980,6 +1995,18 @@ function tekenAlles(b, tot) {
   vvAnimeer(b, l, tot);
 }
 
+/* ---------- voorwerpen: tekeningen van Lucide (ISC-licentie), als lijnen getekend ---------- */
+var VOORWERPEN = {"zonnebril":{"k":"zwart","v":1,"p":["fM2 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0","fM14 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0","sM14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2","sM2.5 13 5 7c.7-1.3 1.4-2 3-2","sM21.5 13 19 7c-.7-1.3-1.5-2-3-2"]},"bril":{"k":"zwart","v":0.15,"p":["fM2 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0","fM14 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0","sM14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2","sM2.5 13 5 7c.7-1.3 1.4-2 3-2","sM21.5 13 19 7c-.7-1.3-1.5-2-3-2"]},"hoofd":{"k":"huidskleur","v":1,"p":["fM2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0","sM8 14s1.5 2 4 2 4-2 4-2","sM9 9L9.01 9","sM15 9L15.01 9"]},"kroon":{"k":"goud","v":1,"p":["fM11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z","sM5 21h14"]},"zon":{"k":"geel","v":1,"p":["fM8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0","sM12 2v2","sM12 20v2","sm4.93 4.93 1.41 1.41","sm17.66 17.66 1.41 1.41","sM2 12h2","sM20 12h2","sm6.34 17.66-1.41 1.41","sm19.07 4.93-1.41 1.41"]},"maan":{"k":"geel","v":1,"p":["fM12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"]},"bloem":{"k":"roze","v":1,"p":["fM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","sM12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5","sM12 7.5V9","sM7.5 12H9","sM16.5 12H15","sM12 16.5V15","sm8 8 1.88 1.88","sM14.12 9.88 16 8","sm8 16 1.88-1.88","sM14.12 14.12 16 16"]},"appel":{"k":"rood","v":1,"p":["fM12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z","sM10 2c1 .5 2 2 2 5"]},"vis":{"k":"oranje","v":1,"p":["fM6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z","sM18 12v.5","sM16 17.93a9.77 9.77 0 0 1 0-11.86","sM7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33","sM10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4","sm16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"]},"vogel":{"k":"blauw","v":1,"p":["sM16 7h.01","sM3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20","sm20 7 2 .5-2 .5","sM10 18v3","sM14 17.75V21","sM7 18a6 6 0 0 0 3.84-10.61"]},"kat":{"k":"oranje","v":1,"p":["fM12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z","sM8 14v.5","sM16 14v.5","fM11.25 16.25h1.5L12 17l-.75-.75Z"]},"hond":{"k":"bruin","v":1,"p":["fM11.25 16.25h1.5L12 17z","sM16 14v.5","sM4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309","sM8 14v.5","sM8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"]},"konijn":{"k":"grijs","v":1,"p":["sM13 16a3 3 0 0 1 2.24 5","sM18 12h.01","sM18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3","sM20 8.54V4a2 2 0 1 0-4 0v3","sM7.612 12.524a3 3 0 1 0-1.6 4.3"]},"slak":{"k":"bruin","v":1,"p":["sM2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0","fM2 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0","sM2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6","sM18 3 19.1 5.2","sM22 3 20.9 5.2"]},"raket":{"k":"grijs","v":1,"p":["fM4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z","fm12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z","sM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0","sM12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"]},"boot":{"k":"bruin","v":1,"p":["fM22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z","fM21 14 10 2 3 14h18Z","sM10 2v16"]},"vliegtuig":{"k":"grijs","v":1,"p":["fM17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"]},"fiets":{"k":"blauw","v":0,"p":["fM15 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0","fM2 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0","fM14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0","sM12 17.5V14l-3-3 4-3 2 3h2"]},"paraplu":{"k":"paars","v":1,"p":["fM22 12a10.06 10.06 1 0 0-20 0Z","sM12 12v8a2 2 0 0 0 4 0","sM12 2v1"]},"sleutel":{"k":"goud","v":1,"p":["sm15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4","sm21 2-9.6 9.6","fM2 15.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0"]},"cadeau":{"k":"rood","v":1,"p":["fM3 8h18v4h-18z","sM12 8v13","sM19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7","sM7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"]},"taart":{"k":"roze","v":1,"p":["sM20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8","sM4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1","sM2 21h20","sM7 8v3","sM12 8v3","sM17 8v3","sM7 4h.01","sM12 4h.01","sM17 4h.01"]},"pizza":{"k":"oranje","v":1,"p":["sm12 14-1 1","sm13.75 18.25-1.25 1.42","sM17.775 5.654a15.68 15.68 0 0 0-12.121 12.12","sM18.8 9.3a1 1 0 0 0 2.1 7.7","fM21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z"]},"ijsje":{"k":"roze","v":1,"p":["sm7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11","sM17 7A5 5 0 0 0 7 7","sM17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"]},"boek":{"k":"blauw","v":1,"p":["sM12 7v14","fM3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"]},"kopje":{"k":"bruin","v":1,"p":["sM10 2v2","sM14 2v2","sM16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1","sM6 2v2"]},"shirt":{"k":"blauw","v":1,"p":["fM20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"]},"bal":{"k":"oranje","v":1,"p":["sM11.1 7.1a16.55 16.55 0 0 1 10.9 4","sM12 12a12.6 12.6 0 0 1-8.7 5","sM16.8 13.6a16.55 16.55 0 0 1-9 7.5","sM20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10","sM6.3 3.8a16.55 16.55 0 0 0 1.9 11.5","fM2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0"]},"muziek":{"k":"zwart","v":1,"p":["sM9 18V5l12-2v13","fM3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"]},"lamp":{"k":"geel","v":1,"p":["fM8 2h8l4 10H4L8 2Z","sM12 12v6","fM8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z"]},"stoel":{"k":"bruin","v":1,"p":["sM19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3","fM3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z","sM5 18v2","sM19 18v2"]},"klok":{"k":"wit","v":1,"p":["fM2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0","sM12 6L12 12 16 14"]},"telefoon":{"k":"zwart","v":1,"p":["fM5 2h14v20h-14z","sM12 18h.01"]},"blad":{"k":"groen","v":1,"p":["fM11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z","sM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"]},"berg":{"k":"grijs","v":1,"p":["fm8 3 4 8 5-5 5 15H2L8 3z"]},"regenboog":{"k":"paars","v":0,"p":["sM22 17a10 10 0 0 0-20 0","sM6 17a6 6 0 0 1 12 0","sM10 17a2 2 0 0 1 4 0"]},"bliksem":{"k":"geel","v":1,"p":["fM4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"]},"sneeuwvlok":{"k":"hemelsblauw","v":0,"p":["sM2 12L22 12","sM12 2L12 22","sm20 16-4-4 4-4","sm4 8 4 4-4 4","sm16 4-4 4-4-4","sm8 20 4-4 4 4"]},"druif":{"k":"paars","v":1,"p":["sM22 5V2l-5.89 5.89","fM13.600000000000001 15.89a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM5.109999999999999 7.4a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM9.35 11.65a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM10.91 5.85a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM15.149999999999999 10.09a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM3.5599999999999996 13.2a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM7.800000000000001 17.44a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","fM2 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"]},"kers":{"k":"rood","v":1,"p":["fM2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z","fM12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z","sM7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12","fM22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7Z"]},"banaan":{"k":"geel","v":1,"p":["sM4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5","fM5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11Z"]},"wortel":{"k":"oranje","v":1,"p":["sM2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7zM8.64 14l-2.05-2.04M15.34 15l-2.46-2.46","fM22 9s-1.33-2-3.5-2C16.86 7 15 9 15 9s1.33 2 3.5 2S22 9 22 9z","fM15 2s-2 1.33-2 3.5S15 9 15 9s2-1.84 2-3.5C17 3.33 15 2 15 2z"]},"ei":{"k":"wit","v":1,"p":["fM12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"]},"robot":{"k":"grijs","v":1,"p":["sM12 8V4H8","fM4 8h16v12h-16z","sM2 14h2","sM20 14h2","sM15 13v2","sM9 13v2"]},"zonnebloem":{"k":"geel","v":1,"p":["sM12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1","fM10 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","sM12 10v12","fM12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z","fM12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"]},"tent":{"k":"groen","v":1,"p":["sM3.5 21 14 3","sM20.5 21 10 3","sM15.5 21 12 15l-3.5 6","sM2 21h20"]},"kasteel":{"k":"grijs","v":1,"p":["fM22 20v-9H2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2Z","sM18 11V4H6v7","sM15 22v-4a3 3 0 0 0-3-3a3 3 0 0 0-3 3v4","sM22 11V9","sM2 11V9","sM6 4V2","sM18 4V2","sM10 4V2","sM14 4V2"]},"trein":{"k":"rood","v":1,"p":["sM8 3.1V7a4 4 0 0 0 8 0V3.1","sm9 15-1-1","sm15 15 1-1","fM9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z","sm8 19-2 3","sm16 19 2 3"]},"bus":{"k":"geel","v":1,"p":["sM8 6v6","sM15 6v6","sM2 12h19.6","sM18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3","fM5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","sM9 18h5","fM14 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"]},"schip":{"k":"blauw","v":1,"p":["sM12 10.189V14","sM12 2v3","sM19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6","sM19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76","sM2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"]}};
+function tekenVoorwerp(c, a) {
+  var d = VOORWERPEN[a.vorm]; if (!d) return false;
+  var s = a.grootte / 24, kl = a.kleur, n = parseInt(String(kl).slice(1), 16), lum = ((n >> 16) & 255) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11;
+  c.save(); c.translate(a.x - a.grootte / 2, a.y - a.grootte / 2); c.scale(s, s); c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 1.6;
+  c.strokeStyle = lum < 90 ? kl : "#1d1a18";
+  var ps = d.p.map(function (x) { return {f: x[0] === "f", p: new Path2D(x.slice(1))}; });
+  if (d.v) { c.fillStyle = kl; c.globalAlpha = d.v; ps.forEach(function (x) { if (x.f) c.fill(x.p); }); c.globalAlpha = 1; }
+  ps.forEach(function (x) { c.stroke(x.p); });
+  c.restore(); return true;
+}
 /* ---------- vormen vervormen: scheef, plat, breed, smal, lang, gedraaid, wiebelend, golvend, gespiegeld, raar (14 december 2026) ---------- */
 var VV_T = 0;
 function vvHeeft(vv, w) { return !!vv && vv.indexOf(w) >= 0; }
@@ -2556,7 +2583,8 @@ var Betekenis = (function () {
     licht: "licht helder daglicht overdag zonnig",
     woestijn: "woestijn strand duin duinen",
     bos: "bos bossen jungle regenwoud",
-    sterrenhemel: "sterrenhemel sterrenlucht"
+    sterrenhemel: "sterrenhemel sterrenlucht",
+    zonnebril: "zonnebril zonnebrillen zonnebrilletje", bril: "bril brilletje brillen", hoofd: "hoofd hoofdje", kroon: "kroon kroontje", bloem: "bloem bloemetje bloemen", appel: "appel appeltje", vis: "vis visje vissen", vogel: "vogel vogeltje vogels", kat: "kat katje poes poesje", hond: "hond hondje", konijn: "konijn konijntje", slak: "slak slakje", raket: "raket raketje", boot: "boot bootje", vliegtuig: "vliegtuig vliegtuigje", fiets: "fiets fietsje", paraplu: "paraplu", sleutel: "sleutel sleuteltje", cadeau: "cadeau cadeautje", taart: "taart taartje", pizza: "pizza", ijsje: "ijsje ijsco", boek: "boek boekje", kopje: "kopje beker mok", shirt: "shirt tshirt", muziek: "muziek muzieknoot", lamp: "lamp lampje", stoel: "stoel stoeltje", klok: "klok klokje", telefoon: "telefoon mobiel", blad: "blad blaadje", berg: "berg bergen", regenboog: "regenboog", bliksem: "bliksem", sneeuwvlok: "sneeuwvlok sneeuwvlokje", druif: "druif druiven", kers: "kers kersen", banaan: "banaan", wortel: "wortel worteltje", robot: "robot", zonnebloem: "zonnebloem", tent: "tent tentje", kasteel: "kasteel", trein: "trein treintje", bus: "bus", schip: "schip"
   });
   var DINGEN = {
     gras: {band: "groen"}, water: {band: "blauw"},
@@ -2718,6 +2746,7 @@ var Betekenis = (function () {
   }
   /* wat een voorwerp wordt: één opdracht, nooit meer dan gevraagd. kleur/plek/groot zijn al gelezen woorden of null. */
   function dingRegel(sleutelNaam, kleur, plek, groot) {
+    if (window.VOORWERPEN && VOORWERPEN[sleutelNaam] && !DINGEN[sleutelNaam]) return {regel: "teken " + sleutelNaam + " " + (kleur || VOORWERPEN[sleutelNaam].k) + " " + (plek || "midden") + (groot ? " " + groot : ""), std: null};
     var d = DINGEN[sleutelNaam]; if (!d) return null;
     var kl = kleur || d.kleur || d.band || d.bg;
     if (d.bg) return {regel: "achtergrond " + kl, std: kleur ? null : "kleur " + kl};
@@ -3049,6 +3078,7 @@ var SlimVak = (function () {
   }
   function classificeer(t, cx) {
     var beste = null;
+    if (t.w === "achter" || t.w === "naast") { t.cat = "rel"; t.val = t.w; return t; }
     CATS.forEach(function (c) { var z = zoek(c, t.w, cx); if (z && (!beste || z.d < beste.d)) beste = {cat: c, waarde: z.waarde, bron: z.bron, d: z.d}; });
     if (beste) { t.cat = beste.cat; t.val = beste.waarde; t.bron = beste.bron; }
     if (VVLEX[t.w] && (!beste || beste.d > 0 || beste.cat === "grootte")) { t.cat = "vervorm"; t.val = VVLEX[t.w]; t.bron = "exact"; }
@@ -3177,8 +3207,11 @@ var SlimVak = (function () {
       return {soort: "reken", regels: ["deel " + nm + " door " + (nn || 1)], vars: [nm]};
     }
     if (cDob) return {soort: "dobbel", regels: ["kies willekeurig van 1 tot 6 in dobbelsteen", 'zeg "Je gooide een {dobbelsteen}"']};
-    if (Dg.length && !V.length) {
-      var dk = K[0] ? K[0].val : null, dp = plekVan(P), dgr = grootteVan(G, w), dr = Betekenis.dingRegel(Dg[0].val, dk, dp, dgr);
+    var relT = null; w.forEach(function (t, j) { if (!relT && /^(achter|voor|naast|boven|onder|in|op)$/.test(t.w)) { var nx = w.slice(j + 1).filter(function (u) { return !/^(de|het|een|die|dat)$/.test(u.w); })[0]; if (nx && (nx.cat === "ding" || nx.cat === "vorm") && (["hart", "ster", "cirkel", "vierkant"].indexOf(nx.val) >= 0 || (window.VOORWERPEN && VOORWERPEN[nx.val]))) relT = {w: t.w, doel: nx.val, tok: nx}; } });
+    var DgR = relT ? Dg.filter(function (t) { return t !== relT.tok; }) : Dg;
+    if (DgR.length && !V.length) {
+      var dk = K[0] ? K[0].val : null, dp = relT ? null : plekVan(P), dgr = grootteVan(G, w), dr = Betekenis.dingRegel(DgR[0].val, dk, dp, dgr);
+      if (dr && relT && /^teken /.test(dr.regel)) dr.regel = dr.regel.replace(/ midden$/, "") + " " + relT.w + " " + relT.doel;
       if (dr) { if (K[0]) gebruik(cx, K[0]); P.forEach(function (t) { gebruik(cx, t); }); G.forEach(function (t) { gebruik(cx, t); }); if (dr.std) cx.std.push(dr.std); return {soort: "voorwerp", regels: [dr.regel]}; }
     }
     // tekenen
@@ -4577,6 +4610,7 @@ var Beestje = (function () {
     if (!t) return {a: "Zeg maar iets. Ik luister.", e: "nieuwsgierig", soort: "leeg"};
     if (TekstControle.controleer(t)) return {a: "Dat kan hier niet.", e: "aanmoedigend", soort: "geweigerd"};
     if (LeerGeheugen.ongepast(t)) return {a: "Zo praat ik niet. Zeg maar iets liefs.", e: "aanmoedigend", soort: "ongepast"};
+    var zg = t.match(/^zeg\s+(?:eens\s+)?(.+)$/i); if (zg) { var zt = zg[1].replace(/^["“”']+|["“”']+$/g, "").trim(); if (zt) return {a: zt.slice(0, 120), e: "blij", soort: "zeg"}; }
     var g = null; try { g = LeerGeheugen.beestjeZoek(t); } catch (e) { g = null; }
     if (g) return {a: g, e: "blij", soort: "geleerd"};
     var act = null; try { act = actieVan(t); } catch (e) { act = null; }
@@ -5832,6 +5866,6 @@ var Tekening = (function () {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", zet); else zet();
 })();
-<\/script>
+</script>
 </body>
 </html>
