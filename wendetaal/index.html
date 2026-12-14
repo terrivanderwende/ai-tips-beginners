@@ -81,6 +81,8 @@ html[data-modus=rustig] textarea.schrijf{font-size:1rem}
 .knop.vol{background:var(--accent);color:var(--accentinkt)}
 .knop.groot{min-height:3.4rem;padding:.6rem 1.4rem;font-size:1.1rem}
 .melding{margin-top:.5rem;padding:.5rem .7rem;border-radius:var(--straal);background:var(--code);font-size:.92rem}
+.vr-in{display:block;width:calc(100% - 1.2rem - 4px);min-height:3rem;background:var(--code);color:var(--inkt);border:2px solid var(--lijn);border-radius:var(--straal);padding:.5rem .6rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem}
+#oercode-les{margin-top:.8rem}
 .melding:empty{display:none}
 .melding.fout{border-left:6px solid var(--let)}
 .melding.goed{border-left:6px solid var(--goed)}
@@ -482,7 +484,7 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
   <section class="scherm" id="v-oefenen" hidden>
     <h2 class="titel">Oefenen</h2>
     <p class="lead">Twintig rondes. Eerst makkelijk, later iets moeilijker. Je mag overal beginnen. Je verliest nooit iets.</p>
-    <div class="tabs groot" role="group" aria-label="Kies wat je wilt doen" id="oefen-tabs"><button type="button" data-oefen="rondes" aria-pressed="true">Rondes</button><button type="button" data-oefen="toets" aria-pressed="false">Toets &amp; Grote toets</button></div>
+    <div class="tabs groot" role="group" aria-label="Kies wat je wilt doen" id="oefen-tabs"><button type="button" data-oefen="rondes" aria-pressed="true">Rondes</button><button type="button" data-oefen="toets" aria-pressed="false">Toets &amp; Grote toets</button><button type="button" data-oefen="vragen" aria-pressed="false">Vragenlijst</button></div>
     <div id="oefen-rondes">
     <div class="tellers" id="oefen-tellers"></div>
     <div class="badgerij" id="badgerij" role="group" aria-label="Alle rondes"></div>
@@ -502,6 +504,7 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
       <div><p id="beloning-tekst"></p>
         <div class="knoprij"><button type="button" class="knop vol" data-doe="volgende">Volgende ronde</button><button type="button" class="knop" data-doe="oudecode">Vergelijk met klassieke code</button></div></div>
     </section>
+    <section class="paneel" id="oercode-les" aria-label="Oercode-les" aria-live="polite" hidden></section>
     </div>
     <div id="oefen-toets" hidden>
       <p class="lead">Korte toetsen en drie grote toetsen: Brons, Zilver en Goud. Er is geen tijdsdruk en geen straf. Je mag zo vaak proberen als je wilt. Je karakter leeft met je mee. Als je een grote toets helemaal zelf goed hebt, krijg je een diploma-kaartje.</p>
@@ -517,6 +520,19 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
       </section>
       <section class="paneel" id="toets-eind" hidden aria-live="polite"><h3 id="eind-titel"></h3><p id="eind-tekst"></p><p id="eind-feest" class="feest" hidden></p><div id="eind-diploma" class="diploma"></div>
         <div class="knoprij"><button type="button" class="knop vol" data-tdoe="opnieuw" hidden>Probeer de gemiste vragen opnieuw</button><button type="button" class="knop" data-tdoe="menu">Terug naar het overzicht</button></div></section>
+    </div>
+    <div id="oefen-vragen" hidden>
+      <p class="lead">Twintig vragen, één voor één. Zonder tijdsdruk. De vragen passen bij wat je al kunt.</p>
+      <section class="paneel" id="vr-kaart" aria-label="De vraag">
+        <div class="toets-kop"><span>Vragenlijst</span><span id="vr-voortgang"></span></div>
+        <p id="vr-tekst"></p><pre class="code" id="vr-code" hidden></pre>
+        <div id="vr-opties" role="group" aria-label="Antwoorden"></div>
+        <div id="vr-typ" hidden><input type="text" class="vr-in" id="vr-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord"><div class="knoprij"><button type="button" class="knop vol" id="vr-check" data-vr="check">Controleer</button></div></div>
+        <p class="melding" id="vr-melding" role="status" aria-live="polite" hidden></p>
+        <div class="knoprij"><button type="button" class="knop vol" id="vr-volgende" data-vr="volgende" disabled>Volgende vraag</button></div>
+      </section>
+      <section class="paneel" id="vr-eind" hidden aria-live="polite"><h3 id="vr-eind-tekst"></h3><p id="vr-eind-zin"></p>
+        <div class="knoprij"><button type="button" class="knop vol" data-vr="nieuw">Nieuwe 20 vragen</button><button type="button" class="knop" data-vr="rondes">Naar de rondes</button></div></section>
     </div>
   </section>
 
@@ -2498,7 +2514,7 @@ function kiesRonde(i) {
   var r = RONDES[i];
   $("#ronde-titel").textContent = "Ronde " + (i + 1) + ": " + r.titel; $("#ronde-opdracht").textContent = r.opdracht;
   $("#ronde-hint").textContent = "Hint: " + r.hint; rondeUitlegToon(i); if (typeof huidig !== "undefined" && huidig === "oefenen") Punten.geef(1, "ronde-uitleg", "ronde" + i); $("#ronde-hint").hidden = true; $("[data-doe=hint]").setAttribute("aria-expanded", "false");
-  $("#beloning").hidden = true;
+  $("#beloning").hidden = true; OercodeLes.verberg();
   try { LeerGeheugen.tipBijLes(i); } catch (e) { /* gewoon */ }
   rondeBord.ta.value = r.start; rondeBord.undo = []; wis(rondeBord); zetGevoel(rondeBord, "nieuwsgierig", "Lees de opdracht. Je mag zo vaak proberen als je wilt.");
   oefenKop();
@@ -2509,6 +2525,7 @@ function rondeKlaar(b, res, src) {
   if (!res.ok) return;
   if (r.check(res, src)) {
     Punten.geef(5, "les", "les" + i);
+    var eerstKlaar = !staat.klaar[i];
     if (!staat.klaar[i]) { staat.klaar[i] = 1; sessieReeks++; if (sessieReeks > staat.beste) staat.beste = sessieReeks; bewaarStaat(); }
     oefenKop();
     var bl = $("#beloning"); bl.hidden = false;
@@ -2517,6 +2534,7 @@ function rondeKlaar(b, res, src) {
     $("#beloning [data-doe=volgende]").hidden = i === RONDES.length - 1;
     zetGevoel(b, "trots", "Dat heb je zelf gedaan.");
     Klank.speel("blij");
+    OercodeLes.naRonde(eerstKlaar);
   } else {
     b.melding.textContent = "Je programma werkt. De opdracht vraagt nog iets anders. Lees de opdracht nog een keer, of open de hint."; b.melding.className = "melding";
     zetGevoel(b, "aanmoedigend", "Je programma werkt. Lees de opdracht nog een keer.");
@@ -5846,6 +5864,270 @@ function start() {
   ga("spelen");
 }
 
+/* ---------- Oercode-les en vragenlijst (v38) ---------- */
+var OercodeLes = (function () {
+  "use strict";
+  var ALF = "1234567890-qwertyuiopasdfghjklzxcvbnm_QWERTYUIOPASDFGHJKLZXCVBNM";
+  var OUD = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  var SL = "wendetaal_oercode", WOORDJES = ["ik", "hoi", "zon", "kat", "hart", "ster", "boom", "maan", "roos", "vis", "huis", "appel"];
+  function bytesVan(w) { return Array.prototype.slice.call(new TextEncoder().encode(String(w))); }
+  function codeVan(w, alf) {
+    alf = alf || ALF; var buf = 0, n = 0, uit = "";
+    bytesVan(w).forEach(function (b) { buf = (buf << 8) | b; n += 8; while (n >= 6) { n -= 6; uit += alf.charAt((buf >> n) & 63); } buf &= (1 << n) - 1; });
+    if (n) uit += alf.charAt((buf << (6 - n)) & 63);
+    return uit;
+  }
+  function stappen(w) {
+    var rij = bytesVan(w).map(function (b) { return ("00000000" + b.toString(2)).slice(-8); }), alles = rij.join(""), st = [], i;
+    for (i = 0; i < alles.length; i += 6) st.push(alles.slice(i, i + 6));
+    var laatste = st[st.length - 1], bij = 6 - laatste.length; st[st.length - 1] = laatste + new Array(bij + 1).join("0");
+    var nrs = st.map(function (s) { return parseInt(s, 2); });
+    var regels = w.split("").map(function (l, k) { return l + " = " + rij[k]; });
+    regels.push("samen: " + rij.join(" "));
+    regels.push("stukjes van 6: " + st.join(" ") + (bij ? "  (laatste stukje aangevuld met " + bij + " nul" + (bij > 1 ? "len" : "") + ")" : ""));
+    regels.push("nummers: " + nrs.join(", "));
+    regels.push("tekens: " + nrs.map(function (x) { return ALF.charAt(x); }).join(" "));
+    regels.push("Oercode: " + codeVan(w));
+    return regels.join("\n");
+  }
+  var LESSEN = [
+    {titel: "Oercode: wat is dat?", tekst: ["Oercode is een eigen code. Een code is een korte rij tekens die iets betekent.", "Vooraan staat de kop. Een kop ziet er zo uit: VWBQ:  De kop zegt wat voor soort code het is.", "De Q achter de kop betekent: dit is de nieuwe vorm. Die heet Oercode. Staat er geen Q, zoals bij VWB:  dan is het de oude vorm. Die heet Ex-oercode."],
+      code: null, vraag: "Welke kop hoort bij de oude vorm, Ex-oercode?", soort: "kies", opties: ["VWB:", "VWBQ:", "PTBQ:"], goed: "VWB:", uitleg: "Zonder Q is het de oude vorm."},
+    {titel: "Een teken is zes bits", tekst: ["Een computer kent maar twee tekens: 0 en 1. Zo'n 0 of 1 heet een bit.", "Oercode pakt steeds 6 bits bij elkaar. Met 6 bits maak je 64 verschillende dingen. Want 2 × 2 × 2 × 2 × 2 × 2 = 64.", "Elk van die 64 dingen krijgt één teken. Dus 6 bits zijn 1 Oercode-teken."],
+      code: null, vraag: "Hoeveel bits zijn 3 Oercode-tekens?", soort: "typ", antwoorden: ["18"], uitleg: "Eén teken is 6 bits. 3 × 6 = 18."},
+    {titel: "De 64 tekens", tekst: ["Dit zijn de 64 tekens van Oercode. Ze staan in de volgorde van je toetsenbord: eerst de cijfers, dan q w e r t y en zo verder.", "Je telt vanaf 0. Het eerste teken, nummer 0, is de 1."],
+      code: ALF, vraag: "Welk teken heeft nummer 11? Het is een kleine letter.", soort: "typ", antwoorden: ["q"], uitleg: "Nummer 0 is 1. Nummer 10 is het streepje. Nummer 11 is q.", exact: true},
+    {titel: "Van woord naar Oercode", tekst: ["Zo wordt het woord ik een Oercode. Stap 1: elke letter is een getal van 8 bits. Stap 2: zet alle bits achter elkaar en knip ze in stukjes van 6. Stap 3: elk stukje is een nummer. Stap 4: zoek dat nummer op in de 64 tekens."],
+      code: stappen("ik"), vraag: "Hoeveel Oercode-tekens krijgt het woord hoi?", soort: "typ", antwoorden: ["4"], uitleg: "Hoi heeft 3 letters. Dat zijn 24 bits. 24 : 6 = 4 tekens."}
+  ];
+  function lees() { try { var o = JSON.parse(localStorage.getItem(SL) || "null"); if (o && typeof o === "object") return {n: +o.n || 0, laatst: +o.laatst || 0}; } catch (e) { /* geen opslag */ } return {n: 0, laatst: 0}; }
+  function schrijf(o) { try { localStorage.setItem(SL, JSON.stringify(o)); } catch (e) { /* geen opslag */ } }
+  var huidigeLes = null, klaarLes = false;
+  function norm(t, exact) { t = String(t).trim().replace(/\s+/g, " ").replace(/[.,]+$/, ""); return exact ? t : t.toLowerCase(); }
+  function toon(nr) {
+    var l = LESSEN[nr % LESSEN.length], p = document.getElementById("oercode-les"); if (!p) return;
+    huidigeLes = nr % LESSEN.length; klaarLes = false;
+    var h = '<h3>' + esc(l.titel) + '</h3>' + l.tekst.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+    if (l.code) h += '<pre class="code">' + esc(l.code) + "</pre>";
+    h += '<p><strong>Oefening.</strong> ' + esc(l.vraag) + "</p>";
+    if (l.soort === "kies") h += '<div role="group" aria-label="Antwoorden">' + l.opties.map(function (o, i) { return '<button type="button" class="optie" data-lesopt="' + i + '"><span class="optietekst">' + esc(o) + '</span></button>'; }).join("") + "</div>";
+    else h += '<input type="text" class="vr-in" id="les-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord"><div class="knoprij"><button type="button" class="knop vol" data-lesdoe="check">Controleer</button></div>';
+    h += '<p class="melding" id="les-melding" role="status" aria-live="polite" hidden></p>';
+    p.innerHTML = h; p.hidden = false;
+  }
+  function verberg() { var p = document.getElementById("oercode-les"); if (p) { p.hidden = true; p.innerHTML = ""; } huidigeLes = null; }
+  function antwoordGegeven(ok, juistTekst) {
+    if (klaarLes) return; klaarLes = true;
+    var l = LESSEN[huidigeLes], m = document.getElementById("les-melding"); m.hidden = false;
+    m.className = "melding" + (ok ? " goed" : "");
+    m.textContent = ok ? "Goed. " + l.uitleg : "Nog niet. Het antwoord is " + juistTekst + ". " + l.uitleg;
+    try { Tikken.antwoord("v:les" + huidigeLes, ok, false); } catch (e) { /* gewoon */ }
+  }
+  function naRonde(nieuw) {
+    if (!nieuw) return;
+    var aantal = Object.keys(staat.klaar).length, o = lees();
+    if (aantal - o.laatst >= 4) { toon(o.n); o.n++; o.laatst = aantal; schrijf(o); }
+  }
+  function init() {
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t || huidigeLes === null || klaarLes) return;
+      var l = LESSEN[huidigeLes];
+      if (t.dataset.lesopt !== undefined && l.soort === "kies") {
+        var i = Number(t.dataset.lesopt), ok = l.opties[i] === l.goed;
+        t.setAttribute("data-staat", ok ? "goed" : "fout");
+        if (!ok) $$("#oercode-les .optie").forEach(function (b) { if (l.opties[Number(b.dataset.lesopt)] === l.goed) b.setAttribute("data-staat", "getoond"); });
+        antwoordGegeven(ok, l.goed);
+      } else if (t.dataset.lesdoe === "check") {
+        var v = document.getElementById("les-in").value;
+        if (!String(v).trim()) { var m = document.getElementById("les-melding"); m.hidden = false; m.className = "melding"; m.textContent = "Typ eerst een antwoord."; return; }
+        antwoordGegeven(l.antwoorden.some(function (a) { return norm(a, l.exact) === norm(v, l.exact); }), l.antwoorden[0]);
+      }
+    });
+  }
+  return {init: init, toon: toon, verberg: verberg, naRonde: naRonde, codeVan: codeVan, stappen: stappen, ALF: ALF, OUD: OUD, WOORDJES: WOORDJES, norm: norm, aantalLessen: LESSEN.length};
+})();
+
+var Vragenlijst = (function () {
+  "use strict";
+  var N = 20, W = OercodeLes.WOORDJES, ALF = OercodeLes.ALF, OUD = OercodeLes.OUD, st = null;
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function kies1(a) { return a[rnd(a.length)]; }
+  function schud(a) { var b = a.slice(), i, j, t; for (i = b.length - 1; i > 0; i--) { j = rnd(i + 1); t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function tussen(a, b) { return a + rnd(b - a + 1); }
+  function anderen(lijst, niet, n) { return schud(lijst.filter(function (x) { return niet.indexOf(x) < 0; })).slice(0, n); }
+  function keuze(id, groep, niveau, vraag, juist, fout, uitleg, code) {
+    var o = schud([juist].concat(fout));
+    return {id: id, groep: groep, niveau: niveau, soort: "kies", vraag: vraag, code: code || null, opties: o, goed: o.indexOf(juist), juist: juist, uitleg: uitleg};
+  }
+  function typ(id, groep, niveau, vraag, antw, uitleg, code, exact) { return {id: id, groep: groep, niveau: niveau, soort: "typ", vraag: vraag, code: code || null, antwoorden: [String(antw)], juist: String(antw), uitleg: uitleg, exact: !!exact}; }
+  function met(id, groep, niveau, maak) { return {id: id, groep: groep, niveau: niveau, maak: maak}; }
+  /* --- Oercode --- */
+  var OC = [
+    met("oc:kop", "oc", 1, function () { return keuze("oc:kop", "oc", 1, "Wat zegt de kop van een code, zoals VWBQ:?", "Wat voor soort code het is.", ["Hoe laat het is.", "Wie de code mag lezen."], "De kop staat vooraan en zegt wat voor soort code het is."); }),
+    met("oc:q", "oc", 1, function () { return keuze("oc:q", "oc", 1, "Wat betekent de Q in VWBQ:?", "Het is de nieuwe vorm: Oercode.", ["Het is een vraag.", "Het is de kleur van de code."], "De Q laat zien dat het de nieuwe vorm is. Dat is Oercode."); }),
+    met("oc:oud", "oc", 1, function () { return keuze("oc:oud", "oc", 1, "Hoe heet de oude vorm van de code, zonder Q?", "Ex-oercode", ["Oercode 2", "Quizcode"], "De oude vorm heet Ex-oercode."); }),
+    met("oc:welke", "oc", 2, function () {
+      if (rnd(2)) return keuze("oc:welke", "oc", 2, "Welke kop hoort bij de oude vorm, Ex-oercode?", kies1(["VWB:", "PTB:"]), ["VWBQ:", "PTBQ:"], "Zonder Q is het de oude vorm.");
+      var j = kies1(["VWBQ:", "PTBQ:"]); return keuze("oc:welke", "oc", 2, "Welke kop hoort bij de nieuwe vorm, Oercode?", j, ["VWB:", "PTB:"], "Met Q is het de nieuwe vorm.");
+    }),
+    met("oc:bits", "oc", 2, function () { return keuze("oc:bits", "oc", 2, "Uit hoeveel bits bestaat één Oercode-teken?", "6", ["4", "8"], "Oercode pakt steeds 6 bits bij elkaar."); }),
+    met("oc:64", "oc", 2, function () { return keuze("oc:64", "oc", 2, "Hoeveel verschillende tekens heeft Oercode?", "64", ["32", "100"], "Met 6 bits maak je 2 × 2 × 2 × 2 × 2 × 2 = 64 dingen."); }),
+    met("oc:qwerty", "oc", 2, function () { return keuze("oc:qwerty", "oc", 2, "In welke volgorde staan de 64 tekens van Oercode?", "Zoals op je toetsenbord: eerst 1 2 3, dan q w e.", ["Zoals in het alfabet: A B C.", "Door elkaar, zonder volgorde."], "De volgorde is die van het toetsenbord."); }),
+    met("oc:nul", "oc", 3, function () { return keuze("oc:nul", "oc", 3, "Welk teken is nummer 0 in Oercode?", "1", ["A", "q"], "Je telt vanaf 0. Nummer 0 is de 1.", ALF); }),
+    met("oc:bitsw", "oc", 3, function () { var w = kies1(W); return typ("oc:bitsw", "oc", 3, "Hoeveel bits is het woord " + w + "? Elke letter is 8 bits.", 8 * w.length, w.length + " letters × 8 = " + 8 * w.length + " bits."); }),
+    met("oc:nr", "oc", 4, function () { var n = rnd(37); return typ("oc:nr", "oc", 4, "Je telt vanaf 0. Welk teken heeft nummer " + n + "?" + (n > 10 ? " Het is een kleine letter." : ""), ALF.charAt(n), "Nummer " + n + " is " + ALF.charAt(n) + ".", ALF, true); }),
+    met("oc:aantal", "oc", 4, function () {
+      var l = kies1([2, 3, 4, 5, 6, 8, 9, 12]), b = 8 * l, z = Math.ceil(b / 6);
+      return typ("oc:aantal", "oc", 4, "Een woord heeft " + l + " letters. Hoeveel Oercode-tekens krijgt het? Een letter is 8 bits, een teken is 6 bits. Rond omhoog af.", z, l + " × 8 = " + b + " bits. " + b + " : 6 is " + (b / 6 === z ? z : "ruim " + (z - 1)) + ". Rond omhoog af: " + z + " tekens.");
+    }),
+    met("oc:woord", "oc", 5, function () {
+      var w = kies1(W), c = OercodeLes.codeVan(w), fout = [OercodeLes.codeVan(w, OUD)].filter(function (x) { return x !== c; });
+      anderen(W, [w], 5).forEach(function (x) { var y = OercodeLes.codeVan(x); if (fout.length < 2 && fout.indexOf(y) < 0 && y !== c) fout.push(y); });
+      return keuze("oc:woord", "oc", 5, "Welke Oercode hoort bij het woord " + w + "?", c, fout.slice(0, 2), "Het woord " + w + " wordt " + c + ". Doe de vier stappen: bits, stukjes van 6, nummers, tekens.", ALF);
+    }),
+    met("oc:terug", "oc", 6, function () {
+      var w = kies1(W), c = OercodeLes.codeVan(w), f = anderen(W, [w], 2);
+      return keuze("oc:terug", "oc", 6, "Welk woord hoort bij deze Oercode? Onder de code staan de 64 tekens.", w, f, "Zoek elk teken op in de 64 tekens. Dan krijg je de nummers, de bits en de letters. Het woord is " + w + ".", "Oercode: " + c + "\n" + ALF);
+    })
+  ];
+  /* --- lessen en opdrachten uit de toetsen --- */
+  function lesPool() {
+    var uit = [];
+    TOETSEN.forEach(function (t, ti) {
+      t.vragen.forEach(function (q, qi) {
+        if (q.soort !== "kies") return;
+        var id = "l:" + t.id + "." + qi, niv = [1, 3, 4, 6][ti] || 4;
+        uit.push(met(id, "les", niv, function () {
+          var juist = q.opties[q.goed], o = schud(q.opties);
+          return {id: id, groep: "les", niveau: niv, soort: "kies", vraag: q.vraag, code: q.code || null, opties: o, goed: o.indexOf(juist), juist: juist, uitleg: q.uitleg};
+        }));
+      });
+    });
+    return uit;
+  }
+  /* --- woorden van de taal --- */
+  var BL = ["zeg", "onthoud", "tel", "herhaal", "als", "teken", "achtergrond", "voel", "speel", "lijst", "punten"];
+  function blokPool() {
+    return BLOKKEN.filter(function (b) { return BL.indexOf(b.id) >= 0; }).map(function (b) {
+      var id = "b:" + b.id, niv = b.basis ? 1 : 3;
+      return met(id, "blok", niv, function () {
+        var naam = BLOK_NAAM[b.id], f = anderen(BL.map(function (x) { return BLOK_NAAM[x]; }), [naam], 2);
+        return keuze(id, "blok", niv, 'Welk woord hoort bij: "' + b.kort + '"?', naam, f, "Het woord " + naam + " hoort bij: " + b.kort.charAt(0).toLowerCase() + b.kort.slice(1) + ".");
+      });
+    });
+  }
+  var PL = ["midden", "links", "rechts", "boven", "onder", "linksboven", "rechtsboven", "linksonder", "rechtsonder"], VM = ["hart", "ster", "cirkel", "vierkant"];
+  function tekenRegel(wat) { var k = kies1(KLEURNAMEN), p = kies1(PL), r = {k: k, p: p, regel: "teken " + wat + " " + k + " " + p}; return r; }
+  var TEKEN = [
+    met("t:vorm", "teken", 1, function () { var v = kies1(VM), r = tekenRegel(v); return keuze("t:vorm", "teken", 1, "Welke vorm tekent deze regel?", v, anderen(VM, [v], 2), "Het eerste woord na teken is de vorm: " + v + ".", r.regel); }),
+    met("t:kleur", "teken", 1, function () { var v = kies1(VM), r = tekenRegel(v); return keuze("t:kleur", "teken", 1, "Welke kleur heeft de vorm in deze regel?", r.k, anderen(KLEURNAMEN, [r.k], 2), "Het tweede woord na teken is de kleur: " + r.k + ".", r.regel); }),
+    met("t:plek", "teken", 2, function () { var v = kies1(VM), r = tekenRegel(v); return keuze("t:plek", "teken", 2, "Waar komt de vorm te staan?", r.p, anderen(PL, [r.p], 2), "Het laatste woord is de plek: " + r.p + ".", r.regel); }),
+    met("t:ding", "teken", 3, function () {
+      var lijst = Object.keys(VOORWERPEN).filter(function (x) { return /^[a-zà-ÿ]{3,10}$/.test(x); }), d = kies1(lijst), r = tekenRegel(d);
+      return typ("t:ding", "teken", 3, "Wat wordt er getekend? Typ het woord.", d, "Het eerste woord na teken is het ding: " + d + ".", r.regel);
+    })
+  ];
+  /* --- kleine rekenprogramma's --- */
+  var REKEN = [
+    met("r:punten", "reken", 2, function () { var a = tussen(2, 9), b = tussen(2, 9); return typ("r:punten", "reken", 2, "Wat laat dit programma zien?", a + b, a + " punten en " + b + " punten zijn samen " + (a + b) + ".", "geef " + a + " punten\ngeef " + b + " punten\nzeg \"{score}\""); }),
+    met("r:tel", "reken", 1, function () { var a = tussen(2, 9), b = tussen(2, 9); return typ("r:tel", "reken", 1, "Wat laat dit programma zien?", a + b, a + " plus " + b + " is " + (a + b) + ".", "onthoud getal is " + a + "\ntel " + b + " bij getal op\nzeg \"{getal}\""); }),
+    met("r:haal", "reken", 2, function () { var b = tussen(1, 5), a = tussen(b + 1, 12); return typ("r:haal", "reken", 2, "Wat laat dit programma zien?", a - b, a + " min " + b + " is " + (a - b) + ".", "onthoud getal is " + a + "\nhaal " + b + " van getal af\nzeg \"{getal}\""); }),
+    met("r:maal", "reken", 3, function () { var a = tussen(2, 9), b = tussen(2, 5); return typ("r:maal", "reken", 3, "Wat laat dit programma zien?", a * b, a + " keer " + b + " is " + (a * b) + ".", "onthoud getal is " + a + "\nvermenigvuldig getal met " + b + "\nzeg \"{getal}\""); }),
+    met("r:deel", "reken", 4, function () { var b = tussen(2, 5), c = tussen(2, 9); return typ("r:deel", "reken", 4, "Wat laat dit programma zien?", c, b * c + " gedeeld door " + b + " is " + c + ".", "onthoud getal is " + b * c + "\ndeel getal door " + b + "\nzeg \"{getal}\""); }),
+    met("r:herhaal", "reken", 2, function () { var k = tussen(2, 6); return typ("r:herhaal", "reken", 2, "Hoe vaak komt het woord Hoera in de uitkomst?", k, "Het stuk wordt " + k + " keer herhaald.", "herhaal " + k + " keer\n  zeg \"Hoera\"\neinde"); }),
+    met("r:als", "reken", 3, function () {
+      var a = kies1([2, 3, 4, 6, 7, 8, 9]), j = a > 5 ? "Veel" : "Weinig";
+      return keuze("r:als", "reken", 3, "Wat laat dit programma zien?", j, anderen(["Veel", "Weinig", "Niets"], [j], 2), "Het getal is " + a + ". Is dat groter dan 5? " + (a > 5 ? "Ja, dus Veel." : "Nee, dus Weinig."), "onthoud getal is " + a + "\nals getal groter is dan 5 dan\n  zeg \"Veel\"\nanders\n  zeg \"Weinig\"\neinde");
+    })
+  ];
+  var GROEPEN = [["oc", 5, function () { return OC; }], ["les", 5, lesPool], ["blok", 3, blokPool], ["teken", 4, function () { return TEKEN; }], ["reken", 3, function () { return REKEN; }]];
+  /* --- Tik: kennis van eerder --- */
+  function tikData() { try { return Tikken.staat(); } catch (e) { return null; } }
+  function dagNu() { return Math.floor(Date.now() / 86400000) + ((typeof Tikken !== "undefined" && Tikken.verschuif) || 0); }
+  function gewicht(c, T) {
+    var w = 3; if (!T) return w;
+    var g = (T.bak && T.bak.g) || 1, b = T.doos["v:" + c.id], t = T.tel["v:" + c.id];
+    if (b) w = b.v <= dagNu() ? (b.d === 1 ? 8 : 5) : 0.4;
+    if (t && t.p >= 2) w *= 1 + t.f / t.p;
+    if (c.niveau > g + 2) w *= 0.15;
+    return w;
+  }
+  function trek(pool, n, T) {
+    var rest = pool.slice(), uit = [];
+    while (uit.length < n && rest.length) {
+      var ws = rest.map(function (c) { return gewicht(c, T); }), som = ws.reduce(function (a, b) { return a + b; }, 0), x = Math.random() * som, i = 0;
+      while (i < rest.length - 1 && x >= ws[i]) { x -= ws[i]; i++; }
+      uit.push(rest[i]); rest.splice(i, 1);
+    }
+    return uit;
+  }
+  function maakLijst() {
+    var T = tikData(), gekozen = [], over = [];
+    GROEPEN.forEach(function (g) { var pool = g[2](), pak = trek(pool, g[1], T); gekozen = gekozen.concat(pak); over = over.concat(pool.filter(function (c) { return pak.indexOf(c) < 0; })); });
+    if (gekozen.length < N) gekozen = gekozen.concat(trek(over, N - gekozen.length, T));
+    gekozen = gekozen.slice(0, N).map(function (c) { return {c: c, s: c.niveau + Math.random() * 2.5}; }).sort(function (a, b) { return a.s - b.s; }).map(function (x) { return x.c.maak(); });
+    return gekozen;
+  }
+  function nieuw() { st = {lijst: maakLijst(), pos: 0, goed: 0, klaar: false}; toonVraag(); }
+  function el(i) { return document.getElementById(i); }
+  function toonVraag() {
+    el("vr-kaart").hidden = false; el("vr-eind").hidden = true;
+    var q = st.lijst[st.pos]; st.klaar = false;
+    el("vr-voortgang").textContent = "Vraag " + (st.pos + 1) + " van " + st.lijst.length;
+    el("vr-tekst").textContent = q.vraag;
+    var c = el("vr-code"); c.hidden = !q.code; c.textContent = q.code || "";
+    var o = el("vr-opties"), t = el("vr-typ");
+    if (q.soort === "kies") { t.hidden = true; o.hidden = false; o.innerHTML = q.opties.map(function (x, i) { return '<button type="button" class="optie" data-vroptie="' + i + '"><span class="optietekst">' + esc(x) + '</span><span class="optiestaat"></span></button>'; }).join(""); }
+    else { o.hidden = true; o.innerHTML = ""; t.hidden = false; var inv = el("vr-in"); inv.value = ""; inv.disabled = false; el("vr-check").disabled = false; }
+    var m = el("vr-melding"); m.textContent = ""; m.className = "melding"; m.hidden = true;
+    var v = el("vr-volgende"); v.disabled = true; v.textContent = st.pos === st.lijst.length - 1 ? "Zie je score" : "Volgende vraag";
+  }
+  function klaarMet(q, ok) {
+    st.klaar = true; if (ok) st.goed++;
+    try { Tikken.antwoord("v:" + q.id, ok, false); } catch (e) { /* gewoon */ }
+    var m = el("vr-melding"); m.hidden = false; m.className = "melding" + (ok ? " goed" : "");
+    m.textContent = ok ? "Goed. " + q.uitleg : "Nog niet. Het antwoord is " + q.juist + ". " + q.uitleg;
+    el("vr-volgende").disabled = false;
+    if (q.soort === "typ") { el("vr-in").disabled = true; el("vr-check").disabled = true; }
+  }
+  function kiesOptie(i) {
+    if (!st || st.klaar) return;
+    var q = st.lijst[st.pos], k = $$("#vr-opties .optie"), ok = i === q.goed;
+    k.forEach(function (b, j) { b.disabled = true; if (j === q.goed) { b.setAttribute("data-staat", ok ? "goed" : "getoond"); $(".optiestaat", b).textContent = ok ? "Goed" : "Antwoord"; } else if (j === i) { b.setAttribute("data-staat", "fout"); $(".optiestaat", b).textContent = "Nog niet"; } });
+    klaarMet(q, ok);
+  }
+  function controleer() {
+    if (!st || st.klaar) return;
+    var q = st.lijst[st.pos], v = el("vr-in").value;
+    if (!String(v).trim()) { var m = el("vr-melding"); m.hidden = false; m.className = "melding"; m.textContent = "Typ eerst een antwoord."; return; }
+    klaarMet(q, q.antwoorden.some(function (a) { return OercodeLes.norm(a, q.exact) === OercodeLes.norm(v, q.exact); }));
+  }
+  function volgendeVraag() {
+    if (!st || !st.klaar) return;
+    if (st.pos >= st.lijst.length - 1) { eind(); return; }
+    st.pos++; toonVraag(); var inv = el("vr-in"); if (!el("vr-typ").hidden) inv.focus();
+  }
+  function eind() {
+    st.eind = true; el("vr-kaart").hidden = true; el("vr-eind").hidden = false;
+    var n = st.goed, tot = st.lijst.length;
+    el("vr-eind-tekst").textContent = "Je hebt " + n + " van de " + tot + " goed.";
+    el("vr-eind-zin").textContent = n >= 17 ? "Heel mooi gedaan." : n >= 10 ? "Goed bezig. Wat nog niet lukte, komt later terug." : "Fijn dat je het probeerde. Wat nog niet lukte, komt vaker terug. Elke keer onthoud je een stukje meer.";
+  }
+  function open() { if (!st || st.eind) { nieuw(); return; } }
+  function init() {
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.vroptie !== undefined) kiesOptie(Number(t.dataset.vroptie));
+      else if (t.dataset.vr === "check") controleer();
+      else if (t.dataset.vr === "volgende") volgendeVraag();
+      else if (t.dataset.vr === "nieuw") nieuw();
+      else if (t.dataset.vr === "rondes") oefenTab("rondes");
+    });
+    el("vr-in").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); controleer(); } });
+  }
+  return {init: init, open: open, nieuw: nieuw, maakLijst: maakLijst, staat: function () { return st; }};
+})();
+
 /* ---------- toets en grote toets: scherm ---------- */
 var tk = null, toetsKar = null;
 function toetsInit() {
@@ -5867,9 +6149,10 @@ function toetsInit() {
   });
 }
 function oefenTab(naam) {
-  $("#oefen-rondes").hidden = naam !== "rondes"; $("#oefen-toets").hidden = naam !== "toets";
+  $("#oefen-rondes").hidden = naam !== "rondes"; $("#oefen-toets").hidden = naam !== "toets"; $("#oefen-vragen").hidden = naam !== "vragen";
   $$("[data-oefen]").forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.oefen === naam)); });
   if (naam === "toets") toetsMenu();
+  if (naam === "vragen") Vragenlijst.open();
 }
 function toetsMenu() {
   tk = null;
@@ -5970,6 +6253,7 @@ function diplomaBewaar(id) {
   } catch (e) { /* bewaren lukt niet in deze browser */ }
 }
 toetsInit();
+OercodeLes.init(); Vragenlijst.init();
 
 window.WendeSpeelplek = {SPELIDEEEN: SPELIDEEEN, TOETSEN: TOETSEN, GROTETOETSEN: GROTETOETSEN, diplomaSvg: diplomaSvg, TAAL: TAAL, RONDES: RONDES, KERN: KERN, VERSCHILLEN: VERSCHILLEN, WOORDEN: WOORDEN, staat: staat, borden: borden, karakterSvg: karakterSvg, badgeSvg: badgeSvg, ga: ga};
 start();
@@ -6385,7 +6669,7 @@ var Tikken = (function () {
     S.log.push([d, "a", les, goed ? 1 : 0, hulp ? 1 : 0]); stelBij(); bewaar(); return {actie: actie, versnelling: S.bak.g, doos: b.d, volgende_dag: b.v};
   }
   function volgende() {
-    var d = dagNr(), ids = Object.keys(S.doos), due = ids.filter(function (i) { return S.doos[i].v <= d; }).sort(function (a, b) { return S.doos[a].v - S.doos[b].v || (a < b ? -1 : 1); });
+    var d = dagNr(), ids = Object.keys(S.doos).filter(function (i) { return /^\d+$/.test(i); }), due = ids.filter(function (i) { return S.doos[i].v <= d; }).sort(function (a, b) { return S.doos[a].v - S.doos[b].v || (a < b ? -1 : 1); });
     if (due.length) return {id: +due[0], reden: "herhalen"};
     var nieuw = RONDES.map(function (r, i) { return i; }).filter(function (i) { return !S.doos[i] && !(window.staat && staat.klaar && staat.klaar[i]); });
     if (nieuw.length) { var toe = S.bak.g + 2, p = nieuw.filter(function (i) { return schat(i) <= toe; }); if (p.length) return {id: p[0], reden: "nieuw"}; return {id: nieuw.sort(function (a, b) { return schat(a) - schat(b); })[0], reden: "nieuw (de makkelijkste die er nog is)"}; }
@@ -6395,7 +6679,7 @@ var Tikken = (function () {
   function suggesties() {
     var u = [];
     Object.keys(S.cor).map(function (k) { return [k, S.cor[k].n]; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (x) { if (x[1] >= 3) { var p = x[0].split("|"); u.push("Het woord " + p[1].split(">")[0] + " wordt vaak verbeterd naar " + p[1].split(">")[1] + ". Tik heeft dat vastgezet."); } });
-    Object.keys(S.tel).sort().forEach(function (i) { var d = S.tel[i]; if (d.p < 5) return; var k = d.f / d.p; if (k >= 0.5) u.push("Ronde " + (+i + 1) + " gaat vaak fout (" + Math.round(100 * k) + "% van " + d.p + " keer). Tik zet hem later."); else if (k === 0 && d.p >= 10) u.push("Ronde " + (+i + 1) + " gaat altijd goed. Hij mag eerder."); });
+    Object.keys(S.tel).filter(function (i) { return /^\d+$/.test(i); }).sort().forEach(function (i) { var d = S.tel[i]; if (d.p < 5) return; var k = d.f / d.p; if (k >= 0.5) u.push("Ronde " + (+i + 1) + " gaat vaak fout (" + Math.round(100 * k) + "% van " + d.p + " keer). Tik zet hem later."); else if (k === 0 && d.p >= 10) u.push("Ronde " + (+i + 1) + " gaat altijd goed. Hij mag eerder."); });
     return u;
   }
   function artimathesis(c) {
