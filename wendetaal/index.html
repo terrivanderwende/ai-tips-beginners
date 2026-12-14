@@ -753,6 +753,8 @@ var TAAL = (function () {
   var GROOTTE_WOORD = {"heel klein":30, klein:50, middel:100, groot:150, "heel groot":200};
   var PLEK_DEEL = {links:1, rechts:1, boven:1, onder:1};
   var GROOTTE_DEEL = {klein:1, kleine:1, middel:1, groot:1, grote:1};
+  var VERVORM = {scheef:1, plat:1, breed:1, smal:1, lang:1, gedraaid:1, wiebelend:1, golvend:1, gespiegeld:1, raar:1};
+  function vvZet(a, n) { if (n.vv && n.vv.length) a.vervorm = n.vv.slice(); return a; }
   function plekSamen(a, b) {
     var lr = (a === "links" || a === "rechts") ? a : ((b === "links" || b === "rechts") ? b : null);
     var bo = (a === "boven" || a === "onder") ? a : ((b === "boven" || b === "onder") ? b : null);
@@ -761,7 +763,7 @@ var TAAL = (function () {
   }
   // Leest plek- en groottewoorden vanaf positie start. Geeft null als er iets anders staat.
   function woordenPlek(tk, start) {
-    var plek = null, groot = null, i = start, w, w2;
+    var plek = null, groot = null, i = start, w, w2, vv = [];
     while (i < tk.length) {
       w = W(tk[i]); w2 = i + 1 < tk.length ? W(tk[i + 1]) : null;
       if (w === null) return null;
@@ -773,10 +775,11 @@ var TAAL = (function () {
         if (w2 && PLEK_DEEL[w2] && plekSamen(w, w2)) { plek = plekSamen(w, w2); i += 2; continue; }
         plek = w; i++; continue;
       }
+      if (VERVORM[w]) { if (vv.indexOf(w) < 0 && vv.length < 4) vv.push(w); i++; continue; }
       return null;
     }
     var p = PLEK_WOORD[plek || "midden"], g = GROOTTE_WOORD[groot || "middel"];
-    return {plek: plek || "midden", grootte: groot || "middel", x: p[0], y: p[1], g: g};
+    return {plek: plek || "midden", grootte: groot || "middel", x: p[0], y: p[1], g: g, vervorm: vv};
   }
   var VORM = {zeg:'zeg "Hallo Terri"', onthoud:'onthoud naam is "Terri"', tel:"tel 3 bij getal op", haal:"haal 1 van getal af",
     vermenigvuldig:"vermenigvuldig getal met 2", deel:"deel getal door 2", geef:"geef 3 punten", als:"als getal groter is dan 5 dan",
@@ -891,12 +894,12 @@ var TAAL = (function () {
         return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
       if (n === 6) {
         var wv6 = woordenPlek(tk, 3);
-        if (wv6) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken"), woorden:{x:wv6.x, y:wv6.y, g:wv6.g}};
+        if (wv6) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken"), woorden:{x:wv6.x, y:wv6.y, g:wv6.g}, vv: wv6.vervorm.length ? wv6.vervorm : null};
         return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
       }
-      if (n >= 3 && n <= 7 && tk[2][0] === "w") {
+      if (n >= 3 && n <= 12 && tk[2][0] === "w") {
         var wv = woordenPlek(tk, 3);
-        if (wv) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:["getal", wv.x], y:["getal", wv.y], g:["getal", wv.g]};
+        if (wv) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:["getal", wv.x], y:["getal", wv.y], g:["getal", wv.g], vv: wv.vervorm.length ? wv.vervorm : null};
       }
       throw vormFout(nr, "teken", "ik ken alleen hart, ster, cirkel, vierkant en tekst.");
     }
@@ -1074,11 +1077,11 @@ var TAAL = (function () {
       } else if (k === "schoon") actie({doe: "schoon"}, nr);
       else if (k === "achtergrond") actie({doe: "achtergrond", kleur: kleur(n.kleur, nr)}, nr);
       else if (k === "vorm" && n.woorden && woordNamenVrij([n.x, n.y, n.g])) {
-        actie({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y, grootte: n.woorden.g}, nr);
+        actie(vvZet({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y, grootte: n.woorden.g}, n), nr);
       } else if (k === "vorm") {
         var g = getal(n.g, nr);
         if (!(g >= 1 && g <= 2000)) throw new Fout("Regel " + nr + ": de grootte moet tussen 1 en 2000 zijn.", nr, "Probeer bijvoorbeeld 100.");
-        actie({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: g}, nr);
+        actie(vvZet({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: g}, n), nr);
       } else if (k === "tekst" && n.woorden && woordNamenVrij([n.x, n.y])) {
         actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y}, nr);
       } else if (k === "tekst") actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: n.g}, nr);
@@ -1139,6 +1142,7 @@ var TAAL = (function () {
       "  pen.closePath();",
       "  pen.fill();",
       "}"],
+    vervorm: ["function tekenVervormd(vorm, kleur, x, y, grootte, vervorm) {","  // vervormen: scheef, plat, breed, smal, lang, gedraaid en gespiegeld.","  // wiebelend, golvend en raar bewegen of bobbelen alleen in de app.","  pen.save();","  pen.translate(x, y);","  let sx = 1, sy = 1;","  if (vervorm.includes(\"gedraaid\")) pen.rotate(Math.PI / 4);","  if (vervorm.includes(\"scheef\")) pen.transform(1, 0, -0.5, 1, 0, 0);","  if (vervorm.includes(\"plat\")) { sx *= 1.25; sy *= 0.55; }","  if (vervorm.includes(\"breed\")) sx *= 1.55;","  if (vervorm.includes(\"smal\")) sx *= 0.6;","  if (vervorm.includes(\"lang\")) sy *= 1.6;","  if (vervorm.includes(\"gespiegeld\")) sx *= -1;","  pen.scale(sx, sy);","  tekenVorm(vorm, kleur, 0, 0, grootte);","  pen.restore();","}"],
     tekst: ["function tekenTekst(tekst, kleur, x, y) {",
       "  pen.fillStyle = kleur;",
       "  pen.textAlign = \"center\";",
@@ -1171,7 +1175,7 @@ var TAAL = (function () {
       l.forEach(function (n) {
         if (n.naam && ["onthoud","tel","haal","maal","deel","lijst","voeg","kies","voorelk"].indexOf(n.soort) >= 0) noteer(n.naam);
         if (n.soort === "lijst") lijsten[n.naam] = true;
-        if (n.soort === "vorm") { gebruikt.vorm = 1; tekenen = true; }
+        if (n.soort === "vorm") { gebruikt.vorm = 1; tekenen = true; if (n.vv) gebruikt.vervorm = 1; }
         if (n.soort === "tekst") { gebruikt.tekst = 1; tekenen = true; }
         if (n.soort === "schoon" || n.soort === "achtergrond") tekenen = true;
         if (n.soort === "speel") gebruikt.geluid = 1;
@@ -1227,6 +1231,7 @@ var TAAL = (function () {
         else if (k === "voorelk") { regels.push(p + "for (item of " + n.naam + ") {"); gen(n.body, d + 1); regels.push(p + "}"); }
         else if (k === "schoon") regels.push(p + "pen.clearRect(0, 0, 600, 400);");
         else if (k === "achtergrond") { regels.push(p + "pen.fillStyle = " + wx(n.kleur) + ";"); regels.push(p + "pen.fillRect(0, 0, 600, 400);"); }
+        else if (k === "vorm" && n.vv) regels.push(p + "tekenVervormd(" + str(n.vorm) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ", " + wxy(n, "g") + ", [\x22" + n.vv.join("\x22, \x22") + "\x22]);");
         else if (k === "vorm") regels.push(p + "tekenVorm(" + str(n.vorm) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ", " + wxy(n, "g") + ");");
         else if (k === "tekst") regels.push(p + "tekenTekst(" + tekstUit(n.tekst) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ");");
         else if (k === "speel") regels.push(p + "speelGeluid(" + str(n.geluid) + ");");
@@ -1245,7 +1250,7 @@ var TAAL = (function () {
     if (namen.indexOf("item") < 0 && /for \(item of/.test(regels.join("\n"))) decl.push("item");
     kop.push("let " + decl.join(", ") + ";");
     if (tekenen) { kop.push("const tekenveld = document.querySelector(\"canvas\");"); kop.push("const pen = tekenveld.getContext(\"2d\");"); }
-    ["vorm","tekst","geluid","bewaar","voel"].forEach(function (s) { if (gebruikt[s]) { hulp = hulp.concat([""], HULP_JS[s]); } });
+    ["vorm","vervorm","tekst","geluid","bewaar","voel"].forEach(function (s) { if (gebruikt[s]) { hulp = hulp.concat([""], HULP_JS[s]); } });
     var kern = kop.concat([""], regels);
     return {code: kern.concat(hulp).join("\n"), kern: kern.join("\n"), hulpregels: hulp.filter(function (x) { return x !== ""; }).length};
   }
@@ -1271,6 +1276,7 @@ var TAAL = (function () {
       "            pen.lineTo(x + math.cos(hoek) * straal, y + math.sin(hoek) * straal)",
       "    pen.closePath()",
       "    pen.fill()"],
+    vervorm: ["def teken_vervormd(vorm, kleur, x, y, grootte, vervorm):","    # vervormen: scheef, plat, breed, smal, lang, gedraaid en gespiegeld.","    # wiebelend, golvend en raar bewegen of bobbelen alleen in de app.","    pen.save()","    pen.translate(x, y)","    sx, sy = 1, 1","    if \"gedraaid\" in vervorm:","        pen.rotate(math.pi / 4)","    if \"scheef\" in vervorm:","        pen.transform(1, 0, -0.5, 1, 0, 0)","    if \"plat\" in vervorm:","        sx, sy = sx * 1.25, sy * 0.55","    if \"breed\" in vervorm:","        sx = sx * 1.55","    if \"smal\" in vervorm:","        sx = sx * 0.6","    if \"lang\" in vervorm:","        sy = sy * 1.6","    if \"gespiegeld\" in vervorm:","        sx = -sx","    pen.scale(sx, sy)","    teken_vorm(vorm, kleur, 0, 0, grootte)","    pen.restore()"],
     tekst: ["def teken_tekst(tekst, kleur, x, y):",
       "    pen.fillStyle = kleur",
       "    pen.textAlign = \"center\"",
@@ -1308,7 +1314,7 @@ var TAAL = (function () {
     (function zoek(l) {
       l.forEach(function (n) {
         if (n.soort === "lijst") lijsten[n.naam] = true;
-        if (n.soort === "vorm") { gebruikt.vorm = 1; tekenen = true; }
+        if (n.soort === "vorm") { gebruikt.vorm = 1; tekenen = true; if (n.vv) gebruikt.vervorm = 1; }
         if (n.soort === "tekst") { gebruikt.tekst = 1; tekenen = true; }
         if (n.soort === "schoon" || n.soort === "achtergrond") tekenen = true;
         if (n.soort === "speel") gebruikt.geluid = 1;
@@ -1369,6 +1375,7 @@ var TAAL = (function () {
         else if (k === "voorelk") { regels.push(p + "for item in list(" + n.naam + "):"); blokPy(n.body, d + 1); }
         else if (k === "schoon") { regels.push(p + "pen.fillStyle = \x22#ffffff\x22"); regels.push(p + "pen.fillRect(0, 0, 600, 400)"); }
         else if (k === "achtergrond") { regels.push(p + "pen.fillStyle = " + wx(n.kleur)); regels.push(p + "pen.fillRect(0, 0, 600, 400)"); }
+        else if (k === "vorm" && n.vv) regels.push(p + "teken_vervormd(" + pyTekst(n.vorm) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ", " + wxy(n, "g") + ", [\x22" + n.vv.join("\x22, \x22") + "\x22])");
         else if (k === "vorm") regels.push(p + "teken_vorm(" + pyTekst(n.vorm) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ", " + wxy(n, "g") + ")");
         else if (k === "tekst") regels.push(p + "teken_tekst(" + pyZin(n.tekst, lijsten) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ")");
         else if (k === "speel") regels.push(p + "speel_geluid(" + pyTekst(n.geluid) + ")");
@@ -1386,14 +1393,14 @@ var TAAL = (function () {
     if (gebruikt.zelfde) kop = kop.concat(["def zelfde(a, b):", "    if isinstance(a, (int, float)) and isinstance(b, (int, float)):", "        return a == b", "    return str(a).lower() == str(b).lower()", ""]);
 
     if (tekenen) kop = kop.concat(["", "# Tekenen werkt hier in de browser,", "# met een tekenveld (canvas).", "pen = tekenveld.getContext(\"2d\")"]);
-    ["vorm","tekst","geluid","bewaar","voel"].forEach(function (s) { if (gebruikt[s]) kop = kop.concat([""], HULP_PY[s]); });
+    ["vorm","vervorm","tekst","geluid","bewaar","voel"].forEach(function (s) { if (gebruikt[s]) kop = kop.concat([""], HULP_PY[s]); });
     regels = ["def mijn_programma():", "    score = 0"];
     gen(lijst, 1);
     if (!lijst.length) regels.push("    pass");
     kop = ["# Jouw programma in Python:"].concat(regels, [""], kop);
     return {code: kop.concat(["", "mijn_programma()"]).join("\n")};
   }
-  return {naarPython: naarPython, voerUit: voerUit, ontleed: ontleed, naarJavaScript: naarJavaScript, KLEUREN: KLEUREN, EMOTIES: EMOTIES, KARAKTERS: KARAKTERS, GELUIDEN: GELUIDEN, VORMEN: VORMEN, toon: toon};
+  return {naarPython: naarPython, voerUit: voerUit, ontleed: ontleed, naarJavaScript: naarJavaScript, KLEUREN: KLEUREN, EMOTIES: EMOTIES, KARAKTERS: KARAKTERS, GELUIDEN: GELUIDEN, VORMEN: VORMEN, VERVORM: VERVORM, toon: toon};
 })();
 
 
@@ -1932,6 +1939,7 @@ function tekenActie(c, a) {
   if (a.doe === "schoon") { c.fillStyle = "#ffffff"; c.fillRect(0, 0, 600, 400); return; }
   if (a.doe === "tekst") { c.fillStyle = a.kleur; c.textAlign = "center"; c.font = "bold " + (a.grootte ? Math.max(12, Math.min(90, Math.round(a.grootte * 0.3))) : 30) + "px system-ui, sans-serif"; c.fillText(a.tekst, a.x, a.y); return; }
   if (a.doe !== "teken") return;
+  if (a.vervorm && a.vervorm.length) { tekenVervormd(c, a); return; }
   var r = a.grootte / 2, x = a.x, y = a.y;
   c.fillStyle = a.kleur; c.beginPath();
   if (a.vorm === "cirkel") c.arc(x, y, r, 0, Math.PI * 2);
@@ -1944,7 +1952,67 @@ function tekenAlles(b, tot) {
   var c = b.ctx; c.setTransform(2, 0, 0, 2, 0, 0); c.fillStyle = "#ffffff"; c.fillRect(0, 0, 600, 400);
   var l = b.res && b.res.acties ? b.res.acties : [];
   for (var i = 0; i < tot && i < l.length; i++) tekenActie(c, l[i]);
+  vvAnimeer(b, l, tot);
 }
+
+/* ---------- vormen vervormen: scheef, plat, breed, smal, lang, gedraaid, wiebelend, golvend, gespiegeld, raar (14 december 2026) ---------- */
+var VV_T = 0;
+function vvHeeft(vv, w) { return !!vv && vv.indexOf(w) >= 0; }
+function vvOmtrek(vorm, r) {
+  var p = [], i, k;
+  if (vorm === "cirkel") { for (i = 0; i < 72; i++) { var a0 = i / 72 * Math.PI * 2; p.push([Math.cos(a0) * r, Math.sin(a0) * r]); } }
+  else if (vorm === "vierkant") { var hk = [[-r, -r], [r, -r], [r, r], [-r, r]]; for (i = 0; i < 4; i++) { var A = hk[i], B = hk[(i + 1) % 4]; for (k = 0; k < 18; k++) p.push([A[0] + (B[0] - A[0]) * k / 18, A[1] + (B[1] - A[1]) * k / 18]); } }
+  else if (vorm === "hart") { var s = r / 17; for (i = 0; i < 80; i++) { var tt = i / 80 * Math.PI * 2; p.push([16 * Math.pow(Math.sin(tt), 3) * s, -(13 * Math.cos(tt) - 5 * Math.cos(2 * tt) - 2 * Math.cos(3 * tt) - Math.cos(4 * tt)) * s + r * 0.1]); } }
+  else { var v = []; for (i = 0; i < 10; i++) { var h = -Math.PI / 2 + i * Math.PI / 5, ss = i % 2 ? r * 0.45 : r; v.push([Math.cos(h) * ss, Math.sin(h) * ss]); } for (i = 0; i < 10; i++) { var P = v[i], Q = v[(i + 1) % 10]; for (k = 0; k < 8; k++) p.push([P[0] + (Q[0] - P[0]) * k / 8, P[1] + (Q[1] - P[1]) * k / 8]); } }
+  return p;
+}
+function vvBasis(c, vorm, r) {
+  if (vorm === "cirkel") c.arc(0, 0, r, 0, Math.PI * 2);
+  else if (vorm === "vierkant") c.rect(-r, -r, r * 2, r * 2);
+  else if (vorm === "hart") { c.moveTo(0, r * 0.9); c.bezierCurveTo(r * 1.2, r * 0.2, r * 0.9, -r * 0.9, 0, -r * 0.3); c.bezierCurveTo(-r * 0.9, -r * 0.9, -r * 1.2, r * 0.2, 0, r * 0.9); }
+  else { for (var i = 0; i < 10; i++) { var h = -Math.PI / 2 + i * Math.PI / 5, s = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(h) * s, Math.sin(h) * s); } }
+}
+function vvMatrix(c, vv, t) {
+  var sx = 1, sy = 1;
+  if (vvHeeft(vv, "wiebelend")) c.rotate(Math.sin(t * 6) * 0.22);
+  if (vvHeeft(vv, "gedraaid")) c.rotate(Math.PI / 4);
+  if (vvHeeft(vv, "scheef")) c.transform(1, 0, -0.5, 1, 0, 0);
+  if (vvHeeft(vv, "plat")) { sx *= 1.25; sy *= 0.55; }
+  if (vvHeeft(vv, "breed")) sx *= 1.55;
+  if (vvHeeft(vv, "smal")) sx *= 0.6;
+  if (vvHeeft(vv, "lang")) sy *= 1.6;
+  if (vvHeeft(vv, "gespiegeld")) sx *= -1;
+  c.scale(sx, sy);
+}
+function vvPad(c, vorm, r, vv, t) {
+  var raar = vvHeeft(vv, "raar"), golf = vvHeeft(vv, "golvend");
+  if (!raar && !golf) { vvBasis(c, vorm, r); return; }
+  var pts = vvOmtrek(vorm, r), i, h, f;
+  for (i = 0; i < pts.length; i++) {
+    h = Math.atan2(pts[i][1], pts[i][0]); f = 1;
+    if (raar) f *= 1 + 0.2 * Math.sin(h * 3 + 1.3) + 0.12 * Math.sin(h * 5 + 0.4);
+    if (golf) f *= 1 + 0.08 * Math.sin(h * 8 + t * 4);
+    if (i) c.lineTo(pts[i][0] * f, pts[i][1] * f); else c.moveTo(pts[i][0] * f, pts[i][1] * f);
+  }
+}
+function tekenVervormd(c, a) {
+  var t = VV_T, r = a.grootte / 2;
+  c.save(); c.translate(a.x, a.y); vvMatrix(c, a.vervorm, t);
+  c.fillStyle = a.kleur; c.beginPath(); vvPad(c, a.vorm, r, a.vervorm, t); c.closePath(); c.fill(); c.restore();
+}
+function vvAnimeer(b, l, tot) {
+  var anim = false, i;
+  for (i = 0; i < tot && i < l.length; i++) { var v = l[i].vervorm; if (v && (vvHeeft(v, "wiebelend") || vvHeeft(v, "golvend"))) { anim = true; break; } }
+  b.vvTot = tot; b.vvAnim = anim && beweging();
+  if (!b.vvAnim || b.vvRaf) return;
+  b.vvRaf = requestAnimationFrame(function (ts) {
+    b.vvRaf = 0;
+    if (!b.vvAnim || !b.ctx || !document.body.contains(b.ctx.canvas)) return;
+    if (!b.ctx.canvas.offsetParent) { b.vvRaf = setTimeout(function () { b.vvRaf = 0; vvAnimeer(b, (b.res && b.res.acties) || [], b.vvTot); }, 700); return; }
+    VV_T = ts / 1000; tekenAlles(b, b.vvTot);
+  });
+}
+
 function speel(b) {
   try { if (window.TypHulp) TypHulp.autoAlles(b, true); } catch (e) { /* omzetten mag het spelen niet storen */ }
   b.token++; var tok = b.token; clearTimeout(b.timer);
@@ -2896,6 +2964,8 @@ var SlimVak = (function () {
   var GROOTTE_PX = {"heel klein":30, klein:50, middel:100, groot:150, "heel groot":200};
   var STDKLEUR = {hart:"rood", ster:"geel", cirkel:"blauw", vierkant:"groen", roos:"roze"};
   var VORMKLEUR = {zon:"geel", maan:"goud"};
+  var VVLEX = {}; (function () { var m = {scheef: "scheef schuin scheve schuine", plat: "plat platte platgedrukt platdrukken plet pletten geplet", breed: "breed brede breder dik dikke dikker uitrekken", smal: "smal smalle smaller dun dunne dunner knijp knijpen geknepen", lang: "lang lange langer hoog hoge hoger rek rekken uitgerekt", gedraaid: "draai draaien gedraaid draait kantel kantelen gekanteld", wiebelend: "wiebel wiebelen wiebelend wiebelt bibber bibberen bibberend tril trillen trillend", golvend: "golf golven golvend golvende kronkel kronkelen kronkelend", gespiegeld: "spiegel spiegelen gespiegeld andersom omgekeerd", raar: "raar rare gek gekke vervorm vervormen vervormd mismaakt mismaken deuk deuken gedeukt blob bobbel bobbelig vreemd"}; Object.keys(m).forEach(function (k) { m[k].split(" ").forEach(function (w) { VVLEX[w] = k; }); }); })();
+  function vervormVan(w) { w = String(w || "").toLowerCase(); if (VVLEX[w]) return VVLEX[w]; if (w.length >= 5) { var ks = Object.keys(VVLEX), i; for (i = 0; i < ks.length; i++) if (ks[i].length >= 5 && ks[i][0] === w[0] && osa(w, ks[i]) <= 1) return VVLEX[ks[i]]; } return null; }
   function vormKleurVan(w) {
     if (!w) return null;
     if (VORMKLEUR[w]) return VORMKLEUR[w];
@@ -2956,6 +3026,7 @@ var SlimVak = (function () {
     var beste = null;
     CATS.forEach(function (c) { var z = zoek(c, t.w, cx); if (z && (!beste || z.d < beste.d)) beste = {cat: c, waarde: z.waarde, bron: z.bron, d: z.d}; });
     if (beste) { t.cat = beste.cat; t.val = beste.waarde; t.bron = beste.bron; }
+    else if (!/^\d+$/.test(t.w) && vervormVan(t.w)) { t.cat = "vervorm"; t.val = vervormVan(t.w); t.bron = "exact"; }
     else if (!/^\d+$/.test(t.w)) { var dg0 = Betekenis.ding(t.w); if (dg0) { t.cat = "ding"; t.val = dg0; t.bron = "exact"; } }
     var n = /^\d+$/.test(t.w) ? parseInt(t.w, 10) : (GETAL[t.w] !== undefined ? GETAL[t.w] : null);
     if (n !== null) { t.num = n; if (!beste) t.cat = "getal"; }
@@ -2983,7 +3054,7 @@ var SlimVak = (function () {
   function getalWoorden(alle) { return alle.filter(function (t) { return t.num !== undefined; }); }
   function tekenRegels(p) {
     var uit = [], n = p.aantal || 1, kl = p.kleur || vormKleurVan(p.woord) || STDKLEUR[p.vorm] || "blauw", pl = p.plek || "midden", i, x, y, g;
-    if (n === 1 && p.vorm !== "roos") return ["teken " + p.vorm + " " + kl + " " + pl + (p.groot ? " " + p.groot : "")];
+    if (n === 1 && p.vorm !== "roos") return ["teken " + p.vorm + " " + kl + " " + pl + (p.groot ? " " + p.groot : "") + (p.vervorm && p.vervorm.length ? " " + p.vervorm.join(" ") : "")];
     var xy = PLEK_XY[pl], gp = p.groot ? GROOTTE_PX[p.groot] : (n > 1 ? (n > 5 ? 40 : 60) : 100);
     var lo = /links/.test(pl) ? 70 : (/rechts/.test(pl) ? 340 : 80), hi = /links/.test(pl) ? 260 : (/rechts/.test(pl) ? 530 : 520);
     for (i = 0; i < n; i++) {
@@ -3025,7 +3096,7 @@ var SlimVak = (function () {
     var cZeg = cue("zeg"), cSchrijf = cue("schrijf"), cAch = cue("achtergrond"), cGel = cue("geluid"), cVoel = cue("voel"), cKar = cue("karakter"), cOnt = cue("onthoud"), cPunt = cue("punten"), cTel = cue("tel"), cHaal = cue("haal"),
       cVerm = cue("vermenigvuldig"), cDeel = cue("deel"), cDob = cue("dobbel"), cTeken = cue("teken") || cue("maak"), cTekst = cue("tekst");
     var zeggen = (cZeg && cZeg.i <= zin.length * 0.6) || (Q && !V.length) ;
-    var Dg = cat("ding");
+    var Dg = cat("ding"), vvLijst = []; cat("vervorm").forEach(function (t) { if (vvLijst.indexOf(t.val) < 0 && vvLijst.length < 4) vvLijst.push(t.val); });
     var tekstWens = (cSchrijf || cTekst) || (Q && (P.length || K.length || G.length));
     if (tekstWens && !cZeg) {
       var trun = schoonTekst(Q ? Q.q : tekstRun(ts, cSchrijf || cTekst));
@@ -3104,13 +3175,13 @@ var SlimVak = (function () {
       var aantal = 1, plural = /^(harten|sterren|cirkels|bloemen|rozen|vierkanten|ballen|blokken|rondjes|hartjes|sterretjes|blokjes|vierkantjes)$/.test(vt ? vt.w : "");
       var nt = N.filter(function (t) { return t.num >= 2 && Math.abs(t.i - (vt ? vt.i : 0)) < 40; })[0];
       if (nt) aantal = Math.min(nt.num, 8); else if (plural) aantal = 3; else if (/\b(paar|meerdere)\b/.test(zin.toLowerCase())) aantal = 3;
-      var p = {vorm: vorm === "roos" ? "roos" : vorm, woord: vt ? vt.w : "", kleur: kleurT ? kleurT.val : null, plek: plekVan(pT), groot: grootteVan(G, w), aantal: aantal};
+      var p = {vorm: vorm === "roos" ? "roos" : vorm, woord: vt ? vt.w : "", kleur: kleurT ? kleurT.val : null, plek: plekVan(pT), groot: grootteVan(G, w), aantal: aantal, vervorm: vvLijst};
       if (!p.kleur) cx.std.push("kleur " + (vormKleurVan(p.woord) || STDKLEUR[p.vorm] || "blauw"));
       var res = {soort: "teken", params: p, regels: []};
       if (achtK) { gebruik(cx, achtK); res.bg = achtK.val; }
       return res;
     }
-    if (!cAch && K.length && /\b(het|hem|die|dat|ze)\b/i.test(zin)) { K.forEach(function (t) { gebruik(cx, t); }); return {soort: "mod", mod: {kleur: K[0].val, plek: plekVan(P), groot: grootteVan(G, w)}}; }
+    if (!cAch && (K.length || vvLijst.length) && /\b(het|hem|die|dat|ze|alles)\b/i.test(zin)) { K.forEach(function (t) { gebruik(cx, t); }); return {soort: "mod", mod: {kleur: K[0] ? K[0].val : null, plek: plekVan(P), groot: grootteVan(G, w), vervorm: vvLijst}}; }
     if (cAch || (K.length && !G.length && !P.length && (cTeken || w.length <= 3))) {
       var kb = K[0]; if (kb) gebruik(cx, kb);
       var impl = null; if (!kb) { var wl = zin.toLowerCase(); impl = /nacht|avond|donker/.test(wl) ? "nachtblauw" : (/lucht|hemel|dag/.test(wl) ? "hemelsblauw" : "warmgeel"); cx.std.push("kleur " + impl); }
@@ -3164,10 +3235,10 @@ var SlimVak = (function () {
       var m = items[i];
       if (m.soort === "mod") {
         var pv = items[i - 1], nx = items[i + 1];
-        if (pv && pv.soort === "teken") { if (m.mod.kleur) pv.params.kleur = m.mod.kleur; if (m.mod.plek) pv.params.plek = m.mod.plek; if (m.mod.groot) pv.params.groot = m.mod.groot; m.soort = "weg"; }
+        if (pv && pv.soort === "teken") { if (m.mod.vervorm && m.mod.vervorm.length) pv.params.vervorm = (pv.params.vervorm || []).concat(m.mod.vervorm).slice(0, 4); if (m.mod.kleur) pv.params.kleur = m.mod.kleur; if (m.mod.plek) pv.params.plek = m.mod.plek; if (m.mod.groot) pv.params.groot = m.mod.groot; m.soort = "weg"; }
         else if (nx && nx.soort === "teken") { if (m.mod.kleur && !nx.params.kleur) nx.params.kleur = m.mod.kleur; if (m.mod.plek && !nx.params.plek) nx.params.plek = m.mod.plek; if (m.mod.groot && !nx.params.groot) nx.params.groot = m.mod.groot; m.soort = "weg"; }
-        else if (m.mod.kleur && !m.mod.plek && !m.mod.groot) { m.soort = "achtergrond"; m.regels = ["achtergrond " + m.mod.kleur]; }
-        else { m.soort = "teken"; m.params = {vorm: "hart", woord: "", kleur: m.mod.kleur, plek: m.mod.plek, groot: m.mod.groot, aantal: 1}; cx.std.push("vorm hart"); }
+        else if (m.mod.kleur && !m.mod.plek && !m.mod.groot && !(m.mod.vervorm && m.mod.vervorm.length)) { m.soort = "achtergrond"; m.regels = ["achtergrond " + m.mod.kleur]; }
+        else { m.soort = "teken"; m.params = {vorm: "hart", woord: "", kleur: m.mod.kleur, plek: m.mod.plek, groot: m.mod.groot, aantal: 1, vervorm: m.mod.vervorm || []}; cx.std.push("vorm hart"); }
       }
     }
     items.forEach(function (m) {
@@ -3215,6 +3286,7 @@ var SlimVak = (function () {
     zin = String(zin == null ? "" : zin).trim().slice(0, 500);
     if (!zin) return {soort: "leeg"};
     if (TekstControle.controleer(zin)) return {soort: "geweigerd"};
+    if (/\bhoek(je)?\b/i.test(zin) && !/\b(links|rechts|boven|onder|midden)/i.test(zin)) zin = zin.replace(/\bhoek(je)?\b/i, "linksboven");
     if (/\b(spel|spelletje|spelletjes|game|games)\b/i.test(zin)) return {soort: "spel"};
     var cx = {kennis: kennis || {}, over: over || {}, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: [], gok: false, soorten: []};
     var regels = bouwDeel(zin, cx, 0), notitie = "";
@@ -3240,7 +3312,7 @@ var SlimVak = (function () {
   }
   function geldigeWaarde(cat, waarde) { return !!OPTIES[cat] && OPTIES[cat].indexOf(waarde) >= 0; }
   function exacteWoorden(cat, woord) { return !!(LEX[cat] && LEX[cat][woord] !== undefined) || Betekenis.bekend(cat, woord); }
-  return {vertaal: vertaal, OPTIES: OPTIES, geldigeWaarde: geldigeWaarde, exact: exacteWoorden, LEX: LEX, osa: osa};
+  return {vertaal: vertaal, OPTIES: OPTIES, geldigeWaarde: geldigeWaarde, exact: exacteWoorden, LEX: LEX, osa: osa, vervormVan: vervormVan};
 })();
 /* ---------- einde slim vak ---------- */
 
@@ -4074,7 +4146,7 @@ var TypHulp = (function () {
     wijz.forEach(function (w) {
       p = document.createElement("p"); p.className = "typhulp-uitleg typhulp-auto";
       var zinnen = w.gis.filter(function (x) { return x.bron !== "exact" && x.bron !== "gok"; }).map(function (x) { return "Ik las " + x.woord + " als: " + x.waarde + "."; }).join(" ");
-      p.textContent = "Ik las " + w.van + " als: " + w.naar.join(" / ") + ". " + zinnen;
+      p.textContent = "Ik las " + w.van + " als: " + w.naar.join(" / ") + "." + (w.van.trim().split(/\s+/).length > 1 && zinnen ? " " + zinnen : "");
       v.appendChild(p);
     });
     kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-nee-knop typhulp-terug"; kn.textContent = "Zet terug";
@@ -4226,10 +4298,10 @@ var Hulp = (function () {
     $(".hulp-sluit", vak).addEventListener("click", function () { sluit(vak, knop); });
     $(".hulp-fouten", vak).addEventListener("click", function () { ga("fouten"); });
     $(".hulp-mis", vak).addEventListener("click", function () { $("#mis-knop").click(); });
-    $(".hulp-vertaal", vak).addEventListener("click", function () { vertaalInvoer(b, vak); });
+    $(".hulp-vertaal", vak).addEventListener("click", function () { vertaalInvoer(b, vak, true); });
     var zinVeld = $(".hulp-zin", vak), zinTimer = 0;
     zinVeld.addEventListener("input", function () { clearTimeout(zinTimer); zinTimer = setTimeout(function () { if (zinVeld.value.trim()) vertaalInvoer(b, vak); }, 1200); });
-    zinVeld.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); clearTimeout(zinTimer); vertaalInvoer(b, vak); } });
+    zinVeld.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); clearTimeout(zinTimer); vertaalInvoer(b, vak, true); } });
     $(".hulp-deel", vak).addEventListener("click", function () {
       var uit = $(".hulp-deel-uit", vak), code = ""; try { code = LeerGeheugen.deelExport(); } catch (e) { code = ""; }
       uit.hidden = false; uit.textContent = "";
@@ -4317,11 +4389,20 @@ var Hulp = (function () {
       var lab = document.createElement("label"); lab.className = "fs-label"; lab.textContent = (g.bron === "gok" ? "Ik wist niet wat " : "Ik las ") + g.woord + (g.bron === "gok" ? " is. Ik koos:" : " als:"); lab.setAttribute("for", "slim-keuze-" + nr);
       var sel = document.createElement("select"); sel.className = "fs-veld"; sel.id = "slim-keuze-" + nr; sel.style.maxWidth = "14rem";
       SlimVak.OPTIES[g.cat].forEach(function (o) { var op = document.createElement("option"); op.value = o; op.textContent = o; if (o === g.waarde) op.selected = true; sel.appendChild(op); });
-      sel.addEventListener("change", function () { vak.slimOver = vak.slimOver || {}; vak.slimOver[g.cat + ":" + g.woord] = sel.value; slimToon(b, vak, zin); });
+      sel.addEventListener("change", function () { vak.slimOver = vak.slimOver || {}; vak.slimOver[g.cat + ":" + g.woord] = sel.value; vak.hulpDef = true; slimToon(b, vak, zin); });
       rij.appendChild(lab); rij.appendChild(sel); uit.appendChild(rij);
     });
     var knoppen = document.createElement("div"); knoppen.className = "knoprij";
-    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop vol"; kn.textContent = "Zet op mijn bord";
+    if (!v.notitie && v.regels.length) {
+      if (vak.hulpVoor == null || vak.hulpNa !== b.ta.value) vak.hulpVoor = b.ta.value;
+      b.ta.value = vak.hulpVoor; invoegen(b, v.regels); vak.hulpNa = b.ta.value; vak.hulpVoorlopig = !vak.hulpDef;
+      if (vak.hulpDef) { v.gis.forEach(function (g) { try { LeerGeheugen.leerWoord(g.cat, g.woord, g.waarde); } catch (e) { /* leren mag de hulp niet storen */ } }); try { Punten.geef(2, "hulp"); } catch (e) { /* gewoon */ } }
+      p(vak.hulpDef ? "Staat op je bord." : "Staat op je bord. Typ gerust verder, ik pas het aan.", "hulp-auto-klaar");
+      var tz = document.createElement("button"); tz.type = "button"; tz.className = "knop hulp-zet-terug"; tz.textContent = "Zet terug";
+      tz.addEventListener("click", function () { if (vak.hulpVoor == null) return; b.undo.push(b.ta.value); b.ta.value = vak.hulpVoor; if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); vak.hulpVoor = null; vak.hulpNa = null; vak.hulpVoorlopig = false; uit.textContent = ""; p("Teruggezet. Je bord is weer zoals het was."); });
+      knoppen.appendChild(tz);
+    }
+    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop vol"; kn.textContent = "Zet op mijn bord"; if (!v.notitie && v.regels.length) kn.hidden = true;
     kn.addEventListener("click", function () {
       Punten.geef(2, "hulp");
       v.gis.forEach(function (g) { try { LeerGeheugen.leerWoord(g.cat, g.woord, g.waarde); } catch (e) { /* leren mag de hulp niet storen */ } });
@@ -4336,11 +4417,13 @@ var Hulp = (function () {
     uit.appendChild(knoppen);
     var st2 = p("Scroll naar beneden naar je programma."); st2.className = "hulp-scrolltip";
   }
-  function vertaalInvoer(b, vak) {
+  function vertaalInvoer(b, vak, definitief) {
     var zin = $(".hulp-zin", vak).value.trim(), uit = $(".hulp-vertaal-uit", vak);
     uit.textContent = "";
     if (!zin) { var e = document.createElement("p"); e.className = "fs-t"; e.textContent = "Typ eerst een zin in gewone woorden."; uit.appendChild(e); return; }
     vak.slimOver = {};
+    if (!(vak.hulpVoorlopig && vak.hulpNa === b.ta.value)) { vak.hulpVoor = null; vak.hulpNa = null; }
+    vak.hulpDef = !!definitief;
     slimToon(b, vak, zin);
   }
 
@@ -4413,6 +4496,55 @@ var Beestje = (function () {
     [GROET, "Hoi! Fijn dat je er bent.", "blij"]
   ];
   var ONBEKEND = ["Dat woord ken ik nog niet. Je kunt mij leren wat ik dan zeg.", "Hm, dat weet ik nog niet. Leer het mij hieronder!", "Ik snap het nog niet helemaal. Wil je mij het leren?"];
+
+  /* het beestje doet wat je zegt: vliegen, springen, dansen, draaien, wiebelen, vervormen, groot of klein, een kleur (14 december 2026) */
+  var DOE = {vlieg: "vlieg vliegen vliegt vlieg zweef zweven zweeft fladder fladderen fladdert", spring: "spring springen springt hup huppel huppelen hupsen", dans: "dans dansen danst", draai: "draai draaien draait tol tollen",
+    wiebel: "wiebel wiebelen wiebelt bibber bibberen tril trillen schud schudden", groot: "groot groter grote reus reuze", klein: "klein kleiner kleine mini piepklein", normaal: "normaal gewoon stop reset herstel"};
+  var DOEW = {}; Object.keys(DOE).forEach(function (k) { DOE[k].split(" ").forEach(function (w) { DOEW[w] = k; }); });
+  var DOE_ZIN = {vlieg: "ik vlieg", spring: "ik spring", dans: "ik dans", draai: "ik draai rond", wiebel: "ik wiebel", groot: "ik ben groot", klein: "ik ben klein", normaal: "ik ben weer gewoon",
+    scheef: "ik sta scheef", plat: "ik ben plat", breed: "ik ben breed", smal: "ik ben smal", lang: "ik ben lang", gedraaid: "ik sta gedraaid", wiebelend: "ik wiebel", golvend: "ik golf", gespiegeld: "ik ben gespiegeld", raar: "ik ben raar vervormd"};
+  var BEWEEG = {vlieg: 1, spring: 1, dans: 1, draai: 1, wiebel: 1};
+  function actieVan(tekst) {
+    var n = String(tekst || "").toLowerCase().replace(/[^a-zà-ÿ0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!n) return null;
+    var ws = n.split(" "), wat = [], kleur = null, opdracht = /\b(maak|word|wordt|worden|verander|laat|kleur|ga|doe|beestje|jij|je|jou)\b/.test(n) || ws.length === 1;
+    ws.forEach(function (w) {
+      var a = DOEW[w] || null;
+      if (!a && w.length >= 4) { var ks = Object.keys(DOEW); for (var i = 0; i < ks.length; i++) if (ks[i].length >= 4 && ks[i][0] === w[0] && SlimVak.osa(w, ks[i]) <= 1) { a = DOEW[ks[i]]; break; } }
+      if (a && (BEWEEG[a] || opdracht) && wat.indexOf(a) < 0) { wat.push(a); return; }
+      if (!opdracht) return;
+      var v = null; try { v = SlimVak.vervormVan(w); } catch (e) { v = null; }
+      if (v) { if (v === "wiebelend") v = "wiebel"; if (wat.indexOf(v) < 0) wat.push(v); return; }
+      if (!kleur && w.length >= 3) { var k = (SlimVak.LEX.kleur && SlimVak.LEX.kleur[w]) || null; if (!k) { try { k = Betekenis.zoek("kleur", w, true); } catch (e) { k = null; } } if (k && TAAL.KLEUREN[k]) kleur = k; }
+    });
+    if (wat.indexOf("normaal") >= 0) { wat = ["normaal"]; kleur = null; }
+    if (kleur) wat.push(kleur);
+    if (!wat.length) return null;
+    var zinnen = wat.map(function (w) { return DOE_ZIN[w] || ("ik ben nu " + w); });
+    return {wat: wat, tekst: "Kijk, " + zinnen.join(" en ") + "!"};
+  }
+  function tint(hex) {
+    var n = parseInt(String(hex).slice(1), 16), r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, d = mx - mn;
+    if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+    if (d < 0.08) return mx > 0.85 ? "grayscale(1) brightness(1.5)" : (mx < 0.25 ? "grayscale(1) brightness(.45)" : "grayscale(1)");
+    return "sepia(1) saturate(4) hue-rotate(" + Math.round(h - 45) + "deg) drop-shadow(0 0 8px " + hex + ")";
+  }
+  function doeActie(kar, wat) {
+    if (!kar) return;
+    ["vlieg", "spring", "dans", "draai", "wiebel"].forEach(function (k) { kar.classList.remove("bs-a-" + k); });
+    var svg = kar.querySelector("svg"), tr = [], filt = "";
+    if (wat.indexOf("normaal") < 0) wat.forEach(function (w) {
+      if (BEWEEG[w]) { void kar.offsetWidth; kar.classList.add("bs-a-" + w); }
+      else if (w === "groot") tr.push("scale(1.35)"); else if (w === "klein") tr.push("scale(.7)");
+      else if (w === "scheef") tr.push("skewX(-16deg)"); else if (w === "plat") tr.push("scale(1.2,.6)"); else if (w === "breed") tr.push("scaleX(1.4)");
+      else if (w === "smal") tr.push("scaleX(.65)"); else if (w === "lang") tr.push("scaleY(1.35)"); else if (w === "gedraaid") tr.push("rotate(30deg)");
+      else if (w === "gespiegeld") tr.push("scaleX(-1)"); else if (w === "raar") tr.push("skew(10deg,-8deg) scale(1.1,.85)"); else if (w === "golvend") { void kar.offsetWidth; kar.classList.add("bs-a-wiebel"); }
+      else if (TAAL.KLEUREN[w]) filt = tint(TAAL.KLEUREN[w]);
+    });
+    kar.dataset.vorm = tr.join(" "); kar.dataset.filter = filt;
+    if (svg) { svg.style.transform = kar.dataset.vorm; svg.style.filter = filt; svg.style.transformOrigin = "50% 60%"; }
+  }
+  function houdVorm(kar) { var svg = kar && kar.querySelector("svg"); if (svg && kar.dataset) { svg.style.transform = kar.dataset.vorm || ""; svg.style.filter = kar.dataset.filter || ""; svg.style.transformOrigin = "50% 60%"; } }
   function naamNu() { try { return KARAKTER_INFO[staat.karakter].naam; } catch (e) { return "het beestje"; } }
   function antwoord(tekst) {
     var t = String(tekst == null ? "" : tekst).trim();
@@ -4421,6 +4553,8 @@ var Beestje = (function () {
     if (LeerGeheugen.ongepast(t)) return {a: "Zo praat ik niet. Zeg maar iets liefs.", e: "aanmoedigend", soort: "ongepast"};
     var g = null; try { g = LeerGeheugen.beestjeZoek(t); } catch (e) { g = null; }
     if (g) return {a: g, e: "blij", soort: "geleerd"};
+    var act = null; try { act = actieVan(t); } catch (e) { act = null; }
+    if (act) return {a: act.tekst, e: "blij", soort: "actie", actie: act.wat};
     var n = t.toLowerCase().replace(/[^a-z0-9àâäçéèêëîïôöùûüñ ]+/g, " ").replace(/\s+/g, " ").trim(), i;
     try { n = Betekenis.beestjeNorm(n); } catch (e) { /* gewoon */ }
     for (i = 0; i < REGELS.length; i++) if (REGELS[i][0].test(n)) return {a: REGELS[i][1].replace("{naam}", naamNu()), e: REGELS[i][2], soort: "vast"};
@@ -4437,6 +4571,7 @@ var Beestje = (function () {
   function toon(vak, a) {
     $(".bs-bubbel", vak).textContent = a.a;
     $(".bs-kar", vak).innerHTML = karakterSvg(staat.karakter, a.e || "blij");
+    if (a.actie) doeActie($(".bs-kar", vak), a.actie); else houdVorm($(".bs-kar", vak));
     $(".bs-label", vak).textContent = naamNu() + " voelt zich " + (a.e || "blij") + ".";
     var kn = $(".bs-bord", vak); kn.hidden = !(a.soort === "geleerd" || a.soort === "vast" || a.soort === "onbekend" || a.soort === "vraag"); kn.dataset.tekst = a.a;
     try { Klank.speel(a.e === "blij" ? "blij" : "lief"); } catch (e) { /* geluid mag falen */ }
@@ -4471,7 +4606,7 @@ var Beestje = (function () {
     });
     document.addEventListener("click", function (e) { var k = e.target.closest && e.target.closest("[data-karakter]"); if (k) setTimeout(function () { $(".bs-label", vak).textContent = naamNu() + " voelt zich blij."; $(".bs-kar", vak).innerHTML = karakterSvg(staat.karakter, "blij"); }, 0); });
   }
-  return {init: maak, antwoord: antwoord, leer: leer};
+  return {init: maak, antwoord: antwoord, leer: leer, actieVan: actieVan, doeActie: doeActie};
 })();
 /* ---------- einde beestje ---------- */
 
@@ -5337,5 +5472,137 @@ html[data-prikkelarm=aan] body #appvraag-kaart h2,html[data-prikkelarm=aan] body
   if(window.MutationObserver){ new MutationObserver(plaats).observe(document.body,{childList:true,subtree:true}); }
 })();
 </script>
+
+<style id="beestje-doe-stijl">
+.bs-kar svg,.kar svg{transition:transform .35s ease,filter .35s ease}
+.bs-a-vlieg{animation:bsVlieg 1.6s ease-in-out infinite}
+.bs-a-spring{animation:bsSpring .6s cubic-bezier(.3,.7,.4,1) 3}
+.bs-a-dans{animation:bsDans .8s ease-in-out 4}
+.bs-a-draai{animation:bsDraai 1s ease-in-out 2}
+.bs-a-wiebel{animation:bsWiebel .35s ease-in-out 8}
+@keyframes bsVlieg{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+@keyframes bsSpring{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}70%{transform:translateY(0) scale(1.08,.9)}}
+@keyframes bsDans{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateX(-6px)}75%{transform:rotate(12deg) translateX(6px)}}
+@keyframes bsDraai{to{transform:rotate(360deg)}}
+@keyframes bsWiebel{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+html[data-prikkelarm=aan] .bs-a-vlieg,html[data-prikkelarm=aan] .bs-a-spring,html[data-prikkelarm=aan] .bs-a-dans,html[data-prikkelarm=aan] .bs-a-draai,html[data-prikkelarm=aan] .bs-a-wiebel{animation:none}
+@media (prefers-reduced-motion:reduce){.bs-a-vlieg,.bs-a-spring,.bs-a-dans,.bs-a-draai,.bs-a-wiebel{animation:none}}
+</style>
+
+<!-- vliegende hulpbal met wolkje (14 december 2026) -->
+<style id="hulpbal-stijl">
+html body #appvraag-knop{display:none!important}
+#hulpbal{position:fixed;left:0;top:0;z-index:2147482000;width:2.3rem;height:2.3rem;min-width:0;padding:0;margin:0;border-radius:50%;border:2px solid #19f0ff;background:radial-gradient(circle at 35% 30%,#2a3a8a,#0c0f27 70%);color:#7df9ff;font:800 1.15rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 0 12px rgba(25,240,255,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease-out;will-change:transform;touch-action:manipulation}
+#hulpbal span{display:block;animation:hbZweef 2.4s ease-in-out infinite}
+#hulpbal:focus-visible{outline:3px solid #ff7bd5;outline-offset:2px}
+#hulpbal[data-typen="ja"] span{animation:none}
+@keyframes hbZweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#hulpwolk{position:fixed;left:0;top:0;z-index:2147481999;max-width:min(15rem,60vw);padding:.32rem .7rem;border-radius:1.1rem;border:2px solid #19f0ff;background:linear-gradient(180deg,#141838,#0f1230);color:#e8ecff;font:700 .78rem/1.25 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 0 12px rgba(25,240,255,.35);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .16s ease-out}
+#hulpwolk::before,#hulpwolk::after{content:"";position:absolute;border:2px solid #19f0ff;background:#11143a;border-radius:50%}
+#hulpwolk::before{width:.55rem;height:.55rem;left:-.55rem;top:55%}
+#hulpwolk::after{width:.3rem;height:.3rem;left:-.95rem;top:75%}
+#hulpwolk[data-kant="links"]::before{left:auto;right:-.55rem}
+#hulpwolk[data-kant="links"]::after{left:auto;right:-.95rem}
+#hulpwolk[hidden]{display:none!important}
+html[data-prikkelarm=aan] #hulpbal,html[data-prikkelarm=aan] #hulpwolk{transition:none;box-shadow:none}
+html[data-prikkelarm=aan] #hulpbal span{animation:none}
+@media (prefers-reduced-motion:reduce){#hulpbal,#hulpwolk{transition:none}#hulpbal span{animation:none}}
+</style>
+<script id="hulpbal-script">
+(function () {
+  var bal = document.createElement("button"), wolk = document.createElement("div");
+  bal.type = "button"; bal.id = "hulpbal"; bal.setAttribute("aria-label", "Hulp"); bal.innerHTML = "<span>?</span>";
+  wolk.id = "hulpwolk"; wolk.hidden = true; wolk.setAttribute("aria-live", "polite"); wolk.setAttribute("aria-label", "Zo wordt het in Wendetaal");
+  document.body.appendChild(wolk); document.body.appendChild(bal);
+  var SEL = "textarea.schrijf, .hulp-zin, #g-ta, .bs-zeg, .bs-vraag, .bs-antw", laatste = null, gepland = 0, spiegel = null;
+  function rustig() { try { return document.documentElement.getAttribute("data-prikkelarm") === "aan" || window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+  function veldOk(el) { return !!(el && el.matches && el.matches(SEL) && !el.readOnly && el.offsetParent !== null); }
+  function kijk() {
+    var vv = window.visualViewport;
+    return vv ? {x: vv.offsetLeft, y: vv.offsetTop, w: vv.width, h: vv.height} : {x: 0, y: 0, w: window.innerWidth, h: window.innerHeight};
+  }
+  function caret(el, posX) {
+    var cs = window.getComputedStyle(el), r = el.getBoundingClientRect();
+    if (!spiegel) { spiegel = document.createElement("div"); spiegel.setAttribute("aria-hidden", "true"); spiegel.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;overflow:hidden"; document.body.appendChild(spiegel); }
+    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "boxSizing", "textTransform", "wordSpacing", "tabSize", "textIndent"].forEach(function (k) { spiegel.style[k] = cs[k]; });
+    var isTa = el.tagName === "TEXTAREA";
+    spiegel.style.width = r.width + "px"; spiegel.style.whiteSpace = isTa ? "pre-wrap" : "pre"; spiegel.style.wordWrap = isTa ? "break-word" : "normal"; spiegel.style.borderStyle = "solid";
+    var pos = posX != null ? posX : (el.selectionEnd == null ? el.value.length : el.selectionEnd);
+    spiegel.textContent = el.value.slice(0, pos);
+    var m = document.createElement("span"); m.textContent = "\u200b"; spiegel.appendChild(m);
+    var lh = parseFloat(cs.lineHeight); if (!lh) lh = parseFloat(cs.fontSize) * 1.3;
+    return {x: r.left + m.offsetLeft - el.scrollLeft, y: r.top + m.offsetTop - el.scrollTop, h: lh, veld: r};
+  }
+  function regelVan(el) { var v = el.value, p = el.selectionEnd == null ? v.length : el.selectionEnd, s = v.lastIndexOf("\n", p - 1) + 1, e = v.indexOf("\n", p); if (e < 0) e = v.length; return v.slice(s, e).trim(); }
+  function omzetten(el, regel) {
+    if (!regel) return "";
+    try {
+      if (el.id === "g-ta") { var g = window.GameTaal && GameTaal.zinNaarBlok(regel); if (g && g.soort === "ok") return g.regel; if (window.GameTaal && GameTaal.parse(regel + "\nspeler hart roze").ok) return regel; return ""; }
+      if (el.classList.contains("bs-zeg")) { var a = window.Beestje && Beestje.actieVan ? Beestje.actieVan(regel) : null; if (a && a.wat.length) return "beestje " + a.wat.join(" "); }
+      if (el.classList.contains("bs-vraag") || el.classList.contains("bs-antw")) return "";
+      var v = SlimVak.vertaal(regel, {}, {});
+      if (v.soort === "ok" && !v.notitie && v.regels.length && !(v.skip && v.skip.length)) return v.regels.slice(0, 2).join("  ·  ") + (v.regels.length > 2 ? "  …" : "");
+    } catch (e) { /* de wolk mag nooit storen */ }
+    return "";
+  }
+  function zet(el2, x, y) { el2.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)"; }
+  function plaats() {
+    gepland = 0;
+    var el = document.activeElement, k = kijk(), bw = bal.offsetWidth || 36, bh = bal.offsetHeight || 36;
+    bal.style.transition = rustig() ? "none" : ""; wolk.style.transition = rustig() ? "none" : "";
+    if (!veldOk(el)) {
+      bal.setAttribute("data-typen", "nee"); wolk.hidden = true;
+      zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14); return;
+    }
+    laatste = el; bal.setAttribute("data-typen", "ja");
+    var c = caret(el), x, y;
+    if (rustig()) { var vl = el.value, pe = el.selectionEnd == null ? vl.length : el.selectionEnd, eind = vl.indexOf("\n", pe); if (eind < 0) eind = vl.length; c = caret(el, eind); }
+    x = c.x + 10; y = c.y + c.h / 2 - bh / 2;
+    x = Math.max(k.x + 4, Math.min(x, k.x + k.w - bw - 4)); y = Math.max(k.y + 4, Math.min(y, k.y + k.h - bh - 4));
+    zet(bal, x, y);
+    var tekst = omzetten(el, regelVan(el));
+    if (!tekst) { wolk.hidden = true; return; }
+    wolk.textContent = tekst; wolk.hidden = false;
+    var ww = wolk.offsetWidth, wh = wolk.offsetHeight, wx = x + bw + 14, wy = y + bh / 2 - wh / 2, kant = "rechts";
+    if (wx + ww > k.x + k.w - 4) { wx = x - ww - 14; kant = "links"; }
+    if (wx < k.x + 4) { wx = Math.max(k.x + 4, Math.min(c.x, k.x + k.w - ww - 4)); wy = c.y + c.h + 6; kant = "onder"; }
+    wy = Math.max(k.y + 4, Math.min(wy, k.y + k.h - wh - 4));
+    wolk.setAttribute("data-kant", kant); zet(wolk, wx, wy);
+  }
+  function plan() { if (!gepland) gepland = requestAnimationFrame(plaats); }
+  ["input", "keyup", "click", "focusin", "focusout", "selectionchange", "scroll", "resize"].forEach(function (ev) { document.addEventListener(ev, plan, true); });
+  window.addEventListener("resize", plan);
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", plan); window.visualViewport.addEventListener("scroll", plan); }
+  bal.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+  bal.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  function kaart(titel, regels) {
+    var k = document.getElementById("appvraag-kaart"); if (!k) return;
+    var h = document.getElementById("appvraag-kop"); if (h) h.textContent = titel;
+    Array.prototype.slice.call(k.querySelectorAll("p")).forEach(function (p) { p.remove(); });
+    var sl = document.getElementById("appvraag-sluiten");
+    regels.forEach(function (t) { var p = document.createElement("p"); p.textContent = t; k.insertBefore(p, sl); });
+    k.hidden = false; if (sl) sl.focus();
+  }
+  bal.addEventListener("click", function () {
+    var el = laatste && document.body.contains(laatste) ? laatste : null;
+    if (el && el.matches(".hulp-zin")) { var vak0 = el.closest(".hulp"); if (vak0) vak0.scrollIntoView({block: "center", behavior: rustig() ? "auto" : "smooth"}); el.focus(); return; }
+    if (el && el.id === "g-ta") { kaart("Hulp bij je game", ["Typ gewone woorden. Ik zet ze om, bijvoorbeeld: een rode vijand, een gouden munt, springen aan.", "Jij bouwt je game zelf, regel voor regel. Tik daarna op Speel je game."]); return; }
+    if (el && el.closest(".beestje")) { kaart("Hulp bij je beestje", ["Zeg iets tegen je beestje, of laat het iets doen: vlieg, spring, dans, word blauw, word groot of scheef.", "Je kunt het ook nieuwe zinnen leren."]); return; }
+    var wortel = el ? el.closest("[id^=bord-]") : null;
+    if (!wortel) { var vb = document.getElementById("bord-spelen"); if (vb && vb.offsetParent) wortel = vb; }
+    var kn = null;
+    if (wortel) { var kns = document.querySelectorAll(".hulpknop"); for (var i = 0; i < kns.length; i++) if (wortel.contains(kns[i]) || (kns[i].closest(".hulp-rij") && wortel.contains(kns[i].closest(".hulp-rij")))) { kn = kns[i]; break; } if (!kn) { for (i = 0; i < kns.length; i++) if (kns[i].offsetParent !== null) { kn = kns[i]; break; } } }
+    if (kn) {
+      if (kn.getAttribute("aria-expanded") !== "true") kn.click();
+      var vak = kn.closest(".hulp-rij") ? kn.closest(".hulp-rij").nextElementSibling : null;
+      if (vak && vak.classList.contains("hulp")) { vak.scrollIntoView({block: "start", behavior: rustig() ? "auto" : "smooth"}); var z = vak.querySelector(".hulp-zin"); if (z) setTimeout(function () { z.focus(); }, 60); }
+      return;
+    }
+    kaart("Wat is deze app?", ["Met deze app leer je Wendetaal, een codetaal in gewoon Nederlands.", "Daarna schrijf je zelf een spelletje en speel je het meteen."]);
+  });
+  plan();
+  window.HulpBal = {plaats: plaats, bal: bal, wolk: wolk};
+})();
+<\/script>
 </body>
 </html>
