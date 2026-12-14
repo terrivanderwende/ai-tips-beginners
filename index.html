@@ -34,7 +34,7 @@
     <h2>Goed om te weten</h2>
     <p><strong>Je kunt op deze site gewoon op alle knoppen drukken om het zelf uit te proberen — dit is een voorbeeld van mijn eigen app.</strong></p>
     <p>Er zijn veel verschillende soorten chatbots met kunstmatige intelligentie. Op deze site vind je rustige tips om er slim en veilig mee te beginnen.</p>
-    <p><strong>Nieuw: de Makkelijk Leren app.</strong> Deze app is ontworpen door Terri Van der Wende. Je leert er rustig, stap voor stap, in gewoon Nederlands. Er is een niveau voor kinderen, jongeren en volwassenen. Er is geen klok en geen druk. Je krijgt hints als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je rustig terug op wat je geleerd hebt. Je hebt geen account nodig en er wordt niets van je opgeslagen.</p>
+    <p><strong>Nieuw: de Makkelijk Leren app.</strong> Deze app is ontworpen door Terri Van der Wende. Je leert er rustig, stap voor stap, in gewoon Nederlands. Er is een niveau voor kinderen, jongeren en volwassenen. Er is geen klok en geen druk. Je krijgt hints als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je rustig terug op wat je geleerd hebt. Je hebt geen account nodig. De app slaat je voortgang alleen op je eigen toestel op; er gaat niets naar internet.</p>
     <p><a href="#leren">Probeer hier meteen het gratis voorproefje van de Makkelijk Leren app</a>. De andere voorproefjes zijn ook gratis en werken alleen in je eigen browser.</p>
     <p><strong>Alle andere tips en uitleg op deze site zijn voor gewone chatbots</strong> die iedereen gratis of standaard kan gebruiken.</p>
     <p class="labels"><span class="label label-gewoon">Voor elke gewone chatbot</span></p>
@@ -86,13 +86,16 @@
     </div>
     <div class="proefblok" id="leren">
       <h3>Makkelijk Leren app</h3>
-      <p><strong>Dit is een voorbeeld van mijn eigen Makkelijk Leren app — druk gerust op de knoppen hieronder om het zelf te proberen.</strong> Wat doe je hier? Je leert hier rustig een paar kleine dingen over chatbots, met kaartjes. Er is geen klok en geen cijfer. Je mag zo lang doen als je wilt.</p>
-      <p><strong>Hoe werkt dit?</strong></p>
-      <ol>
-        <li>Stap 1: Kies welke leeftijdsgroep bij je past.</li>
-        <li>Stap 2: Lees de leerkaartjes. Even spieken mag altijd.</li>
-        <li>Stap 3: Doe de Terugblik: een paar rustige vragen om te kijken wat je nog weet.</li>
-      </ol>
+      <div class="mlintro" id="mlIntro">
+        <p><strong>Welkom bij de Makkelijk Leren app.</strong> Dit is een gratis voorproefje van mijn eigen app. Je leert hier rustig, stap voor stap, een paar kleine dingen over chatbots, met kaartjes. Je krijgt een hint als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je met een paar rustige vragen terug op wat je geleerd hebt. Er is geen klok, geen cijfer en geen druk.</p>
+        <p>Er zijn drie leeftijdsgroepen: Kind (6–12 jaar), Jongere (13–17 jaar) en Volwassene (18+). Je hebt geen account nodig. Het werkt ook zonder internet, en je voortgang wordt alleen op je eigen toestel opgeslagen; er gaat niets naar internet.</p>
+        <p><strong>Zo begin je:</strong></p>
+        <ol>
+          <li>Stap 1: Kies welke leeftijdsgroep bij je past.</li>
+          <li>Stap 2: Lees de leerkaartjes. Even spieken mag altijd.</li>
+          <li>Stap 3: Doe de Terugblik: een paar rustige vragen om te kijken wat je nog weet.</li>
+        </ol>
+      </div>
       <h4>Stap 1: Kies je leeftijdsgroep</h4>
       <p class="klein" id="mlVraag">Wat doe je hier? Tik op de groep die bij jou past. Dan krijg je kaartjes op jouw niveau. Welke leeftijdsgroep kies je?</p>
       <div class="mlrij" role="group" aria-labelledby="mlVraag">
@@ -100,7 +103,14 @@
         <button type="button" class="kopieer mlgroep" data-groep="jongere" aria-pressed="false">Jongere (13–17 jaar)</button>
         <button type="button" class="kopieer mlgroep" data-groep="volwassene" aria-pressed="false">Volwassene (18+)</button>
       </div>
-      <p class="klein">Wordt nergens opgeslagen of verstuurd.</p>
+      <p class="klein">Je leeftijdsgroep en je voortgang worden alleen op je eigen toestel opgeslagen; er gaat niets naar internet.</p>
+      <p class="klein" id="mlBewaard" aria-live="polite" hidden></p>
+      <div class="mlrij" id="mlWisRij"><button type="button" class="kopieer" id="mlWis">Wis mijn opgeslagen voortgang</button></div>
+      <div id="mlWisVraag" hidden>
+        <p class="klein">Weet je het zeker? Dan worden je gekozen leeftijdsgroep en je voortgang van dit toestel weggehaald. Je kleur en andere instellingen blijven staan.</p>
+        <div class="mlrij"><button type="button" class="kopieer" id="mlWisJa">Ja, wis mijn voortgang</button><button type="button" class="kopieer" id="mlWisNee">Nee, laten staan</button></div>
+      </div>
+      <p class="klein" id="mlWisKlaar" aria-live="polite"></p>
       <div id="mlDeel" hidden>
         <h4>Stap 2: Leerkaartjes</h4>
         <p class="klein">Wat doe je hier? Lees de vraag en denk even na. Weet je het niet? Tik op Even spieken (hint). Tik daarna op Draai om voor het antwoord, een voorbeeld en een korte zin om te onthouden.</p>
@@ -126,6 +136,12 @@
     .mlonthoud{font-weight:700}
     .mlfeest{font-weight:700;font-size:1.1rem;margin-top:10px}
     #leren h4{margin:14px 0 4px}
+    #leren button,#leren h3,#leren h4,#leren li,#leren p{overflow-wrap:normal;word-break:normal}
+    #leren .mlrij .kopieer{max-width:100%}
+    /* toetsenbordrand: wit op de donkere vlakken, donker op het lichte dagthema */
+    #leren :focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+    html[data-thema="dag"] #leren :focus-visible{outline-color:#10243a}
+    @media screen and (max-width:22.5em){#leren .mlrij .kopieer{font-size:.92rem;padding-left:10px;padding-right:10px}}
     </style>
     <p class="klein">Typ hier geen privégegevens. Deze voorproefjes bewaren je tekst niet.</p>
   </section>

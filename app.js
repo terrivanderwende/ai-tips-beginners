@@ -398,11 +398,35 @@
   }
 
   // ---------- Makkelijk Leren app (klein gratis voorproefje) ----------
-  // De gekozen leeftijdsgroep blijft alleen even in het geheugen van deze pagina: niets wordt opgeslagen of verstuurd.
+  // De gekozen leeftijdsgroep en de voortgang worden alleen op dit toestel bewaard (localStorage); er gaat niets naar internet.
   (function () {
     var FEEST_ML = "Gefeliciteerd, je bent geslaagd! Groetjes, Terri Van der Wende — de ontwerper.";
     var NIVEAUS = {"kind": {"naam": "Kind (6–12 jaar)", "k": [{"v": "Wat is een chatbot?", "h": "Denk aan een gesprek, maar dan met een computer.", "a": "Een chatbot is een computerprogramma waar je gewoon tegen typt. Het leest wat jij schrijft en geeft een antwoord in gewone zinnen.", "vb": "Het is net een berichtje sturen naar een vriend. Alleen praat je nu met een slim computerprogramma en niet met een echt mens.", "o": "Een chatbot is een computer waar je tegen typt."}, {"v": "Wat doe je als je iets niet snapt?", "h": "Je mag altijd nog een keer vragen.", "a": "Dan typ je: leg het nog eens uit, maar makkelijker. Een chatbot wordt niet boos en heeft alle tijd voor je.", "vb": "Als je een som op school niet snapt, vraag je de juf om het nog een keer te laten zien. Dat mag hier ook.", "o": "Nog een keer vragen mag altijd."}, {"v": "Wat doe je als een antwoord raar klinkt?", "h": "Je hoeft het niet alleen uit te zoeken.", "a": "Dan vraag je het aan een groot mens dat je kent, zoals papa, mama of de juf. Een chatbot kan namelijk ook fouten maken.", "vb": "Stel dat de chatbot zegt dat een koe vijf poten heeft. Dan lach je even en vraag je aan mama of dat klopt.", "o": "Klinkt het raar? Vraag een groot mens."}], "t": [{"v": "Hoeveel vragen stel je het liefst per keer?", "o": ["Eén vraag", "Tien vragen tegelijk", "Geen enkele vraag"], "g": 0, "w": "Eén vraag per keer is het makkelijkst. Dan krijg je een kort antwoord dat je goed kunt lezen.", "h": "Denk aan een gesprek: je praat ook niet over tien dingen tegelijk. Kijk nog eens rustig en kies opnieuw."}, {"v": "Een antwoord klinkt heel gek. Wat doe je?", "o": ["Ik vraag een groot mens om mee te kijken", "Ik geloof het meteen", "Ik zeg tegen niemand iets"], "g": 0, "w": "Een groot mens kan met je meekijken. Dan weet je zeker of het klopt.", "h": "Je hoeft het niet alleen te weten. Wie kan er met je meekijken?"}]}, "jongere": {"naam": "Jongere (13–17 jaar)", "k": [{"v": "Waarom kijk je een antwoord van een chatbot na?", "h": "Zelfs slimme programma's vergissen zich weleens.", "a": "Een chatbot kan fouten maken, ook als het antwoord heel zeker klinkt. Daarom kijk je belangrijke dingen na bij een tweede bron, zoals een officiële website of je schoolboek.", "vb": "Je wilt voor een spreekbeurt weten hoe hoog een berg is. De chatbot noemt een getal. Jij zoekt het ook op in je schoolboek, voor de zekerheid.", "o": "Belangrijk? Kijk het na bij een tweede bron."}, {"v": "Hoe stel je een goede vraag?", "h": "Zeg wat je wilt, voor wie het is en hoe het eruit moet zien.", "a": "Zeg wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een kort lijstje. Hoe duidelijker je vraag, hoe beter het antwoord.", "vb": "Niet: Vertel iets over vulkanen. Maar wel: Leg in vijf korte punten uit hoe een vulkaan werkt, voor een klasgenoot van veertien.", "o": "Zeg wat, voor wie en hoe, dan wordt het antwoord beter."}, {"v": "Wat doe je met een moeilijke tekst?", "h": "Je mag om een makkelijkere versie vragen.", "a": "Je vraagt om uitleg in gewone taal, stap voor stap, met een voorbeeld erbij. Snap je het dan nog niet, dan vraag je het gewoon nog een keer.", "vb": "Je krijgt een lastige tekst voor geschiedenis. Je typt: leg dit uit alsof ik twaalf ben, in drie stappen. Nu snap je het wel.", "o": "Lastige tekst? Vraag om gewone taal en een voorbeeld."}], "t": [{"v": "Wat doe je met een belangrijk antwoord van een chatbot?", "o": ["Zelf nakijken bij een tweede bron", "Meteen geloven", "Doorsturen zonder te lezen"], "g": 0, "w": "Een tweede bron geeft je zekerheid. Zo houd jij zelf de leiding over wat je gelooft en doorstuurt.", "h": "Een chatbot kan zich vergissen. Wat zou jij doen voordat je het gelooft?"}, {"v": "Je vraag is vaag en het antwoord past niet. Wat helpt het best?", "o": ["Meer vertellen: voor wie en hoe het moet zijn", "Dezelfde vraag tien keer sturen", "Opgeven"], "g": 0, "w": "Met meer uitleg snapt de chatbot beter wat je bedoelt. Dan past het antwoord meestal veel beter.", "h": "Een vage vraag geeft een vaag antwoord. Wat kun je erbij vertellen?"}]}, "volwassene": {"naam": "Volwassene (18+)", "k": [{"v": "Waar helpt een chatbot je bij?", "h": "Denk aan uitleg, schrijven, plannen en leren.", "a": "Een chatbot helpt bij uitleg, schrijven, plannen en leren. Jij blijft zelf de baas over wat je ermee doet.", "vb": "Je wilt een nette brief aan de gemeente schrijven. De chatbot maakt een eerste opzet. Jij leest hem door, past hem aan en bepaalt of je hem verstuurt.", "o": "De chatbot helpt, jij beslist."}, {"v": "Waarom vraag je om bronnen?", "h": "Met een bron kun je het zelf controleren.", "a": "Met een bron kun je zelf nakijken of het antwoord klopt. Een antwoord zonder bron is lastiger te controleren.", "vb": "Je leest een gezondheidstip. Je vraagt: op welke website staat dit? Dan open je die site en kijk je zelf.", "o": "Vraag om een bron, dan kun je het zelf nakijken."}, {"v": "Wat doe je als het eerste antwoord niet goed is?", "h": "Je hoeft niet helemaal opnieuw te beginnen.", "a": "Je vraagt door of je stelt de vraag anders. Je mag vertellen wat er niet klopte. Je hoeft niet opnieuw te beginnen.", "vb": "De chatbot maakt een reisplan dat te druk is. Je typt: maak het rustiger, met meer pauzes. Het plan wordt meteen beter.", "o": "Niet goed? Vraag door, begin niet opnieuw."}], "t": [{"v": "Wie beslist wat je met een antwoord van een chatbot doet?", "o": ["Jijzelf", "De chatbot", "Niemand"], "g": 0, "w": "Jij beslist. De chatbot geeft een voorstel en jij bepaalt wat je ermee doet.", "h": "Een chatbot geeft alleen een voorstel. Wie mag er kiezen?"}, {"v": "Je krijgt een antwoord met een getal of datum die je belangrijk vindt. Wat doe je?", "o": ["Controleren bij een betrouwbare bron", "Het zo opschrijven", "Het aan iedereen doorvertellen"], "g": 0, "w": "Getallen en data kunnen verkeerd zijn. Even controleren kost weinig tijd en voorkomt fouten.", "h": "Wat is verstandig voordat je iets belangrijks opschrijft of doorvertelt?"}]}};
-    var ml = { groep: null, i: 0, om: false, tb: 0, klaar: false };
+    var ML_SLEUTEL = "makkelijkLerenVoortgang";
+    var ml = { groep: null, i: 0, om: false, tb: 0, klaar: false, goed: 0, af: false, bekeken: [] };
+    var groepen = document.querySelectorAll(".mlgroep");
+    function getal(x, max) { x = parseInt(x, 10); return (isNaN(x) || x < 0) ? 0 : (x > max ? max : x); }
+    function leesAlles() {
+      try { var v = JSON.parse(localStorage.getItem(ML_SLEUTEL) || "null"); return (v && typeof v === "object") ? v : null; }
+      catch (e) { return null; }
+    }
+    function schrijfAlles(v) { try { localStorage.setItem(ML_SLEUTEL, JSON.stringify(v)); } catch (e) {} }
+    function instellingen() {
+      var v = {};
+      try { v = JSON.parse(localStorage.getItem(SLEUTEL) || "{}") || {}; } catch (e) { v = {}; }
+      var thema = "";
+      try { thema = localStorage.getItem("blauw467.uiterlijk.site") || ""; } catch (e) { thema = ""; }
+      return { kleur: v.kleur || null, prikkelarm: !!v.prikkelarm, tempo: v.tempo || null, thema: thema };
+    }
+    function bewaarMl() {
+      if (!ml.groep) return;
+      var v = leesAlles() || {};
+      if (!v.per || typeof v.per !== "object") v.per = {};
+      v.groep = ml.groep;
+      v.per[ml.groep] = { i: ml.i, om: !!ml.om, tb: ml.tb, klaar: !!ml.klaar, goed: ml.goed, af: !!ml.af, bekeken: ml.bekeken };
+      v.instellingen = instellingen();
+      schrijfAlles(v);
+    }
     function alinea(tekst, klas) { var p = document.createElement("p"); p.textContent = tekst; if (klas) { p.className = klas; } return p; }
     function knop(tekst, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "kopieer"; b.textContent = tekst; b.addEventListener("click", fn); return b; }
     function toonKaart() {
@@ -419,48 +443,110 @@
       $("mlHint").hidden = ml.om;
       $("mlDraai").textContent = ml.om ? "Terug naar de vraag" : "Draai om";
     }
+    function zetOptiesUit(vak) {
+      Array.prototype.forEach.call(vak.querySelectorAll("button"), function (b) { b.setAttribute("aria-disabled", "true"); });
+    }
     function toonTerugblik() {
-      var t = NIVEAUS[ml.groep].t[ml.tb], vak = $("mlTbOpties"), n = NIVEAUS[ml.groep].t.length;
-      ml.klaar = false;
+      var n = NIVEAUS[ml.groep].t.length;
+      if (ml.af) {
+        $("mlTbVolgende").hidden = true; $("mlTbOpties").textContent = ""; $("mlTbVraag").textContent = "Je hebt alle vragen gehad."; $("mlTbTip").textContent = ""; $("mlTbTeller").textContent = ""; $("mlTbTwijfel").hidden = true;
+        $("mlFeest").hidden = false; $("mlFeest").textContent = FEEST_ML + " Je had " + ml.goed + " van de " + n + " vragen in één keer goed.";
+        return;
+      }
+      var t = NIVEAUS[ml.groep].t[ml.tb], vak = $("mlTbOpties");
       $("mlTbTeller").textContent = "Vraag " + (ml.tb + 1) + " van " + n + ". Rustig aan.";
-      $("mlTbVraag").textContent = t.v; $("mlTbTip").textContent = ""; $("mlFeest").hidden = true;
-      $("mlTbVolgende").hidden = true; $("mlTbTwijfel").hidden = false;
+      $("mlTbVraag").textContent = t.v; $("mlFeest").hidden = true; $("mlTbTwijfel").hidden = false;
       vak.textContent = "";
       t.o.forEach(function (o, i) {
         vak.appendChild(knop(o, function () {
           if (ml.klaar) { return; }
           if (i === t.g) {
             ml.klaar = true;
+            if (!ml.fout) ml.goed++;
             $("mlTbTip").textContent = "Goed zo! " + t.w;
-            Array.prototype.forEach.call(vak.querySelectorAll("button"), function (b) { b.setAttribute("aria-disabled", "true"); });
+            zetOptiesUit(vak);
             $("mlTbTwijfel").hidden = true;
             $("mlTbVolgende").textContent = ml.tb + 1 < n ? "Volgende vraag" : "Afronden";
             $("mlTbVolgende").hidden = false;
+            bewaarMl();
           } else {
+            ml.fout = true;
             $("mlTbTip").textContent = "Bijna. Kijk nog eens rustig, je mag opnieuw kiezen. Tip: " + t.h;
           }
         }));
       });
+      if (ml.klaar) {
+        $("mlTbTip").textContent = "Goed zo! " + t.w;
+        zetOptiesUit(vak);
+        $("mlTbTwijfel").hidden = true;
+        $("mlTbVolgende").textContent = ml.tb + 1 < n ? "Volgende vraag" : "Afronden";
+        $("mlTbVolgende").hidden = false;
+      } else {
+        $("mlTbTip").textContent = "";
+        $("mlTbVolgende").hidden = true;
+      }
     }
-    var groepen = document.querySelectorAll(".mlgroep");
+    function kiesGroep(g, uitOpslag) {
+      var v = leesAlles(), p = (v && v.per && v.per[g]) ? v.per[g] : null;
+      var n = NIVEAUS[g];
+      ml.groep = g; ml.fout = false;
+      ml.i = p ? getal(p.i, n.k.length - 1) : 0;
+      ml.om = p ? !!p.om : false;
+      ml.tb = p ? getal(p.tb, n.t.length - 1) : 0;
+      ml.klaar = p ? !!p.klaar : false;
+      ml.goed = p ? getal(p.goed, n.t.length) : 0;
+      ml.af = p ? !!p.af : false;
+      ml.bekeken = (p && p.bekeken instanceof Array) ? p.bekeken : [];
+      Array.prototype.forEach.call(groepen, function (o) { o.setAttribute("aria-pressed", o.getAttribute("data-groep") === g ? "true" : "false"); });
+      $("mlDeel").hidden = false;
+      toonKaart(); toonTerugblik();
+      bewaarMl();
+      if (uitOpslag && $("mlBewaard")) {
+        $("mlBewaard").hidden = false;
+        $("mlBewaard").textContent = "Welkom terug. Je ging verder waar je was gebleven: " + n.naam + ", kaartje " + (ml.i + 1) + " van " + n.k.length + ".";
+      }
+    }
     Array.prototype.forEach.call(groepen, function (b) {
       b.addEventListener("click", function () {
-        ml.groep = b.getAttribute("data-groep"); ml.i = 0; ml.om = false; ml.tb = 0;
-        Array.prototype.forEach.call(groepen, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-        $("mlDeel").hidden = false;
-        toonKaart(); toonTerugblik();
+        if ($("mlBewaard")) $("mlBewaard").hidden = true;
+        kiesGroep(b.getAttribute("data-groep"), false);
       });
     });
     if ($("mlDraai")) {
-      $("mlDraai").addEventListener("click", function () { if (!ml.groep) return; ml.om = !ml.om; toonKaart(); });
-      $("mlVolgende").addEventListener("click", function () { if (!ml.groep) return; ml.i = (ml.i + 1) % NIVEAUS[ml.groep].k.length; ml.om = false; toonKaart(); });
+      $("mlDraai").addEventListener("click", function () {
+        if (!ml.groep) return;
+        ml.om = !ml.om;
+        if (ml.om && ml.bekeken.indexOf(ml.i) < 0) ml.bekeken.push(ml.i);
+        toonKaart(); bewaarMl();
+      });
+      $("mlVolgende").addEventListener("click", function () { if (!ml.groep) return; ml.i = (ml.i + 1) % NIVEAUS[ml.groep].k.length; ml.om = false; toonKaart(); bewaarMl(); });
       $("mlHint").addEventListener("click", function () { if (!ml.groep) return; $("mlHintTekst").textContent = "Hint: " + NIVEAUS[ml.groep].k[ml.i].h; });
       $("mlTbTwijfel").addEventListener("click", function () { if (!ml.groep || ml.klaar) return; $("mlTbTip").textContent = "Geen probleem, twijfelen mag altijd. Tip: " + NIVEAUS[ml.groep].t[ml.tb].h + " Kies daarna rustig een antwoord."; });
       $("mlTbVolgende").addEventListener("click", function () {
         if (!ml.groep) return;
-        if (ml.tb + 1 < NIVEAUS[ml.groep].t.length) { ml.tb++; toonTerugblik(); }
-        else { $("mlTbVolgende").hidden = true; $("mlTbOpties").textContent = ""; $("mlTbVraag").textContent = "Je hebt alle vragen gehad."; $("mlTbTip").textContent = ""; $("mlTbTeller").textContent = ""; $("mlFeest").hidden = false; $("mlFeest").textContent = FEEST_ML; }
+        if (ml.tb + 1 < NIVEAUS[ml.groep].t.length) { ml.tb++; ml.klaar = false; ml.fout = false; toonTerugblik(); }
+        else { ml.af = true; toonTerugblik(); }
+        bewaarMl();
       });
     }
+    if ($("mlWis")) {
+      $("mlWis").addEventListener("click", function () { $("mlWisVraag").hidden = false; $("mlWisKlaar").textContent = ""; $("mlWisJa").focus(); });
+      $("mlWisNee").addEventListener("click", function () { $("mlWisVraag").hidden = true; $("mlWis").focus(); });
+      $("mlWisJa").addEventListener("click", function () {
+        try { localStorage.removeItem(ML_SLEUTEL); } catch (e) {}
+        ml = { groep: null, i: 0, om: false, tb: 0, klaar: false, goed: 0, af: false, bekeken: [] };
+        Array.prototype.forEach.call(groepen, function (o) { o.setAttribute("aria-pressed", "false"); });
+        $("mlDeel").hidden = true;
+        if ($("mlBewaard")) $("mlBewaard").hidden = true;
+        $("mlWisVraag").hidden = true;
+        $("mlWisKlaar").textContent = "Klaar. Je opgeslagen voortgang is gewist.";
+        $("mlWis").focus();
+      });
+    }
+    // Bij terugkomst: verder waar je was gebleven.
+    (function () {
+      var v = leesAlles();
+      if (v && v.groep && NIVEAUS[v.groep]) kiesGroep(v.groep, true);
+    })();
   })();
 })();
