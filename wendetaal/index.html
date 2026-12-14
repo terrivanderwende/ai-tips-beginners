@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Wendetaal Makkelijk Leren app: leer Wendetaal, een codetaal in gewoon Nederlands, en ontwerp daarna je eigen spelletje. Gratis en zonder internet.">
+<meta name="description" content="Wendetaal Makkelijk Leren app: leer Wendetaal, een codetaal in gewoon Nederlands, en schrijf daarna zelf je eigen spelletje. Gratis en zonder internet.">
 <meta name="theme-color" content="#14204a">
 <link rel="canonical" href="https://terrivanderwende.github.io/ai-tips-beginners/wendetaal/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -197,6 +197,10 @@ html[data-prikkelarm=aan] .optie{background:var(--paneel)}
 /* toetsenbordrand: donkere rand op lichte vlakken, witte rand op de donkere kop */
 :focus-visible{outline-color:#1c2a33}
 header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
+.voorbeelddeel,.eigendeel{margin-top:1rem}
+.voorbeelddeel h3,.eigendeel h3{margin:.4rem 0}
+.bord.voorbeeld [hidden]{display:none}
+.bord.voorbeeld textarea.schrijf{background:var(--zachtvlak, #f1ece1);cursor:default}
 </style>
 </head>
 <body>
@@ -204,7 +208,7 @@ header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
 <p class="rechten">Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p>
 <header class="architraaf">
   <div class="balk-boven">
-    <div class="merk"><span id="merk-logo" style="width:2.2rem;height:2.2rem;display:block;flex:0 0 auto"></span><h1>Wendetaal Makkelijk Leren app<small>Leer Wendetaal en ontwerp je eigen spelletje</small></h1></div>
+    <div class="merk"><span id="merk-logo" style="width:2.2rem;height:2.2rem;display:block;flex:0 0 auto"></span><h1>Wendetaal Makkelijk Leren app<small>Leer Wendetaal en schrijf zelf je eigen spelletje</small></h1></div>
     <button type="button" class="kleinknop" id="knop-prikkelarm" aria-pressed="false"><span>Prikkelarm: uit</span></button>
     <button type="button" class="kleinknop" id="knop-geluid" aria-pressed="false"><span>Geluid: uit</span></button>
   </div>
@@ -276,10 +280,19 @@ header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
 
   <section class="scherm" id="v-spel" hidden>
     <h2 class="titel">Mijn spelletje</h2>
-    <p class="lead">Hier ontwerp je je eigen spelletje met Wendetaal. Kies hoe je begint, verander het en speel het meteen.</p>
-    <div class="vergelijk-chips" id="spel-chips" role="group" aria-label="Kies hoe je begint"></div>
-    <p class="spel-uitleg" id="spel-uitleg" aria-live="polite"></p>
-    <div id="bord-spel" class="bord"></div>
+    <p class="lead">Bekijk eerst een voorbeeld, schrijf daarna zelf je spelletje.</p>
+    <section class="voorbeelddeel" aria-labelledby="voorbeeld-kop">
+      <h3 id="voorbeeld-kop">Voorbeeld om te bekijken</h3>
+      <p class="uitleg">Kies een voorbeeld. Je kunt de Wendetaal-code lezen en op Speel af drukken om te zien wat er op het scherm gebeurt. Een voorbeeld kun je niet aanpassen en niet in je eigen spelletje zetten.</p>
+      <div class="vergelijk-chips" id="spel-chips" role="group" aria-label="Kies een voorbeeld om te bekijken"></div>
+      <p class="spel-uitleg" id="spel-uitleg" aria-live="polite"></p>
+      <div id="bord-voorbeeld" class="bord voorbeeld"></div>
+    </section>
+    <section class="eigendeel" aria-labelledby="eigen-kop">
+      <h3 id="eigen-kop">Schrijf zelf je spelletje</h3>
+      <p class="uitleg">Je begint met een leeg bord. Je schrijft je eigen spelletje zelf in Wendetaal. De app vertaalt het alleen en speelt het af op een scherm in de app.</p>
+      <div id="bord-spel" class="bord"></div>
+    </section>
   </section>
 
   <section class="scherm uitlegpagina" id="v-uitleg" hidden>
@@ -287,7 +300,7 @@ header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
     <h2 class="titel">Wat is wat?</h2>
     <p class="lead">Hier staat in gewone taal wat alles betekent.</p>
     <h2>Wat is Wendetaal Makkelijk Leren app?</h2>
-    <p>Wendetaal Makkelijk Leren app is een los programma om Wendetaal te leren en er je eigen spelletje mee te ontwerpen. Wendetaal is de Nederlandse programmeertaal van Terri Van der Wende. Je schrijft gewone Nederlandse regels en de computer voert ze uit. Het werkt zonder internet.</p>
+    <p>Wendetaal Makkelijk Leren app is een los programma om Wendetaal te leren en er zelf je eigen spelletje mee te schrijven. Wendetaal is de Nederlandse programmeertaal van Terri Van der Wende. Je schrijft gewone Nederlandse regels en de computer voert ze uit. Het werkt zonder internet.</p>
     <h2>De woorden van Wendetaal</h2>
     <p>Elke regel begint met een opdrachtwoord. Hoofdletters maken niet uit. Een tekst staat tussen aanhalingstekens.</p>
     <ul class="woorden" id="woorden"></ul>
@@ -1255,6 +1268,12 @@ var SLEUTEL = "wendespeelplek-voortgang";
 var STARTPROGRAMMA = "achtergrond warmgeel\nteken hart roze 300 200 120\nvoel blij\nzeg \"Mijn eerste tekening\"";
 var staat = {modus: "standaard", prikkelarm: false, geluid: false, karakter: "mila", klaar: {}, beste: 0, ritme: null, drempel: 0.5, programma: null, eigenSpel: null, spelKeuze: "dobbel", ronde: 0, verhalen: [], toets: {}, diploma: {}};
 var sessieReeks = 0;
+// Een eerder bewaard, klaargezet beginsel telt niet als eigen spel; zelf geschreven of aangepaste spellen blijven bewaard.
+/* Vingerafdrukken (lengte en controlegetal) van de vroegere klaargezette beginsels in Mijn spelletje. */
+var OUDE_BEGINSELS = [[438, 3895543988], [407, 3131848503], [299, 3019746677]];
+function beginselVinger(s) { var v = 5381; for (var i = 0; i < s.length; i++) v = (Math.imul(v, 33) ^ s.charCodeAt(i)) >>> 0; return [s.length, v]; }
+function isOudBeginsel(s) { var b = beginselVinger(s); return OUDE_BEGINSELS.some(function (x) { return x[0] === b[0] && x[1] === b[1]; }); }
+function eigenSpelStart() { if (staat.eigenSpel === null || isOudBeginsel(staat.eigenSpel)) return ""; return staat.eigenSpel; }
 try {
   var opgeslagen = JSON.parse(localStorage.getItem(SLEUTEL) || "null");
   if (opgeslagen && typeof opgeslagen === "object") for (var sl in opgeslagen) if (sl in staat) staat[sl] = opgeslagen[sl];
@@ -1506,24 +1525,34 @@ function pasToe() {
 
 /* ---------- mijn spelletje ---------- */
 var SPELIDEEEN = [
-  {id: "dobbel", naam: "Dobbelspel", uitleg: "Je gooit drie keer een dobbelsteen. Heb je meer dan 9 punten, dan win je. Verander het getal 9 of het aantal keer en speel opnieuw.",
+  {id: "dobbel", naam: "Dobbelspel", uitleg: "Je gooit drie keer een dobbelsteen. Heb je meer dan 9 punten, dan win je. Druk op Speel af om het te bekijken.",
    code: 'opmerking Dobbelspel: gooi drie keer. Meer dan 9 punten is winnen.\nachtergrond hemelsblauw\nonthoud links is 100\nherhaal 3 keer\n  kies willekeurig van 1 tot 6 in dobbelsteen\n  geef dobbelsteen punten\n  teken ster goud links 200 80\n  tel 200 bij links op\neinde\nzeg "Je score is {score}"\nals score groter is dan 9 dan\n  voel trots\n  zeg "Gewonnen! Goed gedaan."\nanders\n  voel aanmoedigend\n  zeg "Nog niet gewonnen. Speel nog een keer."\neinde'},
-  {id: "raad", naam: "Raad het getal", uitleg: "De computer kiest een geheim getal van 1 tot 5. Verander jouw gok en kijk of je gelijk hebt.",
+  {id: "raad", naam: "Raad het getal", uitleg: "De computer kiest een geheim getal van 1 tot 5. Druk op Speel af om te zien of de gok klopt.",
    code: 'opmerking Raad het getal: het geheim is een getal van 1 tot 5.\nachtergrond warmgeel\nkies getal tussen 1 en 5 als geheim\nonthoud gok is 3\nzeg "Jij raadt {gok}."\nals gok gelijk is aan geheim dan\n  geef 5 punten\n  voel trots\n  teken hart roze 300 200 140\n  zeg "Goed geraden! Het geheim was {geheim}."\nanders\n  voel aanmoedigend\n  teken cirkel grijs 300 200 100\n  zeg "Net niet. Het geheim was {geheim}."\neinde'},
-  {id: "tuin", naam: "Bloementuin", uitleg: "Je maakt een eigen blok voor een bloem en zet er meerdere naast elkaar. Verander de kleuren of het aantal bloemen.",
+  {id: "tuin", naam: "Bloementuin", uitleg: "Een eigen blok tekent een bloem en zet er meerdere naast elkaar. Druk op Speel af om de tuin te bekijken.",
    code: 'opmerking Mijn bloementuin: een eigen opdracht die je vaker doet.\nachtergrond hemelsblauw\nmaak opdracht bloem\n  teken cirkel geel links 250 70\n  teken hart roze links 250 50\neinde\nonthoud links is 100\nherhaal 4 keer\n  doe bloem\n  tel 130 bij links op\neinde\nvoel blij\nzeg "Mijn tuin heeft 4 bloemen."'},
-  {id: "leeg", naam: "Helemaal zelf", uitleg: "Je begint met een leeg bord. Tik op blokken of typ zelf, en bedenk je eigen spelletje.", code: ""}
 ];
-var spelBord2;
+var spelBord2, voorbeeldBord;
+var voorbeeldKeuze = "dobbel";
 function spelIdee(id) { return SPELIDEEEN.filter(function (x) { return x.id === id; })[0] || SPELIDEEEN[0]; }
 function spelChips() {
-  $("#spel-chips").innerHTML = SPELIDEEEN.map(function (x) { return '<button type="button" class="chip" data-spel="' + x.id + '" aria-pressed="' + (x.id === staat.spelKeuze) + '">' + x.naam + "</button>"; }).join("");
-  $("#spel-uitleg").textContent = spelIdee(staat.spelKeuze).uitleg;
+  $("#spel-chips").innerHTML = SPELIDEEEN.map(function (x) { return '<button type="button" class="chip" data-spel="' + x.id + '" aria-pressed="' + (x.id === voorbeeldKeuze) + '">' + x.naam + "</button>"; }).join("");
+  $("#spel-uitleg").textContent = spelIdee(voorbeeldKeuze).uitleg;
 }
 function spelKies(id) {
-  var idee = spelIdee(id); staat.spelKeuze = idee.id; staat.eigenSpel = idee.code; bewaarStaat();
-  spelBord2.ta.value = idee.code; spelBord2.undo = []; wis(spelBord2); zetGevoel(spelBord2, "nieuwsgierig", "Dit is jouw spelletje. Verander iets en tik op Speel af.");
+  var idee = spelIdee(id); if (idee.id === "leeg") idee = SPELIDEEEN[0];
+  voorbeeldKeuze = idee.id;
+  voorbeeldBord.ta.value = idee.code; voorbeeldBord.undo = []; wis(voorbeeldBord); zetGevoel(voorbeeldBord, "nieuwsgierig", "Dit is een voorbeeld om te bekijken. Druk op Speel af.");
   spelChips();
+}
+function alleenLezen(b) {
+  b.ta.readOnly = true; b.ta.setAttribute("aria-readonly", "true");
+  b.ta.setAttribute("aria-label", "Wendetaal-code van het voorbeeld, alleen om te lezen");
+  var blokken = b.wortel.querySelector('section[aria-label="Blokken"]'); if (blokken) blokken.hidden = true;
+  var rij = b.ta.parentNode.querySelector(".knoprij"); if (rij) rij.hidden = true;
+  var kop = b.ta.parentNode.querySelector("h2"); if (kop) kop.textContent = "Code van het voorbeeld";
+  var uit = b.ta.parentNode.querySelector(".uitleg"); if (uit) uit.textContent = "Deze code kun je alleen lezen. Druk op Speel af om te zien wat er gebeurt.";
+  var stappen = b.wortel.querySelector(".stappen"); if (stappen) stappen.hidden = true;
 }
 
 /* spelen */
@@ -1646,7 +1675,9 @@ function start() {
   });
   spelBord = maakBord($("#bord-spelen"), {start: staat.programma !== null ? staat.programma : STARTPROGRAMMA, omzet: true, opInvoer: function (v) { staat.programma = v; bewaarStaat(); }});
   rondeBord = maakBord($("#bord-oefenen"), {naKlaar: rondeKlaar});
-  spelBord2 = maakBord($("#bord-spel"), {start: staat.eigenSpel !== null ? staat.eigenSpel : spelIdee(staat.spelKeuze).code, omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
+  voorbeeldBord = maakBord($("#bord-voorbeeld"), {start: spelIdee(voorbeeldKeuze).code, omzet: false});
+  alleenLezen(voorbeeldBord);
+  spelBord2 = maakBord($("#bord-spel"), {start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
   spelChips();
   uitlegBouw(); verhalenboek(); pasToe();
   kiesRonde(staat.ronde || 0);
@@ -1802,7 +1833,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 <div id="appvraag-kaart" role="dialog" aria-modal="false" aria-labelledby="appvraag-kop" hidden>
 <h2 id="appvraag-kop">Wat is deze app?</h2>
 <p>Met deze app leer je Wendetaal, een codetaal in gewoon Nederlands.</p>
-<p>Daarna ontwerp je zelf een spelletje en speel je het meteen.</p>
+<p>Daarna schrijf je zelf een spelletje en speel je het meteen.</p>
 <button type="button" id="appvraag-sluiten">Sluiten</button>
 </div>
 <script id="appvraag-script">

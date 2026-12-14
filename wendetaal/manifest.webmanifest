@@ -1,7 +1,7 @@
 {
   "name": "Wendetaal Makkelijk Leren app",
   "short_name": "Wendetaal app",
-  "description": "Leer Wendetaal, een codetaal in gewoon Nederlands, en ontwerp daarna je eigen spelletje.",
+  "description": "Leer Wendetaal, een codetaal in gewoon Nederlands, en schrijf daarna zelf je eigen spelletje.",
   "lang": "nl",
   "dir": "ltr",
   "id": "./",
