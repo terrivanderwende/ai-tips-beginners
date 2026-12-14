@@ -1,6 +1,6 @@
 // Offline-opslag voor de Wendetaal Makkelijk Leren app.
 // Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.
-var CACHE = "wendetaal-leren-v15";
+var CACHE = "wendetaal-leren-v16";
 var BESTANDEN = ["./", "./index.html", "./privacy.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();

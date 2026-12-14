@@ -293,6 +293,7 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 .g-status{margin:.1rem 0 .5rem;font-weight:800;color:#7df9ff}
 .g-doek{display:block;width:100%;max-width:420px;aspect-ratio:2/3;margin:0 auto;background:#070920;border:2px solid #19f0ff;border-radius:18px;box-shadow:0 0 22px rgba(25,240,255,.45),0 0 60px rgba(255,123,213,.18);touch-action:none;-webkit-user-select:none;user-select:none;outline:none}
 .g-knoppen{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:.6rem;max-width:420px;margin:.7rem auto 0}
+.g-knoppen.zonder-spring{grid-template-columns:1fr 1fr}.g-pijl[hidden]{display:none}
 .g-pijl{min-height:3.8rem;border-radius:18px;border:2px solid #19f0ff;background:rgba(25,240,255,.08);color:#7df9ff;font-size:1.4rem;font-weight:900;touch-action:none;-webkit-user-select:none;user-select:none;box-shadow:0 0 12px rgba(25,240,255,.3)}
 .g-pijl.ingedrukt{background:rgba(25,240,255,.3);transform:scale(.97)}
 .g-spring{border-color:#ff7bd5;color:#ffb0e6;box-shadow:0 0 12px rgba(255,123,213,.35);font-size:1.05rem}
@@ -3006,7 +3007,7 @@ var LeerGeheugen = (function () {
     if (w.length < 2 || w.length > 24 || !/^[a-zà-ÿ'-]+$/.test(w)) return false;
     if (!/[aeiouyà-ÿ]/.test(w)) return false;
     if (/(.)\1\1/.test(w)) return false;
-    if (/[^aeiouyà-ÿ'-]{5,}/.test(w)) return false;
+    if (/[^aeiouyà-ÿ'-]{6,}/.test(w)) return false;
     for (var i = 0; i + 4 <= w.length; i++) { var s = w.slice(i, i + 4); if (TOETSEN.some(function (r) { return r.indexOf(s) >= 0; })) return false; }
     return true;
   }
@@ -4266,7 +4267,7 @@ var GameBouw = (function () {
     spel.stil(!cfg.geluid || !!gh.stil);
     if (bron === "eigen") Object.keys(r.gebruikt).forEach(function (id) { geef(2, "gb:" + id); });
     status("Je speelt: " + cfg.titel + ". Record: " + hs + ".");
-    g("g-opnieuw").hidden = true; g("g-stage").hidden = false; zetStilKnop();
+    g("g-opnieuw").hidden = true; g("g-stage").hidden = false; g("g-spring").hidden = !cfg.springen; document.querySelector(".g-knoppen").classList.toggle("zonder-spring", !cfg.springen); zetStilKnop();
     spel.start();
     try { g("g-stage").scrollIntoView({block: "start", behavior: beweging() ? "smooth" : "auto"}); } catch (e) { /* gewoon */ }
   }
@@ -4330,7 +4331,7 @@ var GameBouw = (function () {
     });
     zetStilKnop();
   }
-  return {init: init, start: start};
+  return {init: init, start: start, stand: function () { return spel ? spel.stand() : null; }};
 })();
 /* ---------- einde game bouwen ---------- */
 
