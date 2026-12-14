@@ -290,6 +290,8 @@
     var zin = $("taalZin").value.trim();
     var doos = $("taalUit");
     if (!zin) { toonInRitme(doos, [{ tekst: "Typ eerst een zin, of kies een voorbeeld. Geen haast." }]); return; }
+    var hr = window.TekstControle && window.TekstControle.controleer(zin);
+    if (hr) { toonInRitme(doos, [{ tekst: "Dat kan hier niet.", soort: "let" }]); return; }
     var r = legUit(zin);
     var stukjes = [{ tekst: "Jouw zin: " + zin }];
     if (!r.uitleg.length) {
@@ -337,6 +339,8 @@
     var t = $("verbTekst").value.trim();
     var doos = $("verbUit");
     if (!t) { toonInRitme(doos, [{ tekst: "Plak eerst een stukje tekst, of kies een voorbeeld. Geen haast." }]); return; }
+    var hr = window.TekstControle && window.TekstControle.controleer(t);
+    if (hr) { toonInRitme(doos, [{ tekst: "Dat kan hier niet.", soort: "let" }]); return; }
     var stappen = controleer(t), stukjes = [], goed = 0;
     stappen.forEach(function (s) {
       if (!s[1].length) { goed++; stukjes.push({ tekst: s[0] + ": in orde.", soort: "goed" }); }
