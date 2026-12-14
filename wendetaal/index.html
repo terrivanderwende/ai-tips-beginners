@@ -990,7 +990,7 @@ var TAAL = (function () {
   function aanhaal(s, bekend) {
     if (!s || s.indexOf(AANH) >= 0 || s.indexOf("“") >= 0) return s;
     var m, ws, k, j, w;
-    if ((m = s.match(/^(zeg|onthoud\s+\S+\s+is)\s+(.+)$/i))) { var r = m[2].trim(); return losOk(r, bekend) ? s : m[1] + " " + AANH + r + AANH; }
+    if ((m = s.match(/^(zeg|onthoud\s+\S+\s+is)\s+(.+)$/i))) { var r = s.slice(m[1].length).trim(); return losOk(r, bekend) ? s : m[1] + " " + AANH + r + AANH; }
     if ((m = s.match(/^(teken\s+tekst)\s+(.+)$/i))) { ws = m[2].split(/\s+/); k = ws.length; for (j = 1; j < ws.length; j++) if (KLEUREN[ws[j].toLowerCase()]) { k = j; break; } return m[1] + " " + AANH + ws.slice(0, k).join(" ") + AANH + (k < ws.length ? " " + ws.slice(k).join(" ") : ""); }
     if ((m = s.match(/^(teken\s+tekening)\s+(.+)$/i))) { ws = m[2].split(/\s+/); k = ws.length; for (j = 1; j < ws.length; j++) { w = ws[j].toLowerCase(); if (PLEK_WOORD[w] || PLEK_DEEL[w] || GROOTTE_DEEL[w] || VERVORM[w] || w === "heel") { k = j; break; } } return m[1] + " " + AANH + ws.slice(0, k).join(" ") + AANH + (k < ws.length ? " " + ws.slice(k).join(" ") : ""); }
     return s;
@@ -1992,7 +1992,22 @@ function tekenAlles(b, tot) {
   var c = b.ctx; c.setTransform(2, 0, 0, 2, 0, 0); c.fillStyle = "#ffffff"; c.fillRect(0, 0, 600, 400);
   var l = b.res && b.res.acties ? b.res.acties : [];
   for (var i = 0; i < tot && i < l.length; i++) tekenActie(c, l[i]);
+  if (tot >= l.length) tekstOpBord(c, b, l);
   vvAnimeer(b, l, tot);
+}
+function tekstOpBord(c, b, l) {
+  var u = b.res && b.res.ok && b.res.uitvoer ? b.res.uitvoer.map(function (x) { return String(x && x.tekst !== undefined ? x.tekst : x); }).filter(Boolean) : [];
+  if (!u.length) return;
+  var tek = l.some(function (a) { return a.doe === "teken" || a.doe === "tekening" || a.doe === "tekst"; }), bg = "#ffffff";
+  l.forEach(function (a) { if (a.doe === "achtergrond") bg = a.kleur; });
+  var n = parseInt(String(bg).slice(1), 16), lum = isNaN(n) ? 255 : ((n >> 16) & 255) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11;
+  var boven = 20, onder = tek ? 390 : 380, hoog = onder - boven, px = tek ? 34 : 64, regels = [], i;
+  function breek(p) { regels = []; u.forEach(function (t) { var r = "", ws = t.split(/\s+/); ws.forEach(function (w) { var pr = r ? r + " " + w : w; if (r && c.measureText(pr).width > 560) { regels.push(r); r = w; } else r = pr; }); if (r) regels.push(r); }); }
+  for (i = 0; i < 30; i++) { c.font = "bold " + px + "px system-ui, sans-serif"; breek(); var breed = Math.max.apply(null, regels.map(function (r) { return c.measureText(r).width; })); if ((regels.length * px * 1.25 <= hoog && breed <= 560) || px <= 12) break; px = Math.max(12, Math.floor(px * 0.88)); }
+  c.save(); c.font = "bold " + px + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = lum < 140 ? "#ffffff" : "#1d1a18";
+  var y0 = (boven + onder) / 2 - (regels.length - 1) * px * 1.25 / 2;
+  regels.forEach(function (r, j) { c.fillText(r, 300, y0 + j * px * 1.25, 560); });
+  c.restore();
 }
 
 /* ---------- voorwerpen: tekeningen van Lucide (ISC-licentie), als lijnen getekend ---------- */
@@ -5593,7 +5608,7 @@ window.WendeSpeelplek = {SPELIDEEEN: SPELIDEEEN, TOETSEN: TOETSEN, GROTETOETSEN:
 start();
 $$(".terug-pijl").forEach(function (s) { s.innerHTML = ico("terug"); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () { /* zonder offline gaat alles gewoon door */ }); });
+  window.addEventListener("load", function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", function () { if (!had) { had = true; return; } try { if (sessionStorage.getItem("sw_herladen") === "1") return; sessionStorage.setItem("sw_herladen", "1"); } catch (e) { /* gewoon */ } location.reload(); }); navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (r) { try { r.update(); } catch (e) { /* gewoon */ } setTimeout(function () { try { sessionStorage.removeItem("sw_herladen"); } catch (e) { /* gewoon */ } }, 8000); }).catch(function () { /* zonder offline gaat alles gewoon door */ }); });
 }
 
 </script>
@@ -5819,7 +5834,7 @@ var Tekening = (function () {
   }
   function lijnen(c, ls, s) {
     c.lineCap = "round"; c.lineJoin = "round";
-    ls.forEach(function (L) { var p = L.p, i; c.strokeStyle = L.k; c.fillStyle = L.k; c.lineWidth = Math.max(L.d, 2 / s); c.beginPath();
+    ls.forEach(function (L) { if (L.t !== undefined) { c.fillStyle = L.k; c.font = "bold " + L.g + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(L.t, L.x, L.y, 290); return; } var p = L.p, i; c.strokeStyle = L.k; c.fillStyle = L.k; c.lineWidth = Math.max(L.d, 2 / s); c.beginPath();
       if (p.length <= 2) { c.arc(p[0], p[1], c.lineWidth / 2, 0, 6.2832); c.fill(); return; }
       c.moveTo(p[0], p[1]); for (i = 2; i < p.length - 2; i += 2) c.quadraticCurveTo(p[i], p[i + 1], (p[i] + p[i + 2]) / 2, (p[i + 1] + p[i + 3]) / 2);
       c.lineTo(p[p.length - 2], p[p.length - 1]); c.stroke(); });
@@ -5832,6 +5847,7 @@ var Tekening = (function () {
       '<canvas class="tv-doek" width="600" height="600" role="img" aria-label="Tekenvak: teken hier met je vinger of muis"></canvas>' +
       '<div class="tv-rij"><label>Kleur <select class="tv-kleur">' + KL.map(function (k) { return '<option value="' + k + '">' + k + "</option>"; }).join("") + "</select></label>" +
       '<label>Dikte <input class="tv-dikte" type="range" min="2" max="24" value="8"></label></div>' +
+      '<div class="tv-rij"><input class="tv-tekst" type="text" maxlength="40" placeholder="Typ hier tekst" aria-label="Tekst voor op je tekening"><label>Grootte <input class="tv-tgroot" type="range" min="12" max="80" value="32"></label><button type="button" class="knop tv-zet" aria-pressed="false">Zet tekst</button></div>' +
       '<div class="tv-rij"><button type="button" class="knop tv-terug">Ongedaan maken</button><button type="button" class="knop tv-wis">Wis alles</button></div>' +
       '<div class="tv-rij"><label>Naam <input class="tv-naam" type="text" maxlength="24" value="mijn vogel"></label><button type="button" class="knop tv-bewaar">Bewaar tekening</button></div>' +
       '<p class="tv-melding" aria-live="polite"></p>';
@@ -5840,12 +5856,14 @@ var Tekening = (function () {
     vakken[id] = st;
     function toon() { c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 300, 300); lijnen(c, st.lijnen.concat(st.bezig ? [st.bezig] : []), 1); }
     function punt(e) { var r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 300), Math.round((e.clientY - r.top) / r.height * 300)]; }
-    cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* kan niet */ } st.bezig = {k: TAAL.KLEUREN[d.querySelector(".tv-kleur").value] || "#19f0ff", d: +d.querySelector(".tv-dikte").value, p: punt(e)}; toon(); });
+    var zet = d.querySelector(".tv-zet");
+    cv.addEventListener("pointerdown", function (e) { e.preventDefault(); if (zet.getAttribute("aria-pressed") === "true") { var tx = d.querySelector(".tv-tekst").value.trim(), pp = punt(e); if (!tx) { m.textContent = "Typ eerst een tekst."; return; } if (TekstControle.controleer(tx)) { m.textContent = "Die tekst kan hier niet."; return; } st.lijnen.push({t: tx.slice(0, 40), k: TAAL.KLEUREN[d.querySelector(".tv-kleur").value] || "#19f0ff", g: +d.querySelector(".tv-tgroot").value, x: pp[0], y: pp[1]}); zet.setAttribute("aria-pressed", "false"); m.textContent = ""; toon(); return; } try { cv.setPointerCapture(e.pointerId); } catch (x) { /* kan niet */ } st.bezig = {k: TAAL.KLEUREN[d.querySelector(".tv-kleur").value] || "#19f0ff", d: +d.querySelector(".tv-dikte").value, p: punt(e)}; toon(); });
     cv.addEventListener("pointermove", function (e) { if (!st.bezig) return; e.preventDefault(); var p = punt(e), q = st.bezig.p; if (Math.abs(p[0] - q[q.length - 2]) + Math.abs(p[1] - q[q.length - 1]) >= 3 && q.length < 800) { q.push(p[0], p[1]); toon(); } });
     function klaar() { if (st.bezig) { if (st.lijnen.length < 200) st.lijnen.push(st.bezig); st.bezig = null; toon(); } }
     cv.addEventListener("pointerup", klaar); cv.addEventListener("pointercancel", klaar);
     cv.addEventListener("touchstart", function (e) { e.preventDefault(); }, {passive: false});
     cv.addEventListener("touchmove", function (e) { e.preventDefault(); }, {passive: false});
+    zet.addEventListener("click", function () { var aan = zet.getAttribute("aria-pressed") !== "true"; zet.setAttribute("aria-pressed", String(aan)); m.textContent = aan ? "Tik op de plek waar de tekst moet komen." : ""; });
     d.querySelector(".tv-terug").addEventListener("click", function () { st.lijnen.pop(); toon(); });
     d.querySelector(".tv-wis").addEventListener("click", function () { st.lijnen = []; toon(); m.textContent = ""; });
     d.querySelector(".tv-bewaar").addEventListener("click", function () {
