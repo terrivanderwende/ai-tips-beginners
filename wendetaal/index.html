@@ -515,13 +515,13 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
   <section class="scherm" id="v-spel" hidden>
     <h2 class="titel">Mijn spelletje</h2>
     <p class="spel-zelf" id="spel-zelf">Je maakt zelf je game.</p>
-    <p class="lead">Bouw je eigen game met blokken. Bekijk eerst het voorbeeld, speel het af en maak daarna jouw eigen game. Elk blok dat je gebruikt levert punten op.</p>
+    <p class="lead">Bouw je eigen game met gewone woorden. Bekijk eerst het voorbeeld, speel het af en maak daarna jouw eigen game. Elk onderdeel dat je gebruikt levert punten op.</p>
     <section class="paneel voorbeelddeel" aria-labelledby="voorbeeld-kop">
       <h3 id="voorbeeld-kop">Voorbeeld om te bekijken</h3>
-      <p class="uitleg">Lees de blokken en druk op Speel af. Een voorbeeld kun je niet aanpassen en niet in je eigen game zetten: jij maakt je eigen game.</p>
+      <p class="uitleg">Lees de regels en druk op Speel af. Een voorbeeld kun je niet aanpassen en niet in je eigen game zetten: jij maakt je eigen game.</p>
       <div class="vergelijk-chips" id="gv-chips" role="group" aria-label="Kies een voorbeeld om te bekijken"></div>
       <p class="spel-uitleg" id="gv-uitleg" aria-live="polite"></p>
-      <pre class="code gv-code" id="gv-code" aria-label="De blokken van het voorbeeld, alleen om te lezen"></pre>
+      <pre class="code gv-code" id="gv-code" aria-label="De regels van het voorbeeld, alleen om te lezen"></pre>
       <div class="knoprij"><button type="button" class="knop vol groot" id="gv-speel">Speel af</button></div>
     </section>
     <section class="paneel gstage" id="g-stage" aria-label="Je game" hidden>
@@ -537,16 +537,10 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
     </section>
     <section class="paneel eigendeel" aria-labelledby="eigen-kop">
       <h3 id="eigen-kop">Bouw zelf je game</h3>
-      <p class="uitleg">Typ één blok per regel. Weet je niet welk blok? Druk op Hint. Daar staan alle blokken met een klein voorbeeld.</p>
-      <textarea id="g-ta" class="fs-veld g-ta" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="2000" aria-label="Jouw game in blokken" placeholder="Typ hier je eerste blok, bijvoorbeeld: speler hart roze"></textarea>
-      <p class="uitleg" id="g-voortgang" aria-live="polite"></p>
-      <div class="knoprij"><button type="button" class="knop" id="g-hintknop" aria-expanded="false">Hint</button><button type="button" class="knop" id="g-ongedaan">Ongedaan maken</button><button type="button" class="knop" id="g-leeg">Leeg maken</button></div>
-      <div class="g-hint" id="g-hint" hidden>
-        <div class="g-hintblokken" id="g-hintblokken"></div>
-        <div class="g-detail" id="g-detail" hidden><h4 id="gd-naam"></h4><p id="gd-uitleg"></p><pre class="code" id="gd-snippet"></pre><div class="knoprij"><button type="button" class="knop vol" id="g-zet">Zet dit blok in mijn programma</button></div></div>
-      </div>
-      <div class="g-woorden"><label class="fs-label" for="g-woorden">Typ in gewone woorden één blok</label><input id="g-woorden" class="fs-veld" maxlength="120" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld: een rode vijand">
-        <div class="knoprij"><button type="button" class="knop" id="g-maak">Maak één blok</button><button type="button" class="knop vol" id="g-zetblok" hidden>Zet dit blok in mijn programma</button></div><p class="uitleg" id="g-blok-uit" aria-live="polite"></p></div>
+      <p class="uitleg">Typ met gewone woorden wat je in je game wilt, bijvoorbeeld: een rode vijand, een gouden munt of springen aan. Ik zet het zelf om. Jij bouwt je eigen game.</p>
+      <textarea id="g-ta" class="fs-veld g-ta" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="2000" aria-label="Jouw game in gewone woorden" placeholder="Typ hier wat je wilt, bijvoorbeeld: een roze hart als speler"></textarea>
+      <div class="knoprij"><button type="button" class="knop" id="g-ongedaan">Ongedaan maken</button><button type="button" class="knop" id="g-leeg">Leeg maken</button></div>
+      <p class="uitleg g-auto" id="g-auto" aria-live="polite"></p>
       <div class="evenaar"><button type="button" class="knop vol groot" id="g-speel">Speel je game</button></div>
       <p class="melding" id="g-melding" role="status" aria-live="polite"></p>
     </section>
@@ -887,7 +881,7 @@ var TAAL = (function () {
       }
       if (n >= 4 && tk[2][0] === "s" && tk[3][0] === "w") {
         var wt = woordenPlek(tk, 4);
-        if (wt) return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:["getal", wt.x], y:["getal", wt.y]};
+        if (wt) return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:["getal", wt.x], y:["getal", wt.y], g:wt.g};
       }
       throw vormFout(nr, "teken tekst");
     }
@@ -1087,7 +1081,7 @@ var TAAL = (function () {
         actie({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: g}, nr);
       } else if (k === "tekst" && n.woorden && woordNamenVrij([n.x, n.y])) {
         actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y}, nr);
-      } else if (k === "tekst") actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr)}, nr);
+      } else if (k === "tekst") actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: n.g}, nr);
       else if (k === "speel") actie({doe: "geluid", soort: n.geluid}, nr);
       else if (k === "voel") actie({doe: "voel", emotie: n.emotie}, nr);
       else if (k === "karakter") actie({doe: "karakter", naam: n.naam}, nr);
@@ -1936,7 +1930,7 @@ function wis(b) {
 function tekenActie(c, a) {
   if (a.doe === "achtergrond") { c.fillStyle = a.kleur; c.fillRect(0, 0, 600, 400); return; }
   if (a.doe === "schoon") { c.fillStyle = "#ffffff"; c.fillRect(0, 0, 600, 400); return; }
-  if (a.doe === "tekst") { c.fillStyle = a.kleur; c.textAlign = "center"; c.font = "bold 30px system-ui, sans-serif"; c.fillText(a.tekst, a.x, a.y); return; }
+  if (a.doe === "tekst") { c.fillStyle = a.kleur; c.textAlign = "center"; c.font = "bold " + (a.grootte ? Math.max(12, Math.min(90, Math.round(a.grootte * 0.3))) : 30) + "px system-ui, sans-serif"; c.fillText(a.tekst, a.x, a.y); return; }
   if (a.doe !== "teken") return;
   var r = a.grootte / 2, x = a.x, y = a.y;
   c.fillStyle = a.kleur; c.beginPath();
@@ -1952,6 +1946,7 @@ function tekenAlles(b, tot) {
   for (var i = 0; i < tot && i < l.length; i++) tekenActie(c, l[i]);
 }
 function speel(b) {
+  try { if (window.TypHulp) TypHulp.autoAlles(b, true); } catch (e) { /* omzetten mag het spelen niet storen */ }
   b.token++; var tok = b.token; clearTimeout(b.timer);
   var src = b.ta.value, res = TAAL.voerUit(src);
   b.res = res; b.src = src; b.wortel.dataset.klaar = "nee";
@@ -2355,6 +2350,309 @@ var Spelling = (function () {
 })();
 
 
+/* ---------- betekenis: woorden herkennen op betekenis (14 december 2026) ---------- */
+var Betekenis = (function () {
+  function L(s) { return s.split(/\s+/).filter(Boolean); }
+  function lex(o) { var u = {}; Object.keys(o).forEach(function (v) { L(o[v]).forEach(function (w) { if (!Object.prototype.hasOwnProperty.call(u, w)) u[w] = v; }); }); return u; }
+  var PLEKKEN = ["midden", "links", "rechts", "boven", "onder", "linksboven", "rechtsboven", "linksonder", "rechtsonder"];
+  var GROOTTEN = ["heel klein", "klein", "middel", "groot", "heel groot"];
+  var CUES = ["teken", "maak", "zeg", "schrijf", "achtergrond", "geluid", "voel", "karakter", "onthoud", "punten", "tel", "haal", "vermenigvuldig", "deel", "dobbel", "tekst"];
+  var BLOKIDS = ["titel", "achtergrond", "speler", "snelheid", "levens", "munt", "vijand", "bonus", "springen", "punten", "tijd", "winnen", "geluid"];
+  var D = {
+    kleur: lex({
+      rood: "rood rode rooie rooi roodachtig karmozijn karmijn bordeaux bordeauxrood bordo wijnrood kersrood kers kersen vuurrood bloedrood bloed tomaatrood tomaat appelrood robijn robijnrood scharlaken scharlakenrood vermiljoen cerise framboos aardbei brandweerrood signaalrood knalrood felrood koraalrood",
+      blauw: "blauw blauwe blouw blaauw blauwig azuur azuurblauw kobalt kobaltblauw koningsblauw saffier saffierblauw indigo staalblauw zeeblauw oceaanblauw jeans denim",
+      groen: "groen groene groenig smaragd smaragdgroen limoen limoengroen lime olijf olijfgroen mos mosgroen grasgroen appelgroen bosgroen jade jadegroen pistache flessengroen kikkergroen legergroen neongroen fluorgroen",
+      geel: "geel gele geelachtig citroen citroengeel zonnegeel bananengeel banaan mosterd mosterdgeel kanariegeel okergeel oker saffraan saffraangeel fluorgeel neongeel",
+      warmgeel: "warmgeel lichtgeel creme beige ivoor ivoorkleurig vanille room roomwit champagne zand zandkleurig perzik pastelgeel babygeel lichtbeige",
+      goud: "goud gouden gouwe goudkleurig goudkleur goudgeel gold",
+      roze: "roze rose rozig pink fuchsia fuchsiaroze magenta zalm zalmroze zalmkleurig salmon babyroze flamingo kauwgom kauwgomroze bubblegum",
+      paars: "paars paarse purper purperen purperkleurig lila lilla violet viooltje aubergine pruim pruimen mauve druif druivenpaars amethist orchidee lavendel",
+      oranje: "oranje oranjegeel oranjerood abrikoos abrikozenkleurig mandarijn pompoen sinaasappel wortel koraal terracotta karamel mango papaja",
+      wit: "wit witte witachtig sneeuwwit sneeuw melkwit melk parel parelwit albast krijt krijtwit blank",
+      zwart: "zwart zwarte pikzwart roetzwart inktzwart ebbenhout antraciet kolen koolzwart pek nachtzwart",
+      hemelsblauw: "hemelsblauw hemelsblauwe hemelblauw lichtblauw lichtblauwe luchtblauw babyblauw pastelblauw poederblauw ijsblauw zachtblauw",
+      nachtblauw: "nachtblauw donkerblauw donkerblauwe marineblauw marine navy navyblauw middernachtblauw inktblauw",
+      bruin: "bruin bruine bruinachtig chocolade chocola chocoladebruin cacao koffie koffiebruin hazelnoot kastanje kastanjebruin walnoot notenbruin hout houtkleur aarde modder kaneel roest roestbruin koper kopergekleurd brons bronzen bronskleurig cognac mokka teak",
+      grijs: "grijs grijze grijsachtig zilver zilveren zilverkleurig zilvergrijs staal staalgrijs lood loodgrijs muisgrijs asgrijs as steengrijs betongrijs beton grafiet taupe rookgrijs leisteen",
+      turkoois: "turkoois turkooizen turkooisblauw turquoise mintgroen mint aqua aquamarijn cyaan cyan zeegroen teal petrol petrolgroen petrolblauw lagune aquablauw"
+    }),
+    vorm: lex({
+      hart: "hart harten hartje hartjes hartvormig liefde liefdes liefs liefje valentijn valentijnsdag love amor verliefd kus kusje knuffel",
+      ster: "ster sterren sterretje sterretjes star stars vonk vonkje flits schittering fonkeling glinstering diamant diamantje edelsteen kristal juweel komeet meteoor zeester kerstster poolster morgenster avondster sneeuwvlok vuurwerk driehoek driehoekje piramide",
+      cirkel: "cirkel cirkels cirkeltje cirkelvormig rondje rondjes rond ronde rondvormig bal ballen balletje bol bollen bolletje ballon munt munten muntje zon zonnetje zonnen maan maantje kring kringetje ring ringetje wiel wieltje wielen rad rader schijf schijfje bubbel bubbeltje parel kraal knikker planeet aarde wereldbol globe ovaal ei eitje knoop donut cirkelvorm stip stipje bolvormig",
+      vierkant: "vierkant vierkantje vierkanten vierkantjes blok blokje blokken doos doosje dozen kubus kubusje raam raampje kader rechthoek rechthoekig rechthoekje vierhoek tegel tegeltje tegels kist kistje krat kast kastje pakje pakket steen steentje venster deur plaat plank lijstje pixel kwadraat ruit ruitje",
+      roos: "roos roosje rozen bloem bloemen bloemetje bloempje bloemetjes tulp tulpen madeliefje zonnebloem narcis lelie klaproos margriet boeket bloesem dahlia lotus iris boterbloem paardenbloem"
+    }),
+    plek: lex({
+      links: "links linker linkerkant linkse linkerzijde linkszijde linkerhelft westkant west",
+      rechts: "rechts rechter rechterkant rechtse rechterzijde rechtszijde rechterhelft oostkant oost",
+      boven: "boven bovenaan bovenin bovenkant bovenste bovenop hoog hoogste hoogte plafond omhoog erboven daarboven bovenzijde noord",
+      onder: "onder onderaan onderin onderkant onderste beneden benedenin onderop omlaag laag laagste bodem vloer grond voet onderzijde zuid eronder daaronder",
+      midden: "midden middenin centrum centraal gecentreerd midde middelpunt kern centrale",
+      linksboven: "linksboven linkerbovenhoek linksbovenin linksbovenaan linkerboven bovenlinks linksbovenhoek noordwest",
+      rechtsboven: "rechtsboven rechterbovenhoek rechtsbovenin rechtsbovenaan rechterboven bovenrechts rechtsbovenhoek noordoost",
+      linksonder: "linksonder linkeronderhoek linksonderin linksonderaan linkeronder onderlinks linksonderhoek zuidwest linkerbenedenhoek linksbeneden benedenlinks",
+      rechtsonder: "rechtsonder rechteronderhoek rechtsonderin rechtsonderaan rechteronder onderrechts rechtsonderhoek zuidoost rechterbenedenhoek rechtsbeneden benedenrechts"
+    }),
+    grootte: lex({
+      "heel klein": "piepklein piepkleine minuscuul miniem microscopisch nietig nietige petieterig dwerg dwergachtig kleinst kleinste pietepeuterig",
+      klein: "klein kleine kleintje mini tiny kleiner compact bescheiden kleintjes",
+      middel: "middel middelgroot middelgrote medium normaal normale gemiddeld gemiddelde doorsnee halfgroot standaard",
+      groot: "groot grote flink flinke big grotere groter ruim ruime fors forse breed brede",
+      "heel groot": "enorm enorme gigantisch gigantische reusachtig reusachtige supergroot massief reuze reus reuzegroot reuzen kolossaal kolossale megagroot immens immense onmetelijk gigant kanjer joekel grootst grootste monsterlijk"
+    }),
+    emotie: lex({
+      blij: "blij blije gelukkig vrolijk vrolijke happy tevreden lachen lachend glimlach glimlachen opgewekt feestelijk juichen jubelen jubel genieten dolblij dolgelukkig opgetogen enthousiast grijns plezier vreugde zielsgelukkig",
+      nieuwsgierig: "nieuwsgierig nieuwsgierige benieuwd curious leergierig nieuwsgierigheid verlangend",
+      nadenkend: "nadenkend denken denkt peinzen peinzend twijfel twijfelen piekeren mijmeren overdenken overpeinzen bedachtzaam verdrietig verdriet boos bang moe triest droevig somber treurig down huilen ongelukkig teleurgesteld",
+      trots: "trots trotse stoer fier dapper moedig zelfverzekerd",
+      verrast: "verrast verrassing wow schrik schrikken geschrokken verbaasd verbaasde stomverbaasd geschokt wauw oei verbazing",
+      aanmoedigend: "aanmoedigend aanmoedigen moed bemoedigend steun steunen sterk kracht doorzetten volhouden hup doorgaan motiveren motivatie"
+    }),
+    geluid: lex({
+      lief: "lief zacht rustig rustige sussend kalm wiegelied zachtjes",
+      feest: "feest feestje hoera party applaus trompet confetti vuurwerk toeter fanfare gejuich polonaise",
+      tik: "tik tikken klop kloppen klik klikje tikje tikkie tok tikgeluid ticken"
+    }),
+    cue: lex({
+      teken: "teken tekenen tekent schets schetsen kras krabbel tekening illustreer",
+      maak: "maak maken maakt zet zetten plaats plaatsen plak schilder schilderen bouw wil wilt graag doe toon kleur kleuren verf verven laat krijg presenteer vertoon creeer creeren fabriceer produceer verschijn verschijnen toveren tover",
+      zeg: "zeg zegt zeggen roep roept schreeuw fluister praat spreek vertel meld noem begroet uitspreken uitroepen gil mompel prevel antwoord reageer groet groeten zing",
+      schrijf: "schrijf schrijven schrijft typ typen printen noteren noteer opschrijven opschrijf print",
+      achtergrond: "achtergrond background scherm wand muur behang canvas tekenbord ondergrond lucht hemel nacht avond decor landschap behangpapier achtergrondkleur schermkleur nachtlucht",
+      geluid: "geluid geluidje muziek piep klank liedje afspelen speel melodie deuntje deun lawaai herrie kabaal beep ping bliep tune klankje hoor horen",
+      voel: "voel voelt voelen gevoel emotie humeur stemming ervaar",
+      karakter: "karakter figuur poppetje personage mascotte beestje avatar pop figuurtje held heldin hoofdpersoon",
+      onthoud: "onthoud onthouden bewaar bewaren opslaan onthoudt memoriseer",
+      punten: "punten punt score scorepunten",
+      tel: "tel optellen plus erbij bijtellen verhoog verhogen",
+      haal: "haal aftrekken min eraf verlaag verlagen verminder verminderen aftrek weghalen",
+      vermenigvuldig: "vermenigvuldig vermenigvuldigen maal vermenigvuldiging",
+      deel: "deel delen gedeeld splits verdeel verdelen",
+      dobbel: "dobbel dobbelen dobbelsteen dobbelstenen gooi gooien teerling werp werpen worp",
+      tekst: "tekst woord titel letters opschrift bijschrift tekstje woordje letter koptekst"
+    }),
+    blok: lex({
+      vijand: "vijand vijanden vijandje monster monsters obstakel obstakels gevaar hindernis hindernissen boef schurk spook draak bom bommetje tegenstander belager stekel stekels slechterik",
+      munt: "munt munten muntje geld diamant diamanten schat schatten beloning goudstuk euro cent buit dukaat edelsteen juweel",
+      bonus: "bonus schild kracht power powerup beschermen bescherming extraatje cadeautje cadeau geschenk beschermer pantser harnas boost",
+      springen: "springen spring sprong hupsen huppelen hup hop hoppen stuiter stuiteren jump jumpen",
+      winnen: "winnen win gewonnen doel overwinning zege winnaar eindpunt finish eindstreep",
+      levens: "levens leven kansen kans pogingen poging levensbalk gezondheid energie hartjes",
+      tijd: "tijd seconden seconde klok minuut minuten timer aftellen stopwatch countdown afteller tijdslimiet",
+      snelheid: "snelheid sneller snel langzaam langzamer rustig tempo vaart razendsnel bliksemsnel traag trager",
+      achtergrond: "achtergrond lucht wereld nacht decor behang hemel sterrenhemel omgeving landschap",
+      geluid: "geluid muziek stil klank liedje deuntje volume stilte mute lawaai",
+      speler: "speler ik figuur poppetje beestje karakter held heldin hoofdpersoon avatar personage figuurtje pop",
+      punten: "punten punt score scorepunten waarde",
+      titel: "titel naam heet benaming opschrift"
+    })
+  };
+  /* voorwerpen uit gewone woorden: elk woord wordt precies een opdracht van Wendetaal (geen extra's) */
+  var DING = lex({
+    gras: "gras grasveld grasland weide wei gazon grasmat",
+    water: "water zee meer oceaan rivier vijver",
+    huis: "huis huisje woning hut woonhuis",
+    boom: "boom boompje bomen boompjes palmboom dennenboom kerstboom",
+    wolk: "wolk wolkje wolken wolkjes",
+    auto: "auto autootje wagen wagentje",
+    gezicht: "gezicht gezichtje smiley snoet",
+    vuur: "vuur vlam kampvuur",
+    donker: "donker donkere duister duisternis schemer schemering",
+    licht: "licht helder daglicht overdag zonnig",
+    woestijn: "woestijn strand duin duinen",
+    bos: "bos bossen jungle regenwoud",
+    sterrenhemel: "sterrenhemel sterrenlucht"
+  });
+  var DINGEN = {
+    gras: {band: "groen"}, water: {band: "blauw"},
+    huis: {vorm: "vierkant", kleur: "rood"}, boom: {vorm: "cirkel", kleur: "groen"}, wolk: {vorm: "cirkel", kleur: "wit", plek: "boven"},
+    auto: {vorm: "vierkant", kleur: "rood", plek: "onder"}, gezicht: {vorm: "cirkel", kleur: "geel"}, vuur: {vorm: "ster", kleur: "oranje"},
+    donker: {bg: "nachtblauw"}, licht: {bg: "hemelsblauw"}, woestijn: {bg: "warmgeel"}, bos: {bg: "groen"}, sterrenhemel: {bg: "nachtblauw"}
+  };
+  /* BIJGELEERD-BEGIN */
+  var BIJGELEERD = {};
+  /* BIJGELEERD-EINDE */
+  function ok(cat, v) {
+    if (cat === "kleur") return !!TAAL.KLEUREN[v];
+    if (cat === "vorm") return v === "roos" || TAAL.VORMEN.indexOf(v) >= 0;
+    if (cat === "plek") return PLEKKEN.indexOf(v) >= 0;
+    if (cat === "grootte") return GROOTTEN.indexOf(v) >= 0;
+    if (cat === "emotie") return TAAL.EMOTIES.indexOf(v) >= 0;
+    if (cat === "geluid") return TAAL.GELUIDEN.indexOf(v) >= 0;
+    if (cat === "cue") return CUES.indexOf(v) >= 0;
+    if (cat === "blok") return BLOKIDS.indexOf(v) >= 0;
+    return false;
+  }
+  var ONGEPAST = /(god|gods|goden|jezus|christus|allah|satan|duivel|devil|hel|bijbel|kerk|moskee|bidden|gebed|engel|demon|hemelvader)/;
+  var AFGEWEZEN = 0;
+  Object.keys(D).forEach(function (cat) {
+    Object.keys(D[cat]).forEach(function (w) { if (!ok(cat, D[cat][w]) || ONGEPAST.test(w)) { delete D[cat][w]; AFGEWEZEN++; } });
+  });
+  Object.keys(BIJGELEERD).forEach(function (cat) {
+    if (!D[cat]) return;
+    Object.keys(BIJGELEERD[cat]).forEach(function (w) { if (/^[a-z]{3,24}$/.test(w) && ok(cat, BIJGELEERD[cat][w]) && !ONGEPAST.test(w) && !Object.prototype.hasOwnProperty.call(D[cat], w)) D[cat][w] = BIJGELEERD[cat][w]; });
+  });
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function norm(w) {
+    w = String(w == null ? "" : w).toLowerCase();
+    try { w = w.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* oude browser */ }
+    return w.replace(/[^a-z0-9]/g, "");
+  }
+  function dubbel(x) { return /([^aeiouy])\1$/.test(x) ? x.slice(0, -1) : x; }
+  function stammen(w) {
+    var u = [], m, b, s, s2;
+    function push(x) { if (x && x.length >= 2 && x !== w && u.indexOf(x) < 0) u.push(x); }
+    m = w.match(/^(.{3,}?)(achtige|achtig|kleurige|kleurig|gekleurde|gekleurd|vormige|vormig)$/); if (m) push(m[1]);
+    m = w.match(/^(.{3,}?)(jes|je)$/);
+    if (m) { s = m[1]; push(s); s2 = s.replace(/e?[tpk]$/, ""); push(s2); push(dubbel(s2)); }
+    m = w.match(/^(.{2,}?)(en|e|s|n)$/);
+    if (m) { b = m[1]; push(b); push(dubbel(b)); push(b.replace(/([^aeiou])([aeiou])([^aeiou])$/, "$1$2$2$3")); }
+    return u;
+  }
+  var KOPPEN = ["rood", "blauw", "groen", "geel", "paars", "roze", "oranje", "wit", "zwart", "bruin", "grijs", "goud", "zilver", "turkoois", "lila", "beige"];
+  var LICHTMAP = {blauw: "hemelsblauw", geel: "warmgeel", rood: "roze", oranje: "warmgeel", groen: "turkoois", grijs: "wit", zwart: "grijs", goud: "warmgeel", paars: "roze"};
+  var DONKERMAP = {blauw: "nachtblauw", hemelsblauw: "nachtblauw", grijs: "zwart", geel: "goud", oranje: "bruin", wit: "grijs"};
+  function kleurSamen(w, st) {
+    var xs = [w].concat(st), i, j, x, h, p, basis;
+    for (i = 0; i < xs.length; i++) {
+      x = xs[i];
+      for (j = 0; j < KOPPEN.length; j++) {
+        h = KOPPEN[j];
+        if (x.length >= h.length + 3 && x.slice(-h.length) === h) {
+          basis = D.kleur[h]; if (!basis) continue; p = x.slice(0, -h.length);
+          if (/^(licht|pastel|zacht|baby|poeder|bleek)/.test(p)) return LICHTMAP[basis] || basis;
+          if (/^(donker|nacht|inkt|duister|middernacht)/.test(p)) return DONKERMAP[basis] || basis;
+          return basis;
+        }
+      }
+    }
+    return null;
+  }
+  function grootteSamen(w) {
+    var m = w.match(/^(super|mega|ultra|hyper|extra|reuze|reuzen|monster|piep|micro|nano|kolossaal|gigantisch)(groot|grote|klein|kleine)$/);
+    if (!m) return null;
+    return /^gro/.test(m[2]) ? "heel groot" : "heel klein";
+  }
+  function vormSamen(w) {
+    var m = w.match(/^(.{3,})(cirkel|vierkant|bloem|bloemen)$/);
+    return m ? D.vorm[m[2]] : null;
+  }
+  function plekSamen(w) {
+    var m = w.match(/^(links|rechts|linker|rechter)(boven|onder|beneden)(hoek|in|aan|kant|waarts)?$/);
+    if (m) return (m[1].charAt(0) === "l" ? "links" : "rechts") + (m[2] === "boven" ? "boven" : "onder");
+    m = w.match(/^(boven|onder|beneden)(links|rechts|linker|rechter)(hoek|in|aan|kant)?$/);
+    if (m) return (m[2].charAt(0) === "l" ? "links" : "rechts") + (m[1] === "boven" ? "boven" : "onder");
+    return null;
+  }
+  /* klankvorm: Nederlandse spellingvarianten klinken gelijk (roodt = rood, tecken = teken, cirkell = cirkel) */
+  function sleutel(w) {
+    w = w.replace(/ij/g, "ei").replace(/au/g, "ou").replace(/ck/g, "k").replace(/ph/g, "f").replace(/th/g, "t").replace(/dt/g, "t");
+    w = w.replace(/c(?!h)/g, "k").replace(/(.)\1+/g, "$1").replace(/d$/, "t").replace(/w$/, "");
+    return w;
+  }
+  var NLSET = null;
+  function gewoonNL(w) {
+    if (!NLSET) { NLSET = {}; try { L(NL_LIJST).forEach(function (x) { NLSET[x] = 1; }); } catch (e) { /* lijst ontbreekt */ } }
+    return has(NLSET, w);
+  }
+  var IDX = {};
+  function index(cat) {
+    if (IDX[cat]) return IDX[cat];
+    var ix = {}, d = D[cat] || {};
+    Object.keys(d).forEach(function (k) { if (k.length < 3) return; var s = sleutel(k); if (!has(ix, s)) ix[s] = []; ix[s].push(k); });
+    IDX[cat] = ix; return ix;
+  }
+  function osa(a, b) { return SlimVakOsa(a, b); }
+  function SlimVakOsa(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+    }
+    return d[m][n];
+  }
+  function typoIn(d, ix, w) {
+    var k = sleutel(w), hit = has(ix, k) ? ix[k] : null, t, i, beste = null, bd = 99, dubbelzinnig = false, key, dist, max, doel;
+    if (hit) { doel = d[hit[0]]; for (i = 1; i < hit.length; i++) if (d[hit[i]] !== doel) return null; return doel; }
+    if (w.length < 4) return null;
+    max = w.length <= 8 ? 1 : 2;
+    for (key in d) {
+      if (!has(d, key) || key.length < 4 || key.charAt(0) !== w.charAt(0) || Math.abs(key.length - w.length) > max) continue;
+      dist = osa(w, key);
+      if (dist <= max && (dist < bd || (dist === bd && d[key] !== beste))) { if (dist < bd) { bd = dist; beste = d[key]; dubbelzinnig = false; } else dubbelzinnig = true; }
+    }
+    return beste !== null && !dubbelzinnig ? beste : null;
+  }
+  function direct(cat, w) { var d = D[cat]; return d && has(d, w) ? d[w] : null; }
+  /* zoek een woord op betekenis. metTypo: ook tikfouten en klankvarianten herstellen. Geeft altijd een ondersteunde waarde of null. */
+  function zoek(cat, woord, metTypo) {
+    var w = norm(woord), r, st, i;
+    if (w.length < 2 || !D[cat]) return null;
+    r = direct(cat, w); if (r !== null) return r;
+    st = stammen(w);
+    for (i = 0; i < st.length; i++) { r = direct(cat, st[i]); if (r !== null) return r; }
+    if (cat === "kleur") { r = kleurSamen(w, st); if (r) return r; }
+    else if (cat === "grootte") { r = grootteSamen(w); if (r) return r; }
+    else if (cat === "vorm") { r = vormSamen(w); if (r) return r; }
+    else if (cat === "plek") { r = plekSamen(w); if (r) return r; }
+    if (metTypo && w.length >= 3 && !gewoonNL(w) && !/^\d+$/.test(w)) {
+      r = typoIn(D[cat], index(cat), w); if (r) return r;
+      for (i = 0; i < st.length; i++) if (st[i].length >= 4 && !gewoonNL(st[i])) { r = typoIn(D[cat], index(cat), st[i]); if (r) return r; }
+    }
+    return null;
+  }
+  function los(cat, woord) { var w = norm(woord); return direct(cat, w) !== null; }
+  function bekend(cat, woord) { return zoek(cat, woord, false) !== null; }
+  var DING_IX = null;
+  function ding(woord) {
+    var w = norm(woord), st, i, r;
+    if (w.length < 3) return null;
+    if (has(DING, w)) return DING[w];
+    st = stammen(w);
+    for (i = 0; i < st.length; i++) if (has(DING, st[i])) return DING[st[i]];
+    if (w.length >= 4 && !gewoonNL(w)) {
+      if (!DING_IX) { DING_IX = {}; Object.keys(DING).forEach(function (k) { if (k.length >= 3) { var s = sleutel(k); if (!has(DING_IX, s)) DING_IX[s] = k; } }); }
+      var k2 = sleutel(w); if (has(DING_IX, k2)) return DING[DING_IX[k2]];
+      r = typoIn(DING, {}, w); if (r) return r;
+    }
+    return null;
+  }
+  /* wat een voorwerp wordt: één opdracht, nooit meer dan gevraagd. kleur/plek/groot zijn al gelezen woorden of null. */
+  function dingRegel(sleutelNaam, kleur, plek, groot) {
+    var d = DINGEN[sleutelNaam]; if (!d) return null;
+    var kl = kleur || d.kleur || d.band || d.bg;
+    if (d.bg) return {regel: "achtergrond " + kl, std: kleur ? null : "kleur " + kl};
+    if (d.band) return {regel: "teken vierkant " + kl + " 300 570 600", std: kleur ? null : "kleur " + kl};
+    return {regel: "teken " + d.vorm + " " + kl + ((plek || d.plek) ? " " + (plek || d.plek) : "") + (groot ? " " + groot : ""), std: kleur ? null : "kleur " + kl};
+  }
+  var BEESTJE = lex({
+    hoi: "hallo hoi hey hee heej hoihoi hallootjes moi yo hai halloo hi hoii",
+    doei: "doeg adieu salut ciao doeidoei tabee gedag doeii",
+    bedankt: "dankjewel thanks thx merci dankuwel bedankje dankje",
+    gaaf: "tof prachtig fantastisch cool geweldig briljant perfect uitstekend toppie",
+    verdrietig: "triest droevig somber treurig ongelukkig huilen pijn",
+    blij: "vrolijk happy opgewekt tevreden gelukkig"
+  });
+  function beestjeNorm(n) {
+    return String(n).split(" ").map(function (w) {
+      var x = norm(w); if (!x) return w;
+      if (has(BEESTJE, x)) return BEESTJE[x];
+      if (x.length >= 5 && !gewoonNL(x)) { var t = typoIn(BEESTJE, {}, x); if (t) return t; }
+      return w;
+    }).join(" ");
+  }
+  function grootte() {
+    var n = 0; Object.keys(D).forEach(function (c) { n += Object.keys(D[c]).length; }); return n + Object.keys(DING).length + Object.keys(BEESTJE).length;
+  }
+  function telPerCat() { var o = {}; Object.keys(D).forEach(function (c) { o[c] = Object.keys(D[c]).length; }); o.ding = Object.keys(DING).length; o.beestje = Object.keys(BEESTJE).length; o.afgewezen = AFGEWEZEN; return o; }
+  return {zoek: zoek, los: los, bekend: bekend, ding: ding, dingRegel: dingRegel, beestjeNorm: beestjeNorm, grootte: grootte, telPerCat: telPerCat, norm: norm, sleutel: sleutel, alleWoorden: function () { return D; }, DING: DING, PLEKKEN: PLEKKEN, GROOTTEN: GROOTTEN};
+})();
+
+
 /* ---------- Hulp: gewone Nederlandse zinnen omzetten naar Wendetaal (regelgebaseerd, lokaal) ---------- */
 var Vertaler = (function () {
   var KLEURVORM = {rode:"rood", rooie:"rood", blauwe:"blauw", groene:"groen", gele:"geel", gouden:"goud", roze:"roze", paarse:"paars", oranje:"oranje", witte:"wit", zwarte:"zwart", bruine:"bruin", grijze:"grijs",};
@@ -2636,17 +2934,20 @@ var SlimVak = (function () {
   function zoek(cat, w, cx) {
     var sl = cat + ":" + w, lx = LEX[cat], i, v;
     if (cx.over[sl] !== undefined) return {waarde: cx.over[sl], bron: "keuze", d: 0};
-    if (lx[w] !== undefined) return {waarde: lx[w], bron: "exact", d: 0};
+    if (lx[w] !== undefined) return {waarde: lx[w], bron: (w.slice(0, 3) !== String(lx[w]).slice(0, 3) && Betekenis.los(cat, w)) ? "betekenis" : "exact", d: 0};
     v = varianten(w); for (i = 0; i < v.length; i++) if (lx[v[i]] !== undefined) return {waarde: lx[v[i]], bron: "exact", d: 0};
     if (cx.kennis[sl] !== undefined) return {waarde: cx.kennis[sl], bron: "leer", d: 0};
+    var bt = Betekenis.zoek(cat, w, false); if (bt !== null) return {waarde: bt, bron: (w.slice(0, 3) !== bt.slice(0, 3) ? "betekenis" : "exact"), d: 0};
     if (cat === "kleur" || cat === "vorm") { var s = samengesteld(cat, w); if (s) return {waarde: s, bron: "tik", d: 1}; }
     var f = fuzzy(cat, w); if (f) return {waarde: f.waarde, bron: "tik", d: f.d};
+    var t2 = Betekenis.zoek(cat, w, true); if (t2 !== null) return {waarde: t2, bron: "tik", d: 1};
     return null;
   }
   function classificeer(t, cx) {
     var beste = null;
     CATS.forEach(function (c) { var z = zoek(c, t.w, cx); if (z && (!beste || z.d < beste.d)) beste = {cat: c, waarde: z.waarde, bron: z.bron, d: z.d}; });
     if (beste) { t.cat = beste.cat; t.val = beste.waarde; t.bron = beste.bron; }
+    else if (!/^\d+$/.test(t.w)) { var dg0 = Betekenis.ding(t.w); if (dg0) { t.cat = "ding"; t.val = dg0; t.bron = "exact"; } }
     var n = /^\d+$/.test(t.w) ? parseInt(t.w, 10) : (GETAL[t.w] !== undefined ? GETAL[t.w] : null);
     if (n !== null) { t.num = n; if (!beste) t.cat = "getal"; }
     else { var m = t.w.match(/^(\d+)x$/); if (m) { t.num = parseInt(m[1], 10); t.cat = "getal"; } }
@@ -2693,6 +2994,19 @@ var SlimVak = (function () {
   }
   function heeftWoord(ts) { return ts.some(function (t) { return t.w && (t.cat === "kleur" || t.cat === "vorm" || t.cat === "cue" || t.cat === "emotie" || t.cat === "geluid" || t.cat === "karakter" || t.cat === "getal"); }); }
   var COMPARE = {groter:"groter", meer:"groter", kleiner:"kleiner", minder:"kleiner", gelijk:"gelijk", even:"gelijk"};
+  var TFILL = /^(een|de|het|dat|eens|maar|even|graag|hardop|nu|dan|woord|woorden|tekst|zin|zinnen|met)$/, TPREP = /^(in|op|aan|naar|van|voor|door|bij|tot|uit|om|kleur|die|deze)$/;
+  function tekstRun(ts, cu) {
+    var i0 = ts.indexOf(cu), uit = [], i, t;
+    for (i = i0 + 1; i < ts.length; i++) {
+      t = ts[i]; if (t.q !== undefined) continue;
+      if (t.cat === "cue" && (t.val === "tekst" || t.val === "schrijf")) continue;
+      if (!uit.length && TFILL.test(t.w)) continue;
+      if (t.cat === "kleur" || t.cat === "plek" || t.cat === "grootte" || TPREP.test(t.w)) { if (uit.length) break; continue; }
+      uit.push(t.o);
+    }
+    if (!uit.length) for (i = 0; i < i0; i++) { t = ts[i]; if (t.q !== undefined || t.cat || STOP[t.w] || TFILL.test(t.w) || TPREP.test(t.w)) continue; uit.push(t.o); }
+    return uit.join(" ");
+  }
   function analyseer(zin, cx) {
     var ts = tokens(zin).map(function (t) { return t.q !== undefined ? t : classificeer(t, cx); }), w = ts.filter(function (t) { return t.q === undefined; });
     var Q = ts.filter(function (t) { return t.q !== undefined; })[0];
@@ -2702,6 +3016,17 @@ var SlimVak = (function () {
     var cZeg = cue("zeg"), cSchrijf = cue("schrijf"), cAch = cue("achtergrond"), cGel = cue("geluid"), cVoel = cue("voel"), cKar = cue("karakter"), cOnt = cue("onthoud"), cPunt = cue("punten"), cTel = cue("tel"), cHaal = cue("haal"),
       cVerm = cue("vermenigvuldig"), cDeel = cue("deel"), cDob = cue("dobbel"), cTeken = cue("teken") || cue("maak"), cTekst = cue("tekst");
     var zeggen = (cZeg && cZeg.i <= zin.length * 0.6) || (Q && !V.length) ;
+    var Dg = cat("ding");
+    var tekstWens = (cSchrijf || cTekst) || (Q && (P.length || K.length || G.length));
+    if (tekstWens && !cZeg) {
+      var trun = schoonTekst(Q ? Q.q : tekstRun(ts, cSchrijf || cTekst));
+      if (trun) {
+        K.forEach(function (t) { gebruik(cx, t); }); P.forEach(function (t) { gebruik(cx, t); }); G.forEach(function (t) { gebruik(cx, t); });
+        var gT = grootteVan(G, w), pT0 = plekVan(P);
+        if (!K[0]) cx.std.push("kleur paars");
+        return {soort: "tekst", regels: ['teken tekst "' + trun + '" ' + (K[0] ? K[0].val : "paars") + (pT0 ? " " + pT0 : "") + (gT ? " " + gT : "")]};
+      }
+    }
     // zeg / schrijf
     if ((cZeg || cSchrijf || Q) && !V.length && !(cDob || cGel && !Q && !cZeg)) {
       var tx = Q ? Q.q : zegTekst(zin, cZeg || cSchrijf || {e: 0, i: zin.length});
@@ -2746,6 +3071,10 @@ var SlimVak = (function () {
       return {soort: "reken", regels: ["deel " + nm + " door " + (nn || 1)], vars: [nm]};
     }
     if (cDob) return {soort: "dobbel", regels: ["kies willekeurig van 1 tot 6 in dobbelsteen", 'zeg "Je gooide een {dobbelsteen}"']};
+    if (Dg.length && !V.length) {
+      var dk = K[0] ? K[0].val : null, dp = plekVan(P), dgr = grootteVan(G, w), dr = Betekenis.dingRegel(Dg[0].val, dk, dp, dgr);
+      if (dr) { if (K[0]) gebruik(cx, K[0]); P.forEach(function (t) { gebruik(cx, t); }); G.forEach(function (t) { gebruik(cx, t); }); if (dr.std) cx.std.push(dr.std); return {soort: "voorwerp", regels: [dr.regel]}; }
+    }
     // tekenen
     if (V.length || (cTeken && !cAch && !K.length)) {
       var vt = V[V.length - 1], vorm = vt ? vt.val : null, kleurT = null, achtK = null;
@@ -2817,7 +3146,7 @@ var SlimVak = (function () {
     }
     var klauzen = splitsKlauzen(tekst), items = [], i;
     for (i = 0; i < klauzen.length; i++) {
-      var it = analyseer(klauzen[i].t, cx);
+      var it = analyseer(klauzen[i].t, cx); if (cx.soorten) cx.soorten.push(it.soort);
       var vorig = items[items.length - 1];
       if (vorig && (vorig.soort === "zeg" || vorig.soort === "tekst") && it.soort === "leeg" && !it.heeft) { vorig.regels = null; var ms = analyseer(vorig.bron + klauzen[i].dl + klauzen[i].t, cx); ms.bron = vorig.bron + klauzen[i].dl + klauzen[i].t; items[items.length - 1] = ms; continue; }
       it.bron = klauzen[i].t; items.push(it);
@@ -2878,7 +3207,7 @@ var SlimVak = (function () {
     if (!zin) return {soort: "leeg"};
     if (TekstControle.controleer(zin)) return {soort: "geweigerd"};
     if (/\b(spel|spelletje|spelletjes|game|games)\b/i.test(zin)) return {soort: "spel"};
-    var cx = {kennis: kennis || {}, over: over || {}, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: [], gok: false};
+    var cx = {kennis: kennis || {}, over: over || {}, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: [], gok: false, soorten: []};
     var regels = bouwDeel(zin, cx, 0), notitie = "";
     regels = voegVarsToe(eerstAchtergrond(regels), cx.vars);
     var v = valideer(regels);
@@ -2889,10 +3218,10 @@ var SlimVak = (function () {
     if (regels.some(function (r) { return TekstControle.controleer(r); })) return {soort: "geweigerd"};
     if (cx.gok && !notitie) notitie = "Ik snapte niet alles, dus ik koos het blok zeg. Je kunt het hieronder aanpassen of anders typen.";
     var gok = cx.gok || cx.gis.length > 0 || cx.skip.length > 0 || v.weg > 0 || !!notitie;
-    return {soort: "ok", regels: regels, gis: cx.gis.slice(0, 6), std: cx.std, skip: cx.skip, gok: gok, notitie: notitie};
+    return {soort: "ok", regels: regels, gis: cx.gis.slice(0, 6), std: cx.std, skip: cx.skip, gok: gok, notitie: notitie, soorten: cx.soorten};
   }
   function geldigeWaarde(cat, waarde) { return !!OPTIES[cat] && OPTIES[cat].indexOf(waarde) >= 0; }
-  function exacteWoorden(cat, woord) { return !!(LEX[cat] && LEX[cat][woord] !== undefined); }
+  function exacteWoorden(cat, woord) { return !!(LEX[cat] && LEX[cat][woord] !== undefined) || Betekenis.bekend(cat, woord); }
   return {vertaal: vertaal, OPTIES: OPTIES, geldigeWaarde: geldigeWaarde, exact: exacteWoorden, LEX: LEX, osa: osa};
 })();
 /* ---------- einde slim vak ---------- */
@@ -2925,13 +3254,13 @@ var LeerGeheugen = (function () {
     karakter: "Typ: karakter mila.",
     einde: "Zet einde op een eigen regel. Zo sluit je een blok af."
   };
-  function leeg() { return {v: 1, paren: {}, fouten: {}, hints: {}, woorden: {}, beestje: {}, game: {}}; }
+  function leeg() { return {v: 1, paren: {}, fouten: {}, hints: {}, woorden: {}, beestje: {}, game: {}, log: {l: []}, terug: {}}; }
   function lees() {
     try {
       var o = JSON.parse(localStorage.getItem(SLEUTEL_LG) || "null");
       if (!o || typeof o !== "object") return leeg();
       var u = leeg();
-      ["paren", "fouten", "hints", "woorden", "beestje", "game"].forEach(function (k) { if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) u[k] = o[k]; });
+      ["paren", "fouten", "hints", "woorden", "beestje", "game", "log", "terug"].forEach(function (k) { if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) u[k] = o[k]; });
       if (typeof o.opgeruimd === "number") u.opgeruimd = o.opgeruimd;
       ["slecht", "nieuw", "nieuwB"].forEach(function (k) { if (o[k] && typeof o[k] === "object") u[k] = o[k]; });
       return u;
@@ -2971,6 +3300,7 @@ var LeerGeheugen = (function () {
     var o = lees(), k = sleutel(p), bestaand = o.paren[k], nieuwPaar = false;
     if (bestaand && bestaand.naar === p.naar) { bestaand.n = (bestaand.n || 0) + 1; bestaand.t = dag(); }
     else { o.paren[k] = {soort: p.soort, van: p.van, naar: p.naar, n: 1, e: dag(), t: dag()}; nieuwPaar = !bestaand; }
+    try { o.log.l = o.log.l.filter(function (e) { return !(e[1] === "regel" || e[1] === "run") || String(e[2]).toLowerCase() !== String(oud).trim().toLowerCase(); }); } catch (e) { /* gewoon */ }
     var ks = Object.keys(o.paren);
     if (ks.length > MAX_PAREN) { ks.sort(function (x, y) { return (o.paren[x].n || 0) - (o.paren[y].n || 0); }); delete o.paren[ks[0]]; }
     schrijf(o);
@@ -3073,6 +3403,7 @@ var LeerGeheugen = (function () {
       if (nr < 0 || nr >= regels.length || !regels[nr].trim()) { nr = -1; for (var i = 0; i < regels.length; i++) if (regels[i].trim() && !regelOk(regels[i])) { nr = i; break; } }
       if (nr < 0) nr = 0;
       noteerFout(regels[nr]);
+      try { logFout("run", regels[nr]); } catch (e) { /* gewoon */ }
       if (b.wortel.id === "bord-oefenen" && !staat.klaar[staat.ronde || 0]) { /* fouten in een les tellen ook mee */ }
       b.lgFout = {regel: regels[nr].trim(), alle: regels.map(function (r) { return r.trim(); })};
       tipNaFout(b, regels[nr]);
@@ -3097,6 +3428,7 @@ var LeerGeheugen = (function () {
   var GROEPEN = ["paren", "woorden", "beestje"];
   function begrens(o) {
     var k = 0;
+    try { trimLog(o); } catch (e) { /* log mag het bewaren niet storen */ }
     while (bytes(o) > MAX_BYTES && k++ < 3000) {
       var kand = [];
       GROEPEN.forEach(function (g) { Object.keys(o[g] || {}).forEach(function (s) { var e = o[g][s]; kand.push({g: g, s: s, n: (e && e.n) || 0, t: (e && (e.t || e.e)) || 0}); }); });
@@ -3106,6 +3438,50 @@ var LeerGeheugen = (function () {
       o.game = {}; o.slecht = null; o.nieuw = null; o.nieuwB = null; break;
     }
     return o;
+  }
+  /* ---------- foutenlogboek op dit apparaat: klein (max 5 KB), oudste eerst weg, nooit verstuurd ---------- */
+  var MAX_LOG = 5000, MAX_TERUG = 30;
+  function trimLog(o) {
+    if (!o.log || !Array.isArray(o.log.l)) { o.log = {l: []}; }
+    var l = o.log.l;
+    while (l.length > 60) l.shift();
+    while (l.length && bytes(l) > MAX_LOG) l.shift();
+    if (!o.terug || typeof o.terug !== "object") o.terug = {};
+    var ks = Object.keys(o.terug);
+    while (ks.length > MAX_TERUG) { ks.sort(function (a, b) { return (o.terug[a].n || 0) - (o.terug[b].n || 0) || (o.terug[a].t || 0) - (o.terug[b].t || 0); }); delete o.terug[ks[0]]; ks = Object.keys(o.terug); }
+  }
+  function opruimLog(o, d) {
+    trimLog(o);
+    o.log.l = o.log.l.filter(function (e) { return d - (e[0] || d) <= 14; });
+    Object.keys(o.terug).forEach(function (k) { if (d - (o.terug[k].t || d) > DAG_OUD) delete o.terug[k]; });
+  }
+  function logFout(soort, tekst) {
+    tekst = schoon(tekst).slice(0, soort === "js" ? 100 : 80);
+    if (!tekst) return;
+    if (soort === "js") tekst = tekst.replace(/https?:\S+/g, "");
+    else {
+      if (geweigerd(tekst) || ongepast(tekst)) return;
+      var ws = tekst.toLowerCase().split(" "), slecht = 0;
+      ws.forEach(function (w) { if (!/^["\d]/.test(w) && !woordOk(w.replace(/["“”,.!?]/g, ""))) slecht++; });
+      if (slecht * 2 > ws.length) return;
+    }
+    var o = lees(), l = o.log.l, i;
+    for (i = 0; i < l.length; i++) if (l[i][1] === soort && l[i][2] === tekst) { l[i][3] = (l[i][3] || 1) + 1; l[i][0] = dag(); schrijf(o); return; }
+    l.push([dag(), soort, tekst, 1]); schrijf(o);
+  }
+  function terugSleutel(r) { return schoon(r).toLowerCase().slice(0, 80); }
+  function noteerTerug(regel) {
+    var k = terugSleutel(regel); if (!k || geweigerd(k) || ongepast(k)) return;
+    var o = lees(), e = o.terug[k] || {n: 0, t: dag()}; e.n++; e.t = dag(); o.terug[k] = e; schrijf(o);
+  }
+  function terugAantal(regel) { var e = lees().terug[terugSleutel(regel)]; return e ? e.n || 0 : 0; }
+  function deelExport() {
+    var o = lees(), uit = {app: "wendetaal", versie: 1, dag: dag(), woorden: [], paren: [], patronen: {}, terug: 0, jsfouten: 0};
+    Object.keys(o.woorden).forEach(function (k) { var e = o.woorden[k]; if (e && !e.blok && e.n >= DREMPEL && e.c && e.w && e.v && woordOk(e.w) && !ongepast(e.w) && !geweigerd(e.w)) uit.woorden.push([e.c, e.w, e.v, e.n]); });
+    Object.keys(o.paren).forEach(function (k) { var p = o.paren[k]; if (p && p.soort === "woord" && p.n >= DREMPEL && woordOk(p.van) && woordOk(p.naar) && !ongepast(p.van) && !ongepast(p.naar)) uit.paren.push([p.van, p.naar, p.n]); });
+    Object.keys(o.fouten).forEach(function (c) { if (c !== "?" && HOE[c]) uit.patronen[c] = o.fouten[c]; });
+    uit.terug = Object.keys(o.terug).length; uit.jsfouten = o.log.l.filter(function (e) { return e[1] === "js"; }).length;
+    return JSON.stringify(uit);
   }
   function opruimen(forceer) {
     var o = lees(), d = dag();
@@ -3121,6 +3497,7 @@ var LeerGeheugen = (function () {
         if (oud > DAG_OUD || (!bev && oud > DAG_ONBEV)) delete o[g][s];
       });
     });
+    try { opruimLog(o, d); } catch (e) { /* gewoon */ }
     o.opgeruimd = d;
     schrijf(o); werkWeergaven();
     return true;
@@ -3318,6 +3695,10 @@ var LeerGeheugen = (function () {
   function werkWeergaven() { $$(".lg-vak").forEach(vulWeergave); }
   function init() {
     try { opruimen(false); } catch (e) { /* opruimen mag de app niet storen */ }
+    try {
+      window.addEventListener("error", function (ev) { try { logFout("js", String(ev.message || "fout") + " r" + (ev.lineno || 0)); } catch (e) { /* gewoon */ } });
+      window.addEventListener("unhandledrejection", function (ev) { try { logFout("js", "belofte: " + String((ev.reason && ev.reason.message) || ev.reason || "fout")); } catch (e) { /* gewoon */ } });
+    } catch (e) { /* oude browser */ }
     var fs = $("#v-fouten"); if (fs) maakWeergave(fs);
     var stijl = document.createElement("style");
     stijl.textContent = ".lg-vak{margin-top:.8rem}.lg-lijst{padding-left:1.2rem}.lg-lijst li{margin:.25rem 0}.lg-lijst .lg-kop{list-style:none;margin-left:-1.2rem;font-weight:800;margin-top:.6rem}.lg-bevestig{margin-top:.5rem;padding:.5rem .7rem;border:2px solid var(--lijn);border-radius:var(--straal)}.lg-bevestig[hidden],.lg-vergeet[hidden],.leertip[hidden]{display:none}.lg-open{margin:.4rem 0}.leertip{border-left:4px solid var(--accent)}";
@@ -3340,7 +3721,7 @@ var LeerGeheugen = (function () {
   return {init: init, leer: leer, meng: meng, heeftGeleerd: heeftGeleerd, geleerdeVoor: geleerdeVoor, naAfspelen: naAfspelen, noteerHint: noteerHint,
     vaakstFout: vaakstFout, lesLastig: lesLastig, tipBijLes: tipBijLes, lesCommando: lesCommando, werkWeergaven: werkWeergaven, geheugen: lees, DREMPEL: DREMPEL,
     woordKennis: woordKennis, leerWoord: leerWoord, afwijzenWoord: afwijzenWoord, opruimen: opruimen, beestjeLeer: beestjeLeer, beestjeZoek: beestjeZoek, ongepast: ongepast, woordOk: woordOk,
-    gameGeheugen: gameGeheugen, gameBewaar: gameBewaar, zetKlok: zetKlok, dag: dag, bytes: function () { return bytes(lees()); }, MAX_BYTES: MAX_BYTES, schrijfRuw: function (o) { schrijf(o); }};
+    logFout: logFout, noteerTerug: noteerTerug, terugAantal: terugAantal, deelExport: deelExport, gameGeheugen: gameGeheugen, gameBewaar: gameBewaar, zetKlok: zetKlok, dag: dag, bytes: function () { return bytes(lees()); }, MAX_BYTES: MAX_BYTES, schrijfRuw: function (o) { schrijf(o); }};
 })();
 window.LeerGeheugen = LeerGeheugen;
 
@@ -3647,6 +4028,72 @@ var TypHulp = (function () {
     }
     return "Deze regel snap ik nog niet helemaal. Tik op het voorstel om het te verbeteren.";
   }
+  /* ---------- automatisch omzetten: wat je typt wordt Wendetaal (14 december 2026) ---------- */
+  var STRUCT = /^(als|anders|einde|herhaal|voor|doe|opmerking|kies|onthoud|tel|haal|vermenigvuldig|deel|voeg|bewaar|geef)$/;
+  function autoRegel(regel) {
+    var kaal = regel.trim(), eerste, g, v, i;
+    if (!kaal || kaal.charAt(0) === "#" || kaal.length > 200) return null;
+    if (TekstControle.controleer(kaal)) return null;
+    if (regelFout(kaal) === null) return null;
+    eerste = (kaal.match(/^[a-zà-ÿ]+/i) || [""])[0].toLowerCase();
+    if (STRUCT.test(eerste)) return null;
+    if (eerste === "maak" && /^maak\s+(lijst|opdracht|doek)\b/i.test(kaal)) return null;
+    try { if (LeerGeheugen.terugAantal(kaal) >= 2) return null; } catch (e) { /* gewoon */ }
+    try { g = LeerGeheugen.geleerdeVoor(kaal); if (g.length && regelFout(g[0]) === null) return {regels: [g[0]], gis: [], std: false, geleerd: true}; } catch (e) { /* gewoon */ }
+    var kennis = {}; try { kennis = LeerGeheugen.woordKennis(); } catch (e) { kennis = {}; }
+    v = SlimVak.vertaal(kaal, kennis, {});
+    if (v.soort !== "ok" || v.notitie || !v.regels.length || (v.skip && v.skip.length)) return null;
+    if (v.gis.some(function (x) { return x.bron === "gok"; }) || v.std.indexOf("vorm hart") >= 0) return null;
+    if (kaal.split(/\s+/).length === 1 && v.soorten.indexOf("voorwerp") < 0) return null;
+    for (i = 0; i < v.regels.length; i++) if (regelFout(v.regels[i]) !== null && !losStaand(v.regels[i])) return null;
+    if (v.regels.length === 1 && v.regels[0] === kaal) return null;
+    return {regels: v.regels, gis: v.gis, std: v.std.length > 0};
+  }
+  function toonAuto(b, wijz) {
+    var v = vak(b), p, kn;
+    v.textContent = ""; v.hidden = false;
+    wijz.forEach(function (w) {
+      p = document.createElement("p"); p.className = "typhulp-uitleg typhulp-auto";
+      var zinnen = w.gis.filter(function (x) { return x.bron !== "exact" && x.bron !== "gok"; }).map(function (x) { return "Ik las " + x.woord + " als: " + x.waarde + "."; }).join(" ");
+      p.textContent = "Ik las " + w.van + " als: " + w.naar.join(" / ") + ". " + zinnen;
+      v.appendChild(p);
+    });
+    kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-nee-knop typhulp-terug"; kn.textContent = "Zet terug";
+    kn.addEventListener("click", function () { terugzetten(b); });
+    v.appendChild(kn);
+  }
+  function autoAlles(b, volledig) {
+    if (!b.ta || b.ta.readOnly) return false;
+    var oud = b.ta.value; if (!oud.trim()) return false;
+    var regels = oud.split("\n"), cursor = regelVanCursor(b.ta), nieuw = [], wijz = [], i, r, res, eind = -1;
+    for (i = 0; i < regels.length; i++) {
+      r = regels[i];
+      if (!volledig && i !== cursor) { nieuw.push(r); continue; }
+      res = null; try { res = autoRegel(r); } catch (e) { res = null; }
+      if (res && (volledig || !res.std)) {
+        var ins = r.slice(0, r.length - r.replace(/^\s+/, "").length);
+        res.regels.forEach(function (x) { nieuw.push(ins + x.replace(/^\s+/, "")); });
+        wijz.push({van: r.trim(), naar: res.regels, gis: res.gis}); if (i === cursor) eind = nieuw.length - 1;
+      } else {
+        nieuw.push(r);
+        if (volledig && r.trim()) { try { if (regelFout(r.trim()) !== null) LeerGeheugen.logFout("regel", r); } catch (e) { /* gewoon */ } }
+      }
+    }
+    if (!wijz.length) return false;
+    var tekst = nieuw.join("\n");
+    b.undo.push(oud); b.ta.value = tekst; if (b.opt.opInvoer) b.opt.opInvoer(tekst);
+    b.autoLaatst = {oud: oud, nieuw: tekst, wijz: wijz}; b.typDicht = tekst;
+    toonAuto(b, wijz);
+    try { var pos = tekst.length; if (!volledig && eind >= 0) { pos = 0; for (i = 0; i <= eind; i++) pos += nieuw[i].length + 1; pos -= 1; } b.ta.setSelectionRange(pos, pos); } catch (e) { /* gewoon */ }
+    return true;
+  }
+  function terugzetten(b) {
+    var a = b.autoLaatst; if (!a || b.ta.value !== a.nieuw) return false;
+    b.ta.value = a.oud; if (b.undo.length && b.undo[b.undo.length - 1] === a.oud) b.undo.pop();
+    if (b.opt.opInvoer) b.opt.opInvoer(a.oud);
+    try { a.wijz.forEach(function (w) { LeerGeheugen.noteerTerug(w.van); LeerGeheugen.logFout("terug", w.van); }); b.lgFout = {regel: a.wijz[0].van, alle: a.oud.split("\n").map(function (x) { return x.trim(); })}; b.lgLaatst = null; } catch (e) { /* gewoon */ }
+    b.autoLaatst = null; b.typDicht = a.oud; verberg(b); b.ta.focus(); return true;
+  }
   function vak(b) {
     var v = $(".typhulp", b.wortel);
     if (!v) {
@@ -3727,11 +4174,15 @@ var TypHulp = (function () {
       verberg(b); b.typDicht = null; clearTimeout(b.typTimer);
       var wacht = WACHT;
       try { if (LeerGeheugen.heeftGeleerd(b.ta.value)) wacht = 0; } catch (e) { wacht = WACHT; }
-      b.typTimer = setTimeout(function () { if (b.typDicht === b.ta.value) return; try { toon(b); } catch (e) { verberg(b); } }, wacht);
+      b.typTimer = setTimeout(function () { if (b.typDicht === b.ta.value) return; try { if (autoAlles(b, false)) return; } catch (e) { /* omzetten mag niet storen */ } try { toon(b); } catch (e) { verberg(b); } }, wacht);
+    });
+    b.ta.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && String(e.key).toLowerCase() === "z" && b.autoLaatst && b.ta.value === b.autoLaatst.nieuw) { e.preventDefault(); terugzetten(b); return; }
+      if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.shiftKey) setTimeout(function () { try { if (b.ta.selectionStart === b.ta.value.length) autoAlles(b, true); } catch (x) { /* gewoon */ } }, 0);
     });
   }
   function init() { borden.forEach(koppel); }
-  return {init: init, suggesties: suggesties, achtergrondVolgorde: achtergrondVolgorde};
+  return {init: init, suggesties: suggesties, achtergrondVolgorde: achtergrondVolgorde, autoAlles: autoAlles, autoRegel: autoRegel, terugzetten: terugzetten};
 })();
 
 
@@ -3748,7 +4199,7 @@ var Hulp = (function () {
     vak.innerHTML = '<h3>Hulp</h3><p class="hulp-scrolltip">Scroll naar beneden naar je programma.</p><div class="hulp-uitleg" aria-live="polite"></div><div class="hulp-suggesties typhulp-rij"></div>' +
       '<label class="fs-label">Typ in gewone woorden wat je wilt doen</label><textarea class="fs-veld hulp-zin" maxlength="500" rows="2" spellcheck="false" placeholder="bijvoorbeeld: teken een rode roos in het midden"></textarea>' +
       '<div class="knoprij"><button type="button" class="knop vol hulp-vertaal">Zet om naar Wendetaal</button></div><div class="hulp-vertaal-uit" aria-live="polite"></div>' +
-      '<div class="knoprij hulp-links"><button type="button" class="knop hulp-fouten">Naar mijn foutenschrift</button><button type="button" class="knop hulp-mis">Ging er iets mis?</button><button type="button" class="knop hulp-sluit">Sluit</button></div>';
+      '<div class="hulp-deel-uit" hidden></div><div class="knoprij hulp-links"><button type="button" class="knop hulp-deel">Deel wat de app geleerd heeft</button><button type="button" class="knop hulp-fouten">Naar mijn foutenschrift</button><button type="button" class="knop hulp-mis">Ging er iets mis?</button><button type="button" class="knop hulp-sluit">Sluit</button></div>';
     var paneel = b.ta.closest("section");
     paneel.parentNode.insertBefore(rij, paneel.nextSibling);
     rij.parentNode.insertBefore(vak, rij.nextSibling);
@@ -3757,6 +4208,20 @@ var Hulp = (function () {
     $(".hulp-fouten", vak).addEventListener("click", function () { ga("fouten"); });
     $(".hulp-mis", vak).addEventListener("click", function () { $("#mis-knop").click(); });
     $(".hulp-vertaal", vak).addEventListener("click", function () { vertaalInvoer(b, vak); });
+    var zinVeld = $(".hulp-zin", vak), zinTimer = 0;
+    zinVeld.addEventListener("input", function () { clearTimeout(zinTimer); zinTimer = setTimeout(function () { if (zinVeld.value.trim()) vertaalInvoer(b, vak); }, 1200); });
+    zinVeld.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); clearTimeout(zinTimer); vertaalInvoer(b, vak); } });
+    $(".hulp-deel", vak).addEventListener("click", function () {
+      var uit = $(".hulp-deel-uit", vak), code = ""; try { code = LeerGeheugen.deelExport(); } catch (e) { code = ""; }
+      uit.hidden = false; uit.textContent = "";
+      var p = document.createElement("p"); p.className = "fs-t"; p.textContent = "Dit deel je alleen als je het zelf kopieert of downloadt. Er staan alleen geleerde woorden en foutpatronen in, geen namen of eigen teksten. Er wordt niets automatisch verstuurd."; uit.appendChild(p);
+      var ta = document.createElement("textarea"); ta.className = "fs-veld hulp-deel-code"; ta.readOnly = true; ta.rows = 4; ta.value = code; ta.setAttribute("aria-label", "Geleerde woorden om te delen"); uit.appendChild(ta);
+      var rij = document.createElement("div"); rij.className = "knoprij";
+      var kp = document.createElement("button"); kp.type = "button"; kp.className = "knop"; kp.textContent = "Kopieer"; kp.addEventListener("click", function () { try { ta.select(); if (navigator.clipboard) navigator.clipboard.writeText(code); else document.execCommand("copy"); } catch (e) { /* gewoon */ } });
+      var dl = document.createElement("button"); dl.type = "button"; dl.className = "knop"; dl.textContent = "Download";
+      dl.addEventListener("click", function () { try { var bl = new Blob([code], {type: "application/json"}), a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "wendetaal-geleerd.json"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { /* gewoon */ } });
+      rij.appendChild(kp); rij.appendChild(dl); uit.appendChild(rij);
+    });
     b.hulpVak = vak;
   }
   function sluit(vak, knop) { vak.hidden = true; knop.setAttribute("aria-expanded", "false"); }
@@ -3938,6 +4403,7 @@ var Beestje = (function () {
     var g = null; try { g = LeerGeheugen.beestjeZoek(t); } catch (e) { g = null; }
     if (g) return {a: g, e: "blij", soort: "geleerd"};
     var n = t.toLowerCase().replace(/[^a-z0-9àâäçéèêëîïôöùûüñ ]+/g, " ").replace(/\s+/g, " ").trim(), i;
+    try { n = Betekenis.beestjeNorm(n); } catch (e) { /* gewoon */ }
     for (i = 0; i < REGELS.length; i++) if (REGELS[i][0].test(n)) return {a: REGELS[i][1].replace("{naam}", naamNu()), e: REGELS[i][2], soort: "vast"};
     if (/\?\s*$/.test(t) || /^(wat|waar|wie|wanneer|waarom|hoe|welke)\b/.test(n)) return {a: "Goede vraag! Dat weet ik nog niet. Leer het mij hieronder.", e: "nieuwsgierig", soort: "vraag"};
     var h = 0; for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
@@ -4063,11 +4529,13 @@ var GameTaal = (function () {
     var ws = z.split(" "), kleur = null, vorm = null, n = null;
     ws.forEach(function (w) {
       var k = SlimVak.LEX.kleur[w]; if (!k && w.length > 3) { var f = Object.keys(SlimVak.LEX.kleur).filter(function (x) { return x[0] === w[0] && SlimVak.osa(w, x) <= 1; })[0]; if (f) k = SlimVak.LEX.kleur[f]; }
+      if (!k) { try { k = Betekenis.zoek("kleur", w, true); } catch (x) { k = null; } }
       if (k && !kleur) kleur = k;
-      var v = SlimVak.LEX.vorm[w]; if (v && !vorm && v !== "roos") vorm = v;
+      var v = SlimVak.LEX.vorm[w]; if (!v) { try { v = Betekenis.zoek("vorm", w, true); } catch (x) { v = null; } } if (v && !vorm && v !== "roos") vorm = v;
       if (/^\d+$/.test(w) && n === null) n = parseInt(w, 10);
     });
-    var minuut = /\bminuut|minuten\b/.test(z), has = function (re) { return re.test(z); };
+    var extra = ""; ws.forEach(function (w) { var bw = null; try { bw = Betekenis.zoek("blok", w, true); } catch (x) { bw = null; } if (bw) extra += " " + bw; if (/^(traag|trager|slow)$/.test(w)) extra += " langzaam"; });
+    var minuut = /\bminuut|minuten\b/.test(z), has = function (re) { return re.test(z + extra); };
     var regel = null, wat = null;
     if (has(/\b(vijand|vijanden|monster|monsters|obstakel|gevaar|hindernis|blokken?)\b/)) { regel = "vijand " + (kleur || "rood"); wat = "vijand"; }
     else if (has(/\b(munt|munten|geld|diamant|diamanten|schat|beloning)\b/)) { regel = "munt " + (kleur || "goud"); wat = "munt"; }
@@ -4405,9 +4873,7 @@ var GameBouw = (function () {
     g("gv-uitleg").textContent = v.uitleg; g("gv-code").textContent = v.code;
   }
   function telGebruikt() {
-    var r = GameTaal.parse(g("g-ta").value), n = Object.keys(r.gebruikt).length;
-    g("g-voortgang").textContent = "Blokken die je gebruikt: " + n + " van " + GameTaal.BLOKKEN.length + (n === GameTaal.BLOKKEN.length ? ". Alle blokken gebruikt, wat knap!" : ".");
-    return r;
+    return GameTaal.parse(g("g-ta").value);
   }
   function zetRegel(regel) {
     var ta = g("g-ta"), v = ta.value, cmd = regel.split(" ")[0], uniek = {titel: 1, achtergrond: 1, speler: 1, snelheid: 1, levens: 1, springen: 1, punten: 1, tijd: 1, winnen: 1, geluid: 1}[cmd], lijnen = v.split("\n"), i, gezet = false;
@@ -4417,40 +4883,43 @@ var GameBouw = (function () {
     ta.value = lijnen.join("\n"); invoer();
   }
   function invoer() { var ta = g("g-ta"); staat.gameCode = ta.value.slice(0, 2000); bewaarStaat(); telGebruikt(); }
-  function blokDetail(id) {
-    var b = GameTaal.BLOKKEN.filter(function (x) { return x.id === id; })[0]; if (!b) return;
-    var d = g("g-detail"); d.hidden = false; d.dataset.blok = id;
-    g("gd-naam").textContent = b.naam + ": " + b.kort; g("gd-uitleg").textContent = b.uitleg; g("gd-snippet").textContent = b.snippet;
-    $$(".gh-blok").forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.blok === id)); });
-    geef(1, "gh:" + id);
+  function regelGeldig(r) { var p = GameTaal.parse(r); if (p.geweigerd) return false; return p.fouten.filter(function (f) { return f.regel === 1; }).length === 0; }
+  var autoLaatst = null;
+  function autoGame(volledig) {
+    var ta = g("g-ta"), oud = ta.value, regels = oud.split("\n"), nieuw = [], wijz = [], cursor = oud.slice(0, ta.selectionStart).split("\n").length - 1, zelf = "", m = g("g-auto");
+    regels.forEach(function (r, i) {
+      if (!r.trim() || (!volledig && i !== cursor) || regelGeldig(r)) { nieuw.push(r); return; }
+      var delen = r.split(/\s*(?:,|;|\s+en dan\s+|\s+daarna\s+|\s+en\s+)\s*/i).filter(Boolean), uit = [], ok = true;
+      delen.forEach(function (d) { var z = GameTaal.zinNaarBlok(d); if (z.soort === "ok") uit.push(z.regel); else { ok = false; if (z.soort === "zelf") zelf = z.tekst; } });
+      if (ok && uit.length) { uit.forEach(function (x) { nieuw.push(x); }); wijz.push({van: r.trim(), naar: uit}); } else nieuw.push(r);
+    });
+    if (!wijz.length) { if (zelf) m.textContent = zelf; return false; }
+    ongedaan.push(oud); ta.value = nieuw.join("\n"); invoer(); autoLaatst = {oud: oud, nieuw: ta.value};
+    m.textContent = "";
+    wijz.forEach(function (w) { var p = document.createElement("span"); p.textContent = "Ik las " + w.van + " als: " + w.naar.join(" / ") + ". "; m.appendChild(p); });
+    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop"; kn.id = "g-auto-terug"; kn.textContent = "Zet terug";
+    kn.addEventListener("click", function () { if (autoLaatst && g("g-ta").value === autoLaatst.nieuw) { g("g-ta").value = autoLaatst.oud; if (ongedaan.length) ongedaan.pop(); invoer(); m.textContent = ""; } });
+    m.appendChild(kn);
+    return true;
   }
   function init() {
     var sec = g("v-spel"); if (!sec || !g("g-ta")) return;
     sec.classList.add("neon");
-    g("g-hintblokken").innerHTML = GameTaal.BLOKKEN.map(function (b) { return '<button type="button" class="gh-blok" data-blok="' + b.id + '" aria-pressed="false"><strong>' + b.naam + "</strong><span>" + b.kort + "</span></button>"; }).join("");
     g("g-ta").value = staat.gameCode || ""; telGebruikt();
     voorbeeldKies(staat.gameKeuze || "regen");
     sec.addEventListener("click", function (e) {
       var t = e.target.closest("button"); if (!t || !sec.contains(t)) return;
       if (t.dataset.gvoorbeeld) voorbeeldKies(t.dataset.gvoorbeeld);
       else if (t.id === "gv-speel") { var v = GameTaal.VOORBEELDEN.filter(function (x) { return x.id === voorKeuze; })[0]; start(v.code, "voorbeeld:" + v.id, "voorbeeld"); }
-      else if (t.id === "g-speel") start(g("g-ta").value, "eigen", "eigen");
+      else if (t.id === "g-speel") { try { autoGame(true); } catch (x) { /* omzetten mag niet storen */ } start(g("g-ta").value, "eigen", "eigen"); }
       else if (t.id === "g-opnieuw") { if (laatst) start(laatst.tekst, laatst.sleutel, laatst.bron); }
-      else if (t.id === "g-hintknop") { var p = g("g-hint"); p.hidden = !p.hidden; t.setAttribute("aria-expanded", String(!p.hidden)); if (!p.hidden) { try { Punten.geef(1, "hint"); } catch (x) { /* gewoon */ } } }
-      else if (t.classList.contains("gh-blok")) blokDetail(t.dataset.blok);
-      else if (t.id === "g-zet") { var b = GameTaal.BLOKKEN.filter(function (x) { return x.id === g("g-detail").dataset.blok; })[0]; if (b) { zetRegel(b.snippet); geef(1, "gz:" + b.id); melding("Blok gezet. Pas het aan zoals jij het wilt.", "goed"); } }
       else if (t.id === "g-ongedaan") { if (ongedaan.length) { g("g-ta").value = ongedaan.pop(); invoer(); } }
       else if (t.id === "g-leeg") { if (g("g-ta").value) ongedaan.push(g("g-ta").value); g("g-ta").value = ""; invoer(); melding(""); }
       else if (t.id === "g-geluid") { var s = spel ? !spel.isStil() : !geheugen().stil; if (spel) spel.stil(s); var gh = geheugen(); gh.stil = s ? 1 : 0; bewaar(gh); zetStilKnop(); }
-      else if (t.id === "g-maak") {
-        var uit = g("g-blok-uit"), z = GameTaal.zinNaarBlok(g("g-woorden").value); uit.textContent = ""; g("g-zetblok").hidden = true;
-        if (z.soort === "ok") { uit.textContent = "Ik denk dat je dit blok bedoelt: " + z.regel; g("g-zetblok").hidden = false; g("g-zetblok").dataset.regel = z.regel; }
-        else if (z.soort === "geweigerd") uit.textContent = "Dat kan hier niet."; else if (z.soort === "leeg") uit.textContent = "Typ eerst een zin, bijvoorbeeld: een rode vijand."; else uit.textContent = z.tekst;
-      }
-      else if (t.id === "g-zetblok") { zetRegel(t.dataset.regel); geef(1, "gz:woorden"); t.hidden = true; g("g-blok-uit").textContent = "Blok gezet in je programma."; g("g-woorden").value = ""; }
     });
-    g("g-ta").addEventListener("input", invoer);
-    g("g-woorden").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); g("g-maak").click(); } });
+    var gTimer = 0;
+    g("g-ta").addEventListener("input", function () { invoer(); clearTimeout(gTimer); gTimer = setTimeout(function () { try { autoGame(false); } catch (x) { /* gewoon */ } }, 1200); });
+    g("g-ta").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.shiftKey) setTimeout(function () { try { var ta = g("g-ta"); if (ta.selectionStart === ta.value.length) autoGame(true); } catch (x) { /* gewoon */ } }, 0); });
     [["g-links", "links"], ["g-rechts", "rechts"], ["g-spring", "spring"]].forEach(function (p) {
       var kn = g(p[0]);
       var aan = function (e) { e.preventDefault(); if (spel) spel[p[1]](true); kn.classList.add("ingedrukt"); }, uit = function () { if (spel) spel[p[1]](false); kn.classList.remove("ingedrukt"); };
