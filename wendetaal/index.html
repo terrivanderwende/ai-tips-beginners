@@ -1054,7 +1054,7 @@ var TAAL = (function () {
     function relPlaats(n, nr) {
       if (!n.rel) return; var a = acties[acties.length - 1], i, t = -1;
       for (i = acties.length - 2; i >= 0; i--) if (acties[i].doe === "teken" && acties[i].vorm === n.rel.doel) { t = i; break; }
-      if (t < 0) throw new Fout("Regel " + nr + ": ik zie nog geen " + n.rel.doel + " om " + n.rel.w + " te tekenen.", nr, "Teken eerst een " + n.rel.doel + ".");
+      if (t < 0) return;
       var d = acties[t], g = d.grootte, w = n.rel.w;
       a.grootte = Math.round(g * (w === "achter" ? 1.6 : (w === "in" ? 0.5 : (w === "op" ? 0.6 : 0.8))));
       a.x = d.x + (w === "naast" ? (g + a.grootte) / 2 : 0); a.y = d.y + (w === "boven" ? -(g + a.grootte) / 2 : (w === "op" ? -g / 2 - a.grootte * 0.35 : (w === "onder" ? (g + a.grootte) / 2 : 0)));
