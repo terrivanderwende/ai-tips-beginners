@@ -250,6 +250,30 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 .hulp-regelkop{font-weight:800;display:inline}
 .hulp-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:8px;padding:.5rem .6rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .hulp-links{margin-top:.8rem}
+.hintblok .hintinhoud[hidden],.uitlegvak[hidden],.allehints[hidden]{display:none}
+.hintblok .hintinhoud{margin-top:.5rem}
+.uitlegvak{margin-top:.6rem;border:2px solid var(--lijn);border-radius:var(--straal);padding:.7rem .8rem;background:var(--code)}
+.uitlegvak h3{margin:.6rem 0 .3rem}
+.uitlegvak h3:first-child{margin-top:0}
+.uitlegvak p{margin:.25rem 0}
+.uitlegvak code{background:var(--kaart, #fff);padding:.05rem .35rem;border-radius:6px}
+.regeldelen{list-style:none;padding:0;margin:.3rem 0;display:flex;flex-wrap:wrap;gap:.35rem}
+.regeldelen li{border:2px solid var(--lijn);border-radius:8px;padding:.25rem .45rem;text-align:center;background:var(--kaart,#fff)}
+.regeldelen li b{display:block;font-size:1.05rem}
+.regeldelen li span{display:block;font-size:.85rem}
+.plekraster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:21rem;border:2px solid var(--lijn);border-radius:8px;padding:4px;margin:.3rem 0}
+.plekraster div{border:1px dashed var(--lijn);border-radius:6px;min-height:3.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.85rem;text-align:center;padding:.15rem}
+.plekraster i{display:block;width:.8rem;height:.8rem;border-radius:50%;background:#f48fb1;margin-bottom:.15rem}
+.grootterij{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;margin:.3rem 0}
+.grootterij div{text-align:center;font-size:.85rem}
+.grootterij svg{display:block;margin:0 auto}
+.probeerrij{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}
+.ronde-uitleg{margin:.5rem 0;background:var(--code);border-radius:var(--straal);padding:.5rem .7rem}
+.ronde-uitleg p{margin:.2rem 0}
+.ronde-uitleg pre{white-space:pre-wrap;margin:.3rem 0}
+.puntenstand{display:inline-block;font-weight:800;border:2px solid var(--lijn);border-radius:999px;padding:.2rem .7rem;margin:.2rem 0}
+.typhulp-uitleg{margin:.2rem 0}
+
 </style></style>
 </head>
 <body>
@@ -274,7 +298,7 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 <main id="hoofd">
   <section class="scherm" id="v-spelen">
     <h2 class="titel">Spelen</h2>
-    <p class="lead">Bouw met blokken of typ zelf. Rechtsonder zie je meteen wat er gebeurt.</p>
+    <p class="lead">Typ zelf een regel. Druk op Speel af. Je ziet meteen wat er gebeurt.</p>
     <div id="bord-spelen" class="bord"></div>
     <section class="paneel" id="verhalenboek" hidden style="margin-top:.8rem"><h3>Je verhalenboek</h3><p class="uitleg">Dit staat alleen op dit apparaat.</p><ul></ul><div class="knoprij"><button type="button" class="knop" data-doe="leegboek">Verhalenboek leegmaken</button></div></section>
   </section>
@@ -288,7 +312,7 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 
   <section class="scherm" id="v-oefenen" hidden>
     <h2 class="titel">Oefenen</h2>
-    <p class="lead">Twintig rondes, van heel makkelijk naar slim. Alle rondes staan open. Je kunt overal beginnen en nooit iets verliezen.</p>
+    <p class="lead">Twintig rondes. Eerst makkelijk, later iets moeilijker. Je mag overal beginnen. Je verliest nooit iets.</p>
     <div class="tabs groot" role="group" aria-label="Kies wat je wilt doen" id="oefen-tabs"><button type="button" data-oefen="rondes" aria-pressed="true">Rondes</button><button type="button" data-oefen="toets" aria-pressed="false">Toets &amp; Grote toets</button></div>
     <div id="oefen-rondes">
     <div class="tellers" id="oefen-tellers"></div>
@@ -369,11 +393,11 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
   <section class="scherm uitlegpagina" id="v-uitleg" hidden>
     <div class="terugrij"><button type="button" class="knop terug" data-terug><span class="terug-pijl"></span>Terug</button></div>
     <h2 class="titel">Wat is wat?</h2>
-    <p class="lead">Hier staat in gewone taal wat alles betekent.</p>
+    <p class="lead">Hier staat in gewone woorden wat alles betekent.</p>
     <h2>Wat is Wendetaal Makkelijk Leren app?</h2>
     <p>Wendetaal Makkelijk Leren app is een los programma om Wendetaal te leren en er zelf je eigen spelletje mee te schrijven. Wendetaal is de Nederlandse programmeertaal van Terri Van der Wende. Je schrijft gewone Nederlandse regels en de computer voert ze uit. Het werkt zonder internet.</p>
     <h2>De woorden van Wendetaal</h2>
-    <p>Elke regel begint met een opdrachtwoord. Hoofdletters maken niet uit. Een tekst staat tussen aanhalingstekens.</p>
+    <p>Elke regel begint met een opdrachtwoord, zoals zeg of teken. Hoofdletters maken niet uit. Een tekst staat tussen aanhalingstekens.</p>
     <ul class="woorden" id="woorden"></ul>
     <p style="margin-top:.6rem">De woorden voel en karakter zijn nieuw in Wendetaal Makkelijk Leren app. De andere woorden zijn dezelfde woorden als in de eerdere Wendetaal van Terri.</p>
     <h2>Kleuren</h2>
@@ -531,11 +555,42 @@ var TAAL = (function () {
   var EMOTIES = ["blij","nieuwsgierig","nadenkend","trots","verrast","aanmoedigend"];
   var KARAKTERS = ["mila","joris","fenna","daan","sam"];
   var VERGELIJK = [[["niet","gelijk","is","aan"],"ongelijk"],[["groter","is","dan"],"groter"],[["kleiner","is","dan"],"kleiner"],[["gelijk","is","aan"],"gelijk"]];
+  /* plek- en groottewoorden voor teken (14 december 2026) */
+  var PLEK_WOORD = {midden:[300,200], links:[130,200], rechts:[470,200], boven:[300,110], onder:[300,290],
+    linksboven:[130,110], rechtsboven:[470,110], linksonder:[130,290], rechtsonder:[470,290]};
+  var GROOTTE_WOORD = {"heel klein":30, klein:50, middel:100, groot:150, "heel groot":200};
+  var PLEK_DEEL = {links:1, rechts:1, boven:1, onder:1};
+  var GROOTTE_DEEL = {klein:1, kleine:1, middel:1, groot:1, grote:1};
+  function plekSamen(a, b) {
+    var lr = (a === "links" || a === "rechts") ? a : ((b === "links" || b === "rechts") ? b : null);
+    var bo = (a === "boven" || a === "onder") ? a : ((b === "boven" || b === "onder") ? b : null);
+    if (!lr || !bo || lr === a && lr === b || bo === a && bo === b) return null;
+    return lr + bo;
+  }
+  // Leest plek- en groottewoorden vanaf positie start. Geeft null als er iets anders staat.
+  function woordenPlek(tk, start) {
+    var plek = null, groot = null, i = start, w, w2;
+    while (i < tk.length) {
+      w = W(tk[i]); w2 = i + 1 < tk.length ? W(tk[i + 1]) : null;
+      if (w === null) return null;
+      if (w === "heel" && (w2 === "klein" || w2 === "groot")) { if (groot !== null) return null; groot = "heel " + w2; i += 2; continue; }
+      if (GROOTTE_DEEL[w]) { if (groot !== null) return null; groot = (w === "kleine") ? "klein" : (w === "grote") ? "groot" : w; i++; continue; }
+      if (PLEK_WOORD[w] && !PLEK_DEEL[w]) { if (plek !== null) return null; plek = w; i++; continue; }
+      if (PLEK_DEEL[w]) {
+        if (plek !== null) return null;
+        if (w2 && PLEK_DEEL[w2] && plekSamen(w, w2)) { plek = plekSamen(w, w2); i += 2; continue; }
+        plek = w; i++; continue;
+      }
+      return null;
+    }
+    var p = PLEK_WOORD[plek || "midden"], g = GROOTTE_WOORD[groot || "middel"];
+    return {plek: plek || "midden", grootte: groot || "middel", x: p[0], y: p[1], g: g};
+  }
   var VORM = {zeg:'zeg "Hallo Terri"', onthoud:'onthoud naam is "Terri"', tel:"tel 3 bij getal op", haal:"haal 1 van getal af",
     vermenigvuldig:"vermenigvuldig getal met 2", deel:"deel getal door 2", geef:"geef 3 punten", als:"als getal groter is dan 5 dan",
     anders:"anders", einde:"einde", herhaal:"herhaal 3 keer", "maak opdracht":"maak opdracht groet", doe:"doe groet",
     "maak lijst":'maak lijst namen met "Terri", "Lotte"', voeg:'voeg "Olivier" toe aan namen', "voor elk":"voor elk item in namen",
-    achtergrond:"achtergrond nachtblauw", teken:"teken hart roze 300 200 120", "teken tekst":'teken tekst "Hallo" paars 300 200',
+    achtergrond:"achtergrond nachtblauw", teken:"teken hart roze midden groot", "teken tekst":'teken tekst "Hallo" paars midden',
     speel:"speel blij geluid", bewaar:'bewaar verhaal "Er was eens een verhaal"', kies:"kies willekeurig van 1 tot 6 in dobbelsteen",
     voel:"voel blij", karakter:"karakter mila"};
   var COMMANDO = ["zeg","onthoud","tel","haal","vermenigvuldig","deel","geef","als","anders","einde","herhaal","maak","doe","voeg","voor","achtergrond","teken","speel","bewaar","kies","opmerking","voel","karakter"];
@@ -625,12 +680,33 @@ var TAAL = (function () {
       return {soort:"lijst", regel:nr, naam:naam(tk[2],nr,"maak lijst"), items:items};
     }
     if (w === "teken" && n >= 2 && W(tk[1]) === "tekst") {
-      if (n !== 6 || tk[2][0] !== "s") throw vormFout(nr, "teken tekst");
-      return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:V(4,"teken tekst"), y:V(5,"teken tekst")};
+      if (n === 6 && tk[2][0] === "s" && tk[4][0] !== "w" && tk[5][0] !== "w")
+        return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:V(4,"teken tekst"), y:V(5,"teken tekst")};
+      if (n === 6 && tk[2][0] === "s") {
+        var wt6 = woordenPlek(tk, 4);
+        if (wt6) return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:V(4,"teken tekst"), y:V(5,"teken tekst"), woorden:{x:wt6.x, y:wt6.y}};
+        return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:V(4,"teken tekst"), y:V(5,"teken tekst")};
+      }
+      if (n >= 4 && tk[2][0] === "s" && tk[3][0] === "w") {
+        var wt = woordenPlek(tk, 4);
+        if (wt) return {soort:"tekst", regel:nr, tekst:tk[2][1], kleur:V(3,"teken tekst"), x:["getal", wt.x], y:["getal", wt.y]};
+      }
+      throw vormFout(nr, "teken tekst");
     }
     if (w === "teken") {
-      if (n !== 6 || VORMEN.indexOf(W(tk[1])) < 0) throw vormFout(nr, "teken", "ik ken alleen hart, ster, cirkel, vierkant en tekst.");
-      return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
+      if (VORMEN.indexOf(W(tk[1])) < 0) throw vormFout(nr, "teken", "ik ken alleen hart, ster, cirkel, vierkant en tekst.");
+      if (n === 6 && tk[3][0] !== "w" && tk[4][0] !== "w" && tk[5][0] !== "w")
+        return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
+      if (n === 6) {
+        var wv6 = woordenPlek(tk, 3);
+        if (wv6) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken"), woorden:{x:wv6.x, y:wv6.y, g:wv6.g}};
+        return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:V(3,"teken"), y:V(4,"teken"), g:V(5,"teken")};
+      }
+      if (n >= 3 && n <= 7 && tk[2][0] === "w") {
+        var wv = woordenPlek(tk, 3);
+        if (wv) return {soort:"vorm", regel:nr, vorm:W(tk[1]), kleur:V(2,"teken"), x:["getal", wv.x], y:["getal", wv.y], g:["getal", wv.g]};
+      }
+      throw vormFout(nr, "teken", "ik ken alleen hart, ster, cirkel, vierkant en tekst.");
     }
     if (w === "kies") {
       if (n === 8 && W(tk[1]) === "willekeurig" && W(tk[2]) === "van" && W(tk[4]) === "tot" && W(tk[6]) === "in")
@@ -756,6 +832,11 @@ var TAAL = (function () {
       acties.push(a);
     }
     function lijstFout(n, nr) { return new Fout("Regel " + nr + ": „" + n + "” is nog geen lijst.", nr, 'Maak hem eerst: maak lijst ' + n + ' met "iets".'); }
+    // plek- of groottewoord van precies 6 stukjes: alleen als woord als geen van de namen een eigen bakje is
+    function woordNamenVrij(lijst) {
+      for (var i = 0; i < lijst.length; i++) if (lijst[i][0] === "naam" && Object.prototype.hasOwnProperty.call(vars, lijst[i][1])) return false;
+      return true;
+    }
     function nodes(lijst, diepte) { for (var i = 0; i < lijst.length; i++) een(lijst[i], diepte); }
     function een(n, diepte) {
       var nr = n.regel, k = n.soort;
@@ -800,10 +881,14 @@ var TAAL = (function () {
         l.slice().forEach(function (it) { stap(nr); vars.item = it; nodes(n.body, diepte); });
       } else if (k === "schoon") actie({doe: "schoon"}, nr);
       else if (k === "achtergrond") actie({doe: "achtergrond", kleur: kleur(n.kleur, nr)}, nr);
-      else if (k === "vorm") {
+      else if (k === "vorm" && n.woorden && woordNamenVrij([n.x, n.y, n.g])) {
+        actie({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y, grootte: n.woorden.g}, nr);
+      } else if (k === "vorm") {
         var g = getal(n.g, nr);
         if (!(g >= 1 && g <= 2000)) throw new Fout("Regel " + nr + ": de grootte moet tussen 1 en 2000 zijn.", nr, "Probeer bijvoorbeeld 100.");
         actie({doe: "teken", vorm: n.vorm, kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr), grootte: g}, nr);
+      } else if (k === "tekst" && n.woorden && woordNamenVrij([n.x, n.y])) {
+        actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: n.woorden.x, y: n.woorden.y}, nr);
       } else if (k === "tekst") actie({doe: "tekst", tekst: vul(n.tekst, nr), kleur: kleur(n.kleur, nr), x: getal(n.x, nr), y: getal(n.y, nr)}, nr);
       else if (k === "speel") actie({doe: "geluid", soort: n.geluid}, nr);
       else if (k === "voel") actie({doe: "voel", emotie: n.emotie}, nr);
@@ -911,6 +996,13 @@ var TAAL = (function () {
       return "\u0060" + s.replace(/\\/g, "\\\\").replace(/\u0060/g, "\\\u0060").replace(/\{([^{}]*)\}/g, function (m, g) {
         var nm = g.trim().toLowerCase(); return "$" + "{" + nm + (lijsten[nm] ? ".join(\", \")" : "") + "}"; }) + "\u0060";
     }
+    function wxy(n, veld) {
+      if (n.woorden && (veld !== "g" || n.woorden.g !== undefined)) {
+        var namen = [n.x, n.y].concat(n.g ? [n.g] : []);
+        if (namen.every(function (w) { return w[0] === "naam"; })) return String(n.woorden[veld]);
+      }
+      return wx(n[veld]);
+    }
     function wx(w) {
       if (w[0] === "tekst") return tekstUit(w[1]);
       if (w[0] === "getal") return String(w[1]);
@@ -943,8 +1035,8 @@ var TAAL = (function () {
         else if (k === "voorelk") { regels.push(p + "for (item of " + n.naam + ") {"); gen(n.body, d + 1); regels.push(p + "}"); }
         else if (k === "schoon") regels.push(p + "pen.clearRect(0, 0, 600, 400);");
         else if (k === "achtergrond") { regels.push(p + "pen.fillStyle = " + wx(n.kleur) + ";"); regels.push(p + "pen.fillRect(0, 0, 600, 400);"); }
-        else if (k === "vorm") regels.push(p + "tekenVorm(" + str(n.vorm) + ", " + wx(n.kleur) + ", " + wx(n.x) + ", " + wx(n.y) + ", " + wx(n.g) + ");");
-        else if (k === "tekst") regels.push(p + "tekenTekst(" + tekstUit(n.tekst) + ", " + wx(n.kleur) + ", " + wx(n.x) + ", " + wx(n.y) + ");");
+        else if (k === "vorm") regels.push(p + "tekenVorm(" + str(n.vorm) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ", " + wxy(n, "g") + ");");
+        else if (k === "tekst") regels.push(p + "tekenTekst(" + tekstUit(n.tekst) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ");");
         else if (k === "speel") regels.push(p + "speelGeluid(" + str(n.geluid) + ");");
         else if (k === "bewaar") regels.push(p + "bewaarVerhaal(" + wx(n.w) + ");");
         else if (k === "voel") regels.push(p + "toonGevoel(" + str(n.emotie) + ");");
@@ -1035,6 +1127,13 @@ var TAAL = (function () {
         if (n.anders) zoek(n.anders);
       });
     })(lijst);
+    function wxy(n, veld) {
+      if (n.woorden && (veld !== "g" || n.woorden.g !== undefined)) {
+        var namen = [n.x, n.y].concat(n.g ? [n.g] : []);
+        if (namen.every(function (w) { return w[0] === "naam"; })) return String(n.woorden[veld]);
+      }
+      return wx(n[veld]);
+    }
     function wx(w) {
       if (w[0] === "tekst") return pyZin(w[1], lijsten);
       if (w[0] === "getal") return String(w[1]);
@@ -1078,8 +1177,8 @@ var TAAL = (function () {
         else if (k === "voorelk") { regels.push(p + "for item in list(" + n.naam + "):"); blokPy(n.body, d + 1); }
         else if (k === "schoon") { regels.push(p + "pen.fillStyle = \x22#ffffff\x22"); regels.push(p + "pen.fillRect(0, 0, 600, 400)"); }
         else if (k === "achtergrond") { regels.push(p + "pen.fillStyle = " + wx(n.kleur)); regels.push(p + "pen.fillRect(0, 0, 600, 400)"); }
-        else if (k === "vorm") regels.push(p + "teken_vorm(" + pyTekst(n.vorm) + ", " + wx(n.kleur) + ", " + wx(n.x) + ", " + wx(n.y) + ", " + wx(n.g) + ")");
-        else if (k === "tekst") regels.push(p + "teken_tekst(" + pyZin(n.tekst, lijsten) + ", " + wx(n.kleur) + ", " + wx(n.x) + ", " + wx(n.y) + ")");
+        else if (k === "vorm") regels.push(p + "teken_vorm(" + pyTekst(n.vorm) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ", " + wxy(n, "g") + ")");
+        else if (k === "tekst") regels.push(p + "teken_tekst(" + pyZin(n.tekst, lijsten) + ", " + wx(n.kleur) + ", " + wxy(n, "x") + ", " + wxy(n, "y") + ")");
         else if (k === "speel") regels.push(p + "speel_geluid(" + pyTekst(n.geluid) + ")");
         else if (k === "bewaar") regels.push(p + "bewaar_verhaal(" + wx(n.w) + ")");
         else if (k === "voel") regels.push(p + "toon_gevoel(" + pyTekst(n.emotie) + ")");
@@ -1209,10 +1308,10 @@ var BLOKKEN = [
   {id:"tel", basis:1, kort:"Tel er iets bij", maak:function () { return 'onthoud getal is 5\ntel ' + tussen(2, 9) + ' bij getal op\nzeg "Nu is het {getal}"'; }},
   {id:"herhaal", basis:1, kort:"Doe iets vaker", maak:function () { return 'herhaal 3 keer\n  zeg "Hoera!"\neinde'; }},
   {id:"als", basis:1, kort:"Kies tussen twee dingen", maak:function () { return 'onthoud getal is ' + tussen(2, 9) + '\nals getal groter is dan 5 dan\n  zeg "Dat is veel."\nanders\n  zeg "Dat is weinig."\neinde'; }},
-  {id:"teken", basis:1, kort:"Teken een vorm", maak:function () { var v = volgende("vorm", ["hart","ster","cirkel","vierkant"]); return "teken " + v + " " + volgende("kl", KLEURNAMEN) + " " + tussen(60, 540) + " " + tussen(60, 340) + " " + tussen(60, 140); }},
+  {id:"teken", basis:1, kort:"Teken een vorm", maak:function () { var v = volgende("vorm", ["hart","ster","cirkel","vierkant"]); return "teken " + v + " " + volgende("kl", KLEURNAMEN) + " " + volgende("pl", ["midden", "linksboven", "rechtsboven", "linksonder", "rechtsonder", "links", "rechts", "boven", "onder"]) + " " + volgende("gr", ["klein", "middel", "groot"]); }},
   {id:"achtergrond", basis:1, kort:"Kies een achtergrond", maak:function () { return "achtergrond " + volgende("licht", LICHT); }},
   {id:"voel", basis:1, kort:"Laat het karakter iets voelen", maak:function () { return "voel " + volgende("voel", TAAL.EMOTIES); }},
-  {id:"tekst", basis:0, kort:"Schrijf woorden op de tekening", maak:function () { return 'teken tekst "' + volgende("tk", ["Hallo", "Welkom", "Goed bezig"]) + '" ' + volgende("tkl", ["paars","zwart","blauw","groen"]) + " " + tussen(120, 480) + " " + tussen(60, 340); }},
+  {id:"tekst", basis:0, kort:"Schrijf woorden op de tekening", maak:function () { return 'teken tekst "' + volgende("tk", ["Hallo", "Welkom", "Goed bezig"]) + '" ' + volgende("tkl", ["paars","zwart","blauw","groen"]) + " " + volgende("tpl", ["midden", "boven", "onder"]); }},
   {id:"kies", basis:0, kort:"Gooi een dobbelsteen", maak:function () { return 'kies willekeurig van 1 tot 6 in dobbelsteen\nzeg "Je gooide een {dobbelsteen}"'; }},
   {id:"speel", basis:0, kort:"Speel een zacht geluid", maak:function () { return "speel " + volgende("klank", TAAL.GELUIDEN) + " geluid"; }},
   {id:"opdracht", basis:0, kort:"Maak je eigen blok", maak:function () { return 'maak opdracht groet\n  zeg "Hallo allemaal!"\neinde\ndoe groet'; }},
@@ -1228,26 +1327,26 @@ function tel(res, soort, vorm) { return res.acties.filter(function (a) { return 
 function uniek(res, vorm) { var s = {}; res.acties.forEach(function (a) { if (a.doe === "teken" && (!vorm || a.vorm === vorm)) s[a.x] = 1; }); return Object.keys(s).length; }
 function heeft(src, re) { return re.test(src); }
 var RONDES = [
-  {titel:"Zeg hallo", opdracht:"Laat de computer één zin zeggen.", hint:'Tik op het blok zeg. Of typ: zeg "Hallo"', start:"", oplossing:'zeg "Hallo"', check:function (r) { return r.ok && r.uitvoer.length >= 1; }},
-  {titel:"Twee zinnen", opdracht:"Laat de computer twee zinnen zeggen. Zet elke zin op een eigen regel.", hint:"Je hebt het woord zeg twee keer nodig.", start:'zeg "Hallo"', oplossing:'zeg "Hallo"\nzeg "Fijn dat je er bent"', check:function (r) { return r.ok && r.uitvoer.length >= 2; }},
-  {titel:"Een naam onthouden", opdracht:"Bewaar een naam met onthoud. Gebruik die naam in een zin, tussen accolades.", hint:'Zo: zeg "Hallo {naam}!"', start:'onthoud naam is "Sam"', oplossing:'onthoud naam is "Sam"\nzeg "Hallo {naam}!"', check:function (r, s) { return r.ok && r.uitvoer.length >= 1 && heeft(s, /\{[a-zà-ÿ_]+\}/i); }},
-  {titel:"Kies een achtergrond", opdracht:"Geef de tekening een achtergrondkleur.", hint:"Typ achtergrond en een kleur, zoals hemelsblauw.", start:"", oplossing:"achtergrond hemelsblauw", check:function (r) { return r.ok && tel(r, "achtergrond") >= 1; }},
-  {titel:"Teken een hart", opdracht:"Teken één hart op de tekening.", hint:"Typ teken hart, een kleur en drie getallen: links, boven en grootte.", start:"achtergrond warmgeel", oplossing:"achtergrond warmgeel\nteken hart roze 300 200 120", check:function (r) { return r.ok && tel(r, "teken", "hart") >= 1; }},
-  {titel:"Drie vormen", opdracht:"Teken drie vormen. Ze mogen er verschillend uitzien.", hint:"Zet drie regels met teken onder elkaar.", start:"teken hart roze 150 200 100", oplossing:"teken hart roze 150 200 100\nteken ster goud 300 200 100\nteken cirkel blauw 450 200 100", check:function (r) { return r.ok && tel(r, "teken") >= 3; }},
-  {titel:"Laat het karakter trots zijn", opdracht:"Zorg dat je karakter trots kijkt. Gebruik het woord voel.", hint:"Typ: voel trots", start:"", oplossing:"voel trots", check:function (r) { return r.ok && r.acties.some(function (a) { return a.doe === "voel" && a.emotie === "trots"; }); }},
-  {titel:"Tellen", opdracht:"Tel 3 bij het getal op en laat het nieuwe getal zien.", hint:'Typ: tel 3 bij getal op. Daarna: zeg "Nu is het {getal}"', start:"onthoud getal is 5", oplossing:'onthoud getal is 5\ntel 3 bij getal op\nzeg "Nu is het {getal}"', check:function (r) { return r.ok && r.vars.getal === 8 && r.uitvoer.some(function (x) { return x.indexOf("8") >= 0; }); }},
-  {titel:"Herhalen", opdracht:"Laat de computer vier keer Hoera zeggen. Gebruik herhaal.", hint:"Zet zeg tussen herhaal 4 keer en einde.", start:"", oplossing:'herhaal 4 keer\n  zeg "Hoera!"\neinde', check:function (r, s) { return r.ok && r.uitvoer.length >= 4 && heeft(s, /herhaal/i); }},
-  {titel:"Een rij sterren", opdracht:"Teken vijf sterren naast elkaar met herhaal. Elke ster staat verder naar rechts.", hint:"Gebruik tel 110 bij links op, binnen de herhaling.", start:"onthoud links is 60", oplossing:"onthoud links is 60\nherhaal 5 keer\n  teken ster goud links 200 60\n  tel 110 bij links op\neinde", check:function (r) { return r.ok && tel(r, "teken", "ster") >= 5 && uniek(r, "ster") >= 5; }},
-  {titel:"Punten", opdracht:"Zorg dat de score precies 10 is en laat hem zien.", hint:"Geef 4 punten en daarna 6 punten.", start:"", oplossing:'geef 4 punten\ngeef 6 punten\nzeg "Je score is {score}"', check:function (r) { return r.ok && r.vars.score === 10 && r.uitvoer.length >= 1; }},
-  {titel:"Groot of klein", opdracht:"Zeg Groot als het getal groter is dan 5. Zeg anders Klein.", hint:"Gebruik als, dan, anders en einde.", start:"onthoud getal is 8", oplossing:'onthoud getal is 8\nals getal groter is dan 5 dan\n  zeg "Groot"\nanders\n  zeg "Klein"\neinde', check:function (r, s) { return r.ok && r.uitvoer.length >= 1 && heeft(s, /\bals\b/i) && heeft(s, /\banders\b/i); }},
-  {titel:"Dobbelsteen", opdracht:"Gooi een dobbelsteen en zeg welk getal je gooit.", hint:"Typ: kies willekeurig van 1 tot 6 in dobbelsteen", start:"", oplossing:'kies willekeurig van 1 tot 6 in dobbelsteen\nzeg "Je gooide een {dobbelsteen}"', check:function (r) { return r.ok && r.vars.dobbelsteen >= 1 && r.vars.dobbelsteen <= 6 && r.uitvoer.length >= 1; }},
-  {titel:"Een lijstje", opdracht:"Maak een lijst met drie namen. Groet ze allemaal met voor elk.", hint:'Maak eerst: maak lijst namen met "Sam", "Noor", "Daan"', start:"", oplossing:'maak lijst namen met "Sam", "Noor", "Daan"\nvoor elk item in namen\n  zeg "Hallo {item}!"\neinde', check:function (r, s) { return r.ok && r.uitvoer.length >= 3 && heeft(s, /voor elk/i); }},
-  {titel:"Je eigen blok", opdracht:"Maak een eigen opdracht en doe hem twee keer.", hint:"Gebruik maak opdracht, zet er zeg in, en typ daarna twee keer doe.", start:"", oplossing:'maak opdracht groet\n  zeg "Hallo allemaal!"\neinde\ndoe groet\ndoe groet', check:function (r, s) { return r.ok && r.uitvoer.length >= 2 && heeft(s, /maak opdracht/i) && (s.match(/^\s*doe\s/gim) || []).length >= 2; }},
-  {titel:"Rekenen", opdracht:"Vermenigvuldig het getal met 2 en deel het daarna door 4. Het getal wordt dan 3.", hint:"Gebruik vermenigvuldig getal met 2 en deel getal door 4.", start:"onthoud getal is 6", oplossing:'onthoud getal is 6\nvermenigvuldig getal met 2\ndeel getal door 4\nzeg "Het getal is {getal}"', check:function (r, s) { return r.ok && r.vars.getal === 3 && heeft(s, /vermenigvuldig/i) && heeft(s, /\bdeel\b/i); }},
-  {titel:"Woorden op de tekening", opdracht:"Geef de tekening een achtergrond en schrijf er een woord op.", hint:'Typ: teken tekst "Hallo" paars 300 200', start:"", oplossing:'achtergrond warmgeel\nteken tekst "Hallo" paars 300 200', check:function (r) { return r.ok && tel(r, "achtergrond") >= 1 && tel(r, "tekst") >= 1; }},
-  {titel:"Gevoel kiezen", opdracht:"Laat het karakter trots zijn als het getal groter is dan 5. Laat het anders nadenkend zijn.", hint:"Zet voel trots en voel nadenkend in een als-stuk met anders.", start:"onthoud getal is 8", oplossing:"onthoud getal is 8\nals getal groter is dan 5 dan\n  voel trots\nanders\n  voel nadenkend\neinde", check:function (r, s) { return r.ok && tel(r, "voel") >= 1 && heeft(s, /\bals\b/i) && heeft(s, /\banders\b/i); }},
-  {titel:"Dobbelspel", opdracht:"Gooi drie keer een dobbelsteen. Geef elke keer punten en zeg daarna de score.", hint:"Zet kies en geef in herhaal 3 keer. Gebruik geef dobbelsteen punten.", start:"", oplossing:'herhaal 3 keer\n  kies willekeurig van 1 tot 6 in dobbelsteen\n  geef dobbelsteen punten\neinde\nzeg "Je score is {score}"', check:function (r, s) { return r.ok && r.vars.score >= 3 && r.uitvoer.length >= 1 && heeft(s, /kies/i) && heeft(s, /geef/i) && heeft(s, /herhaal/i); }},
-  {titel:"Een bloemenrij", opdracht:"Maak een eigen opdracht die een bloem tekent. Doe hem drie keer, steeds verder naar rechts.", hint:"Teken in je opdracht een cirkel en een hart op dezelfde plek, met links als plek.", start:"", oplossing:"maak opdracht bloem\n  teken cirkel geel links 200 60\n  teken hart roze links 200 40\neinde\nonthoud links is 100\nherhaal 3 keer\n  doe bloem\n  tel 200 bij links op\neinde", check:function (r, s) { return r.ok && tel(r, "teken") >= 6 && uniek(r) >= 3 && heeft(s, /maak opdracht/i) && heeft(s, /\bdoe\b/i); }}
+  {titel:"Zeg hallo", opdracht:"Laat een zin zien.", hint:'Typ: zeg "Hallo". Druk dan op Speel af.', start:"", oplossing:'zeg "Hallo"', check:function (r) { return r.ok && r.uitvoer.length >= 1; }},
+  {titel:"Twee zinnen", opdracht:"Laat twee zinnen zien. Elke zin op een eigen regel.", hint:"Gebruik zeg twee keer. Elke keer op een nieuwe regel.", start:'zeg "Hallo"', oplossing:'zeg "Hallo"\nzeg "Fijn dat je er bent"', check:function (r) { return r.ok && r.uitvoer.length >= 2; }},
+  {titel:"Een naam onthouden", opdracht:"Bewaar een naam. Zet die naam in een zin.", hint:'Zet de naam tussen accolades. Zo: zeg "Hallo {naam}!"', start:'onthoud naam is "Sam"', oplossing:'onthoud naam is "Sam"\nzeg "Hallo {naam}!"', check:function (r, s) { return r.ok && r.uitvoer.length >= 1 && heeft(s, /\{[a-zà-ÿ_]+\}/i); }},
+  {titel:"Kies een achtergrond", opdracht:"Geef de tekening een achtergrondkleur.", hint:"Typ achtergrond en een kleur. Bijvoorbeeld: achtergrond hemelsblauw", start:"", oplossing:"achtergrond hemelsblauw", check:function (r) { return r.ok && tel(r, "achtergrond") >= 1; }},
+  {titel:"Teken een hart", opdracht:"Teken één hart op de tekening.", hint:"Typ: teken hart roze midden groot. Zonder plek komt het in het midden.", start:"achtergrond warmgeel", oplossing:"achtergrond warmgeel\nteken hart roze midden groot", check:function (r) { return r.ok && tel(r, "teken", "hart") >= 1; }},
+  {titel:"Drie vormen", opdracht:"Teken drie vormen.", hint:"Zet drie regels met teken onder elkaar. Bijvoorbeeld links, midden en rechts.", start:"teken hart roze links", oplossing:"teken hart roze links\nteken ster goud midden\nteken cirkel blauw rechts", check:function (r) { return r.ok && tel(r, "teken") >= 3; }},
+  {titel:"Laat het karakter trots zijn", opdracht:"Laat je karakter trots kijken.", hint:"Typ: voel trots", start:"", oplossing:"voel trots", check:function (r) { return r.ok && r.acties.some(function (a) { return a.doe === "voel" && a.emotie === "trots"; }); }},
+  {titel:"Tellen", opdracht:"Tel 3 bij het getal op. Laat het nieuwe getal zien.", hint:'Typ: tel 3 bij getal op. Daarna: zeg "Nu is het {getal}"', start:"onthoud getal is 5", oplossing:'onthoud getal is 5\ntel 3 bij getal op\nzeg "Nu is het {getal}"', check:function (r) { return r.ok && r.vars.getal === 8 && r.uitvoer.some(function (x) { return x.indexOf("8") >= 0; }); }},
+  {titel:"Herhalen", opdracht:"Laat vier keer Hoera zien.", hint:"Zet zeg tussen herhaal 4 keer en einde.", start:"", oplossing:'herhaal 4 keer\n  zeg "Hoera!"\neinde', check:function (r, s) { return r.ok && r.uitvoer.length >= 4 && heeft(s, /herhaal/i); }},
+  {titel:"Een rij sterren", opdracht:"Teken vijf sterren naast elkaar.", hint:"Gebruik herhaal. Schuif elke ster op met: tel 110 bij links op", start:"onthoud links is 60", oplossing:"onthoud links is 60\nherhaal 5 keer\n  teken ster goud links 200 60\n  tel 110 bij links op\neinde", check:function (r) { return r.ok && tel(r, "teken", "ster") >= 5 && uniek(r, "ster") >= 5; }},
+  {titel:"Punten", opdracht:"Maak de score precies 10. Laat hem zien.", hint:"Geef 4 punten. Geef daarna 6 punten.", start:"", oplossing:'geef 4 punten\ngeef 6 punten\nzeg "Je score is {score}"', check:function (r) { return r.ok && r.vars.score === 10 && r.uitvoer.length >= 1; }},
+  {titel:"Groot of klein", opdracht:"Zeg Groot als het getal groter is dan 5. Zeg anders Klein.", hint:"Gebruik als en dan. Gebruik ook anders en einde.", start:"onthoud getal is 8", oplossing:'onthoud getal is 8\nals getal groter is dan 5 dan\n  zeg "Groot"\nanders\n  zeg "Klein"\neinde', check:function (r, s) { return r.ok && r.uitvoer.length >= 1 && heeft(s, /\bals\b/i) && heeft(s, /\banders\b/i); }},
+  {titel:"Dobbelsteen", opdracht:"Gooi een dobbelsteen. Laat zien wat je gooit.", hint:"Typ: kies willekeurig van 1 tot 6 in dobbelsteen", start:"", oplossing:'kies willekeurig van 1 tot 6 in dobbelsteen\nzeg "Je gooide een {dobbelsteen}"', check:function (r) { return r.ok && r.vars.dobbelsteen >= 1 && r.vars.dobbelsteen <= 6 && r.uitvoer.length >= 1; }},
+  {titel:"Een lijstje", opdracht:"Maak een lijst met drie namen. Groet ze allemaal.", hint:'Begin met: maak lijst namen met "Sam", "Noor", "Daan"', start:"", oplossing:'maak lijst namen met "Sam", "Noor", "Daan"\nvoor elk item in namen\n  zeg "Hallo {item}!"\neinde', check:function (r, s) { return r.ok && r.uitvoer.length >= 3 && heeft(s, /voor elk/i); }},
+  {titel:"Je eigen blok", opdracht:"Maak een eigen opdracht. Doe hem twee keer.", hint:"Gebruik maak opdracht. Typ daarna twee keer doe.", start:"", oplossing:'maak opdracht groet\n  zeg "Hallo allemaal!"\neinde\ndoe groet\ndoe groet', check:function (r, s) { return r.ok && r.uitvoer.length >= 2 && heeft(s, /maak opdracht/i) && (s.match(/^\s*doe\s/gim) || []).length >= 2; }},
+  {titel:"Rekenen", opdracht:"Maak het getal 2 keer zo groot. Deel het dan door 4.", hint:"Gebruik: vermenigvuldig getal met 2. Daarna: deel getal door 4", start:"onthoud getal is 6", oplossing:'onthoud getal is 6\nvermenigvuldig getal met 2\ndeel getal door 4\nzeg "Het getal is {getal}"', check:function (r, s) { return r.ok && r.vars.getal === 3 && heeft(s, /vermenigvuldig/i) && heeft(s, /\bdeel\b/i); }},
+  {titel:"Woorden op de tekening", opdracht:"Geef de tekening een achtergrond. Schrijf er een woord op.", hint:'Typ: teken tekst "Hallo" paars midden', start:"", oplossing:'achtergrond warmgeel\nteken tekst "Hallo" paars midden', check:function (r) { return r.ok && tel(r, "achtergrond") >= 1 && tel(r, "tekst") >= 1; }},
+  {titel:"Gevoel kiezen", opdracht:"Is het getal groter dan 5? Laat het karakter trots zijn. Anders nadenkend.", hint:"Zet voel trots en voel nadenkend tussen als, anders en einde.", start:"onthoud getal is 8", oplossing:"onthoud getal is 8\nals getal groter is dan 5 dan\n  voel trots\nanders\n  voel nadenkend\neinde", check:function (r, s) { return r.ok && tel(r, "voel") >= 1 && heeft(s, /\bals\b/i) && heeft(s, /\banders\b/i); }},
+  {titel:"Dobbelspel", opdracht:"Gooi drie keer een dobbelsteen. Tel de punten op. Laat de score zien.", hint:"Zet kies en geef tussen herhaal 3 keer en einde.", start:"", oplossing:'herhaal 3 keer\n  kies willekeurig van 1 tot 6 in dobbelsteen\n  geef dobbelsteen punten\neinde\nzeg "Je score is {score}"', check:function (r, s) { return r.ok && r.vars.score >= 3 && r.uitvoer.length >= 1 && heeft(s, /kies/i) && heeft(s, /geef/i) && heeft(s, /herhaal/i); }},
+  {titel:"Een bloemenrij", opdracht:"Maak een eigen opdracht die een bloem tekent. Doe hem drie keer, steeds meer naar rechts.", hint:"Teken een cirkel en een hart op dezelfde plek. Gebruik links als plek.", start:"", oplossing:"maak opdracht bloem\n  teken cirkel geel links 200 60\n  teken hart roze links 200 40\neinde\nonthoud links is 100\nherhaal 3 keer\n  doe bloem\n  tel 200 bij links op\neinde", check:function (r, s) { return r.ok && tel(r, "teken") >= 6 && uniek(r) >= 3 && heeft(s, /maak opdracht/i) && heeft(s, /\bdoe\b/i); }}
 ];
 
 /* ---------- vergelijker: kernvoorbeelden met Java en C ---------- */
@@ -1279,42 +1378,44 @@ var KERN = [
 ];
 
 var TIPS = [
-  "Tik op een blok. De regel komt in je programma en speelt meteen af.",
-  "Je kunt ook zelf typen. Hoofdletters maken niet uit.",
-  "Een tekst staat tussen aanhalingstekens. Wil je een bewaarde naam in een zin zetten? Gebruik accolades, zoals {naam}.",
-  "Elke ronde heeft een voorbeeld. Je hoeft een ronde niet zelf op te lossen. Je kunt altijd verder.",
-  "Prikkelarm zet alle beweging uit, zet het geluid uit en maakt de kleuren zachter. De knoppen blijven op dezelfde plek.",
-  "Het karakter laat zien hoe het zich voelt. Je kunt dat zelf sturen, bijvoorbeeld met: voel trots.",
-  "Een foutmelding is geen straf. Het scherm zegt wat er mist en laat zien hoe het goed gaat.",
-  "Druk op Control en Enter om je programma af te spelen.",
-  "Wil je meer? Open Meer blokken voor opdrachten, lijstjes, dobbelstenen en verhaaltjes.",
-  "Je voortgang staat alleen op dit apparaat. Er is geen account en niemand anders ziet hem.",
-  "Bij Oefenen vind je ook Toets en Grote toets. Er is geen tijdsdruk en geen straf, en je karakter leeft met je mee."
+  "Typ zelf een regel. Druk dan op Speel af.",
+  "Weet je niet hoe iets moet? Druk op Hint.",
+  "Hoofdletters maken niet uit.",
+  "Een tekst staat tussen aanhalingstekens. Voorbeeld: zeg \"Hallo\".",
+  "Een naam tussen accolades wordt ingevuld. Voorbeeld: {naam}.",
+  "Plek en grootte zeg je met woorden. Voorbeeld: midden groot.",
+  "Elke ronde heeft een voorbeeld. Kijk gerust.",
+  "Prikkelarm zet beweging en geluid uit. De kleuren worden zachter.",
+  "Het karakter laat zien hoe het zich voelt. Probeer: voel trots.",
+  "Een foutmelding is geen straf. Je verliest niets.",
+  "Op een computer: druk Control en Enter om af te spelen.",
+  "Je voortgang blijft op dit apparaat. Niemand anders ziet hem.",
+  "Bij Oefenen staan ook toetsen. Er is geen tijdslimiet."
 ];
 
 /* ---------- uitleg: woorden van Wendetaal ---------- */
 var WOORDEN = [
-  ["zeg", 'zeg "Hallo Terri"', "Laat een zin zien in het vak Uitkomst. Zet een bewaard woord tussen accolades, zoals {naam}."],
-  ["onthoud", 'onthoud naam is "Terri"', "Bewaart een woord of getal onder een naam."],
-  ["tel", "tel 3 bij getal op", "Telt iets op bij een getal dat je hebt onthouden."],
-  ["haal", "haal 1 van getal af", "Haalt iets af van een getal."],
-  ["vermenigvuldig", "vermenigvuldig getal met 2", "Maakt een getal een aantal keer zo groot."],
-  ["deel", "deel getal door 2", "Verdeelt een getal in gelijke stukken."],
-  ["geef", "geef 3 punten", "Geeft jezelf punten. Ze komen in de naam score."],
-  ["als, anders, einde", 'als getal groter is dan 5 dan\n  zeg "Veel"\nanders\n  zeg "Weinig"\neinde', "Kiest wat er gebeurt. Sluit altijd af met einde. Je kunt ook kleiner is dan, gelijk is aan of niet gelijk is aan gebruiken."],
-  ["herhaal", 'herhaal 3 keer\n  zeg "Hoera!"\neinde', "Doet een stukje meerdere keren."],
-  ["maak opdracht, doe", 'maak opdracht groet\n  zeg "Hallo!"\neinde\ndoe groet', "Maakt je eigen blok en voert het uit."],
-  ["maak lijst, voeg toe, voor elk", 'maak lijst namen met "Sam", "Noor"\nvoeg "Daan" toe aan namen\nvoor elk item in namen\n  zeg "Hallo {item}!"\neinde', "Een lijstje met meerdere dingen. Voor elk gaat het lijstje één voor één langs."],
-  ["kies", "kies willekeurig van 1 tot 6 in dobbelsteen", "Laat het toeval een getal kiezen, zoals een dobbelsteen. Ook mogelijk: kies getal tussen 1 en 10 als worp."],
-  ["maak doek schoon", "maak doek schoon", "Veegt de tekening leeg."],
-  ["achtergrond", "achtergrond nachtblauw", "Kleurt de hele tekening."],
-  ["teken", "teken hart roze 300 200 120", "Tekent een hart, ster, cirkel of vierkant. Daarna: kleur, afstand van links, afstand van boven en grootte. De tekening is 600 breed en 400 hoog."],
-  ["teken tekst", 'teken tekst "Hallo" paars 300 200', "Schrijft woorden op de tekening."],
-  ["speel", "speel blij geluid", "Speelt een zacht geluid: blij, lief, feest of tik. Alleen als het geluid aan staat."],
-  ["bewaar verhaal", 'bewaar verhaal "Er was eens een verhaal"', "Bewaart een stukje tekst in je verhalenboek op dit apparaat."],
-  ["opmerking", "opmerking Dit is een briefje", "Een briefje voor jezelf. De computer doet er niets mee."],
-  ["voel (nieuw)", "voel trots", "Laat je karakter een gevoel hebben: blij, nieuwsgierig, nadenkend, trots, verrast of aanmoedigend."],
-  ["karakter (nieuw)", "karakter fenna", "Kiest je karakter: mila, joris, fenna, daan of sam."]
+  ["zeg", 'zeg "Hallo Terri"', "Laat een zin zien. De zin staat tussen aanhalingstekens."],
+  ["onthoud", 'onthoud naam is "Terri"', "Bewaart iets onder een naam. Later kun je die naam gebruiken."],
+  ["tel", "tel 3 bij getal op", "Telt er iets bij een getal op."],
+  ["haal", "haal 1 van getal af", "Haalt er iets van een getal af."],
+  ["vermenigvuldig", "vermenigvuldig getal met 2", "Maakt een getal een paar keer zo groot."],
+  ["deel", "deel getal door 2", "Deelt een getal in gelijke stukken."],
+  ["geef", "geef 3 punten", "Geeft je punten. De punten komen bij score."],
+  ["als, anders, einde", 'als getal groter is dan 5 dan\n  zeg "Veel"\nanders\n  zeg "Weinig"\neinde', "Kiest wat er gebeurt. Zet aan het eind altijd einde."],
+  ["herhaal", 'herhaal 3 keer\n  zeg "Hoera!"\neinde', "Doet iets een paar keer. Zet aan het eind einde."],
+  ["maak opdracht, doe", 'maak opdracht groet\n  zeg "Hallo!"\neinde\ndoe groet', "Maakt een eigen stukje. Met doe voer je het uit."],
+  ["maak lijst, voeg toe, voor elk", 'maak lijst namen met "Sam", "Noor"\nvoeg "Daan" toe aan namen\nvoor elk item in namen\n  zeg "Hallo {item}!"\neinde', "Maakt een lijstje. Voor elk gaat het lijstje een voor een langs."],
+  ["kies", "kies willekeurig van 1 tot 6 in dobbelsteen", "Kiest een getal, zoals een dobbelsteen."],
+  ["maak doek schoon", "maak doek schoon", "Maakt de tekening leeg. Je regels blijven staan."],
+  ["achtergrond", "achtergrond nachtblauw", "Geeft de tekening een kleur."],
+  ["teken", "teken hart roze midden groot", "Tekent een hart, ster, cirkel of vierkant. Zeg de kleur, de plek en de grootte. Plek: midden, links, rechts, boven, onder of een hoek. Grootte: klein, middel of groot. Niets zeggen mag ook. Dan komt het in het midden en is het middel."],
+  ["teken tekst", 'teken tekst "Hallo" paars midden', "Schrijft woorden op de tekening. Zeg de kleur en de plek."],
+  ["speel", "speel blij geluid", "Speelt een zacht geluidje. Alleen als geluid aan staat."],
+  ["bewaar verhaal", 'bewaar verhaal "Er was eens een verhaal"', "Bewaart een verhaaltje in je verhalenboek."],
+  ["opmerking", "opmerking Dit is een briefje", "Een briefje voor jezelf. De computer slaat het over."],
+  ["voel (nieuw)", "voel trots", "Laat je karakter iets voelen. Bijvoorbeeld blij of trots."],
+  ["karakter (nieuw)", "karakter fenna", "Kiest je karakter. Bijvoorbeeld mila of fenna."]
 ];
 
 var VERSCHILLEN = [
@@ -1375,7 +1476,7 @@ var TOETSEN = [
   {id: "t4", titel: "Toets 4: Eigen blokken", vragen: [
     P('maak opdracht groet\n  zeg "Hallo"\neinde\ndoe groet\ndoe groet', ["Hallo", "Niets"], 1),
     K("Dit programma geeft een melding. Wat mist er?", ["het woord einde", "het woord anders", "het woord dan"], 0, "Een herhaal-stuk sluit altijd af met einde.", 'herhaal 3 keer\n  zeg "Hoera"'),
-    K("Wat betekent 300 in: teken hart roze 300 200 120?", ["Hoe ver van links.", "Hoe groot het hart is.", "Hoe ver van boven."], 0, "Eerst komt de afstand van links, dan van boven, dan de grootte."),
+    K("Wat betekent midden in: teken hart roze midden groot?", ["De plek van het hart.", "De kleur van het hart.", "De grootte van het hart."], 0, "Midden zegt waar het hart komt. Groot zegt hoe groot het is. Wie precies wil zijn, mag ook getallen gebruiken."),
     P('onthoud naam is "Mila"\nzeg "Hoi {naam}!"', ["Hoi {naam}!", "Hoi naam!"], 1),
     K("Wat gebeurt er als je een regel schrijft die de computer niet begrijpt?", ["Je krijgt een rustige melding met een tip.", "De computer gaat kapot.", "Je verliest je punten."], 0, "Een melding is geen straf. Hij zegt wat er mist en hoe het wel kan.")]}
 ];
@@ -1425,7 +1526,7 @@ function diplomaSvg(id, kar, metNaamruimte) {
 
 /* ---------- instellingen en opslag ---------- */
 var SLEUTEL = "wendespeelplek-voortgang";
-var STARTPROGRAMMA = "achtergrond warmgeel\nteken hart roze 300 200 120\nvoel blij\nzeg \"Mijn eerste tekening\"";
+var STARTPROGRAMMA = "achtergrond warmgeel\nteken hart roze midden groot\nvoel blij\nzeg \"Mijn eerste tekening\"";
 var staat = {modus: "standaard", prikkelarm: false, geluid: false, karakter: "mila", klaar: {}, beste: 0, ritme: null, drempel: 0.5, programma: null, eigenSpel: null, spelKeuze: "dobbel", ronde: 0, verhalen: [], toets: {}, diploma: {}};
 var sessieReeks = 0;
 // Een eerder bewaard, klaargezet beginsel telt niet als eigen spel; zelf geschreven of aangepaste spellen blijven bewaard.
@@ -1496,13 +1597,17 @@ function maakBord(wortel, opt) {
   });
   var kiezer = Object.keys(KARAKTER_INFO).map(function (k) { return '<button type="button" data-karakter="' + k + '" aria-pressed="false">' + karakterSvg(k, "blij") + KARAKTER_INFO[k].naam + '</button>'; }).join("");
   wortel.innerHTML =
-    '<ol class="stappen" aria-label="Waar je bent"><li data-s="1">Stap 1<small>Bouw je programma</small></li><li data-s="2">Stap 2<small>Speel het af</small></li><li data-s="3">Stap 3<small>Kijk wat er gebeurt</small></li></ol>' +
+    '<ol class="stappen" aria-label="Waar je bent"><li data-s="1">Stap 1<small>Schrijf je programma</small></li><li data-s="2">Stap 2<small>Speel het af</small></li><li data-s="3">Stap 3<small>Kijk wat er gebeurt</small></li></ol>' +
     '<div class="helft boven">' +
-      '<section class="paneel" aria-label="Blokken"><h2>Kies een blok</h2><p class="uitleg">Tik op een blok. De regel komt in je programma en speelt meteen af.</p><div class="blokken">' + basis + '</div>' +
-      '<button type="button" class="meer" aria-expanded="false">Meer blokken</button><div class="blokken meer-blokken" hidden>' + meer + '</div>' + kleurKiezerHtml() + '</section>' +
-      '<section class="paneel" aria-label="Je programma"><h2>Jouw programma</h2><p class="uitleg">Je kunt hier ook zelf typen. Elke regel is één opdracht.</p>' +
+      '<section class="paneel hintblok" aria-label="Hint"><h2>Hint</h2><p class="uitleg">Typ zelf je regels. Weet je niet hoe iets moet? Druk op Hint.</p>' +
+      '<div class="knoprij"><button type="button" class="knop hintknop" aria-expanded="false">Hint</button><button type="button" class="knop uitlegknop" aria-expanded="false">Uitleg</button></div>' +
+      '<div class="hintinhoud" hidden><p class="hintregel uitleg"></p><div class="knoprij hintpassend"></div>' +
+      '<button type="button" class="meer" aria-expanded="false">Laat alle voorbeelden zien</button><div class="allehints" hidden><div class="blokken">' + basis + '</div>' +
+      '<button type="button" class="meer meer2" aria-expanded="false">Meer voorbeelden</button><div class="blokken meer-blokken" hidden>' + meer + '</div>' + kleurKiezerHtml() + '</div></div></section>' +
+      '<section class="paneel" aria-label="Je programma"><h2>Jouw programma</h2><p class="uitleg">Typ hier je regels. Elke regel is één opdracht. Probeer: teken hart roze midden groot</p>' +
       '<textarea class="schrijf" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Jouw programma in Wendetaal"></textarea>' +
       '<div class="knoprij"><button type="button" class="knop" data-doe="ongedaan">' + ico("ongedaan") + 'Ongedaan maken</button><button type="button" class="knop" data-doe="leeg">' + ico("leeg") + 'Leeg maken</button></div>' +
+      '<section class="uitlegvak" hidden aria-label="Uitleg"></section>' +
       '<p class="melding" role="status" aria-live="polite"></p></section>' +
     '</div>' +
     '<div class="evenaar"><button type="button" class="knop vol groot" data-doe="speel">' + ico("n_spelen") + 'Speel af</button></div>' +
@@ -1527,16 +1632,19 @@ function maakBord(wortel, opt) {
   b.ta.value = opt.start || "";
   wortel.dataset.klaar = "nee";
   tekenAlles(b, 0);
-  zetGevoel(b, "blij", "Ik ben er. Kies een blok of typ zelf.");
+  zetGevoel(b, "blij", "Ik ben er. Typ zelf een regel en druk op Speel af.");
   stapMarkeer(b, 1);
   b.omzetTaal = "js";
   b.ta.addEventListener("input", function () { stapMarkeer(b, 1); if (opt.opInvoer) opt.opInvoer(b.ta.value); omzetToon(b); });
   b.ta.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); speel(b); } });
   wortel.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || !wortel.contains(t)) return;
-    if (t.classList.contains("meer")) { var open = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!open)); $(".meer-blokken", wortel).hidden = open; t.textContent = open ? "Meer blokken" : "Minder blokken"; return; }
+    if (t.classList.contains("hintknop")) { var hi = $(".hintinhoud", wortel), openH = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!openH)); hi.hidden = openH; if (!openH) { hintVul(b); if (window.Punten) Punten.geef(1, "hint"); } return; }
+    if (t.classList.contains("uitlegknop")) { var uv = $(".uitlegvak", wortel), openU = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!openU)); uv.hidden = openU; if (!openU) { uitlegVakVul(b, uv); if (window.Punten) Punten.geef(1, "uitleg"); } return; }
+    if (t.classList.contains("meer2")) { var open2 = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!open2)); $(".meer-blokken", wortel).hidden = open2; t.textContent = open2 ? "Meer voorbeelden" : "Minder voorbeelden"; return; }
+    if (t.classList.contains("meer")) { var open = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!open)); $(".allehints", wortel).hidden = open; t.textContent = open ? "Laat alle voorbeelden zien" : "Verberg de voorbeelden"; return; }
     if (t.dataset.kleur !== undefined) { kiesKleur(b, t.dataset.kleur || null); return; }
-    if (t.dataset.blok) { Ritme.tik(); Klank.speel("klik"); var bl = BLOKKEN.filter(function (x) { return x.id === t.dataset.blok; })[0]; voegToe(b, kleurInBlok(bl.id, bl.maak(), b.kleur)); zetGevoel(b, "nieuwsgierig", "Wat gebeurt er als je dit doet?"); speel(b); return; }
+    if (t.dataset.blok) { b.hintGebruikt = true; Ritme.tik(); Klank.speel("klik"); if (window.Punten) Punten.geef(1, "hint"); var bl = BLOKKEN.filter(function (x) { return x.id === t.dataset.blok; })[0]; voegToe(b, kleurInBlok(bl.id, bl.maak(), b.kleur)); zetGevoel(b, "nieuwsgierig", "Wat gebeurt er als je dit doet?"); speel(b); return; }
     if (t.dataset.karakter) { staat.karakter = t.dataset.karakter; bewaarStaat(); borden.forEach(function (x) { zetGevoel(x, x.gevoel); }); return; }
     if (t.dataset.doe === "speel") { Ritme.tik(); speel(b); }
     else if (t.dataset.doe === "omzet") omzetZet(b, $(".omzetvak", wortel).hidden);
@@ -1551,7 +1659,7 @@ function maakBord(wortel, opt) {
 /* eigen kleur kiezen: zonder keuze blijft de app zelf een kleur kiezen */
 var KLEURKEUZE = ["rood","oranje","geel","goud","groen","turkoois","hemelsblauw","blauw","paars","roze","bruin","grijs","zwart","wit"];
 function kleurKiezerHtml() {
-  return '<div class="kleurkiezer"><h3>Kies zelf een kleur</h3><p class="uitleg">Kies een kleur voordat je op een blok tikt. Zonder keuze kiest de app zelf een kleur.</p><div class="kleurrij" role="group" aria-label="Kies zelf een kleur">' +
+  return '<div class="kleurkiezer"><h3>Kies zelf een kleur</h3><p class="uitleg">Kies een kleur voordat je op een voorbeeld tikt. Zonder keuze kiest de app zelf een kleur.</p><div class="kleurrij" role="group" aria-label="Kies zelf een kleur">' +
     '<button type="button" class="kleurknop geen" data-kleur="" aria-pressed="true"><span class="vlak"></span>App kiest</button>' +
     KLEURKEUZE.map(function (k) { return '<button type="button" class="kleurknop" data-kleur="' + k + '" aria-pressed="false"><span class="vlak" style="background:' + TAAL.KLEUREN[k] + '"></span>' + k + '</button>'; }).join("") +
     '<label class="eigenkleur"><input type="color" value="#2f6fd6" aria-label="Kies een eigen kleur">Eigen kleur</label></div><p class="kleurstand" aria-live="polite">Nu: de app kiest zelf een kleur.</p></div>';
@@ -1672,6 +1780,7 @@ function speel(b) {
     MisMelder.naAfspelen(b, res);
     Hulp.naAfspelen(b, res, src);
     if (b.opt.naKlaar) b.opt.naKlaar(b, res, src);
+    if (res.ok && src.trim() && b.laatsteGespeeld !== src) { b.laatsteGespeeld = src; Punten.geef(b.hintGebruikt ? 2 : 3, "speel"); b.hintGebruikt = false; }
   }
   function een() {
     if (tok !== b.token) return false;
@@ -1704,6 +1813,8 @@ function ga(naam) {
   if (naam === "tip") tipToon();
   if (naam === "fouten") FoutenSchrift.toon();
   if (naam === "uitleg") uitlegGevoelens();
+  if (naam === "uitleg" && window.Punten) Punten.geef(1, "uitleg", "watiswat");
+  if (naam === "oefenen" && window.Punten) Punten.geef(1, "ronde-uitleg", "ronde" + (staat.ronde || 0));
   window.scrollTo(0, 0);
 }
 function terug() { ga(vorige || "spelen"); }
@@ -1744,7 +1855,7 @@ function spelKies(id) {
 function alleenLezen(b) {
   b.ta.readOnly = true; b.ta.setAttribute("aria-readonly", "true");
   b.ta.setAttribute("aria-label", "Wendetaal-code van het voorbeeld, alleen om te lezen");
-  var blokken = b.wortel.querySelector('section[aria-label="Blokken"]'); if (blokken) blokken.hidden = true;
+  var blokken = b.wortel.querySelector('section.hintblok'); if (blokken) blokken.hidden = true;
   var rij = b.ta.parentNode.querySelector(".knoprij"); if (rij) rij.hidden = true;
   var kop = b.ta.parentNode.querySelector("h2"); if (kop) kop.textContent = "Code van het voorbeeld";
   var uit = b.ta.parentNode.querySelector(".uitleg"); if (uit) uit.textContent = "Deze code kun je alleen lezen. Druk op Speel af om te zien wat er gebeurt.";
@@ -1798,7 +1909,7 @@ function kiesRonde(i) {
   i = Math.max(0, Math.min(RONDES.length - 1, i)); staat.ronde = i; bewaarStaat();
   var r = RONDES[i];
   $("#ronde-titel").textContent = "Ronde " + (i + 1) + ": " + r.titel; $("#ronde-opdracht").textContent = r.opdracht;
-  $("#ronde-hint").textContent = "Hint: " + r.hint; $("#ronde-hint").hidden = true; $("[data-doe=hint]").setAttribute("aria-expanded", "false");
+  $("#ronde-hint").textContent = "Hint: " + r.hint; rondeUitlegToon(i); if (typeof huidig !== "undefined" && huidig === "oefenen") Punten.geef(1, "ronde-uitleg", "ronde" + i); $("#ronde-hint").hidden = true; $("[data-doe=hint]").setAttribute("aria-expanded", "false");
   $("#beloning").hidden = true;
   rondeBord.ta.value = r.start; rondeBord.undo = []; wis(rondeBord); zetGevoel(rondeBord, "nieuwsgierig", "Lees de opdracht. Je mag zo vaak proberen als je wilt.");
   oefenKop();
@@ -1808,6 +1919,7 @@ function rondeKlaar(b, res, src) {
   var i = staat.ronde, r = RONDES[i];
   if (!res.ok) return;
   if (r.check(res, src)) {
+    Punten.geef(5, "les", "les" + i);
     if (!staat.klaar[i]) { staat.klaar[i] = 1; sessieReeks++; if (sessieReeks > staat.beste) staat.beste = sessieReeks; bewaarStaat(); }
     oefenKop();
     var bl = $("#beloning"); bl.hidden = false;
@@ -2100,6 +2212,37 @@ var Vertaler = (function () {
     }
     return null;
   }
+  var PLEK_TIKFOUT = {midde:"midden", middn:"midden", miden:"midden", middem:"midden", middne:"midden", linksbove:"linksboven", rechtsbove:"rechtsboven", linksonde:"linksonder", rechtsonde:"rechtsonder",
+    linksbovn:"linksboven", rechtsbovn:"rechtsboven", lings:"links", rinks:"links", rechst:"rechts", recchts:"rechts", bove:"boven", bovne:"boven", onde:"onder", ondr:"onder", ondern:"onder"};
+  var GROOTTE_TIKFOUT = {grot:"groot", grood:"groot", grooot:"groot", groet:"groot", klain:"klein", kleiin:"klein", klien:"klein", midel:"middel", middele:"middel", midelgroot:"middel"};
+  function herstelPlekWoorden(zin) {
+    return zin.replace(/[a-zà-ÿ]+/gi, function (w) {
+      var lw = w.toLowerCase();
+      return PLEK_TIKFOUT[lw] || GROOTTE_TIKFOUT[lw] || w;
+    });
+  }
+  function plekWoordIn(ws) {
+    var t = " " + ws.join(" ") + " ", lr = null, bo = null;
+    if (/ (linksboven|links boven|boven links) /.test(t)) return "linksboven";
+    if (/ (rechtsboven|rechts boven|boven rechts) /.test(t)) return "rechtsboven";
+    if (/ (linksonder|links onder|onder links) /.test(t)) return "linksonder";
+    if (/ (rechtsonder|rechts onder|onder rechts) /.test(t)) return "rechtsonder";
+    if (/ midden /.test(t)) return "midden";
+    if (/ links /.test(t)) lr = "links";
+    if (/ rechts /.test(t)) lr = "rechts";
+    if (/ boven /.test(t)) bo = "boven";
+    if (/ onder /.test(t)) bo = "onder";
+    return lr || bo || null;
+  }
+  function grootteWoordIn(ws) {
+    var t = " " + ws.join(" ") + " ";
+    if (/ heel groot /.test(t)) return "heel groot";
+    if (/ heel klein /.test(t)) return "heel klein";
+    if (/ (grote|groot|enorme) /.test(t)) return "groot";
+    if (/ (kleine|klein|mini) /.test(t)) return "klein";
+    if (/ (middel|middelgroot|middelgrote) /.test(t)) return "middel";
+    return null;
+  }
   function plekIn(ws) {
     var t = " " + ws.join(" ") + " ", x = 300, y = 200;
     if (/ midden /.test(t)) { x = 300; y = 200; }
@@ -2137,8 +2280,10 @@ var Vertaler = (function () {
   function eenZin(zin) {
     var origineel = zin.trim();
     if (/\b(spel|spelletje|spelletjes|game|games)\b/i.test(origineel)) return {spel: true};
+    origineel = herstelPlekWoorden(origineel);
     origineel = origineel.replace(/[a-zà-ÿ]+/gi, function (w) {
       if (w.length < 3 || w[0] !== w[0].toLowerCase()) return w;
+      if (PLEK_TIKFOUT[w.toLowerCase()] || GROOTTE_TIKFOUT[w.toLowerCase()] || /^(midden|links|rechts|boven|onder|linksboven|rechtsboven|linksonder|rechtsonder|klein|kleine|groot|grote|middel|heel)$/.test(w.toLowerCase())) return w;
       var lw = w.toLowerCase();
       if (VAST[lw]) return w;
       var sg = Spelling.bekijk(lw, "");
@@ -2160,12 +2305,13 @@ var Vertaler = (function () {
       return {regels: ["herhaal " + n + " keer", '  zeg "Hoera!"', "einde"]};
     }
     // tekenen
-    if (vorm && (heeft(/ teken| tekenen| maak | zet | plaats | laat .* zien /) || ws.length <= 4)) {
+    if (vorm && (heeft(/ teken| tekenen| maak | zet | plaats | laat .* zien /) || ws.length <= 4 || plekWoordIn(ws) || grootteWoordIn(ws))) {
       var kl = kleur || (vorm.woord === "roos" || vorm.woord.indexOf("bloem") === 0 ? "roze" : "blauw");
+      var pw = plekWoordIn(ws), gw = grootteWoordIn(ws);
       if (vorm.woord === "roos" || vorm.woord.indexOf("bloem") === 0) {
         return {regels: ["teken ster " + (kleur || "roze") + " " + plek[0] + " " + (plek[1] - 20) + " " + Math.round(gr * 1.1), "teken cirkel geel " + plek[0] + " " + (plek[1] - 20) + " " + Math.round(gr * 0.4)]};
       }
-      return {regels: ["teken " + vorm.vorm + " " + kl + " " + plek[0] + " " + plek[1] + " " + gr]};
+      return {regels: ["teken " + vorm.vorm + " " + kl + (pw ? " " + pw : "") + (gw ? " " + gw : "")]};
     }
     // gevoel
     if (heeft(/ voel| blij| verdriet| trots| kijk /)) {
@@ -2287,6 +2433,7 @@ var TypHulp = (function () {
       if (!isWoord(lw) || SLEUTELWOORDEN.indexOf(lw) >= 0) continue;
       lijst = SLEUTELWOORDEN.concat(kleuren(), TAAL.VORMEN, TAAL.EMOTIES, TAAL.KARAKTERS, TAAL.GELUIDEN);
       d = dichtste(lw, lijst, grens(lw)).slice(0, 3);
+      if (eerste === "teken" && kleuren().indexOf(lw) >= 0) d = [];
       d.forEach(function (c) { voeg(vervang(regel, w, c)); });
     }
     // 5. eerste woord goed, maar ook daar een tikfout in een samengesteld woord zoals "herhaall"
@@ -2330,6 +2477,8 @@ var TypHulp = (function () {
     return uit;
   }
   function losStaand(k) { return /^(einde|anders)$/.test(k.trim()); }
+  var PLEKFOUT_HULP = {midde:"midden", middn:"midden", miden:"midden", middem:"midden", grot:"groot", grood:"groot", grooot:"groot", klain:"klein", kleiin:"klein",
+    linksbove:"linksboven", rechtsbove:"rechtsboven", linksonde:"linksonder", rechtsonde:"rechtsonder", bove:"boven", onde:"onder", lings:"links", rechst:"rechts", midel:"middel"};
   var GEVALLEN = null;
   function syntaxFoutRegel(regel) { return syntaxFout(regel); }
   function extraKandidaten(regel) {
@@ -2361,15 +2510,30 @@ var TypHulp = (function () {
     if (/^haal\b/i.test(t) && /\bvan\b/i.test(t) && !/\baf\s*$/i.test(t)) voeg(t + " af");
     if (/^speel\b/i.test(t) && woorden(t).length === 2) voeg(t + " geluid");
     if (/^herhaal\s+\d+\s*$/i.test(t)) voeg(t + " keer");
-    // teken met te weinig getallen
+    // teken met te weinig getallen: stel woorden voor, geen getallen
     if (/^teken\b/i.test(t) && !/^teken\s+tekst\b/i.test(t)) {
       var d = t.split(/\s+/), get = d.filter(function (x) { return /^-?\d+$/.test(x); });
       if (d.length >= 3 && get.length < 3 && d.length === 2 + get.length + 1) {
         var basis = d.slice();
-        if (get.length === 0) voeg(basis.join(" ") + " 300 200 100");
-        if (get.length === 2) voeg(basis.join(" ") + " 100");
-        if (get.length === 1) voeg(basis.join(" ") + " 200 100");
+        if (get.length === 0) voeg(basis.join(" "));
+        if (get.length === 2) voeg(basis.join(" ") + " middel");
+        if (get.length === 1) voeg(basis.join(" ") + " 200 middel");
       }
+    }
+    // teken zonder kleur: bijvoorbeeld "teken hart midde"
+    if (/^teken\s+\S+/i.test(t) && !/^teken\s+tekst\b/i.test(t)) {
+      var dt = t.split(/\s+/), kl2 = Object.keys(TAAL.KLEUREN);
+      if (dt.length >= 3 && TAAL.VORMEN.indexOf(dt[1].toLowerCase()) >= 0 && kl2.indexOf(dt[2].toLowerCase()) < 0 && !/^-?\d+$/.test(dt[2])) {
+        var restK = dt.slice(2).map(function (w) { return PLEKFOUT_HULP[w.toLowerCase()] || w; });
+        var proefK = dt.slice(0, 2).concat(["roze"], restK).join(" ");
+        if (!regelFout(proefK)) voeg(proefK);
+      }
+      if (dt.length === 2 && TAAL.VORMEN.indexOf(dt[1].toLowerCase()) >= 0) voeg(t + " roze");
+    }
+    // tikfouten in plek- en groottewoorden
+    if (/^teken\b/i.test(t)) {
+      var tt = t.replace(/[a-zà-ÿ]+/gi, function (w) { return PLEKFOUT_HULP[w.toLowerCase()] || w; });
+      if (tt !== t) voeg(tt);
     }
     // andere woorden voor zeg
     if (/^(schrijf|print|toon|zeggen)\b/i.test(t)) voeg(t.replace(/^\S+/, "zeg"));
@@ -2415,6 +2579,13 @@ var TypHulp = (function () {
     var get = rest.filter(function (x) { return /^-?\d+([.,]\d+)?$/.test(x); });
     var str = rest.filter(function (x) { return /^"/.test(x); });
     if (kop === "teken" && vormen.length === 1 && vormen[0] !== "tekst" && kl.length === 1 && get.length === 3) uit.push("teken " + vormen[0] + " " + kl[0] + " " + get.join(" "));
+    if (vormen.length === 1 && vormen[0] !== "tekst" && get.length === 0) {
+      var pw2 = restL.filter(function (x) { return /^(midden|links|rechts|boven|onder|linksboven|rechtsboven|linksonder|rechtsonder|klein|kleine|groot|grote|middel|heel)$/.test(x); });
+      if (pw2.length && pw2.length + kl.length + 1 === rest.length && (kop === "teken" || ki > 0)) {
+        var samen = "teken " + vormen[0] + (kl.length ? " " + kl[0] : " roze") + " " + pw2.join(" ");
+        if (samen !== regel.trim()) uit.push(samen);
+      }
+    }
     if (kop === "teken" && vormen[0] === "tekst" && str.length === 1 && kl.length === 1 && get.length === 2) uit.push("teken tekst " + str[0] + " " + kl[0] + " " + get.join(" "));
     if (kop === "achtergrond" && kl.length === 1 && rest.length === 1) uit.push("achtergrond " + kl[0]);
     if (kop === "zeg" && str.length === 1 && rest.length === 1) uit.push("zeg " + str[0]);
@@ -2482,6 +2653,16 @@ var TypHulp = (function () {
     }
     return goed;
   }
+  function hulpUitlegZin(regel, voorstel) {
+    var a = regel.trim().split(/\s+/), b2 = String(voorstel || "").trim().split(/\s+/), i;
+    var sorteer = function (l) { return l.map(function (x) { return x.toLowerCase().replace(/"/g, ""); }).sort().join(" "); };
+    if (a.length === b2.length && sorteer(a) === sorteer(b2) && a.join(" ") !== b2.join(" ")) return "De woorden staan in een andere volgorde. Tik op het voorstel om het te verbeteren.";
+    for (i = 0; i < a.length; i++) {
+      var ka = (a[i] || "").replace(/"/g, ""), kb = (b2[i] || "").replace(/"/g, "");
+      if (ka !== kb && /^[a-zà-ÿ]+$/i.test(ka) && kb) return "Je typte " + ka + ". Bedoel je " + kb + "? Tik op het voorstel om het te verbeteren.";
+    }
+    return "Deze regel snap ik nog niet helemaal. Tik op het voorstel om het te verbeteren.";
+  }
   function vak(b) {
     var v = $(".typhulp", b.wortel);
     if (!v) {
@@ -2505,7 +2686,7 @@ var TypHulp = (function () {
       var rv = document.createElement("div"); rv.className = "typhulp-rij";
       var pv = document.createElement("pre"); pv.className = "hulp-code"; pv.textContent = volgOrde.regels.join("\n"); v.appendChild(pv);
       var jv = document.createElement("button"); jv.type = "button"; jv.className = "knop typhulp-keuze"; jv.textContent = "Ja, zet de achtergrond bovenaan";
-      jv.addEventListener("click", function () { b.undo.push(b.ta.value); b.ta.value = volgOrde.regels.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); verberg(b); b.ta.focus(); });
+      jv.addEventListener("click", function () { Punten.geef(2, "hulp"); b.undo.push(b.ta.value); b.ta.value = volgOrde.regels.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); verberg(b); b.ta.focus(); });
       var nv = document.createElement("button"); nv.type = "button"; nv.className = "knop typhulp-nee-knop"; nv.textContent = "Nee";
       nv.addEventListener("click", function () { b.volgDicht = b.ta.value; verberg(b); });
       rv.appendChild(jv); rv.appendChild(nv); v.appendChild(rv); v.hidden = false; return;
@@ -2523,9 +2704,10 @@ var TypHulp = (function () {
       if (zin && !zinGeldig && !/^opmerking\b/i.test(zin)) { try { vt = Vertaler.vertaal(zin); } catch (e) { vt = null; } }
       if (!vt || vt.soort !== "ok") return;
       var kop2 = document.createElement("p"); kop2.className = "typhulp-kop"; kop2.textContent = "Bedoel je: " + vt.regels.join(" / ") + "?"; v.appendChild(kop2);
+      var uz = document.createElement("p"); uz.className = "typhulp-uitleg"; uz.textContent = "Dit is een gewone zin. Ik zet hem om naar Wendetaal. Tik op Ja om het neer te zetten."; v.appendChild(uz);
       var rij2 = document.createElement("div"); rij2.className = "typhulp-rij";
       var ja = document.createElement("button"); ja.type = "button"; ja.className = "knop typhulp-keuze"; ja.textContent = "Ja, zet dit neer";
-      ja.addEventListener("click", function () {
+      ja.addEventListener("click", function () { Punten.geef(2, "hulp");
         var r = b.ta.value.split("\n"), oud = r[zinNr] || "", inspring = oud.slice(0, oud.length - oud.replace(/^\s+/, "").length);
         b.undo.push(b.ta.value); r.splice.apply(r, [zinNr, 1].concat(vt.regels.map(function (x) { return inspring + x.replace(/^\s+/, ""); })));
         b.ta.value = r.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); verberg(b); b.ta.focus();
@@ -2535,10 +2717,12 @@ var TypHulp = (function () {
       rij2.appendChild(ja); rij2.appendChild(nee2); v.appendChild(rij2); v.hidden = false; return;
     }
     var kop = document.createElement("p"); kop.className = "typhulp-kop"; kop.textContent = "Bedoel je dit?" + (regels.length > 1 ? " (regel " + (nr + 1) + ")" : ""); v.appendChild(kop);
+    var uitl = document.createElement("p"); uitl.className = "typhulp-uitleg"; uitl.textContent = hulpUitlegZin(regels[nr] || "", lijst[0]); v.appendChild(uitl);
     var rij = document.createElement("div"); rij.className = "typhulp-rij";
     lijst.forEach(function (s) {
       var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = s;
       kn.addEventListener("click", function () {
+        Punten.geef(2, "hulp");
         var r = b.ta.value.split("\n"), inspring = r[nr].slice(0, r[nr].length - r[nr].replace(/^\s+/, "").length);
         b.undo.push(b.ta.value); r[nr] = inspring + s; b.ta.value = r.join("\n");
         if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
@@ -2590,6 +2774,7 @@ var Hulp = (function () {
   function knopSuggestie(b, tekst, regel, label) {
     var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = label || tekst;
     kn.addEventListener("click", function () {
+      Punten.geef(2, "hulp");
       if (Array.isArray(regel)) { invoegen(b, regel); }
       else {
         var r = b.ta.value.split("\n"), oud = r[regel.nr] || "";
@@ -2655,7 +2840,7 @@ var Hulp = (function () {
     var pre = document.createElement("pre"); pre.className = "hulp-code"; pre.textContent = v.regels.join("\n"); uit.appendChild(pre);
     if (v.soort === "deels") p("Een deel snapte ik nog niet: " + v.onbekend.join(" / "));
     var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop vol"; kn.textContent = "Zet op mijn bord";
-    kn.addEventListener("click", function () { invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; uit.textContent = ""; p("Op je bord gezet."); });
+    kn.addEventListener("click", function () { Punten.geef(2, "hulp"); invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; uit.textContent = ""; p("Op je bord gezet."); });
     uit.appendChild(kn);
   }
   function naAfspelen(b, res, src) {
@@ -2669,7 +2854,7 @@ var Hulp = (function () {
       var k0 = document.createElement("p"); k0.className = "typhulp-kop"; k0.textContent = "Bedoel je dit? Zet de achtergrond bovenaan, anders overschildert hij je tekening."; vak.appendChild(k0);
       var r0 = document.createElement("div"); r0.className = "typhulp-rij";
       var j0 = document.createElement("button"); j0.type = "button"; j0.className = "knop typhulp-keuze"; j0.textContent = "Ja, zet de achtergrond bovenaan";
-      j0.addEventListener("click", function () { b.undo.push(b.ta.value); b.ta.value = volgOrde.regels.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); vak.remove(); speel(b); });
+      j0.addEventListener("click", function () { Punten.geef(2, "hulp"); b.undo.push(b.ta.value); b.ta.value = volgOrde.regels.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); vak.remove(); speel(b); });
       var n0 = document.createElement("button"); n0.type = "button"; n0.className = "knop"; n0.textContent = "Nee";
       n0.addEventListener("click", function () { b.volgDicht = b.ta.value; vak.remove(); });
       r0.appendChild(j0); r0.appendChild(n0); vak.appendChild(r0); return;
@@ -2686,6 +2871,7 @@ var Hulp = (function () {
     function zet(nieuweRegels, label) {
       var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = label;
       kn.addEventListener("click", function () {
+        Punten.geef(2, "hulp");
         var r = b.ta.value.split("\n"), oud2 = r[nr] || "", inspring = oud2.slice(0, oud2.length - oud2.replace(/^\s+/, "").length);
         b.undo.push(b.ta.value);
         r.splice.apply(r, [nr, 1].concat(nieuweRegels.map(function (x) { return inspring + x; })));
@@ -2703,6 +2889,148 @@ var Hulp = (function () {
   return {init: init, naAfspelen: naAfspelen, uitlegRegel: uitlegRegel};
 })();
 
+
+/* ---------- punten: alleen erbij, nooit eraf (14 december 2026) ---------- */
+var Punten = (function () {
+  var SLEUTEL_P = "wendetaal-punten";
+  function lees() { try { var n = parseInt(localStorage.getItem(SLEUTEL_P) || "0", 10); return n > 0 ? n : 0; } catch (e) { return 0; } }
+  var totaal = lees();
+  var gedaan = {};
+  try { gedaan = JSON.parse(localStorage.getItem(SLEUTEL_P + "-gelezen") || "{}") || {}; } catch (e) { gedaan = {}; }
+  function toon() {
+    var t = "Jouw punten: " + totaal;
+    $$(".puntenstand").forEach(function (e) { e.textContent = t; });
+  }
+  function geef(n, soort, sleutel) {
+    if (!(n > 0)) return;
+    if (sleutel) { if (gedaan[sleutel]) return; gedaan[sleutel] = 1; try { localStorage.setItem(SLEUTEL_P + "-gelezen", JSON.stringify(gedaan)); } catch (e) { /* geen opslag */ } }
+    totaal += n;
+    try { localStorage.setItem(SLEUTEL_P, String(totaal)); } catch (e) { /* geen opslag */ }
+    toon();
+  }
+  function init() {
+    var kop = $("#v-spelen .titel");
+    if (kop && !$("#punten-spelen")) { var d = document.createElement("p"); d.id = "punten-spelen"; d.className = "puntenstand"; d.setAttribute("aria-live", "polite"); kop.parentNode.insertBefore(d, kop.nextSibling); }
+    var tel2 = $("#oefen-tellers");
+    if (tel2 && !$("#punten-oefenen")) { var d2 = document.createElement("p"); var s2 = document.createElement("span"); s2.id = "punten-oefenen"; s2.className = "puntenstand"; s2.setAttribute("aria-live", "polite"); d2.appendChild(s2); tel2.parentNode.insertBefore(d2, tel2.nextSibling); }
+    toon();
+  }
+  return {geef: geef, init: init, toon: toon, totaal: function () { return totaal; }};
+})();
+window.Punten = Punten;
+
+/* ---------- hint: laat een passend voorbeeld zien ---------- */
+function hintVul(b) {
+  var vak = $(".hintpassend", b.wortel), tekst = $(".hintregel", b.wortel);
+  if (!vak) return;
+  var regels = b.ta.value.split("\n").map(function (r) { return r.trim(); }).filter(Boolean);
+  var laatste = regels.length ? regels[regels.length - 1].toLowerCase() : "";
+  var eerste = (laatste.match(/^[a-zà-ÿ]+/) || [""])[0];
+  var id = null;
+  if (b.wortel.id === "bord-oefenen") {
+    var titel = RONDES[staat.ronde || 0].titel;
+    var kaart = {"Zeg hallo":"zeg","Twee zinnen":"zeg","Een naam onthouden":"onthoud","Kies een achtergrond":"achtergrond","Teken een hart":"teken","Drie vormen":"teken","Laat het karakter trots zijn":"voel","Tellen":"tel","Herhalen":"herhaal","Een rij sterren":"herhaal","Punten":"punten","Groot of klein":"als","Dobbelsteen":"kies","Een lijstje":"lijst","Je eigen blok":"opdracht","Rekenen":"tel","Woorden op de tekening":"tekst","Gevoel kiezen":"als","Dobbelspel":"herhaal","Een bloemenrij":"opdracht"};
+    id = kaart[titel] || null;
+  }
+  if (!id && eerste) {
+    var per = {zeg:"zeg", onthoud:"onthoud", tel:"tel", haal:"tel", vermenigvuldig:"tel", deel:"tel", herhaal:"herhaal", als:"als", teken:/^teken\s+tekst/.test(laatste) ? "tekst" : "teken", achtergrond:"achtergrond", voel:"voel", kies:"kies", speel:"speel", maak:"opdracht", doe:"opdracht", geef:"punten", karakter:"karakter", bewaar:"bewaar"};
+    id = per[eerste] || null;
+  }
+  vak.textContent = "";
+  var lijst = id ? BLOKKEN.filter(function (x) { return x.id === id; }) : BLOKKEN.filter(function (x) { return x.basis; }).slice(0, 4);
+  tekst.textContent = id ? "Hier is een voorbeeld. Typ het zelf over, of tik erop." : "Hier zijn een paar voorbeelden. Typ er zelf een over, of tik erop.";
+  lijst.forEach(function (bl) {
+    var kn = document.createElement("button"); kn.type = "button"; kn.className = "blok"; kn.dataset.blok = bl.id;
+    kn.innerHTML = ico(bl.id) + '<span class="naam">' + BLOK_NAAM[bl.id] + '</span><span class="kort">' + esc(kleurInBlok(bl.id, bl.maak(), b.kleur)) + "</span>";
+    vak.appendChild(kn);
+  });
+}
+
+/* ---------- uitleg bij het schrijfscherm ---------- */
+function vormSvgKlein(vorm, px, kleur) {
+  var r = 46, x = 50, y = 50, d;
+  if (vorm === "ster") { var pts = []; for (var i = 0; i < 10; i++) { var h = -Math.PI / 2 + i * Math.PI / 5, s = i % 2 ? r * 0.45 : r; pts.push((x + Math.cos(h) * s).toFixed(1) + "," + (y + Math.sin(h) * s).toFixed(1)); } d = '<polygon points="' + pts.join(" ") + '"/>'; }
+  else d = '<circle cx="50" cy="50" r="46"/>';
+  return '<svg viewBox="0 0 100 100" width="' + px + '" height="' + px + '" aria-hidden="true" focusable="false" fill="' + kleur + '">' + d + "</svg>";
+}
+var PROBEER = [
+  ["Een hart in het midden", "achtergrond warmgeel\nteken hart roze midden groot"],
+  ["Een ster rechtsboven", "achtergrond nachtblauw\nteken hart roze midden groot\nteken ster geel rechtsboven klein"],
+  ["Vier vormen in vier hoeken", "achtergrond hemelsblauw\nteken hart roze linksboven\nteken ster goud rechtsboven\nteken cirkel blauw linksonder\nteken vierkant groen rechtsonder"],
+  ["Groot en klein", "achtergrond warmgeel\nteken cirkel blauw links heel klein\nteken cirkel paars midden middel\nteken cirkel rood rechts heel groot"],
+  ["Een woord op de tekening", 'achtergrond warmgeel\nteken hart rood onder\nteken tekst "Hallo" paars boven']
+];
+function uitlegVakVul(b, uv) {
+  if (uv.dataset.klaar === "ja") return;
+  uv.dataset.klaar = "ja";
+  var plekken = ["linksboven", "boven", "rechtsboven", "links", "midden", "rechts", "linksonder", "onder", "rechtsonder"];
+  var h = "";
+  h += "<h3>Hoe werkt een regel?</h3>";
+  h += "<p>Kijk naar deze regel:</p>";
+  h += '<ul class="regeldelen"><li><b>teken</b><span>wat je doet</span></li><li><b>hart</b><span>welke vorm</span></li><li><b>roze</b><span>welke kleur</span></li><li><b>midden</b><span>waar</span></li><li><b>groot</b><span>hoe groot</span></li></ul>';
+  h += "<p>Je zegt dus: teken een hart. Maak het roze. Zet het in het midden. Maak het groot.</p>";
+  h += "<p>Plek en grootte mag je weglaten. Dan komt het in het midden. Dan is het middel.</p>";
+  h += "<h3>Waar komt het?</h3>";
+  h += "<p>Dit zijn de negen plekken op de tekening.</p>";
+  h += '<div class="plekraster" role="img" aria-label="De negen plekken op de tekening">' + plekken.map(function (p) { return "<div><i></i>" + p + "</div>"; }).join("") + "</div>";
+  h += "<p>Je mag ook twee woorden typen. Bijvoorbeeld: links boven.</p>";
+  h += "<h3>Hoe groot wordt het?</h3>";
+  h += '<div class="grootterij">' + [["heel klein", 14], ["klein", 22], ["middel", 36], ["groot", 50], ["heel groot", 64]].map(function (g) { return "<div>" + vormSvgKlein("ster", g[1], "#e2b33c") + g[0] + "</div>"; }).join("") + "</div>";
+  h += "<h3>Probeer het zelf</h3>";
+  h += "<p>Tik op een voorbeeld. Het wordt meteen getekend.</p>";
+  h += '<div class="probeerrij">' + PROBEER.map(function (p, i) { return '<button type="button" class="knop probeerknop" data-probeer="' + i + '">' + p[0] + "</button>"; }).join("") + "</div>";
+  h += "<p>Verander daarna zelf iets. Maak roze blauw. Zet het hart linksboven. Druk weer op Speel af.</p>";
+  h += "<h3>Wil je getallen gebruiken?</h3>";
+  h += "<p>Dat mag ook. Bijvoorbeeld: teken hart roze 300 200 120.</p>";
+  h += "<p>Het eerste getal zegt hoe ver van links.</p>";
+  h += "<p>Het tweede getal zegt hoe ver van boven.</p>";
+  h += "<p>Het derde getal zegt hoe groot.</p>";
+  h += "<p>De tekening is 600 breed en 400 hoog.</p>";
+  h += "<p>Met woorden is het makkelijker.</p>";
+  h += '<p>Alle woorden staan ook bij <button type="button" class="knop" data-ga="uitleg">Wat is wat?</button></p>';
+  uv.innerHTML = h;
+  uv.addEventListener("click", function (e) {
+    var t = e.target.closest("button.probeerknop"); if (!t) return;
+    var p = PROBEER[Number(t.dataset.probeer)];
+    b.undo.push(b.ta.value); b.ta.value = p[1];
+    if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
+    speel(b);
+    setTimeout(function () { zetGevoel(b, "blij", "Wat een mooie tekening. Probeer nu zelf iets te veranderen."); }, beweging() ? 900 : 0);
+    Punten.geef(2, "probeer");
+  });
+}
+
+/* ---------- uitleg bij elke ronde ---------- */
+var RONDE_UITLEG = [
+  ['Met zeg laat je een zin zien.', 'De zin staat tussen aanhalingstekens.', 'Voorbeeld: zeg "Goedemorgen"'],
+  ['Elke regel is één opdracht.', 'Twee zinnen zijn dus twee regels.', 'Voorbeeld: zeg "Hoi" en op de volgende regel zeg "Tot zo"'],
+  ['Met onthoud bewaar je iets onder een naam.', 'Met accolades zet je die naam in een zin.', 'Voorbeeld: onthoud dier is "kat" en dan zeg "Ik zie een {dier}"'],
+  ['Met achtergrond kleur je de hele tekening.', 'Daarna komt de kleur.', 'Voorbeeld: achtergrond nachtblauw'],
+  ['Met teken teken je een vorm.', 'Daarna komt de kleur, de plek en de grootte.', 'Voorbeeld: teken hart roze midden groot'],
+  ['Je kunt meer vormen tekenen.', 'Elke vorm komt op een eigen regel.', 'Voorbeeld: teken ster goud linksboven'],
+  ['Met voel laat je het karakter iets voelen.', 'Daarna komt het gevoel.', 'Voorbeeld: voel blij'],
+  ['Met tel tel je iets op.', 'Met zeg laat je het antwoord zien.', 'Voorbeeld: tel 2 bij getal op'],
+  ['Met herhaal doe je iets een paar keer.', 'Zet aan het eind einde.', 'Voorbeeld: herhaal 2 keer, dan zeg "Leuk!", dan einde'],
+  ['Met herhaal teken je vaker.', 'De naam links is een plek. Die schuift steeds op.', 'Voorbeeld: teken ster goud links 200 60'],
+  ['Met geef krijg je punten.', 'De punten komen bij score.', 'Voorbeeld: geef 5 punten'],
+  ['Met als kiest de computer.', 'Klopt het? Dan doet hij het eerste.', 'Anders doet hij het andere. Voorbeeld: als getal groter is dan 5 dan'],
+  ['Met kies kiest de computer een getal.', 'Dat lijkt op een dobbelsteen.', 'Voorbeeld: kies willekeurig van 1 tot 6 in dobbelsteen'],
+  ['Een lijst is een rijtje namen.', 'Voor elk gaat het rijtje een voor een langs.', 'Voorbeeld: maak lijst namen met "Sam", "Noor"'],
+  ['Met maak opdracht maak je een eigen stukje.', 'Met doe voer je het uit.', 'Voorbeeld: doe groet'],
+  ['Met vermenigvuldig maak je een getal groter.', 'Met deel deel je een getal.', 'Voorbeeld: vermenigvuldig getal met 2'],
+  ['Met teken tekst schrijf je op de tekening.', 'De woorden staan tussen aanhalingstekens.', 'Voorbeeld: teken tekst "Welkom" blauw boven'],
+  ['Met als kan het karakter ook iets voelen.', 'Klopt het niet? Dan komt anders.', 'Voorbeeld: voel nadenkend'],
+  ['Met herhaal gooi je vaker.', 'Elke worp geeft punten.', 'Voorbeeld: geef dobbelsteen punten'],
+  ['Een eigen opdracht kun je vaak doen.', 'Een bloem is een cirkel op een hart.', 'Voorbeeld: doe bloem']
+];
+function rondeUitlegToon(i) {
+  var kaart = $(".rondekaart"); if (!kaart) return;
+  var vak = $("#ronde-uitleg");
+  if (!vak) { vak = document.createElement("div"); vak.id = "ronde-uitleg"; vak.className = "ronde-uitleg"; var op = $("#ronde-opdracht"); op.parentNode.insertBefore(vak, op); }
+  var u = RONDE_UITLEG[i] || [];
+  vak.innerHTML = "<p><b>Wat leer je hier?</b></p>" + u.map(function (r) { return "<p>" + esc(r) + "</p>"; }).join("") + "<p>Probeer het zelf. Verander gerust iets.</p>";
+}
+
 function start() {
   $(".hoofdnav").innerHTML = NAV.map(function (n) { return '<button type="button" data-ga="' + n[0] + '">' + ico(n[2]) + "<span>" + n[1] + "</span></button>"; }).join("");
   $("#merk-logo").innerHTML = logoSvg();
@@ -2719,8 +3047,8 @@ function start() {
     else if (t.dataset.taal) { verg.taal = t.dataset.taal; vergelijkToon(); }
     else if (t.dataset.doe === "naarspelen") { var kk = KERN.filter(function (x) { return x.id === verg.keuze; })[0]; var txt = kk ? kk.wende : (verg.eigen || ""); spelBord.ta.value = txt; staat.programma = txt; bewaarStaat(); wis(spelBord); ga("spelen"); }
     else if (t.dataset.ronde !== undefined && t.closest("#badgerij")) kiesRonde(Number(t.dataset.ronde));
-    else if (t.dataset.doe === "hint") { var h = $("#ronde-hint"); h.hidden = !h.hidden; t.setAttribute("aria-expanded", String(!h.hidden)); }
-    else if (t.dataset.doe === "voorbeeld") { rondeBord.undo.push(rondeBord.ta.value); rondeBord.ta.value = RONDES[staat.ronde].oplossing; wis(rondeBord); rondeBord.melding.textContent = "Dit is een voorbeeld. Tik op Speel af en kijk wat er gebeurt. Je reeks blijft zoals hij was."; zetGevoel(rondeBord, "nieuwsgierig", "Kijk goed hoe dit voorbeeld werkt."); }
+    else if (t.dataset.doe === "hint") { var h = $("#ronde-hint"); h.hidden = !h.hidden; t.setAttribute("aria-expanded", String(!h.hidden)); if (!h.hidden) Punten.geef(1, "hint"); }
+    else if (t.dataset.doe === "voorbeeld") { rondeBord.undo.push(rondeBord.ta.value); rondeBord.ta.value = RONDES[staat.ronde].oplossing; Punten.geef(1, "hint"); wis(rondeBord); rondeBord.melding.textContent = "Dit is een voorbeeld. Tik op Speel af en kijk wat er gebeurt. Je reeks blijft zoals hij was."; zetGevoel(rondeBord, "nieuwsgierig", "Kijk goed hoe dit voorbeeld werkt."); }
     else if (t.dataset.doe === "vorige") kiesRonde(staat.ronde - 1);
     else if (t.dataset.doe === "volgende") kiesRonde(staat.ronde + 1);
     else if (t.dataset.doe === "oudecode") openVergelijk(rondeBord.ta.value, "Ronde " + (staat.ronde + 1));
@@ -2736,7 +3064,7 @@ function start() {
   alleenLezen(voorbeeldBord);
   spelBord2 = maakBord($("#bord-spel"), {volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
   spelChips();
-  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init();
+  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init(); Punten.init();
   kiesRonde(staat.ronde || 0);
   ga("spelen");
 }
