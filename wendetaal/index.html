@@ -3199,8 +3199,28 @@ window.WendeSpeelplek = {SPELIDEEEN: SPELIDEEEN, TOETSEN: TOETSEN, GROTETOETSEN:
 start();
 $$(".terug-pijl").forEach(function (s) { s.innerHTML = ico("terug"); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () { /* zonder offline gaat alles gewoon door */ }); });
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+    // Kijk regelmatig of er een nieuwe versie is.
+    setInterval(function () { reg.update().catch(function () {}); }, 60000);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reg.update().catch(function () {}); });
+  }).catch(function () { /* zonder offline gaat alles gewoon door */ }); });
+  // Nieuwe versie actief: herstart vanzelf, zonder te vragen. Getypte tekst blijft bewaard.
+  var hadBaas = !!navigator.serviceWorker.controller, alHerstart = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadBaas) { hadBaas = true; return; }
+    if (alHerstart) return; alHerstart = true;
+    try { sessionStorage.setItem("wt-herstart-tekst", JSON.stringify([].map.call(document.querySelectorAll("textarea"), function (t) { return t.value; }))); } catch (e) {}
+    location.reload();
+  });
 }
+(function () {
+  try {
+    var bewaard = sessionStorage.getItem("wt-herstart-tekst"); if (!bewaard) return;
+    sessionStorage.removeItem("wt-herstart-tekst");
+    var waarden = JSON.parse(bewaard);
+    [].forEach.call(document.querySelectorAll("textarea"), function (t, i) { if (typeof waarden[i] === "string" && waarden[i] !== "") { t.value = waarden[i]; t.dispatchEvent(new Event("input", { bubbles: true })); } });
+  } catch (e) {}
+})();
 
 </script>
 
