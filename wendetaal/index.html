@@ -85,6 +85,7 @@ html[data-modus=rustig] textarea.schrijf{font-size:1rem}
 #oercode-les{margin-top:.8rem}
 .lsknop{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;text-align:left;border:2px solid var(--lijn);border-bottom-width:4px;border-radius:var(--straal);background:var(--paneel);color:inherit;padding:.6rem .8rem;min-height:3.2rem;margin-bottom:.45rem;font:inherit;font-weight:600}
 .lsknop[data-staat=goed]{border-color:var(--goed);border-width:3px}
+.nz-stappen{padding-left:1.4rem}.nz-stappen li{margin:.6rem 0}.nz-stappen .code{margin:.3rem 0 0}#ls-nz{margin-top:1rem}
 .niv-rij{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}.niv-rij span{font-size:.9rem;color:var(--zacht)}
 .melding:empty{display:none}
 .melding.fout{border-left:6px solid var(--let)}
@@ -545,6 +546,26 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
       </section>
       <section class="paneel" id="ls-niveau" hidden aria-label="De lessen van dit niveau">
         <h3 id="ls-niv-titel"></h3><div id="ls-lijst"></div>
+        <div class="knoprij"><button type="button" class="knop vol" data-nz="neer" id="ls-nz-knop">Zet iets neer</button></div>
+        <div id="ls-nz" hidden>
+          <h4 id="ls-nz-naam"></h4>
+          <div id="ls-nz-bord" hidden></div>
+          <div id="ls-nz-game" hidden>
+            <p class="g-status" id="ls-nz-status" role="status" aria-live="polite"></p>
+            <canvas id="ls-nz-doek" class="g-doek" role="img" aria-label="De game die Tik neerzet. Sleep met je vinger of gebruik de pijltjestoetsen." tabindex="0"></canvas>
+            <div class="g-knoppen" id="ls-nz-knoppen">
+              <button type="button" class="g-pijl" id="ls-nz-links" aria-label="Naar links">&#9664;</button>
+              <button type="button" class="g-pijl g-spring" id="ls-nz-spring" aria-label="Spring">Spring</button>
+              <button type="button" class="g-pijl" id="ls-nz-rechts" aria-label="Naar rechts">&#9654;</button>
+            </div>
+            <div class="knoprij"><button type="button" class="knop vol" data-nz="opnieuw" id="ls-nz-opnieuw" hidden>Nog een keer</button></div>
+          </div>
+          <h4>Zo maak je het zelf</h4>
+          <ol class="nz-stappen" id="ls-nz-stappen"></ol>
+          <div class="knoprij"><button type="button" class="knop" data-nz="zelf">Maak het zelf</button></div>
+          <div id="ls-nz-eigen" hidden><textarea class="schrijf" id="ls-nz-ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Jouw game"></textarea><div class="knoprij"><button type="button" class="knop vol" data-nz="speel">Speel je game</button></div></div>
+          <p class="melding" id="ls-nz-melding" role="status" aria-live="polite" hidden></p>
+        </div>
         <div class="knoprij"><button type="button" class="knop" data-ls="overzicht">Terug naar de niveaus</button></div>
       </section>
       <section class="paneel" id="ls-les" hidden aria-label="De les">
@@ -5576,7 +5597,7 @@ var GameSpel = (function () {
         sw0 = null; doel = null; doelY = null; if (BS === "tik") { keys.l = false; keys.r = false; } };
       op(canvas, "pointerup", los); op(canvas, "pointercancel", los); op(canvas, "lostpointercapture", los);
       op(document, "keydown", function (e) {
-        if (!actief()) return; var k = e.key;
+        if (!actief()) return; if (e.target && /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return; var k = e.key;
         if (k === "ArrowLeft" || k === "a" || k === "A") { keys.l = true; e.preventDefault(); } else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; e.preventDefault(); }
         else if (cfg.vliegen && (k === "ArrowUp" || k === "w" || k === "W")) { keys.u = true; e.preventDefault(); }
         else if (cfg.vliegen && (k === "ArrowDown" || k === "s" || k === "S")) { keys.d = true; e.preventDefault(); }
@@ -5639,7 +5660,7 @@ var GameBouw = (function () {
     spel.stil(!cfg.geluid || !!gh.stil);
     if (bron === "eigen") Object.keys(r.gebruikt).forEach(function (id) { geef(2, "gb:" + id); });
     status("Je speelt: " + cfg.titel + ". Record: " + hs + ".");
-    g("g-opnieuw").hidden = true; g("g-stage").hidden = false; g("g-spring").hidden = !(cfg.springen || cfg.vliegen); g("g-spring").textContent = cfg.vliegen ? "Vlieg" : "Spring"; g("g-spring").setAttribute("aria-label", cfg.vliegen ? "Vlieg omhoog" : "Spring"); document.querySelector(".g-knoppen").classList.toggle("zonder-spring", !(cfg.springen || cfg.vliegen)); zetStilKnop();
+    g("g-opnieuw").hidden = true; g("g-stage").hidden = false; g("g-spring").hidden = !(cfg.springen || cfg.vliegen); g("g-spring").textContent = cfg.vliegen ? "Vlieg" : "Spring"; g("g-spring").setAttribute("aria-label", cfg.vliegen ? "Vlieg omhoog" : "Spring"); document.querySelector("#g-stage .g-knoppen").classList.toggle("zonder-spring", !(cfg.springen || cfg.vliegen)); zetStilKnop();
     spel.start();
     try { g("g-stage").scrollIntoView({block: "start", behavior: beweging() ? "smooth" : "auto"}); } catch (e) { /* gewoon */ }
   }
@@ -5889,6 +5910,7 @@ function start() {
   spelBord = maakBord($("#bord-spelen"), {volg: true, start: staat.programma !== null ? staat.programma : STARTPROGRAMMA, omzet: true, opInvoer: function (v) { staat.programma = v; bewaarStaat(); }});
   rondeBord = maakBord($("#bord-oefenen"), {volg: true, naKlaar: rondeKlaar});
   lesBord = maakBord($("#ls-bord"), {volg: true, naKlaar: lesKlaar});
+  nzBord = maakBord($("#ls-nz-bord"), {volg: true});
   voorbeeldBord = maakBord($("#bord-voorbeeld"), {start: spelIdee(voorbeeldKeuze).code, omzet: false});
   alleenLezen(voorbeeldBord);
   spelBord2 = maakBord($("#bord-spel"), {volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
@@ -6267,7 +6289,7 @@ var Lessen = (function () {
     return {les: k[0], reden: g <= 2 ? "Dit is nu een rustige stap." : "Dit is de volgende stap."};
   }
   function toonOverzicht() {
-    el("ls-overzicht").hidden = false; el("ls-niveau").hidden = true; el("ls-les").hidden = true; huidig = null;
+    el("ls-overzicht").hidden = false; el("ls-niveau").hidden = true; el("ls-les").hidden = true; huidig = null; try { Neerzet.stop(); } catch (e) { /* gewoon */ }
     var v = volgendeLes(), t = el("ls-tip");
     if (v) { t.hidden = false; t.innerHTML = "<strong>Tik stelt voor:</strong> les " + esc(v.les.id) + ", " + esc(v.les.t) + ". " + esc(v.reden) + ' <button type="button" class="knop vol" data-lsles="' + v.les.id + '">Open deze les</button>'; }
     else { t.hidden = false; t.textContent = "Alle lessen zijn klaar. Je mag ze nog een keer doen."; }
@@ -6278,7 +6300,7 @@ var Lessen = (function () {
   }
   function toonNiveau(n) {
     if (!nivOpen(n)) return;
-    el("ls-overzicht").hidden = true; el("ls-niveau").hidden = false; el("ls-les").hidden = true;
+    el("ls-overzicht").hidden = true; el("ls-niveau").hidden = false; el("ls-les").hidden = true; try { Neerzet.niveau(n); } catch (e) { /* gewoon */ }
     el("ls-niv-titel").textContent = "Niveau " + n + ": " + NIV[n - 1];
     el("ls-lijst").innerHTML = lessenVan(n).map(function (l) { return '<button type="button" class="lsknop" data-lsles="' + l.id + '"' + (klaar(l) ? ' data-staat="goed"' : "") + '><span class="optietekst">Les ' + l.id + ": " + esc(l.t) + '</span><span class="optiestaat">' + (klaar(l) ? "Klaar" : "") + "</span></button>"; }).join("");
   }
@@ -6291,7 +6313,7 @@ var Lessen = (function () {
   function meld(t, soort) { var m = el("ls-melding"); m.hidden = !t; m.textContent = t || ""; m.className = "melding" + (soort ? " " + soort : ""); }
   function toonLes(id) {
     var l = LS.filter(function (x) { return x.id === id; })[0]; if (!l || !nivOpen(l.n)) return;
-    huidig = l; hintOpen = false; hintGebruikt = false; geteld = {}; zetTekenvak();
+    huidig = l; hintOpen = false; hintGebruikt = false; geteld = {}; zetTekenvak(); try { Neerzet.stop(); } catch (e) { /* gewoon */ }
     el("ls-overzicht").hidden = true; el("ls-niveau").hidden = true; el("ls-les").hidden = false;
     el("ls-les-titel").textContent = "Les " + l.id + ": " + l.t; el("ls-les-nr").textContent = "Niveau " + l.n;
     el("ls-doel").textContent = l.doel;
@@ -6348,6 +6370,81 @@ var Lessen = (function () {
   return {init: init, open: open, naBord: naBord, lijst: lijst, alle: function () { return LS; }, klaar: klaar, nivOpen: nivOpen, volgende: volgendeLes, toonLes: toonLes, toonNiveau: toonNiveau, toonOverzicht: toonOverzicht};
 })();
 
+/* ---------- Tik zet iets neer: per niveau een voorbeeld met uitleg ---------- */
+var nzBord = null;
+var Neerzet = (function () {
+  "use strict";
+  var ITEMS = [{"n":1,"naam":"Een cirkel","soort":"taal","kl":["rood","blauw","geel","groen","paars","roze","oranje"],"code":"teken cirkel {k}","st":[["Typ het woord teken. Zet de vorm erachter.","teken cirkel"],["Zet een kleur achter de vorm.","teken cirkel {k}"]]},{"n":1,"naam":"Een grote ster","soort":"taal","kl":["geel","oranje","paars","blauw","roze"],"code":"teken ster {k} groot","st":[["Typ teken en de vorm.","teken ster"],["Zet de kleur erachter.","teken ster {k}"],["Zet het woord groot erachter.","teken ster {k} groot"]]},{"n":1,"naam":"Een hart in de hoek","soort":"taal","kl":["rood","roze","paars","oranje"],"code":"teken hart {k} linksboven","st":[["Typ teken, de vorm en de kleur.","teken hart {k}"],["Zet een plek erachter. Je kiest links, rechts, boven of onder.","teken hart {k} linksboven"]]},{"n":1,"naam":"Een kleine en een grote vorm","soort":"taal","kl":["rood","blauw","geel","groen","paars","roze"],"code":"teken driehoek {k} klein\nteken cirkel {l} groot","st":[["Teken eerst een kleine driehoek.","teken driehoek {k} klein"],["Zet een nieuwe regel. Teken daar een grote cirkel.","teken cirkel {l} groot"]]},{"n":1,"naam":"Twee vormen naast elkaar","soort":"taal","kl":["rood","blauw","geel","groen","paars","roze"],"code":"teken vierkant {k} links\nteken driehoek {l} rechts","st":[["Teken een vierkant aan de linkerkant.","teken vierkant {k} links"],["Zet een nieuwe regel. Teken een driehoek aan de rechterkant.","teken driehoek {l} rechts"]]},{"n":2,"naam":"Een tuin met bloemen","soort":"taal","kl":["rood","geel","roze","paars","oranje","blauw"],"code":"achtergrond hemelsblauw\nteken bloem {k} links\nteken bloem {l} midden\nteken bloem {m} rechts","st":[["Kies eerst een kleur voor de lucht.","achtergrond hemelsblauw"],["Teken een bloem links.","teken bloem {k} links"],["Teken een bloem in het midden. Elke bloem krijgt een eigen regel.","teken bloem {l} midden"],["Teken een bloem rechts.","teken bloem {m} rechts"]]},{"n":2,"naam":"Een welkomsttekst","soort":"taal","kl":["geel","wit","roze","oranje"],"code":"teken tekst \"Welkom\" {k} boven groot","st":[["Typ teken tekst. Zet je woord tussen aanhalingstekens.","teken tekst \"Welkom\""],["Zet een kleur en een plek erachter.","teken tekst \"Welkom\" {k} boven"],["Zet het woord groot erachter.","teken tekst \"Welkom\" {k} boven groot"]]},{"n":2,"naam":"Een plaatje met zon, huis en boom","soort":"taal","kl":["geel"],"code":"achtergrond hemelsblauw\nteken zon geel linksboven\nteken huis rood onder\nteken boom groen rechtsonder","st":[["Kies de kleur van de lucht.","achtergrond hemelsblauw"],["Teken een zon linksboven.","teken zon geel linksboven"],["Teken een huis onderaan.","teken huis rood onder"],["Teken een boom rechtsonder.","teken boom groen rechtsonder"]]},{"n":2,"naam":"Een nacht met sterren","soort":"taal","kl":["geel"],"code":"achtergrond nachtblauw\nteken ster geel linksboven\nteken ster wit rechtsboven\nteken tekst \"Welterusten\" wit onder","st":[["Kies een donkere lucht.","achtergrond nachtblauw"],["Teken een gele ster linksboven.","teken ster geel linksboven"],["Teken een witte ster rechtsboven.","teken ster wit rechtsboven"],["Schrijf een woord onderaan.","teken tekst \"Welterusten\" wit onder"]]},{"n":3,"naam":"Een ster die draait","soort":"taal","kl":["geel","oranje","paars","blauw","roze"],"code":"teken ster {k}\ndraai ster","st":[["Teken eerst de ster.","teken ster {k}"],["Zet een nieuwe regel. Typ draai en dan de vorm.","draai ster"]]},{"n":3,"naam":"Een hart dat klopt","soort":"taal","kl":["rood","roze","paars"],"code":"teken hart {k}\npulseer hart","st":[["Teken eerst het hart.","teken hart {k}"],["Typ pulseer en dan de vorm. Dan wordt het groter en kleiner.","pulseer hart"]]},{"n":3,"naam":"Een bloem die draait","soort":"taal","kl":["rood","geel","roze","paars"],"code":"teken bloem {k}\ndraai bloem","st":[["Teken eerst de bloem.","teken bloem {k}"],["Typ draai en dan het woord bloem.","draai bloem"]]},{"n":3,"naam":"Een cirkel die loopt","soort":"taal","kl":["rood","blauw","groen","oranje"],"code":"teken cirkel {k} links\nbeweeg cirkel naar rechts","st":[["Teken de cirkel aan de linkerkant.","teken cirkel {k} links"],["Typ beweeg, de vorm en naar rechts.","beweeg cirkel naar rechts"]]},{"n":3,"naam":"Vijf bloemen","soort":"taal","kl":["rood"],"code":"herhaal 5 keer\n  teken bloem\neinde","st":[["Typ herhaal en hoe vaak. Hier is dat 5 keer.","herhaal 5 keer"],["Zet daaronder de regel die je wilt herhalen. Begin met twee spaties.","  teken bloem"],["Sluit af met het woord einde.","einde"]]},{"n":3,"naam":"Een rare vorm","soort":"taal","kl":["rood","blauw","groen","paars","roze"],"code":"teken cirkel {k} raar\nteken vierkant {l} lang smal","st":[["Zet het woord raar achter een vorm.","teken cirkel {k} raar"],["Zet lang en smal achter een vierkant.","teken vierkant {l} lang smal"]]},{"n":4,"naam":"Een speler tussen twee muren","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler hart {k}\nmuur grijs links\nmuur grijs rechts\nbesturing pijltjes","st":[["Maak eerst je speler. Typ speler, een vorm en een kleur.","speler hart {k}"],["Zet een muur links.","muur grijs links"],["Zet een muur rechts.","muur grijs rechts"],["Typ hoe je de speler bestuurt.","besturing pijltjes"]]},{"n":4,"naam":"Munten die vallen","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler ster {k}\nmunt goud\nsnelheid 4","st":[["Maak je speler.","speler ster {k}"],["Maak een munt die valt.","munt goud"],["Kies hoe snel het gaat. Een laag getal is rustig.","snelheid 4"]]},{"n":4,"naam":"Springen op een platform","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler hart {k}\nplatform bruin midden\nspringen aan","st":[["Maak je speler.","speler hart {k}"],["Zet een platform in het midden.","platform bruin midden"],["Laat je speler springen.","springen aan"]]},{"n":5,"naam":"Punten pakken","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler ster {k}\nmunt goud\nmunt roze\npunten 5\nals speler munt raakt dan punten erbij","st":[["Maak je speler.","speler ster {k}"],["Maak twee soorten munten.","munt goud\nmunt roze"],["Kies hoeveel punten een munt geeft.","punten 5"],["Zeg wat er gebeurt als je een munt raakt.","als speler munt raakt dan punten erbij"]]},{"n":5,"naam":"Ontwijk de vijand","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler hart {k}\nmunt goud\nvijand rood\nlevens 3","st":[["Maak je speler en een munt.","speler hart {k}\nmunt goud"],["Maak een vijand. Raak hem niet aan.","vijand rood"],["Geef je speler drie levens.","levens 3"]]},{"n":5,"naam":"Race tegen de klok","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler ster {k}\nmunt goud\ntijd 30\nwinnen bij 20 punten\nwintekst Gewonnen\nverliestekst Verloren","st":[["Maak je speler en een munt.","speler ster {k}\nmunt goud"],["Geef je game 30 seconden.","tijd 30"],["Zeg hoeveel punten je nodig hebt om te winnen.","winnen bij 20 punten"],["Zeg wat er staat als je wint en als je verliest.","wintekst Gewonnen\nverliestekst Verloren"]]},{"n":6,"naam":"Een vijand die loopt","soort":"game","kl":["rood","blauw","paars","oranje"],"code":"speler hart roze\nmunt goud\nvijand {k}\nbeweeg vijand links\nlevens 3","st":[["Maak je speler en een munt.","speler hart roze\nmunt goud"],["Maak een vijand.","vijand {k}"],["Laat de vijand lopen.","beweeg vijand links"],["Geef je speler drie levens.","levens 3"]]},{"n":6,"naam":"Een game met levels","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler ster {k}\nmunt goud\nvijand rood\nlevels 3\ntijd 40","st":[["Maak je speler, een munt en een vijand.","speler ster {k}\nmunt goud\nvijand rood"],["Maak je game langer met levels.","levels 3"],["Geef je game 40 seconden.","tijd 40"]]},{"n":6,"naam":"Een getal onthouden","soort":"taal","kl":["5"],"code":"onthoud getal is 5\nzeg \"Ik heb {getal} bloemen\"","st":[["Typ onthoud, een naam, is en het getal.","onthoud getal is 5"],["Zeg het met zeg. Zet de naam tussen { en }.","zeg \"Ik heb {getal} bloemen\""]]},{"n":6,"naam":"Kiezen met anders","soort":"taal","kl":["8"],"code":"onthoud getal is 8\nals getal groter is dan 5 dan\n  zeg \"Veel\"\nanders\n  zeg \"Weinig\"\neinde","st":[["Onthoud eerst een getal.","onthoud getal is 8"],["Typ als, wat je wilt weten en dan.","als getal groter is dan 5 dan"],["Zeg wat er gebeurt als het klopt. Begin met twee spaties.","  zeg \"Veel\""],["Zeg met anders wat er gebeurt als het niet klopt.","anders\n  zeg \"Weinig\""],["Sluit af met einde.","einde"]]},{"n":7,"naam":"Een tuin met herhaal","soort":"taal","kl":["rood"],"code":"achtergrond hemelsblauw\nteken zon geel linksboven\nherhaal 4 keer\n  teken bloem\neinde","st":[["Kies de lucht en teken een zon.","achtergrond hemelsblauw\nteken zon geel linksboven"],["Laat een regel vier keer gebeuren.","herhaal 4 keer"],["Zet daaronder wat je herhaalt. Sluit af met einde.","  teken bloem\neinde"]]},{"n":7,"naam":"Acht sterren met één herhaal","soort":"taal","kl":["rood"],"code":"herhaal 8 keer\n  teken ster\neinde","st":[["Typ herhaal 8 keer.","herhaal 8 keer"],["Zet de regel die je herhaalt eronder.","  teken ster"],["Sluit af met einde.","einde"]]},{"n":7,"naam":"Je hoogste score","soort":"taal","kl":["rood"],"code":"onthoud hoogste is 7\nonthoud score is 12\nals score groter is dan hoogste dan\n  zeg \"Nieuw record!\"\neinde","st":[["Onthoud je oude record en je nieuwe score.","onthoud hoogste is 7\nonthoud score is 12"],["Vergelijk de twee getallen.","als score groter is dan hoogste dan"],["Zeg wat er gebeurt. Sluit af met einde.","  zeg \"Nieuw record!\"\neinde"]]},{"n":7,"naam":"Een game die steeds moeilijker wordt","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler ster {k}\nmunt goud\nvijand rood\nlevels 5\nsnelheid 6","st":[["Maak je speler, een munt en een vijand.","speler ster {k}\nmunt goud\nvijand rood"],["Maak 5 levels.","levels 5"],["Maak het sneller.","snelheid 6"]]},{"n":7,"naam":"Een game met uitleg","soort":"game","kl":["roze","geel","oranje","turkoois"],"code":"speler ster {k}\nmunt goud\nvijand blauw\nsnelheid 6\nlevels 3\nopmerking ik koos een ster\nopmerking de vijand is blauw","st":[["Maak je game.","speler ster {k}\nmunt goud\nvijand blauw\nsnelheid 6\nlevels 3"],["Schrijf met opmerking op wat je deed. De game doet er niets mee.","opmerking ik koos een ster\nopmerking de vijand is blauw"]]}];
+  var laatst = {}, spel = null, nu = null, niv = 1;
+  function el(i) { return document.getElementById(i); }
+  function kies(n) {
+    var pool = ITEMS.filter(function (x) { return x.n === n; });
+    if (laatst[n] && pool.length > 1) pool = pool.filter(function (x) { return x !== laatst[n]; });
+    var it = pool[Math.floor(Math.random() * pool.length)]; laatst[n] = it; return it;
+  }
+  function kleuren(it) {
+    var a = it.kl.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return {k: a[0], l: a[1] || a[0], m: a[2] || a[0]};
+  }
+  function vul(s, c) { return s.replace(/\{k\}/g, c.k).replace(/\{l\}/g, c.l).replace(/\{m\}/g, c.m); }
+  function stopSpel() { if (spel) { try { spel.stop(); } catch (e) { /* gewoon */ } spel = null; } }
+  function stop() { stopSpel(); var k = el("ls-nz"); if (k) k.hidden = true; nu = null; }
+  function status(t) { el("ls-nz-status").textContent = t; }
+  function meld(t) { var m = el("ls-nz-melding"); m.hidden = !t; m.textContent = t || ""; }
+  function speelGame(code) {
+    var r = GameTaal.parse(code);
+    if (!r.ok) { meld(r.geweigerd ? "Dat kan hier niet." : "Nog niet. " + (r.fouten[0] ? r.fouten[0].melding + (r.fouten[0].tip ? " " + r.fouten[0].tip + "." : "") : "Kijk je regels nog een keer na.")); return false; }
+    meld(""); stopSpel();
+    var cfg = r.cfg;
+    spel = GameSpel.maak(el("ls-nz-doek"), cfg, {prikkelarm: !!staat.prikkelarm, beestjeSvg: karakterSvg(staat.karakter, "blij"), record: function () { return 0; }, isRecord: function () { return false; },
+      onEind: function (res) { status((res.win ? "Gewonnen met " : "Je score: ") + res.score + " punten."); el("ls-nz-opnieuw").hidden = false; }});
+    spel.stil(true);
+    status(cfg.titel ? "Je speelt: " + cfg.titel + "." : "Je speelt je game.");
+    el("ls-nz-opnieuw").hidden = true;
+    var sp = el("ls-nz-spring"), kan = !!(cfg.springen || cfg.vliegen);
+    sp.hidden = !kan; sp.textContent = cfg.vliegen ? "Vlieg" : "Spring"; sp.setAttribute("aria-label", cfg.vliegen ? "Vlieg omhoog" : "Spring");
+    el("ls-nz-knoppen").classList.toggle("zonder-spring", !kan);
+    spel.start();
+    return true;
+  }
+  function speelTaal(code) {
+    nzBord.ta.value = code; nzBord.undo = []; wis(nzBord);
+    var kn = nzBord.wortel.querySelector('[data-doe="speel"]'); if (kn) kn.click();
+  }
+  function toon() {
+    var it = kies(niv), c = kleuren(it), game = it.soort === "game", code = vul(it.code, c);
+    nu = {it: it, code: code};
+    el("ls-nz").hidden = false;
+    el("ls-nz-naam").textContent = "Tik zet neer: " + it.naam;
+    el("ls-nz-bord").hidden = game; el("ls-nz-game").hidden = !game; el("ls-nz-eigen").hidden = true; meld("");
+    el("ls-nz-stappen").innerHTML = it.st.map(function (s) { return "<li><span>" + esc(vul(s[0], c)) + "</span>" + (s[1] ? '<pre class="code">' + esc(vul(s[1], c)) + "</pre>" : "") + "</li>"; }).join("") + "<li>" + (game ? "Druk op Speel je game." : "Druk op Speel af.") + "</li>";
+    if (game) speelGame(code); else { stopSpel(); speelTaal(code); }
+    try { el("ls-nz").scrollIntoView({block: "start"}); } catch (e) { /* gewoon */ }
+  }
+  function zelf() {
+    if (!nu) return;
+    if (nu.it.soort === "game") { el("ls-nz-eigen").hidden = false; var ta = el("ls-nz-ta"); ta.value = ""; ta.focus(); }
+    else { nzBord.ta.value = ""; nzBord.undo = []; wis(nzBord); nzBord.ta.focus(); }
+  }
+  function niveau(n) { stop(); niv = n; }
+  function init() {
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("button"), d = t && t.dataset.nz; if (!d) return;
+      if (d === "neer") toon();
+      else if (d === "zelf") zelf();
+      else if (d === "speel") { var s = el("ls-nz-ta").value; if (!s.trim()) { meld("Typ eerst iets."); return; } speelGame(s); }
+      else if (d === "opnieuw" && nu) { if (!el("ls-nz-eigen").hidden && el("ls-nz-ta").value.trim()) speelGame(el("ls-nz-ta").value); else speelGame(nu.code); }
+    });
+    [["ls-nz-links", "links"], ["ls-nz-rechts", "rechts"], ["ls-nz-spring", "spring"]].forEach(function (p) {
+      var kn = el(p[0]);
+      var aan = function (e) { e.preventDefault(); if (spel) spel[p[1]](true); kn.classList.add("ingedrukt"); }, uit = function () { if (spel) spel[p[1]](false); kn.classList.remove("ingedrukt"); };
+      kn.addEventListener("pointerdown", aan); kn.addEventListener("pointerup", uit); kn.addEventListener("pointerleave", uit); kn.addEventListener("pointercancel", uit);
+    });
+  }
+  return {init: init, niveau: niveau, stop: stop, toon: toon, items: function () { return ITEMS; }, stand: function () { return nu; }};
+})();
+
 /* ---------- toets en grote toets: scherm ---------- */
 var tk = null, toetsKar = null;
 function toetsInit() {
@@ -6373,7 +6470,7 @@ function oefenTab(naam) {
   $$("[data-oefen]").forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.oefen === naam)); });
   if (naam === "toets") toetsMenu();
   if (naam === "vragen") Vragenlijst.open();
-  if (naam === "lessen") Lessen.open();
+  if (naam === "lessen") Lessen.open(); else { try { Neerzet.stop(); } catch (e) { /* gewoon */ } }
 }
 function toetsMenu() {
   tk = null;
@@ -6474,7 +6571,7 @@ function diplomaBewaar(id) {
   } catch (e) { /* bewaren lukt niet in deze browser */ }
 }
 toetsInit();
-OercodeLes.init(); Vragenlijst.init(); Lessen.init();
+OercodeLes.init(); Vragenlijst.init(); Lessen.init(); Neerzet.init();
 
 window.WendeSpeelplek = {SPELIDEEEN: SPELIDEEEN, TOETSEN: TOETSEN, GROTETOETSEN: GROTETOETSEN, diplomaSvg: diplomaSvg, TAAL: TAAL, RONDES: RONDES, KERN: KERN, VERSCHILLEN: VERSCHILLEN, WOORDEN: WOORDEN, staat: staat, borden: borden, karakterSvg: karakterSvg, badgeSvg: badgeSvg, ga: ga};
 start();
