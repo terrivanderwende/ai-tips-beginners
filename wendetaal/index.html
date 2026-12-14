@@ -34,7 +34,7 @@ svg{display:block;max-width:100%}
 .kleinknop{display:flex;align-items:center;gap:.4rem;border:2px solid rgba(255,255,255,.55);background:transparent;color:var(--balkinkt);border-radius:999px;padding:.35rem .65rem;min-height:2.75rem;font-weight:700;font-size:.82rem}
 .kleinknop svg{width:1.3rem;height:1.3rem;flex:0 0 auto}
 .kleinknop[aria-pressed=true]{background:var(--balkinkt);color:var(--balk)}
-.hoofdnav{display:grid;grid-template-columns:repeat(6,1fr);max-width:1180px;margin:0 auto;padding:0 .25rem .35rem}
+.hoofdnav{display:grid;grid-template-columns:repeat(7,1fr);max-width:1180px;margin:0 auto;padding:0 .25rem .35rem}
 .hoofdnav button{background:transparent;border:0;border-bottom:4px solid transparent;color:var(--balkinkt);padding:.4rem .1rem .3rem;min-height:3.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.78rem;font-weight:700;text-align:center;line-height:1.15}
 .hoofdnav button svg{width:1.45rem;height:1.45rem}
 .hoofdnav button[aria-current=page]{border-bottom-color:#f0b24a;background:rgba(255,255,255,.12)}
@@ -201,7 +201,56 @@ header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
 .voorbeelddeel h3,.eigendeel h3{margin:.4rem 0}
 .bord.voorbeeld [hidden]{display:none}
 .bord.voorbeeld textarea.schrijf{background:var(--zachtvlak, #f1ece1);cursor:default}
-</style>
+
+/* foutenschrift */
+.fs-veld{display:block;box-sizing:border-box;width:100%;min-height:2.9rem;margin:.2rem 0 .6rem;background:var(--code);color:var(--inkt);border:2px solid var(--lijn);border-radius:var(--straal);padding:.5rem .6rem;font:inherit}
+textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.fs-label{display:block;font-weight:700;margin-top:.4rem}
+.fs-lijst{list-style:none;padding:0;display:grid;gap:.7rem;margin-top:.6rem}
+.fs-kaart{background:var(--paneel);border:2px solid var(--lijn);border-radius:var(--straal);padding:.7rem}
+.fs-kaart .fs-kop{color:var(--zacht);font-size:.82rem;margin-bottom:.3rem}
+.fs-kaart pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:var(--code);border-radius:8px;padding:.45rem .6rem;margin:.2rem 0 .5rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem}
+.fs-kaart p.fs-t{white-space:pre-wrap;overflow-wrap:anywhere;margin:.2rem 0 .5rem}
+.fs-kaart b.fs-l{display:block;font-size:.85rem;color:var(--zacht)}
+.fs-open{margin:.6rem 0 0}
+
+/* eigen kleur kiezen */
+.kleurkiezer{margin-top:.7rem}
+.kleurkiezer h3{font-size:.98rem;margin-bottom:.2rem}
+.kleurrij{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}
+.kleurknop{display:inline-flex;align-items:center;gap:.4rem;min-height:2.9rem;padding:.35rem .75rem .35rem .45rem;border:2px solid var(--lijn);border-radius:999px;background:var(--paneel);color:var(--inkt);font-weight:700;font-size:.88rem}
+.kleurknop .vlak{width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid rgba(0,0,0,.25);flex:0 0 auto}
+.kleurknop[aria-pressed=true]{border-color:var(--balk);box-shadow:0 0 0 2px var(--balk)}
+.kleurknop.geen .vlak{background:repeating-linear-gradient(45deg,#fff 0 5px,#d9d3c6 5px 9px)}
+.eigenkleur{display:inline-flex;align-items:center;gap:.4rem;min-height:2.9rem;padding:.3rem .75rem .3rem .45rem;border:2px solid var(--lijn);border-radius:999px;background:var(--paneel);font-weight:700;font-size:.88rem;cursor:pointer}
+.eigenkleur input{width:2.2rem;height:2.2rem;padding:0;border:0;background:transparent;cursor:pointer}
+.kleurstand{font-size:.85rem;color:var(--zacht);margin-top:.35rem}
+
+/* ging er iets mis */
+.misknop-rij{display:flex;justify-content:center;margin:1rem 0 .2rem}
+.misknop{border-color:var(--accent2);color:var(--accent2)}
+.misvak{max-width:44rem;margin:.6rem auto 0}
+.misknop-bord[hidden]{display:none}
+.misvak .mis-auto{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:8px;padding:.45rem .6rem;font-size:.9rem;margin:.3rem 0 .5rem}
+
+/* typ-hulp */
+.typhulp{margin-top:.5rem;padding:.6rem .7rem;border:2px solid var(--lijn);border-radius:var(--straal);background:var(--paneel)}
+.typhulp[hidden]{display:none}
+.typhulp-kop{font-weight:800;font-size:1.05rem;margin-bottom:.4rem}
+.typhulp-rij{display:flex;flex-wrap:wrap;gap:.45rem}
+.typhulp-keuze{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;min-height:3rem;white-space:normal;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.typhulp-nee-knop{min-height:3rem}
+.typhulp-nee{font-weight:700}
+
+/* Hulp */
+.hulpknop{min-height:3.2rem;font-size:1.1rem;font-weight:800;border-width:3px}
+.hulp{margin-top:.5rem}
+.hulp[hidden]{display:none}
+.hulp h3{font-size:1.2rem}
+.hulp-regelkop{font-weight:800;display:inline}
+.hulp-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:8px;padding:.5rem .6rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hulp-links{margin-top:.8rem}
+</style></style>
 </head>
 <body>
 <a class="spring" href="#hoofd">Ga naar de inhoud</a>
@@ -295,6 +344,28 @@ header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
     </section>
   </section>
 
+  <section class="scherm" id="v-fouten" hidden>
+    <h2 class="titel">Foutenschrift</h2>
+    <p class="lead">Hier staan de fouten die je programma gaf, met de uitleg van de app. Gaat het daarna goed, dan komt je verbeterde programma erbij. Alles blijft alleen op dit apparaat.</p>
+    <section class="paneel" aria-label="Zelf iets opschrijven">
+      <h3>Zelf iets opschrijven</h3>
+      <p class="uitleg">Plak hier een fout en de oplossing die je gevonden hebt.</p>
+      <label class="fs-label" for="fs-fout">De fout of foutmelding</label>
+      <textarea class="fs-veld" id="fs-fout" maxlength="2000" spellcheck="false"></textarea>
+      <label class="fs-label" for="fs-oplossing">De oplossing of het verbeterde programma</label>
+      <textarea class="fs-veld" id="fs-oplossing" maxlength="4000" spellcheck="false"></textarea>
+      <div class="knoprij"><button type="button" class="knop vol" id="fs-bewaar">Bewaar in mijn foutenschrift</button></div>
+      <p class="melding" id="fs-melding" role="status" aria-live="polite"></p>
+    </section>
+    <section class="paneel" aria-label="Mijn opgeslagen fouten" style="margin-top:.8rem">
+      <h3>Mijn opgeslagen fouten</h3>
+      <label class="fs-label" for="fs-zoek">Zoeken in mijn foutenschrift</label>
+      <input class="fs-veld" type="search" id="fs-zoek" maxlength="100" autocomplete="off">
+      <p class="uitleg" id="fs-aantal" aria-live="polite"></p>
+      <ul class="fs-lijst" id="fs-lijst"></ul>
+    </section>
+  </section>
+
   <section class="scherm uitlegpagina" id="v-uitleg" hidden>
     <div class="terugrij"><button type="button" class="knop terug" data-terug><span class="terug-pijl"></span>Terug</button></div>
     <h2 class="titel">Wat is wat?</h2>
@@ -366,6 +437,18 @@ header :focus-visible,.hoofdnav :focus-visible{outline-color:#ffffff}
       <div id="tik-stand" hidden><p style="margin-top:.5rem">Je tikt rustig. Wil je alles groter en rustiger zien? Dat kan met de stand Rustig en groot.</p><div class="knoprij"><button type="button" class="knop" data-doe="zetrustig">Zet Rustig en groot aan</button></div></div></section>
   </section>
 </main>
+<div class="misknop-rij"><button type="button" class="knop misknop" id="mis-knop" aria-expanded="false" aria-controls="mis-vak">Ging er iets mis?</button></div>
+<section class="paneel misvak" id="mis-vak" hidden aria-label="Ging er iets mis?">
+  <h2>Ging er iets mis?</h2>
+  <p class="uitleg">Vertel in je eigen woorden wat er misging. Schrijf geen naam of andere persoonlijke gegevens.</p>
+  <label class="fs-label" for="mis-tekst">Wat ging er mis?</label>
+  <textarea class="fs-veld" id="mis-tekst" maxlength="2000"></textarea>
+  <b class="fs-l">Dit zet de app er zelf bij</b>
+  <p class="mis-auto" id="mis-auto"></p>
+  <p class="uitleg">Het bericht wordt alleen verstuurd als je zelf in je mailprogramma op versturen drukt.</p>
+  <div class="knoprij"><button type="button" class="knop vol" id="mis-bewaar">Bewaren in mijn foutenschrift</button><button type="button" class="knop" id="mis-mail">Stuur naar de maker</button><button type="button" class="knop" id="mis-sluit">Sluit</button></div>
+  <p class="melding" id="mis-melding" role="status" aria-live="polite"></p>
+</section>
 <footer class="voet"><p>Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p><p><a href="privacy.html">Privacyverklaring en leeftijd</a></p></footer>
 <script>
 var TekstControle = (function () {
@@ -1416,7 +1499,7 @@ function maakBord(wortel, opt) {
     '<ol class="stappen" aria-label="Waar je bent"><li data-s="1">Stap 1<small>Bouw je programma</small></li><li data-s="2">Stap 2<small>Speel het af</small></li><li data-s="3">Stap 3<small>Kijk wat er gebeurt</small></li></ol>' +
     '<div class="helft boven">' +
       '<section class="paneel" aria-label="Blokken"><h2>Kies een blok</h2><p class="uitleg">Tik op een blok. De regel komt in je programma en speelt meteen af.</p><div class="blokken">' + basis + '</div>' +
-      '<button type="button" class="meer" aria-expanded="false">Meer blokken</button><div class="blokken meer-blokken" hidden>' + meer + '</div></section>' +
+      '<button type="button" class="meer" aria-expanded="false">Meer blokken</button><div class="blokken meer-blokken" hidden>' + meer + '</div>' + kleurKiezerHtml() + '</section>' +
       '<section class="paneel" aria-label="Je programma"><h2>Jouw programma</h2><p class="uitleg">Je kunt hier ook zelf typen. Elke regel is één opdracht.</p>' +
       '<textarea class="schrijf" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Jouw programma in Wendetaal"></textarea>' +
       '<div class="knoprij"><button type="button" class="knop" data-doe="ongedaan">' + ico("ongedaan") + 'Ongedaan maken</button><button type="button" class="knop" data-doe="leeg">' + ico("leeg") + 'Leeg maken</button></div>' +
@@ -1437,7 +1520,9 @@ function maakBord(wortel, opt) {
     '</div>';
   var b = {wortel: wortel, ta: $("textarea", wortel), canvas: $("canvas", wortel), ul: $(".uitkomst", wortel), melding: $(".melding", wortel), kar: $(".kar", wortel),
     bubbel: $(".bubbel", wortel), label: $(".kar-label", wortel), token: 0, timer: 0, undo: [], gevoel: "blij", res: null, src: "", opt: opt};
-  b.ctx = b.canvas.getContext("2d");
+  b.ctx = b.canvas.getContext("2d"); b.kleur = null;
+  var ki = $('input[type=color]', wortel);
+  if (ki) ki.addEventListener("input", function () { kiesKleur(b, dichtsteKleur(ki.value)); });
   borden.push(b);
   b.ta.value = opt.start || "";
   wortel.dataset.klaar = "nee";
@@ -1450,7 +1535,8 @@ function maakBord(wortel, opt) {
   wortel.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || !wortel.contains(t)) return;
     if (t.classList.contains("meer")) { var open = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!open)); $(".meer-blokken", wortel).hidden = open; t.textContent = open ? "Meer blokken" : "Minder blokken"; return; }
-    if (t.dataset.blok) { Ritme.tik(); Klank.speel("klik"); var bl = BLOKKEN.filter(function (x) { return x.id === t.dataset.blok; })[0]; voegToe(b, bl.maak()); zetGevoel(b, "nieuwsgierig", "Wat gebeurt er als je dit doet?"); speel(b); return; }
+    if (t.dataset.kleur !== undefined) { kiesKleur(b, t.dataset.kleur || null); return; }
+    if (t.dataset.blok) { Ritme.tik(); Klank.speel("klik"); var bl = BLOKKEN.filter(function (x) { return x.id === t.dataset.blok; })[0]; voegToe(b, kleurInBlok(bl.id, bl.maak(), b.kleur)); zetGevoel(b, "nieuwsgierig", "Wat gebeurt er als je dit doet?"); speel(b); return; }
     if (t.dataset.karakter) { staat.karakter = t.dataset.karakter; bewaarStaat(); borden.forEach(function (x) { zetGevoel(x, x.gevoel); }); return; }
     if (t.dataset.doe === "speel") { Ritme.tik(); speel(b); }
     else if (t.dataset.doe === "omzet") omzetZet(b, $(".omzetvak", wortel).hidden);
@@ -1461,6 +1547,35 @@ function maakBord(wortel, opt) {
     else if (t.dataset.doe === "leeg") { if (b.ta.value) b.undo.push(b.ta.value); b.ta.value = ""; if (opt.opInvoer) opt.opInvoer(""); wis(b); }
   });
   return b;
+}
+/* eigen kleur kiezen: zonder keuze blijft de app zelf een kleur kiezen */
+var KLEURKEUZE = ["rood","oranje","geel","goud","groen","turkoois","hemelsblauw","blauw","paars","roze","bruin","grijs","zwart","wit"];
+function kleurKiezerHtml() {
+  return '<div class="kleurkiezer"><h3>Kies zelf een kleur</h3><p class="uitleg">Kies een kleur voordat je op een blok tikt. Zonder keuze kiest de app zelf een kleur.</p><div class="kleurrij" role="group" aria-label="Kies zelf een kleur">' +
+    '<button type="button" class="kleurknop geen" data-kleur="" aria-pressed="true"><span class="vlak"></span>App kiest</button>' +
+    KLEURKEUZE.map(function (k) { return '<button type="button" class="kleurknop" data-kleur="' + k + '" aria-pressed="false"><span class="vlak" style="background:' + TAAL.KLEUREN[k] + '"></span>' + k + '</button>'; }).join("") +
+    '<label class="eigenkleur"><input type="color" value="#2f6fd6" aria-label="Kies een eigen kleur">Eigen kleur</label></div><p class="kleurstand" aria-live="polite">Nu: de app kiest zelf een kleur.</p></div>';
+}
+function kleurStand(b) {
+  var k = $(".kleurkiezer", b.wortel); if (!k) return;
+  $$(".kleurknop", k).forEach(function (x) { x.setAttribute("aria-pressed", String((x.dataset.kleur || null) === (b.kleur || null))); });
+  $(".kleurstand", k).textContent = b.kleur ? "Nu kies je zelf: " + b.kleur + "." : "Nu: de app kiest zelf een kleur.";
+}
+function kiesKleur(b, naam) { b.kleur = naam; kleurStand(b); }
+function dichtsteKleur(hex) {
+  var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), bl = parseInt(hex.slice(5, 7), 16), best = null, bd = Infinity;
+  KLEURKEUZE.concat(["warmgeel", "nachtblauw"]).forEach(function (n) {
+    var h = TAAL.KLEUREN[n], dr = r - parseInt(h.slice(1, 3), 16), dg = g - parseInt(h.slice(3, 5), 16), db = bl - parseInt(h.slice(5, 7), 16), d = dr * dr + dg * dg + db * db;
+    if (d < bd) { bd = d; best = n; }
+  });
+  return best;
+}
+function kleurInBlok(id, snippet, kleur) {
+  if (!kleur) return snippet;
+  if (id === "achtergrond") return "achtergrond " + kleur;
+  if (id === "teken") { var d = snippet.split(" "); d[2] = kleur; return d.join(" "); }
+  if (id === "tekst") return snippet.replace(/" (paars|zwart|blauw|groen) /, '" ' + kleur + " ");
+  return snippet;
 }
 function voegToe(b, snippet) {
   b.undo.push(b.ta.value);
@@ -1553,6 +1668,9 @@ function speel(b) {
       zetGevoel(b, "aanmoedigend", "Dit lukt nog niet helemaal. Lees de melding. Je kunt het zo aanpassen.");
     }
     stapMarkeer(b, 3); b.wortel.dataset.klaar = "ja"; b.wortel.dataset.ok = res.ok ? "ja" : "nee";
+    if (b.opt.volg) FoutenSchrift.volg(b, res, src);
+    MisMelder.naAfspelen(b, res);
+    Hulp.naAfspelen(b, res, src);
     if (b.opt.naKlaar) b.opt.naKlaar(b, res, src);
   }
   function een() {
@@ -1575,7 +1693,7 @@ function speel(b) {
 }
 
 /* ---------- schermen ---------- */
-var NAV = [["spelen", "Spelen", "n_spelen"], ["vergelijk", "Vergelijk", "n_vergelijk"], ["oefenen", "Oefenen", "n_oefenen"], ["spel", "Mijn spelletje", "n_spel"], ["uitleg", "Wat is wat?", "n_uitleg"], ["tip", "Tip", "n_tip"]];
+var NAV = [["spelen", "Spelen", "n_spelen"], ["vergelijk", "Vergelijk", "n_vergelijk"], ["oefenen", "Oefenen", "n_oefenen"], ["spel", "Mijn spelletje", "n_spel"], ["uitleg", "Wat is wat?", "n_uitleg"], ["tip", "Tip", "n_tip"], ["fouten", "Foutenschrift", "n_uitleg"]];
 var huidig = "spelen", vorige = "spelen";
 function ga(naam) {
   if (naam === "uitleg" || naam === "tip") { if (huidig !== "uitleg" && huidig !== "tip") vorige = huidig; }
@@ -1584,6 +1702,7 @@ function ga(naam) {
   $$(".hoofdnav button").forEach(function (k) { if (k.dataset.ga === naam) k.setAttribute("aria-current", "page"); else k.removeAttribute("aria-current"); });
   if (naam === "vergelijk") vergelijkStart();
   if (naam === "tip") tipToon();
+  if (naam === "fouten") FoutenSchrift.toon();
   if (naam === "uitleg") uitlegGevoelens();
   window.scrollTo(0, 0);
 }
@@ -1723,6 +1842,867 @@ function tipToon() {
   s.hidden = !(staat.ritme && staat.ritme > 2200 && staat.modus !== "rustig" && !staat.prikkelarm);
 }
 
+/* ---------- foutenschrift: alleen op dit apparaat ---------- */
+var FoutenSchrift = (function () {
+  var SLEUTEL_FS = "wendetaal-foutenschrift", MAX_ITEMS = 40, MAX_TEKST = 4000, MAX_TOTAAL = 120000, volg = 0;
+  function kort(t, n) { t = String(t == null ? "" : t); return t.length > n ? t.slice(0, n) : t; }
+  function lees() {
+    try { var a = JSON.parse(localStorage.getItem(SLEUTEL_FS) || "[]"); if (!Array.isArray(a)) return [];
+      return a.filter(function (x) { return x && typeof x === "object"; }).slice(0, MAX_ITEMS).map(function (x) {
+        return {id: Number(x.id) || 0, tijd: kort(x.tijd, 40), soort: x.soort === "eigen" ? "eigen" : "auto", fout: kort(x.fout, MAX_TEKST), melding: kort(x.melding, 1000), uitleg: kort(x.uitleg, 1000), verbeterd: kort(x.verbeterd, MAX_TEKST), open: !!x.open}; });
+    } catch (e) { return []; }
+  }
+  function schrijf(a) {
+    a = a.slice(0, MAX_ITEMS);
+    while (a.length > 1 && JSON.stringify(a).length > MAX_TOTAAL) a.pop();
+    try { localStorage.setItem(SLEUTEL_FS, JSON.stringify(a)); } catch (e) { /* opslag vol */ }
+  }
+  function nu() { try { return new Date().toLocaleString("nl-NL", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); } catch (e) { return ""; } }
+  function nieuwId(a) { var m = Date.now() * 100 + (++volg % 100); a.forEach(function (x) { if (x.id >= m) m = x.id + 1; }); return m; }
+  function geweigerd(t) { try { return !!(window.TekstControle && TekstControle.controleer(t)); } catch (e) { return false; } }
+  function volgBord(b, res, src) {
+    var a = lees(), i, open = null;
+    for (i = 0; i < a.length; i++) if (a[i].id === b.fsOpen) { open = a[i]; break; }
+    if (!res.ok) {
+      if (!String(src).trim()) return;
+      if (res.melding === "Dat kan hier niet.") return;
+      if (open && open.open) { open.fout = kort(src, MAX_TEKST); open.melding = kort(res.melding, 1000); open.uitleg = kort(res.tip, 1000); open.tijd = nu(); }
+      else { var n = {id: nieuwId(a), tijd: nu(), soort: "auto", fout: kort(src, MAX_TEKST), melding: kort(res.melding, 1000), uitleg: kort(res.tip, 1000), verbeterd: "", open: true}; a.unshift(n); b.fsOpen = n.id; }
+      schrijf(a);
+    } else if (open && open.open) {
+      open.verbeterd = kort(src, MAX_TEKST); open.open = false; b.fsOpen = null; schrijf(a);
+    }
+    if (huidig === "fouten") toon();
+  }
+  function meld(t, soort) { var m = $("#fs-melding"); m.textContent = t; m.className = "melding" + (soort ? " " + soort : ""); }
+  function voegEigenToe(f, o) {
+    if (geweigerd(f + "\n" + o)) return false;
+    var a = lees(); a.unshift({id: nieuwId(a), tijd: nu(), soort: "eigen", fout: kort(f, MAX_TEKST), melding: "", uitleg: "", verbeterd: kort(o, MAX_TEKST), open: false});
+    schrijf(a); if (huidig === "fouten") toon(); return true;
+  }
+  function bewaarEigen() {
+    var f = $("#fs-fout").value.trim(), o = $("#fs-oplossing").value.trim();
+    if (!f && !o) { meld("Typ of plak eerst een fout of een oplossing.", "fout"); return; }
+    if (geweigerd(f + "\n" + o)) { meld("Dat kan hier niet.", "fout"); return; }
+    var a = lees(); a.unshift({id: nieuwId(a), tijd: nu(), soort: "eigen", fout: kort(f, MAX_TEKST), melding: "", uitleg: "", verbeterd: kort(o, MAX_TEKST), open: false});
+    schrijf(a); $("#fs-fout").value = ""; $("#fs-oplossing").value = ""; meld("Bewaard in je foutenschrift.", "goed"); toon();
+  }
+  function wis(id) { borden.forEach(function (x) { if (x.fsOpen === id) x.fsOpen = null; }); schrijf(lees().filter(function (x) { return x.id !== id; })); toon(); }
+  function toon() {
+    var a = lees(), z = ($("#fs-zoek").value || "").trim().toLowerCase(), lijst = $("#fs-lijst");
+    var zicht = a.filter(function (x) { return !z || [x.fout, x.melding, x.uitleg, x.verbeterd].join("\n").toLowerCase().indexOf(z) >= 0; });
+    $("#fs-aantal").textContent = a.length ? (z ? zicht.length + " van " + a.length + " gevonden." : a.length + (a.length === 1 ? " fout bewaard." : " fouten bewaard.")) : "Er is nog niets bewaard.";
+    lijst.textContent = "";
+    zicht.forEach(function (x) {
+      var li = document.createElement("li"); li.className = "fs-kaart";
+      function kop(t) { var e = document.createElement("b"); e.className = "fs-l"; e.textContent = t; li.appendChild(e); }
+      function pre(t) { var e = document.createElement("pre"); e.textContent = t; li.appendChild(e); }
+      function p(t) { var e = document.createElement("p"); e.className = "fs-t"; e.textContent = t; li.appendChild(e); }
+      var k = document.createElement("p"); k.className = "fs-kop"; k.textContent = (x.soort === "eigen" ? "Zelf opgeschreven" : "Van je programma") + (x.tijd ? " · " + x.tijd : ""); li.appendChild(k);
+      if (x.soort === "eigen") {
+        if (x.fout) { kop("Fout"); p(x.fout); }
+        if (x.verbeterd) { kop("Oplossing"); pre(x.verbeterd); }
+      } else {
+        kop("Je programma met de fout"); pre(x.fout);
+        kop("Wat de app zei"); p(x.melding + (x.uitleg ? "\n" + x.uitleg : ""));
+        if (x.verbeterd) { kop("Je verbeterde programma"); pre(x.verbeterd); }
+        else { var o = document.createElement("p"); o.className = "fs-t fs-open"; o.textContent = "Nog niet verbeterd."; li.appendChild(o); }
+      }
+      var rij = document.createElement("div"); rij.className = "knoprij";
+      var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop"; kn.textContent = "Verwijder"; kn.setAttribute("aria-label", "Verwijder deze fout uit mijn foutenschrift");
+      kn.addEventListener("click", function () { wis(x.id); });
+      rij.appendChild(kn); li.appendChild(rij); lijst.appendChild(li);
+    });
+  }
+  function init() {
+    $("#fs-bewaar").addEventListener("click", bewaarEigen);
+    $("#fs-zoek").addEventListener("input", toon);
+  }
+  return {volg: volgBord, toon: toon, init: init, voegEigenToe: voegEigenToe};
+})();
+
+/* ---------- ging er iets mis ---------- */
+var MAKER_EMAIL = "1wx1wwa8@mail.grokbot.com";
+var MisMelder = (function () {
+  var laatste = {onderdeel: "", melding: ""}, NAMEN_SCHERM = {spelen: "Spelen", vergelijk: "Vergelijk", oefenen: "Oefenen", spel: "Mijn spelletje", uitleg: "Wat is wat?", tip: "Tip", fouten: "Foutenschrift"};
+  function onderdeelVan(b) {
+    var id = b && b.wortel ? b.wortel.id : "";
+    if (id === "bord-oefenen") return "Oefenen, ronde " + ((staat.ronde || 0) + 1);
+    if (id === "bord-spel") return "Mijn spelletje";
+    if (id === "bord-voorbeeld") return "Mijn spelletje, voorbeeld";
+    if (id === "bord-spelen") return "Spelen";
+    return NAMEN_SCHERM[huidig] || huidig;
+  }
+  function knopInBord(b) {
+    var k = $(".misknop-bord", b.wortel);
+    if (!k) { k = document.createElement("div"); k.className = "knoprij misknop-bord"; k.hidden = true;
+      var t = document.createElement("button"); t.type = "button"; t.className = "knop misknop"; t.textContent = "Ging er iets mis?";
+      t.addEventListener("click", function () { open(); }); k.appendChild(t); b.melding.parentNode.insertBefore(k, b.melding.nextSibling); }
+    return k;
+  }
+  function naAfspelen(b, res) {
+    var k = knopInBord(b);
+    if (!res.ok) { laatste = {onderdeel: onderdeelVan(b), melding: res.melding === "Dat kan hier niet." ? "Dat kan hier niet." : (res.melding + (res.tip ? " " + res.tip : ""))}; k.hidden = false; }
+    else k.hidden = true;
+  }
+  function autoTekst() { return "Onderdeel: " + (laatste.onderdeel || NAMEN_SCHERM[huidig] || huidig) + "\nMelding van de app: " + (laatste.melding || "geen foutmelding"); }
+  function meld(t, soort) { var m = $("#mis-melding"); m.textContent = t; m.className = "melding" + (soort ? " " + soort : ""); }
+  function open() { var v = $("#mis-vak"); v.hidden = false; $("#mis-knop").setAttribute("aria-expanded", "true"); if (!laatste.onderdeel) laatste.onderdeel = NAMEN_SCHERM[huidig] || huidig; $("#mis-auto").textContent = autoTekst(); meld(""); v.scrollIntoView({block: "start"}); $("#mis-tekst").focus({preventScroll: true}); }
+  function sluit() { $("#mis-vak").hidden = true; $("#mis-knop").setAttribute("aria-expanded", "false"); $("#mis-knop").focus(); }
+  function geweigerd(t) { try { return !!(window.TekstControle && TekstControle.controleer(t)); } catch (e) { return false; } }
+  function inhoud() { return {tekst: $("#mis-tekst").value.trim(), auto: autoTekst()}; }
+  function bewaar() {
+    var c = inhoud(); if (!c.tekst) { meld("Schrijf eerst in je eigen woorden wat er misging.", "fout"); return; }
+    if (geweigerd(c.tekst + "\n" + c.auto)) { meld("Dat kan hier niet.", "fout"); return; }
+    FoutenSchrift.voegEigenToe(c.tekst + "\n" + c.auto, ""); meld("Bewaard in je foutenschrift.", "goed"); $("#mis-tekst").value = "";
+  }
+  function mail() {
+    var c = inhoud(); if (!c.tekst) { meld("Schrijf eerst in je eigen woorden wat er misging.", "fout"); return; }
+    if (geweigerd(c.tekst + "\n" + c.auto)) { meld("Dat kan hier niet.", "fout"); return; }
+    var body = c.tekst + "\n\n" + c.auto + "\n";
+    window.location.href = "mailto:" + MAKER_EMAIL + "?subject=" + encodeURIComponent("Ging er iets mis in de Wendetaal-app") + "&body=" + encodeURIComponent(body);
+    meld("Je mailprogramma wordt geopend. Het bericht gaat pas weg als je zelf op versturen drukt.", "goed");
+  }
+  function init() {
+    $("#mis-knop").addEventListener("click", function () { if ($("#mis-vak").hidden) open(); else sluit(); });
+    $("#mis-sluit").addEventListener("click", sluit);
+    $("#mis-bewaar").addEventListener("click", bewaar);
+    $("#mis-mail").addEventListener("click", mail);
+  }
+  return {naAfspelen: naAfspelen, init: init};
+})();
+
+
+/* ---------- typ-hulp: "Bedoel je dit?" ---------- */
+
+/* ---------- Hulp: spelling van gewone Nederlandse woorden (woordenlijst OpenTaal, BSD-3/CC BY 3.0, zie OPENTAAL_LICENSE.txt) ---------- */
+var NL_LIJST = "ik je het de dat is een niet en van wat we in ze hij te zijn op maar er met voor die heb me als was ben om dit mijn aan dan naar weet hier zo jij kan geen nog ja hem heeft wel moet wil hebben goed haar nee hoe nu waar over ook doen uit zou ga of gaan bent mij bij al ons had iets daar jullie gaat zal hebt kom waarom meer deze moeten laat kunnen dus jou denk wie alles echt doe door alleen toch zien weg eens man misschien laten nooit nou zei terug mee niets iemand komt toen veel even onze gewoon weten komen nodig mensen tot worden zeggen tijd weer leven twee net tegen maken uw zeg omdat zit wordt hou kijk heel wij altijd mag gedaan dood zeker af jaar hun wilde dag allemaal jouw huis dacht doet vader kunt wacht zie vrouw keer andere zoals zij dank anders geef waren willen zich bedankt erg wilt praten spijt geld kon werk oh iedereen beter werd moeder niemand vinden staat gezien niks binnen zitten zullen na helpen wist vind genoeg sorry vast elkaar ging uur klaar hele neem leuk natuurlijk alle god maak lang kwam graag toe drie zegt bedoel deed dingen maakt alsjeblieft eerste krijgen zonder steeds hallo houden vertellen ziet idee geven achter geweest blijven helemaal mooi onder kijken zag goede naam moest blijf kun auto luister grote lijkt snel ooit vragen paar wanneer want meneer nieuwe gebeurd zorgen vriend beetje kinderen gek hand vraag laatste geweldig hadden zelfs enige bang nemen samen eten zelf hoor geleden staan gevonden jongen denken vandaag denkt beste gezegd thuis wereld jongens heen ken hen eerst eigen zoon gelijk buiten vertel morgen meisje probleem alsof geloof halen familie elke zouden hoop politie mannen bijna vermoord eigenlijk werken verdomme horen manier zat vrienden precies kind kleine begrijp wou geeft orde houdt verder vroeg stop wachten rustig hoofd krijg daarom gebeurt soms volgens dagen vond krijgt gemaakt kant werkt open gehad voel zaak blij volgende zoek kans vanavond bel probeer zoeken oude ding moment best tussen plaats pas gehoord vijf verteld zet prima hulp stad vindt brengen pijn slecht geloven eruit minuten school plan broer pak jezelf hoeveel kamer betekent spreken juist heet soort haal ergens vier gebruiken ligt blijft welke proberen dokter agent help later voordat ogen vrij klopt gaf foto word zodat dochter problemen plek water kent week beginnen praat eerder mis handen deur baby bellen boven groot echte hoeft ie doden stoppen moeilijk sinds land spelen zoveel hetzelfde mevrouw snap breng pakken druk verhaal lekker vrouwen schat vergeten gebeuren ervan kreeg waarschijnlijk hoi mogelijk mooie bloed wees nacht nieuws bed liet lopen gelukkig waarheid reden papa hoorde klinkt maanden vermoorden zorg dollar bezig voorbij terwijl sta zaken avond tien schuld veilig redden hart zult duidelijk stel the schiet eraan zes begin gekomen vol vriendin rond voelt baas moord ander klein fijn jaren mam lichaam eerlijk gezicht ver wakker ouders zoiets leren telefoon los per mama nummer fout mogen meteen slapen zeer dezelfde liefde alstublieft deel liggen erop vaak vallen belangrijk sterven oud neer buurt langs houd rest stond sir begrepen drinken team vertelde beneden vergeet vooruit hoort baan dicht inderdaad geval zetten oorlog mezelf tijdens maakte kennen gebruikt geluk hield wapen kop vertrouwen rust mond weken elk betalen anderen neemt recht nam jack kantoor gegeven ermee overal daarna tweede onderzoek welkom hard liever bewijs vanaf aardig klootzak stuk woord veranderen zin straks vent zus haat vandaan miss lieverd zichzelf nieuw ontmoeten werden allebei minder pap nergens kwaad erin ervoor kerel gisteren ontmoet miljoen film verloren probeerde gebeld antwoord noemen informatie boek stil kapitein kwijt enkel valt boos licht geworden pa persoon konden beschermen slechte ziekenhuis gevoel gegaan voorzichtig hond rijden eindelijk gesproken meisjes aarde ten normaal grappig heren voelen moordenaar mens president nogal gevangenis loopt degene prachtig hoezo kopen vechten punt vreemd trouwen contact verkeerd meen koffie verwacht schip ziek plezier einde stap advocaat begint begon enkele erbij gang gebeurde heer herinner opnieuw serieus zomaar pardon gevraagd controle getrouwd daarmee spel bedoelt perfect stellen juiste koning beloof grond waard winnen nadat gebruik naartoe begrijpen veranderd acht he gingen kwamen leeft leg gekregen langer verliezen vroeger lucht wapens verlaten probeert dames seks schieten toekomst behalve slim meest stuur leger woorden zeven brengt half hierheen trots spullen geheim helpt vraagt weinig ongeveer schatje sommige makkelijk kracht gedood gestolen tenminste lange ongeluk frank zodra werkte wilden eet slechts lief nietwaar relatie trek afgelopen val volgen ter voelde bekend bewijzen hoef via oom loop belde lijken sturen men slachtoffer genomen maand onzin meid erger idioot ziens dienst erover feest leek vreselijk eentje gevaar wonen grootste succes vertrekken jawel muziek mocht raar slaap joe absoluut vorige ruimte ieder schuldig goeie begonnen luisteren sterk omhoog totdat afspraak lezen zwarte vanwege hemel tenzij gisteravond begrijpt ene lag naast vooral fantastisch gered viel trouwens uh bank pistool noem bedrijf camera blijkbaar woont verkopen beide zolang straat geest vuur peter verkeerde moesten lieve geprobeerd meeste kijkt stierf hotel droom verliefd jammer gedacht let rug vertaling slaan gaten doel meter drugs gevaarlijk geweldige lijst namen deden jonge schelen goedemorgen dragen iedere excuseer stom jong zover betaald kende kleren gesprek lukt welk vertelt prijs voorstellen huwelijk tv missen schrijven groep herinneren regels vonden vliegtuig onderweg delen geleerd stomme bestaat vertrouw daarvoor shit trekken zak vanuit gebracht stem gezin keuze raken direct verdomde boot dom verleden gemist duurt gedachten situatie moe deal tafel band generaal reis partner leuke raad honger geraakt gebouw zwaar gast gestuurd geboren bracht rechter agenten bureau macht spreek derde regel kolonel ruzie oma zeiden speelt dronken vliegen luitenant gelooft arme seconden liep tuurlijk red gefeliciteerd koud regelen henry bericht vlucht moeite hel dame oog ma dansen teken onmogelijk gewerkt helaas grapje arm show lachen leggen sleutel wet liefje keek aantal zoekt extra zweer leiden mary lijk kapot bleef sneller gebroken uiteindelijk verdwenen kaart kerk mijne dode brand max betrokken wegwezen plannen volg lastig tijdje negen gebied beiden eind operatie diep persoonlijk liegen zwanger club respect steek waarvoor missie cool zon kost paard waarop maat brief raak rijk rij risico meestal witte getuige kwalijk rechercheur schoenen bar hoeven midden hopelijk lijn eer gezet zuster bal sprak aanval aandacht kiezen komaan rode meiden adres zee hoog feestje gekocht bevel wedstrijd sluiten daarvan volledig rot les ziel interessant slag sluit zelfmoord computer planeet bereiken verdachte gelezen uitleggen beloofd laatst winkel zul wagen angst muur leeg bezoek stelen gewonnen positie wisten sheriff bekijken helft warm keus vanmorgen park zulke nick heerlijk gevallen zaten rennen gewond sergeant volk dieren kort spreekt ah allen verdient onderzoeken haast dromen systeem meester kont enig ontdekt verkocht tante bewegen geschreven groter neus ach verklaring broek verdienen speel hangt vijand gelukt verschillende speciale verrassing vreemde sla geschiedenis erachter lul bezorgd hoogte vrede meegenomen zagen liegt bus belachelijk betere raam wijn mes ontslagen geheime gehouden weggaan weekend eh excuses getuigen bom inspecteur gehaald spoor held benen dachten waarvan tas thee overleven belt meenemen nek gevecht bestaan ongelooflijk slachtoffers drink ring donker links dichtbij bereid feit vriendje professor verschil collega spul boeken slaat alweer rekening gooi beslissing verlies been verjaardag lift tommy bob koningin teveel levend waarmee raakt draagt verandert trein monster raakte sporen opa zingen voeten lot richting knap duren speciaal gebruikte gestopt hoge gesloten boord bedoelde gepakt draai vannacht ijs enorme reed beurt koop appartement cel begraven indruk vlees strijd ochtend keuken energie vernietigen geregeld plaatsen gevoelens last la bedanken ophouden hangen kennis zware basis kat glas sloeg dankzij dader gasten zwart betaal adem boodschap grap bos geholpen godsnaam prachtige neergeschoten werkelijk gestorven huilen commandant soldaten jurk gevangen veiligheid hoek hiermee afstand kilometer regering stoel onschuldig kogel vlak stuurde fijne waarin voet haalt ontsnappen gooien rechts ineens ouwe test toestemming wraak breken rol opschieten kalm goud verantwoordelijk enorm bespreken noemt verdorie ervaring soldaat gepraat mark totaal gratis overleden moorden eiland beeld passen leeftijd noemde tekenen doorgaan boom uitzoeken dak besloten lunch vele schoon controleren gearresteerd schoot eraf achteruit belangrijke lees perfecte dorp eikel bobby dossier past code vieren geluid homo verschrikkelijk stelt slaapt bier hoelang eenmaal simpel zocht blauwe stukje vermist zorgt gat ouder schrijf schreef wens geslagen toevallig leiding edelachtbare bouwen geweten heilige restaurant sterft toegang verbergen draait leidt armen taak ware lab misdaad nadenken vakantie behoorlijk sleutels video levens geniet draaien vertrek betreft slot ms verpest proces opdracht programma klote leider actie waardoor antwoorden gezeten bruiloft vorm woon directeur goedenavond advies hoewel chris uren welterusten tijden volwassen vuile majoor radio aangenaam drankje maan kregen gemakkelijk vergeef klas krant langzaam kosten procent mist pad vrijheid verdwijnen gelogen beweging twijfel neef gemeen fles dol draag vis waarover rood hersenen der verloor taxi voorkomen medicijnen binnenkort doos terecht mening geweer bezit top wonder vergeven stopt hopen thomas ophalen wind oplossen jaloers rachel onmiddellijk gedrag stemmen ontbijt lol honden ontvangen verhalen rivier twaalf voedsel gauw volgt vaker adam keren klanten chef wint minuut detective verraden don geweld akkoord tonen genoemd gewone papieren verband hoopte rare brug jas bloemen trap mijnheer aanvallen leer opnemen robert schade blijkt bijzonder huid krachten zakken openen arts hoer gestoord gegeten echtgenoot bedoeling durf trouw bedenken ergste bedacht tegenhouden vermoordde nachts vertrokken knul engels start favoriete persoonlijke bepaalde sommigen momentje medische sexy burgemeester lee officier kussen date ster gezocht captain wezen roep details zomer dikke ruikt eigenaar motor universiteit hielp kus luistert gegevens beveiliging nagedacht gekozen betaalt betekenen verborgen publiek tanden rapport super vrije geheimen opeens beest afgesproken halve rijdt belangrijkste kamp leef steun afdeling honderd vorig rook boel vecht strand magie oplossing type rusten droeg wellicht beelden genaamd terugkomen voeren waardeer nauwelijks bad bieden verlaat duivel overkomen speelde pond ballen duizenden gedoe city nerveus locatie blik doelwit gekke meegemaakt twintig klant kerels loog post aangevallen oren springen gevolgd releases lach ontmoette zwak ziekte sterren trekt toilet steen logisch landen geloofde fouten verwachten dankbaar veroorzaakt duizend wow aangedaan jury verslaan vangen christus testen grens paniek nogmaals telefoontje steken ontsnapt herinnert paarden vaders theorie kleur prins vissen bron lid drank vergadering gebleven meerdere ondanks machine moeders signaal geslapen lijden stappen carter eeuwig vreselijke km doodde dik verkoop rechtbank harde genezen begrafenis veld straf uitgenodigd laag kies wiens schattig schot vijanden neuken broers jagen tevreden gaven taart domme flat manieren afmaken vriendelijk sterker vluchten pers project st vertrekt belang lukken geschoten prinses zwaard aandoen makkelijker gedragen bende ernstig gezond jouwe vingers las arresteren tuin korte gelaten vrijdag opstaan kunst sterke afscheid menselijke minister clark coach verboden kelder gezelschap bijvoorbeeld achtergelaten duur compleet to eng toeval snapt hiervan miljoenen war melk kelly lui genieten aannemen uitstekend tegenover dichterbij kocht stuurt volle schijnt lenen moed vergissing toon normale broeder kaarten films reizen ruim herinneringen gedachte saai roken truck gaaf tegenwoordig kwestie zette opzij gaande omgeving kip verstopt leerde vanochtend kast officieel aanbod sms vernietigd verliest menselijk contract lady mooiste flink majesteit sukkel stopte haalde verdiend genoegen senator buren internet vloer zwemmen bedoeld opgesloten ontslag bekijk borst schreeuwen bevalt hoger blanke redenen harder ontvoerd vasthouden behandelen berg noorden opgeven bepaald spelletje maatje daardoor omstandigheden opgelost heus koken vingerafdrukken trut eenvoudig hiervoor stukken tent pauze raden roepen leugenaar bek vervangen alarm interesse talent bereikt amerikanen kanker aangezien beslissen des cadeau kerst invloed geheugen station doorheen vogel verantwoordelijkheid pillen diner besluit vlug deuren woonde west huh verstand moeilijke juffrouw bescherming stilte bak papier erom volledige zojuist kilo vormen vaarwel storm hoed leugen ambulance opgenomen beslist pizza verdween ontdekken eenheid verzoek overtuigen militaire kogels toegeven smith gedronken high gekeken cent punten reet garage vrees big kluis slaapkamer vandoor wit bezoeken politiek mogelijkheid vertrok verdomd vervelend rekenen klap aanbieden streek zaterdag uwe zicht elf gewend reactie jazeker blauw herken verbonden reken schoonheid ho hank klus verandering vermoordt accepteren biertje helen gebouwd aankomen trok verhuizen waarde troep kust graf dans verdediging bleek taal grotere dier aanklacht overheid wed lossen huizen uiteraard gerust manager verdedigen valse lieten westen amper bekeken stal job maakten niveau binnenkomen poging behandeld overtuigd gewacht stroom wetenschap momenteel wauw liedje vals onderzocht duurde keel schepen gouden blind achterlaten gevangene voordeel gevangenen eieren verbrand geduld eeuw gescheiden snelheid aardige rotzooi heette brak lichamen bidden natuur wijs buik vinger king gespeeld feiten virus ha plus groene bomen personeel karen pakt plekken commissaris sara zuiden rechten veranderde stof badkamer leugens zondag erheen smaak aanwezig leraar maandag verliet leefde pakte bergen woede studeren sliep kleding stonden troepen eindigen feite hemelsnaam groeien piloot geesten controleer verslag ex heks daarbij waarschuwen melden oceaan gas goden mogelijke voorlopig verslagen gepland verdacht opgepakt voren knappe koffer zonde naakt neen plegen excuus verrast dienen graden ongelofelijk haten ervandoor opgewonden sterf dubbele boerderij rijke bord honderden klootzakken herstellen schrijft wc ernaar lord besloot behandeling morgenochtend orders tong vanmiddag redt ruil verklaren lieg kim leert tegelijk marine champagne liefste genade chauffeur wensen verdien godverdomme eenzaam wegens voorstel gouverneur graven terrein ontmoeting telt handel zwijgen ademen koos horloge staten ronde daarover verloofde pot donkere afspraakje pensioen vrolijk poort hoefde gunst artikel overval belangrijker netjes slimme aanraken reputatie ontdekte ruik brood vogels partij verstoppen komst verdieping dief voorbeeld geur dichter vliegveld markt burgers centrum volgde ontzettend beer alibi terugkomt brieven minstens whisky onschuldige stenen universum gezondheid daarheen wijze komende kerstmis haven huur plicht assistent omgaan fan materiaal hartelijk online onszelf stelde shirt bevelen vergat priester meent zelfde dossiers proost kloppen gekend vierde kaas opzoeken schrikken amanda gepleegd daarin optreden april veilige beroep black motief betaalde verderop jacht scheiden jeugd lokale engel kerstman doei toestand technologie gebaseerd lichten mars bovendien cijfers bewaren belofte vertaald teleurgesteld vriendschap medelijden ramp ren verzet richten steunen wolf advocaten dwars oefenen bezwaar bevestigen wijzen nachtmerrie groen minst eindigt verkoopt zwembad verdriet winter afgesloten geheel min verwijderd donder mobiel monsters interesseert leden gooide muren koers nat bekende waarheen hierin uniform voorbereid wild regen drinkt studenten bepalen briefje fuck berichten gok voldoende samenwerken lekkere ruiken klok gemeenschap redelijk wezens echter getekend overwinning klonk onderwerp verklaart olie bewust bemanning tellen degenen overkomt vertrouwt hang schoten seconde geldt delict groeten maag beantwoorden allerlei wandelen waarschuwing gewaarschuwd begreep kist middelbare training pik race geliefde nationale gedeelte wassen verwachtte scheelt ophangen douche reageren zwijg alcohol stoor verdiende gave sprong bewakers aangenomen model data oor jeetje spelletjes noch wedden meedoen winst gereed middag lijf donna onthouden daarop identiteit crimineel openbaar verpesten moordenaars bewaker beloofde zowel media letten breekt sprake kansen explosie indrukwekkend plotseling schutter hekel fort ingewikkeld lied vriendinnen besef spiegel gevochten lege onlangs stand woestijn gedwongen russen idioten gezellig lunchen hielden seizoen resultaten pagina vlieg bril spannend doodt mensheid botten busje herinnering kaartje pop verschuldigd gesteld hee zielig parker hal letterlijk banden route vliegt walgelijk gegooid smerig verwijderen uitzien beweegt hierover mannetje genie burger bedreiging lef vlakbij gevolgen gedag ontslaan nummers verzamelen jongeman huiswerk house koude verontschuldigen gevaarlijke lelijk verbaasd vuil ondertussen gelukkige leest at verplaatsen starten gerechtigheid onderdeel wijst scheiding welnee partners hoogste snijden soorten touw zijde ellende nep joden klagen zacht aap won dringend teruggaan eisen veroordeeld neerschieten vloek stijl smeek rand verrader tel romantisch zorgde stelletje hersens verdwijnt middelen roept leveren dekking onthoud hof politieke cheque schaduw kasteel lagen dertig branden leidde resultaat aangekomen constant waarbij wanhopig verkracht winnaar waardeloos merken doctor ongerust snelle slet fiets vocht opruimen daaraan gsm gewild overeenkomst spring schilderij middernacht brein richt onbekende vervolgens iemands fabriek geschikt ontspannen win broertje gelopen apparaat storen handelen dwingen optie slang amen student hoorden opdagen volkomen makker duisternis briljant schouder godzijdank lacht dwaas wachtte verdrietig bereik gozer gezorgd spion wond campagne boston mogelijkheden dinsdag lever avonds weggegaan verbinding dek meegaan nieuwsgierig helder omlaag borsten oosten namelijk schande ondertiteling overeen kanten warme gewicht bedrijven stront vet geschenk negeren goeds justitie sneeuw aanklager zand sport besefte versie minste hartaanval bo as illegaal vertrouwde voort varken prettig moge donderdag straten hout bovenop etentje sindsdien vaste moeilijker merk verdachten durft opgegeven weggaat truc el wegen planten pen aanwezigheid stemming bravo overleefd gedurende magische levende therapie geplaatst grijp gericht voorafging duwen tip sociale opeten daarbinnen beloning dapper concentreren heleboel beschikbaar seksuele bezorgen koopt hek bied huidige on achterna verenigde golf suiker lippen zuurstof gevoelig herhaal gras gekwetst smerige filmen daisy tunnel rock verstandig organisatie voorgoed families betwijfel meekomen geruchten redde doorbrengen puur stak diamanten lading bevestigd stinkt inclusief oudere verraad interview middel geboorte nicht momenten podium effect vijftien houding veroorzaken verpleegster lig bibliotheek schrijver beloven identificeren hut goedenacht volgend gecontroleerd beroemd masker scherp trainen kamers kampioen graaf oproep achterin beters veroorloven helikopter zekere gelegd miljard vies geintje uitgaan weleens bruid voer praatte aanwijzingen eva benzine wegging keizer vrouwelijke voeden studio gif uitnodiging probeerden datje ketting schitterend velen zekerheid kliniek museum handtekening bevrijden ramen rechtszaak dokters rijd kopie rende vampier personen tieten expert feesten white zegen rommel mijl daarbuiten opleiding bedenk live beschermd roze legt walker flauw gewoonlijk telefoontjes pech grootvader junior voorzitter miste bodem gevoeld repareren bewusteloos bommen zusje opname pols herkennen hartslag hete behoefte oorzaak kiest brave centrale dochters bewezen danken gestoken rat koekjes weglopen leuker medisch kopje gelegenheid zijne grenzen betrapt achteren bijeenkomst uitdaging onderhandelen overvallen triest slagen kruis technisch gooit fantastische beschermt beantwoord positief vieze bewijst brigadier ogenblik kalmeer hoogheid droog admiraal schaam excuseren vroegen kleed leid maaltijd gereden interessante vuren gezichten fantasie aanpakken namens afhandelen stress waarschuw bijbel studie ofwel kaartjes schema gelul vers biedt aangeraakt besteld overnemen waarderen tranen ontspan geopend documenten mammie groots eventjes boeten staart prettige ondervragen schedel tijdelijk overleed klinken demon morgenavond vergist aanslag proef steven ontstaan kennelijk beslissingen smaakt soep nul green oordeel bloeddruk wegkomt hoofdpijn vijfde penny hieruit terroristen rekeningen pijnlijk fase blazen teef bot ei beroemde chaos verbaast gedumpt tekst uitzicht vooruitgang maagd bijzondere lafaard mei dodelijk geleid bestellen plassen opgegroeid teddy ontvoering boze affaire kreng verzinnen sigaret vat verspreiden vullen vermogen realiteit doodgaan diegene betekend pakje buitenlandse telkens slechter verander promotie overstuur dominee keuzes bekennen levert verdwaald federale kranten patroon relaties bedreigd wetten herkent boodschappen zenuwachtig koninkrijk aanwijzing breek chinees uitvoeren haatte vrachtwagen tank vanzelf schone beschadigd realiseerde verbranden klasse riep onbekend humor theater koorts overheen ingang stabiel openbare dure noodgeval reageert uitweg psychiater gedraagt datum correct gedraag nood wiet woning betekende instructies natuurlijke wonden afdrukken netwerk info periode uitziet meende doorlopen simpele achtergrond bijzonders broeders dubbel afgewezen kerstfeest lou hartstikke schuur veronderstel emoties achterkant schudden beschuldigd kwetsen negatief arrestatie communicatie vloog nachten uitmaken vermiste hierbij hebbes allang trappen langskomen coma daad kut knop bevriend geraken beslag artsen beet doodsbang bewaar casino afschuwelijk diefstal legende grot proeven gesprekken grijpen oppakken terugtrekken applaus zoenen toren eeuwen eigendom verschrikkelijke criminelen bood verplicht zieke beweert strafblad voorbereiden vijftig zone loslaten portemonnee longen ingehuurd meegebracht gebrek ruilen mankeert zwakke aantrekkelijk verplaatst no uitgeschakeld vliegtuigen spencer tja dronk riskeren weghalen passie kandidaat smeerlap sigaretten toont serie status voorzien mooier rit bescherm discussie medicijn rijbewijs televisie meld verzonnen aangeboden ellen ministerie daden krankzinnig populair indianen verzekering koelkast duistere pest overgeven arresteer nut stervende ondergoed euro incident zing mijzelf commentaar ervaren doorzoeken vak vriendjes dorst koe tenslotte vandaar jonger flinke check titel privacy heelal verspillen speelgoed dagboek voorwaarden gemerkt tape hol bewustzijn vlag werkten moderne rollen angel gespannen terugkeren crisis zoektocht emotioneel overkant premier greep eenheden beseft rechtstreeks weigeren avontuur lust tevoorschijn roman glimlach groeit ras amerikaan plat goedkoop strak spanning inbraak karakter opzet lessen college boy ernstige geweren verlegen toestaan paspoort county vleugels madame juni snoep apart oudste uitschakelen voertuig kostte september jochie link puinhoop agenda steekt nazi spraken chirurg jee mochten misdaden brachten bekentenis laptop vergeleken diepe stukjes robot nuttig uitslag zout ratten slimmer afval gebeurtenissen temperatuur bemoei ongelukkig bezocht tijdstip overste verbergt drukken snappen knuffel diensten erdoor betekenis veiliger aard opgegeten gevolg moedig teruggekomen loon frisse daarboven herkende lelijke woensdag handig fortuin vrijgelaten journalist vielen wennen bleven ambassadeur acteur geslaagd hing computers schoonmaken snelweg plastic experiment morgenvroeg undercover commando gekleed star gemak overleeft boss eerwaarde motel long tweeling draak schakel favoriet heten legde zusters kooi opgehangen beheersen demonen drankjes wetenschappers concert vermijden katten kwetsbaar kleuren raket straffen bestuur verloofd zonden verspreid draaide heerlijke augustus cadeautje centimeter contant testament meesten juli waanzin gedroomd handschoenen zender wreed pappa eerlijke rotzak mysterie symbool profiel opties traditie schulden hup waag go massa gewonden ontkennen getrokken bezet opgevoed verkeer knie heuvel bid verdwijn accepteer timing slechtste penis benieuwd steden aangeven uitkomen glazen hitte set maling wade ton mm chocolade bedrogen brandstof verwoest verf munitie paleis werkelijkheid yo gewapend gekost nelson toespraak recept helden enthousiast scherm goedemiddag gele actief politieagent kleiner joch lokken oefening varen kwart commissie stiekem afsluiten inpakken bewaard winkelen beesten vrijen techniek brandt mobiele luisterde interne toegestaan hall beleefd blok zielen generatie verlangen revolutie pastoor drama maal laden moeilijkheden bedrag aandelen bevallen willie schoft lawaai eeuwige uzelf attentie plant staren konijn beroofd zussen huren misdrijf overlijden doodgeschoten toekomstige procedure trouwde douchen stierven jongetje gokken beweeg duiken kindje fruit bevroren erbuiten sloot steelt grappen vloot uiterlijk verhuisd doof terugbrengen schamen machtige all tempel walt volwassenen wetenschapper weduwe kanaal gemeld watje dient speech goedendag versterking voorraad legaal bevat dollars korporaal overwegen vee metro afhankelijk weigerde speler gereedschap misbruik besproken aflevering chip mobieltje reclame combinatie behouden durven gebouwen goedmaken verkrachting jersey pure weggelopen opgeblazen getraind illegale website firma bloeden schop wiskunde originele verwondingen nest kostuum hoofdinspecteur meg standaard zochten stok blaas gloria weigert time afspreken hoofdkwartier gus bossen verzeker rex zenuwen vermoeden jonathan hoofdstuk symptomen plekje bemoeien kern behandelt bagage gehele voorgesteld jasje begrip sowieso braaf opsluiten gij misverstand laarzen uitgevoerd borg doodsoorzaak football bevrijd gewoonte cirkel moordwapen telefoons boeren gerucht bijten explosieven motoren opzetten trekker vermoed internationale lesje blue wegkomen flikker lager schoppen fans opereren borrel noemden kok dozen hoeren broodje zingt dieper toestel happy belangrijks hogere stevig hoeveelheid waaraan hufter ontworpen dankjewel mamma rots boer buurman bouw versieren ontploffen ochtends dumpen gisterenavond gevuld klacht bestond dodelijke strategie volhouden begaan das informant verwerken trouwt halt auditie lijdt canada draad ertoe uitgeput pikken ruimen inzet haren slaaf schreeuw koninklijke lage liepen bewerkt concentreer zaal jarig grapjes piano ontwikkeld kou vaardigheden gestraft omdraaien besmet spoedig beurs schietpartij opblazen up vergiftigd leerling algemeen zonen ongemakkelijk indien prooi bevindt aankomt uitgang jongedame goedkope bewaking huil klimmen november uitkomt spelers bijt schreeuwde professionele bestanden voordeur slaven regelmatig mysterieuze doorgeven modder kroon maffia functie verward veranderingen sectie vreugde serieuze nuchter typisch rechtszaal overdreven beu buitenaardse vergelijken nagels telefoonnummer snij droomde zeep accent gefaald werknemers krachtig geneukt bronnen zelden falen congres verlof secretaresse schouders afleiding schakelen gestoorde jungle juwelen riem geleefd oproepen schoen opgevallen herhalen relax exact enge caesar avenue troost aangeklaagd verre hakken gewapende oktober uniek professioneel recente duw opsporen lek cellen teams allemachtig kenden voetbal achternaam levenslang defensie bond turner earl opent parkeerplaats grazen ambassade verdragen bloem vrijwillig geobsedeerd pierce pleegde bloedt regelt aanvaard kalmeren hersteld tijger monsieur overeind klop wenst stille terugkwam pet kleintje kwartier doorgaat verblijf script innemen tekort ritje porno vrouwtje tof streng grootmoeder clown loyaliteit zweet cultuur tiener wijf doorstaan drijven plots verhouding geladen totale respecteren doorzocht beledigd gebeten verstop complete beleid detail apparatuur achterhalen voortdurend scholen traceren praktijk bewijsmateriaal smeris seksueel klappen keken verstaan troon elkaars verrassen bedank kwijtgeraakt warren liefst se bevolking verbeteren trauma elektrische cowboy engelen bitch salaris voortaan bruin emotionele blank lamp district vermoorde arrest stoer verklaar banen lente palmer geniaal achteraan dekken onbeleefd bestand machines radar extreem ingebroken militair gebruikten morgens getuigenis bod gebakken stapel jen misselijk front bingo wolven plaat rob paus overdag beschuldigen lex getest treffen succesvol opening terrorist heksen politiebureau beroven schaal reageerde ontsnapte verschijnen janet maart insecten schok zeldzaam kritiek smeken put superman ontbreekt bijeen besparen naaien offer mia autopsie zowat verse zwaartekracht vanwaar helm gesneden regent verhoor riskant dieven leerlingen inzetten opstand schild sukkels zinloos versta mannelijke verkiezingen fysiek paradijs actrice jager leiders staf aanklagen toezicht geluisterd lichte activiteiten nutteloos apen sokken opgezet onzichtbaar echo wonderen luid straling beseffen nichtje boeien behoort charmant planeten daag verslaafd voorkeur genaaid vredesnaam kwade noodzakelijk gebeden tovenaar prijzen gemene ontwikkelen ademt stapte technische praktisch circus ongeval teruggeven protocol schut biologische duidelijkheid rondje checken ai doordat bruine klaarmaken leed marge schijn infectie dagelijks voert mislukt stapt daarnet bedekt opwindend zogenaamde baker ogenblikje amber autoriteiten medicatie ontploft contacten operaties raketten prioriteit special intelligent therapeut huilt koper vervloekt tegenstander au satelliet afnemen uitleg kofferbak fascinerend grand service schuilplaats schilderen mekaar boekje hope kruipen tempo depressief huisje shock joodse afgeleid product passagiers aanpassen uitmaakt ongetwijfeld aankwam overlevenden bestemming gewelddadig winkelcentrum sparen spreuk papierwerk tandarts analyse menigte baard oppas ceremonie omgekomen bakken officieren verknald vrijwel vergif mariniers scan tenen tegelijkertijd gene beschrijven eenzame chips grootte verrot gezonde luxe pijp afgenomen huilde vampiers speelden am bekijkt veertig terugkeer oprecht maten gelegen verzekeren vergunning geschorst werelden geleend alvast pil beschermde oppassen uitnodigen nucleaire verklaard minuutje uitstappen dadelijk noord vastgebonden eikels hunter gijzelaars mazzel blinde lost lijkschouwer naald vreemden koeien pan heilig sterkste lukte wachtwoord instinct beperkt hamer bewaken slaag leeuw wisselen metaal creditcard jarenlang staal chemische zeuren sector vreemds rondlopen acties tuig genoten toast getroffen herinnerde reeds tegenstelling gekken transport communiceren koppig deken doelen hobby lening schei vroege rebellen natie figuur nakijken redding alhoewel verbazingwekkend beschouw atmosfeer lachte id twijfelen examen aantrekken jagers kalkoen huwelijksreis elektriciteit steeg wodka warmte verdere kwaliteit uitstekende rotsen tragedie doorgebracht pat politieman koppel tumor appel jan treden wolken gevlucht stam straal liedjes dwong poten afvragen uitgevonden gitaar verzin terugbellen kletsen december uitzondering plaatselijke trui organiseren compliment minnaar kudde hierna neuk adviseur opgehaald zesde aankan muis lieveling respecteer spieren haak aangetrokken violet wijsheid herstel nachtmerries connectie gehoopt ticket eenvoudige blanken harten verzorgen gedicht inzien kap knal intussen kleinzoon verzetten jaagt grey eis buitenland ongeacht krijt oven gps januari benjamin roos leuks zachte air grondig bestuurder vallei aanvaarden heden hieraan achtervolgen database weddenschap dc achterlijk vereerd receptie stoort menu opende klooster oogje voorstelling gestaan gebeurtenis hoofden balans uitspraak logeren schrik medewerkers tatoeage visioen dealer nieuwste dekmantel scheppen overtuigend specifiek knopen ranch boter golven belasting ridder tanks bezoekers waaronder gewoond speciaals diploma liter ontwikkeling wandeling handboeien zielige inwoners out stoere rechterhand geluiden achterdeur mode afspraken groepen teleur behandel banken hecht springt blonde unieke litteken tapijt kunstenaar flessen blond systemen schurk teleurstellen termijn eindigde beschrijving onderschat kloten slangen nader rent gebieden publieke maatschappij opletten positieve vette romantische organen beledigen loser cake bestuderen stort stalen varkens verberg spook hierop ezel jongeren diagnose geroepen kijkje spijtig duim vertelden tientallen economie weerstaan gebruikelijke gigantische finale gezegend directe gewist beweren hechtenis raadsel langzamer waardeloze spionnen stoelen beschaving erna bedriegen foute oranje verbind wijk traag eeuwigheid eerlijkheid woonkamer hot bereiden vreemdeling goedgekeurd serveerster fysieke dappere omkleden haai ademhalen zakenman geopereerd grijze daten kwijtraken lengte vereist lijnen ontwerp betrekken ongewoon elders duister bepaalt zilveren ondervraagd handdoek expres luchthaven coke lerares origineel dosis machtig voegen mietje gekust inhoud ego nare waardevol voorkant hopeloos afgemaakt avondeten uiterste realiseer blad geel bewaakt negeer snor eed klopte academie afzetten gewassen verlopen voorouders dreiging linker record vertrouwd dieet hoorzitting bliksem knoop duwde revolver wissen supermarkt gevechten ploeg voormalige samenzwering kappen zachtjes handje stadje lakens tieners vrijgezel beschoten boeit voorwaarde hiernaast instappen fox geweigerd schilderijen gestudeerd activiteit opgeroepen uurtje match zilver medaille stoute weetje letters pappie doodstraf herrie principe leve cd samenwerking microfoon bewonder pissen fris sperma reeks oneerlijk dergelijke boten flash mol zonsondergang afwachten saus borden ruby campus seriemoordenaar olifant grof bevatten geboekt hai verrassingen munt blut geschokt agressief vest rondhangen merkte vrezen psychopaat aanpak hemd overdosis bonen hunt geleverd belooft schapen uitgelegd vrijuit boem saaie geregistreerd visie eronder hare grappige tegenovergestelde pakhuis invasie koste kroeg honkbal opslag puppy voordelen halverwege tand vaag geland ontmoetten buddy kraken comfortabel ongelijk overhoop geil verscheen gezag naderen butler schijf jonas jarige verbroken shuttle twijfels madison bestwil jood geloofd cash ladder onderdelen allergisch gemakkelijker zakelijk goedkeuring uitgemaakt beschuldigingen trip hetgeen verontschuldig sloten blote bloot uitkijken anonieme losse verbannen aangepast wrak raakten potje beren poesje bewegingen diverse voorwerp bezittingen klassieke omheen ontdekking document verschijnt klem zombie oordelen zweren criminele ingetrokken opera rugzak alfa tests bukken jongere parfum begeleiden dj plaatje party verdwijning weefsel keert absurd ultieme erica verbinden mmm ingezet nabij toegewezen zake dozijn parkeren tegemoet koffers bewoners intelligentie hierdoor kleden heftig gil rapporten rozen gastheer ontvoeren verondersteld hans feestjes geactiveerd hoopt erfenis bovenste rechercheurs plank dun anderhalf boete assistente vernietig opgeruimd regisseur zooi platen logboek zestien zuiver executie vrouwe zuur geluisd forensisch moordzaken lucifer kuste piloten kippen bon slepen stijgen krijger freak gejat leefden magazijn buit onschuld omgaat buitengewoon goddank uitgeven andersom bedrog sociaal pijpen haaien glorie ouderwets bezitten deelt breuk alsjeblief huiszoekingsbevel kenteken marinier onderzoekt merkt schreeuwt meemaken aandeel weiger kabel scoren overtreding bescheiden synchronisatie gold vluchtte koppen krachtige groeide artiest vernietiging wagens voorlezen aanklachten jongste bizar gelijke brandweer vochten tijdperk divisie overhalen drukke ingenomen meenam zuid steel besturen rolstoel geliefden zoet vliegende uitgegeven sessie spuit ruimteschip zonsopgang rijkdom overtreden complex gevlogen conditie samenleving verzekerd herkend steunt khan resten veroordelen betrouwbaar vlam werknemer chinezen tweemaal rang mille tekening idiote zelfverdediging losgeld vervoer aas moois bijnaam binnenkwam uiterst verzamel persoonlijkheid ritueel nadert salade verkeerds ringen obsessie stank vermoedelijk zinken bestrijden inzicht gids zong delta menen badge single hoede bezeten tragisch opnames gemiddelde eend uitdrukking anoniem martelen re vastgehouden leken gebonden site stijgt verrassend afdruk ziezo verschillen huurde dog signalen bladeren bedreigde droge stoot diamant conclusie verbeelding sneed druppel armband ham proficiat beland scenario schatten schrok ironisch polen fooi afgezet verdrinken bestelling vuilnis betaling gevoelige voormalig brutaal identificatie verdronken rechte schuldgevoel vooraf ontvangt meewerken opgeschreven bloeding onthullen beoordelen gezworen zachter lastige zoons uitzending wang ziekenboeg metalen instituut afleggen gedreven winkels verschillend persen kameraad mishandeling vormt doorbraak patrouille aanraakt juan persconferentie februari klachten rijst ongepast uitrusting danst hap bastaard durfde koekje wekken tickets regio beker cola verhogen budget rustiger fraude specifieke neukt voornamelijk uitgekozen aanzien ontbijten ober kilometers cat bevestiging failliet stikken buigen verleiden veroorzaakte toneel vang kapper schuif object geit aantekeningen zeldzame hals baron smeren duidelijke plafond gewelddadige dien verkloot album gillen dvd voorwaarts hinderlaag drukte waardevolle zinnen weggooien woonden act joods rustige trouwdag bijl satan verwarring woedend meegaat zoete toekijken connecties toppers baantje voicemail basketbal order ziekenhuizen piraten keertje kid trakteer magisch toevoegen collectie den storing tjonge rondleiding routine oplichter game onderbreken gebaar eren zuigen zichtbaar non knippen room duizelig rondom spoken ergs dertien volwassene tralies barst methode zitting gekund ingelicht ingediend dreigde voorsprong messen probleempje afleiden kikker afgaan smeekte congreslid naakte vriendelijke andermans opgemerkt ontsnapping klaag opluchting indienen intact cadeaus vrijlating bol republiek close irritant bevestigt vervelende veertien kerkhof generaties relevant suite vernield sfeer iris nesten landing goederen luizen alternatief reist vermaak gevormd plaag term lancering houten verkennen ongedeerd rookt dutje religie taken verwarrend misdaan vul omwille acteurs moeras werking verbazen ontvangst beleven toonde ideale gezinnen briljante medewerking pijl trouwe scheren schilden overgenomen state geduwd cm opgelucht bedreigen zwakte tussentijd luchtmacht uitzetten echtgenote experimenten overduidelijk littekens late stuurden hapje zolder bediende recent tijdschrift gordel voorspellen uitpraten senaat ontkomen getrouwde dringt bioscoop mannetjes slechterik achterliet ondergaan verkoper geaccepteerd gun fotograaf afgezien geblokkeerd villa tunnels bezorgt makkelijke aliens bocht storten gebed productie vagina geslacht natte ondergang pony vlammen rechtop democratie beslis werpen blokken boog tevoren opgeleid onderuit schaamte down gehuurd voornaam scherpe dierentuin worst toegelaten schaduwen vergis hoever inspiratie stevens vuurwerk beveel oost grijs afgelegen binnenkomt wedstrijden poppen stier inmiddels hooguit eender batterij binden flirten stout staken huisarrest verblijven aanzoek hardop remmen schijnen genetische overleggen mijnen kamergenoot toelaten ribben ideaal cadeautjes hotelkamer bedoelingen tekeningen koel pater inbreken materie oppervlak hertog overgeplaatst kapsel software bunker terugkom gekkenhuis bezorgdheid teen harte so morfine keihard binnengekomen waardigheid onzeker ingaan verwachtingen bepaal arbeiders afkomstig goh gefilmd scene schenk onderwijs veroveren toneelstuk conflict joel nier zwangerschap opgepikt klim opgebouwd codes glad ouderwetse onderdak smeer verkiezing ernaast aangereden business schandaal aangehouden waardig daders realiseren protest handschrift verstuurd voorhoofd spaar publiciteit aangifte medeleven verborg bevinden onderhouden alf zevende leraren terughalen landgoed formule onverwacht heuvels griet griep juridische gemarteld runnen religieuze platteland mulder duik afpakken gediend broodjes griezelig loyaal volgorde ondervraging politici weggegooid aha aankomst emmer exacte honing vermaken misbruikt doodgaat herfst ongedaan zelfvertrouwen sterkte wetenschappelijke recherche laboratorium geduldig gesprongen beroerte trainer uitgezet thuiskomt fatsoenlijk zombies vergelijking natrekken ontvang althans accepteert gepast geparkeerd ondertekenen kolonie gespaard rooster vlek standpunt makkie instelling plaatse vertrouwelijk rico weegt kleinkinderen duivels diepte meldt portefeuille achteraf meubels slagveld tijdelijke bind tekent opgelet score onwaarschijnlijk produceren gedeisd buitenaards puin achterste bijen aankleden conferentie oprotten extreme vos acteren fietsen gordijnen discreet beschouwd opvoeden eilanden excellentie bedrieger vriendinnetje slimste bazen borgtocht financieel besteed zoen garanderen gedeeld vleugel partijen aardbeving inlichten verklaringen bespaar stijve zwarten persoonlijks stoned bezorg tekende destijds valstrik geliefd omsingeld overwinnen neger ava suggereert mislukte elementen opgroeien algemene opbouwen kaarsen ns waarden gijzelaar effectief dolgraag scheuren do nagetrokken voorheen voogdij openmaken dok zuidelijke ademhaling drug studeerde ingepakt ontwijken japanners stoep unit gerecht waanzinnig buitenkant behandelde schuiven bedenkt puzzel insgelijks vervolgd zero ondersteuning immers gram verstoren betrekking ijskoud tak advertentie cursus oppervlakte sap gereserveerd achterom vertraging knuffelen opknappen hoera ophoudt verzameld focus noten zakelijke georganiseerd mortuarium potter hemeltje pannenkoeken verdelen achttien ere presentatie neefje vaart automatisch succesvolle discipline integendeel joh reserve bonus spike kar doorzoek vervelen kaal hint oorlogen vergeeft gore praatje tattoo ontkent snelste analyseren uitgezocht eerdere afloop tour uithalen chocola logica belangen binnenkant wetenschappelijk wanhoop besluiten belle meten opwinding uitvinden popcorn ais chili opmerking meeneemt container ruw zulk voorraden kin miljarden opleveren del gemeente illusie hit competitie wolk strijden haalden aanviel oppikken dwingt veren ijsje koningen verkleed cross frequentie doek toewijding vergiffenis vuist abortus geduurd morele manipuleren structuur alien vrijlaten verveel aanzetten kamperen trokken investering attent toeristen opstellen slikken tequila geraden verricht kandidaten verspild gewurgd vervoeren omringd uitspreken hondje doornemen werelds opschrijven familieleden barbecue verspilt poosje chirurgie dineren voltooid luis korting afschuwelijke binnenin inhuren evolutie kleedkamer kassa alert envelop verhuisde klink gewonde gehecht kale gedroeg stroomt dunne nauw hypotheek preek generator blijken kleinste journalisten pesten leverde afgevuurd geadopteerd aanvraag pier opgezocht lobby arrogant gigantisch lucky hoofdstad kardinaal drijft beschuldiging corrupt benaderen krediet balkon paal worstelen ongelukje vroegere godin spin lam zwaarder pooier toegewijd ijzeren korps gray draken uitstellen baxter krijgers blootgesteld makelaar leegte crash overleefde willekeurig concurrentie festival onthou wrede romeinse giftige familielid bisschop achtertuin poetsen afwezigheid onderhoud verloopt zijkant gelukkiger situaties infuus visioenen zwerver verdeeld ervaringen vooraan zwangere moeilijkste jeep gehoorzamen scheur opgehouden dreigt boksen schilder onderbroek gegroeid pret boeven negatieve tegenkomen talenten vrijwilliger continu vervolgen vrolijke jaag opzettelijk observeren verdrag diende inval lori notities tassen behulpzaam robots geestelijke hamburger kanonnen afgepakt kook oversteken inlichtingen ijzer dringen woest kookt kleindochter aller melding samenwonen bondgenoten verwoesten geloofden ouderen kotsen mentor principes wenen welzijn drive lint verstopte chester avonden depressie hm onderneming levering uiteen veroordeling knuppel sieraden beloftes karma cv gangster romantiek opkomen pub allerbeste binnenlandse maatregelen reus sjaal verspil liefdadigheid vloeistof donuts wo bouwde vertragen geboden aangetroffen ritme pyjama wreken koerier gestemd raap sodemieter sigaar opendoen getallen rijtje gegroet hacken wereldoorlog kanon debat smaken deeltjes besteden verspreidt complot fatsoenlijke indiaan verbreken chique stoffen maximaal leeuwen bestel smakelijk afzeggen neerschoot katholiek quarantaine gecompliceerd haasten raadsman wrok veiling kater aangepakt etage vernederd pakket vergeving hetero maf schaar batterijen overweg lezing vrijdagavond til gister groentje enigen weerstand telegram intiem regenen droevig ontdekten vervanger poep opneemt razend barman likken evenwicht norm uitstaan stoms repetitie onderscheiden bedoelen jon bloedbad zonnestelsel run rooie lesbisch klaagt daalt paste neergestoken massage bovenaan wen datgene verlamd breed nagaan jaloezie belediging vrijwilligers huurmoordenaar voorkomt yang marc evacueren vervloekte romp giftig verlegenheid geschikte racen boeiend geoefend buis tocht schenken weldra intens afblijven modellen autoriteit versteld kartel geallieerden emotie praatjes droomt nieuwsgierigheid aangaan urine leen informeren ondergrondse dramatisch terugkrijgen pistolen poker passeren krap gecondoleerd prostituee kapotte dierenarts gul omver verdergaan eist personage biefstuk vernietigt lagere tering weerwolf portier verleiding overwogen get klauwen nadenkt vraagje vertegenwoordigen realiseert specialiteit nieuwjaar inkt genen limonade zoontje gescheurd garde shot keerde ontwerpen pope crew doorgang kantine geschreeuw liefs weeshuis allereerst onafhankelijk center vechter patronen abraham afgelegd stralen deels zeil overleg vermeld opgedragen taai flesje dwing hak gevaren ongelooflijke dagelijkse hierbinnen mager voorwerpen dessert corrupte stiefvader thema zeilen onzichtbare dienaar ingesteld onverwachte gekookt producten jazz controleert injectie twijfelt ganse klojo mafkees beveiligd gates kleinere condoom herinnerd milieu ondernemen aten evenveel tegengehouden voldoen magere bewoog daglicht koppelen moetje bijdrage voorop art sportschool waarschuwde mythe oogst verantwoording gin ontlopen medewerker zweten leukste facebook grove tegengif kluisje coole begraafplaats federatie rondkijken aparte behoren formulier intrekken wetende plaatst industrie vlekken feestdagen demonstratie goedheid clubs oorspronkelijke charme verhoren groei regeren pijnlijke redder secretaris zwaaien verwijder ondertekend maatjes verzorgd dwerg wijd grootse fel toetje bekeek feitelijk huisdier overleef kostbare aangegeven schaap vonnis historische noordelijke volgden antibiotica tehuis boft spot heli verontschuldiging handdoeken han ikzelf opgelopen rijp tik roekeloos hongerig beschaamd misleiden kaliber instorten zaterdagavond ram raven permanent onderzoekers verkrachten wortels clean wenste flauwekul betrapte uitgesloten tekens slordig aankijken verbond vuurtje hoogtepunt moraal pro onmogelijke beroerd ruwe ontploffing specialist betrokkenheid voorbestemd ingewanden li drukt spek duidelijker balen slechteriken types plekke richtte lik dichtstbijzijnde poeder tips experts cruise spellen league feliciteren terroristische dolk weggehaald billen ruggengraat nette vastgesteld genot terrorisme tegendeel bedienen aandoet strikt schoongemaakt glaasje bedroog degelijk stortte achterover kaak willekeurige rede woud geteld investeren corruptie enigste tekeer solo gezeik bekent regeling inkomen concept zonlicht melkweg aflopen gratie aangesloten nerd genetisch kick bestemd geknipt profiteren misdadiger plaatste verrekte afgestudeerd like vegen blokkeren daadwerkelijk uitschot aansluiten wielen douane gerepareerd schijt gelden gehakt afbreken heil holden engerd doodslag consequenties lastigvallen memo ambitie whiskey geneesmiddel reageer brandende verslaggever hoogst zaad pissig creatief onderzoeker ongelukken garandeer stijf duikt moreel verwelkomen worm geschrokken palm schijnbaar altaar quitte beveiligde daaruit sloegen nodige garantie overkwam afgesneden genoteerd gravin plas bedreigingen instrumenten condooms toernooi orkaan speer regelde vega gezakt instrument belachelijke home aanhouden tang buurvrouw bouwt bijhouden weggestuurd misdadigers apotheek belletje gezegde kameraden neergelegd opgeslagen martini cape ontstaat betrouwbare angsten bedreigt gearriveerd bridge verblijft binnenuit perspectief jurken activeren teleurstelling interesseren aangaat voerde strepen smelten adoptie groenten stoom moordzaak vrouwtjes beperken thuiskwam afgevraagd aandeed uitgaat poorten mount begrijpelijk vingerafdruk rok lippenstift lokaal eenzaamheid gorilla inrichting doorgesneden aanvaller geschapen anderhalve rechtvaardigheid appels daarachter snijdt pruik handelt fataal darren geschopt dalton poen sherry luie middags integriteit peg nieren gevleid walvis lampen achtervolging exemplaar getrapt omvang oeps mannelijk munten stripper aangewezen activeer sensoren bijzijn zorgvuldig vredig zalm dam vizier roer trieste afgeven verspilling filosofie neerleggen vreselijks kleintjes daarginds ernst dumpte mal uiten roem hierboven rechtzetten stopten opdat verrek jam uitgerust actieve overhemd administratie hotels architect vastbesloten geneeskunde death opofferen wachtend heerst marihuana yoga voldoet verkrijgen stadium definitief planning rouwen evenement slap zijden onnodig handschoen ingenieur doodschieten sandwich belazerd lichamelijk rukken lepel linkerkant dalen belangstelling stevige archief mieren achterlijke wisselgeld schattige tiende voorpagina ontving vulkaan bestudeerd vijandelijke graad afgeslacht beheerst tactiek senior vluchtelingen outfit uitbrengen adrenaline cheques olifanten praatten erfgenaam schurken vergezellen welnu wiel kinderachtig levenden rotten schrap kit pand indringer gestart hoorn locaties vrouwelijk voorbereiding malen serveren prestatie glimlachen belastingen ontdoen voorgevoel wederzijds paren restaurants focussen gewenst pasta pijnstillers bendes potentieel compagnie vangt beschuldigt langskomt opstijgen uitgebreid bedriegt opmerkelijk smokkelen bedden verhaaltje luik verontschuldigingen eruitziet assistentie complimenten ruk buitengewone tournee uitstel donor expeditie kruiden square alias madam doorgegeven mix stromen box bespreking koets lanceren handtas foutje rijken gehackt sleep opfrissen uitgezonden poot bruidegom reisje zenden nodigen zwijn ballon chance paraat missies verdoofd plaatsvinden gecheckt zuigt stunt talloze voeg baarmoeder web rechtdoor voorwaardelijk psychologische knijpen vel minnares genoot kreeft rechters alleenstaande beschikking bridget eindje mail bevonden afspraakjes getal ondersteunen wateren dook zadel draden landschap stichting rondloopt krabben bevolen pakketje posities invullen tegengekomen marteling mentale zakt namiddag rio kaars lijstje vuilnisbak onvoorstelbaar ellendig vernederend wettelijk granaat bui inhouden opmerkingen initiatief dreef terugbetalen psycholoog gemma zeventien kauwgom pudding afgerond wegga opgesteld ballet velden vlogen mysterieus verdedig lekkers biertjes kneuzingen spinnen binnenvallen inhalen kolere getoond alliantie vierkante ventje tafels adopteren paps alcoholist goedkoper loos nauwkeurig verzameling ontsla mengen beschouwen golden concentratie meebrengen burgeroorlog spirituele kristal verdiepingen name look runt mislukking rum roeien torpedo aanraking defect jaarlijkse pakten gevoerd bezorgde slager verlichting zalig ninja fit geschift ertegen opvolgen achtste bewaart wormen vork agentschap zestig salon ziektes penning beschuldigde deadline peloton diezelfde yes dierbare overdrijven wegrennen plein hechtingen limo hert politicus heengaan opdrachten blaast belden avondje automatische schildpad treinen zweden scheer moer kermis logische katholieke hoeken opkomt stalker kramer piep zeik bankrekening letter mop populaire kerstavond minimaal krijgsraad clan kristallen genegeerd digitale ridders verliezer overigens vanzelfsprekend stropdas gezamenlijke hersenschudding werkgever dekens vertegenwoordigt pomp dakloze och piraat opgeleverd uniformen wortel wei vakbond beantwoordt aangetast literatuur oprit betreden contracten trucjes onvermijdelijk nobel verwachting korter loterij verraders teruggebracht callen dingetje end groet canyon ontken wormgat nagekeken controleerde absolute security steak offers spannende evacuatie fik pikt are teruggekeerd gay uitgehongerd letsel nodigde dankbaarheid uithangen dooie subtiel voordoen grondwet kastje lip schud pogingen enigszins legers provincie intelligente bezoekje jet neerzetten agente wal brits meerderheid realistisch afstandsbediening but afkomst deugt semester vlot bewaarde blikken horizon overboord insect uitgekomen verkrachter warmer rekken trofee zwager behoeften boren sushi vervullen thuiskomen nationaal ge minuutjes tillen hacker ark uitgesproken onderhandelingen gehoor bye bezoeker pinda deelde gedrukt redelijke mate genezing overdracht cocktail kusje excuseert schepsel stinkende napoleon rente reacties verplichtingen objecten parade misdrijven liften schrijvers geheugenverlies konijnen verwerkt schuldige et rechterkant tijde luiers rapporteren beledigend vastzit waaruit heldere pleegt wanhopige vice nikker verwend behulp profeet kontje holt verbeterd bevalling matras zuiveren achtervolgt fonds verloving spuiten drong navy functies overtuiging snee adelaar vervolg ontvoerde veeg dergelijks verlossing goddelijke haard slaagt overdrijft internationaal conclusies plukken overslaan gedraaid oorsprong manschappen woordje hulpeloos chantage inslag voorspelling zaklamp aanstaande lood neukte gesmolten ontstond afloopt droegen gerookt voertuigen psychologie geestelijk zoom stadion master geknoeid hilarisch label muizen confrontatie vangst humeur slipje observatie verwond uitrusten verzoeken kustwacht vernederen gereisd bondgenoot werkwijze streep rondjes kraan take bordeel verenigd bandje magazine spaghetti verbetering onbelangrijk artikelen afgehandeld traditionele kids medium meewerkt dolfijnen monteur psychiatrische taco aangename toegegeven versterken kostuums paspoorten zaakjes toiletten uitvinding update klep accountant bedtijd verdenken spoel neiging afleveren ongebruikelijk leerden offeren ingrijpen wegblijven hierachter knip negeert contactpersoon christelijke verzint crack economische slok geneest tegoed rivieren immuniteit militairen vernedering heersen benaderd hebzucht uitdoen beha gedeeltelijk cavalerie beeldschoon presenteren verkleden verdenking roddels passagier slik verbindt laser klets huishoudster bevestig gangen adressen uitkijk zootje hamburgers berouw tiffany vogeltje banaan intimidatie brandweerman neven tegenstanders aandoening regiment gedekt zogenaamd gepikt versturen heupen pompen overmorgen meet hormonen pindakaas braken overtuigde vergiftigen voedt vlinder teksten tornado blog ergere angstaanjagend aardappelen meldde belanden achterbank ra modern ondersteboven stemt stammen toets onderaan uitgever achtervolgd elite lila motie oorbellen remedie repeteren indringers vergroten wildernis wereldwijd winters diegenen power afgezegd postbode veranda geprogrammeerd surfen server betreffende toeslaan opwarmen formeel publiceren berichtje barsten lopend zonnebril rector vaderland aids chanteren beton botsing vertegenwoordiger grondgebied weerhouden evengoed aanpassingen verslaafde bin brandwonden verkering laf roofdieren newton garnalen hielen afwezig medeplichtig gaatje beangstigend verwijten gezoend priesters ving kostbaar juf dynamiet uitpakken forensische gedichten verontrustend vasthoudt bataljon fluit suggestie gekkenwerk ellendige communisten onschuldigen beken aangezet laad research bevoegdheid cijfer departement definitie luchtje meedoet bevelschrift grijpt somber studeert major klimaat verroer vitale inlichtingendienst beloond klassiek hiervandaan flik kwaliteiten afrekenen aantonen beschreven overlevende boodschapper onsterfelijk gesticht liefhebben vergaan gans tegenaan ontsteking buitenwereld argument onderwerpen five vloeken uitsluiten cheerleader ongewapend matroos innerlijke lullig boekhouding gestapt verslaving misleid talen scheet essentieel heiligheid overgehaald stoten kisten lazer schitterende kapel smelt hoopten interessants eigenschappen gruwelijke besmettelijk begeleid verraadt stormen naalden psychische vriezer toost verplaats decaan sprookje mede verschenen afronden piek hielpen winnaars rem opmaken surveillance twijfelde amateur polsen opgeeft geintjes back verhuist tijdverspilling accu baai barbie verminderen veroordeelde bacon beller antwoordt oefeningen koepel knaap boterham biecht schikking duwt ufo inbreker vaten geschilderd cruciaal lokaas junkie beweerde vaccin trouwring hemelse caravan inspectie lijfwacht gate slopen geheimpje voelden vermoeiend eden aardse verdoving geconfronteerd wijven langskwam map latijn drugsdealer auteur killer lopende onbeschoft erkennen maskers vijandig producer waartoe meerijden eitje ondergronds mand berekeningen erge hospitaal pikte kijkers eindeloze kompas gevangenisstraf dekt crazy management plakken achterlaat uittrekken verzamelt duivelse trotse koor verwijt country verantwoordelijkheden flirt boef maniak studeer vervalst aankwamen maaltijden meedogenloos worp enthousiasme ongelukkige zijt verlenen professional ontplofte nonsens wurgen prototype tandenborstel asiel element goot trillen afpersing hoofdkantoor terugweg cognac opgeofferd juridisch onduidelijk spoorloos snijd leende bewapend aurora grotten noodzaak mams haakjes symbolen schutters uitgepraat fee afgebroken schimmel pakjes daarnaast jade ontvoerders mantel portret gezeur filmpje song alsnog avonturen bespioneren klusjes creditcards godver verzonden afgeleverd territorium bowlen verslaat schijten dump exclusief account bizarre agressie vaststellen deugd afluisteren geproefd detectives buig continent nederlaag vertalen picknick treft touwen raars verstoord verleidelijk daklozen koesteren stadhuis empire volgelingen voorschot vult eekhoorn ambtenaar nachtje kruip aankondiging train verhoord versloeg scannen vreten waardering mara sonde monnik apparaten volbracht verlichten onhandig arrestatiebevel dino sigaren syndroom klokken gehuild wegsturen onderwereld loodgieter goedkeuren geavanceerde huisbaas studies aderen maffe verlost arena opgekomen strot skip spaargeld uitgevallen posten bedekken kloof beveiligingscamera bah tomaten list biologisch middenin schotwond mishandeld international almachtige halte zeur effecten cover versterkt opgroeide nanny koffertje platform oneindig onvoorspelbaar gevaarlijker aanvragen dagje leiderschap voorrecht hoepel neerhalen parlement avatar cadet tragische ontvoerder gedrogeerd broederschap stempel verpleegsters schermen lekt luidt verwarming reactor flikken trapte herhaling verlang capsule bederven vampieren vijver clowns monitor noordpool eindig inhoudt wachters christen costa pc knoppen qua italianen stikt losmaken bloedingen opgericht medeplichtige toestaat opgespoord trapt trof daartoe zooitje constante maximum vergt zwaarden ontdek angstig negers granaten kochten dolly gegarandeerd roeping tikt arrogante voeding identiek pis werkende uitkomst konvooi afwijking vastzitten bedienden ontwikkelde ingeschreven ongewone gastvrijheid meesteres elimineren lekken ieders viool darmen tussenuit toegevoegd hiernaar lijm verlicht anita eddy sentimenteel drang armoede sloop afgrond duck paraplu klik sint knallen faalt bestelde zanger bezoekt verdraaid opvallen potlood lesgeven kiezers zaakje hercules harnas immuun gelokt blies ingerukt gemunt drone handelde publiekelijk impact snoepje scheidt gespecialiseerd interviewen lafaards face berecht hulpsheriff respecteert gelukkigste opzoek kleingeld steegje vertonen kits magnetische speed bandieten aansteker gewaardeerd stuurboord omgekeerd smerissen akelig ontrouw raadt gehandeld tatoeages jemig formulieren dealers inademen functioneren negeerde riool schaden imago verlangt verhoog biologie gejaagd tonijn vezels stik prestaties verhuis level oppervlakkig vijandige kam danseres aanvalt voortvluchtige opvolger snapte pit waardeert sponsor gestegen gestrest vernietigde bevestigde fax gepubliceerd voorste touwtjes prostitutie gesmeerd beruchte vermoedde diepste oftewel gesleept vermaakt gesteund telefooncel werker dreigen donut tentoonstelling rookte stomerij stage spoelen verscheurd dimensie menselijkheid geconcentreerd yankees schandalig investeerders schopte gemiddeld speeltje verhongeren onvoldoende mans gerespecteerd bemoeit nachtclub eventuele wegnemen stapje sekte charmante heup projecten opvoeding aankunnen vatten uitgewerkt weggeweest circuit artiesten voorstelt motto standbeeld kalender pink anker chagrijnig fluisteren winden olympische spontaan wijzer rekent uitgestorven moslim lullen knijp walvissen presents pijlen achterhoofd machteloos rouw doods morse hiernaartoe tepels ambitieus pleit hypocriet eerstejaars poster centraal voorin typische hoezeer gleed gemeenschappelijke fatsoen aangekleed vernielen uitproberen zegel airco rush oplevert sporten gangsters omschrijven gegijzeld arrestaties duel onrecht aanneemt postkantoor vergelijk zuig rebel schokkend bouwden achterdochtig voortzetten uitbreiden zakje sluipen zoal eersteklas nonnen tijdschriften staking elegant ripper duimen getuigt beschuldig bevriezen joint pleiten behoorlijke tast candy bijwerkingen astronaut wazig uitdelen geschenken trucs brutale dorpen opscheppen wip kruipt viezerik gooiden ketchup moslims faciliteit terugkeert skelet mat uitzag verveelt schotel inspanningen overreden slappe gevoed onderbreek spuug tabak verbleef boys schaamt verklikker plagen handlanger initialen leugenaars vrijgesproken versnellen overgave stichten slavernij wapenstilstand halfuur eindeloos chi eitjes toffe simpelweg historisch installeren herder staar schaamde handhaven vreemdelingen uitzonderlijk ironie vernoemd paarse winchester topje begeven verrichten dochtertje evaluatie overgaan terechtgekomen ingestort ingewikkelder spoed fraai beheers superheld boeg parachute gebruikelijk hysterisch overlaten lijkenhuis bewaak mentaal linkerhand aspirine graan verklaarde onderste grootouders uitvoering sluipschutter confronteren cyclus staande schepper voorval citroen strakke gym linksaf overeenkomsten verwisseld cobra sympathie balie complexe rus stomp langste gift verhoogd tango bikini troosten opduikt verheug vicepresident satellieten vriendelijkheid muts bourbon eetlust stuks omgekocht wee koelen arriveerde inkomsten gekoppeld ongeduldig nalatenschap more golfen overgebleven verdedigt serum dusver zweert smoking bokser verkozen omzeilen suf overplaatsing stinken besten vaas moedige limiet linkse figuren went gewijzigd opdraaien vernomen alternatieve or studente veroordeel vergroot gefrustreerd fontein nor kool begeleider ader hierlangs politieagenten zangeres georganiseerde negende afhalen grapjas rip ontbreken nagelaten aanhoren nobele verzwakt gruwelijk begeleiding uitgesteld vervuld interviews flint volstaat kazerne terugzien credit kenmerken antiek vastgelegd ernstigs duidt prikken generaals producent vaardigheid masters uitging vestigen slokje card bereidt vervolging individu lusten beschadigen normen beoordeling bijeenkomsten onafhankelijke miljonair gewoontes harige griezel aanleiding onroerend have trailer gedanst federaal colt overgedragen wonderbaarlijk app neergezet hechten wijzigen mobieltjes bewerking jeans herboren beviel hartstilstand bankier yard onmiddellijke doorrijden rover opbrengen babbelen maxwell luier doodging zucht artillerie opgevangen huisdieren begroeten dal strijders zieken babysitter hoeden beschaafd scanner strip maximale abel dakloos explosief westerse documentaire kwaadaardig strijken bevelhebber fatale reisde doelwitten helderziende zweven aantrekkelijke verrukkelijk huisgenoot stilstaan brandy kwartje benoemd bewerken verblijfplaats ontroerend sneeuwwitje riemen dinosaurus misgaat vereniging moordonderzoek krab her vreet aanslagen kots splitsen kozen rauw losers enkels overhandigen vastberaden briefjes poes redacteur beval gunsten voorspelbaar kampioenschap raadslid baart aanwinst afgeluisterd onbetrouwbaar natuurkunde beperkte hiernamaals biljetten teruggevonden godsamme quarterback tamelijk stemde groente geflikt verkregen huwelijken verdenkt zetel klusje omkeren ruiter leventje huishouden duiven file omgekeerde duif omkopen oefen janken prioriteiten faalde fusie rif examens beschreef geloofwaardig monk verantwoordelijke frisdrank hop babe gewekt herstelt verplichting voorstelde presenteert kampen overweeg klassieker complicaties onthoudt ketel annuleren onschadelijk overnachten helikopters strijder treurig hoofdrol hoofdverdachte christenen dikker diplomatieke trakteren factor schep plee kantoren junk werkplaats kanjer vracht bakker sok voorbereidingen scoort uitgerekend verraadde vruchten unie bananen rap escorte vrachtwagens maatschappelijk ice minachting verantwoorden geboeid bittere vertegenwoordig rotte zweep opoffering plotselinge paars riskeert adviseer fair krassen gegrepen machinekamer kauwen uitgangen directrice rechtse opnamen onrust trouwden metafoor mimi meesters gordijn betrappen vergelding geannuleerd treedt kunstmatige inspanning openlijk wonnen optimistisch autosleutels verenigen lei apocalyps geschonden levensstijl ongedierte bitter beroemdheid overbodig logeert gekker pool shows schaken loper verzocht slimmerik patholoog doosje prik ruig knapperd schuilen vervallen verzegeld camper overledene waait dingetjes danser oprechte poepen rubber leverancier voorzichtiger rechtvaardig tuinman blokkeert randje lijntje beschermer briefing niemands overdrijf aanbieding ondertitels fine nagel boden donatie bh takken uitkiezen vrijkomt schaatsen edele openbaring overvloed bombarderen hogerop scheelde hotdog binnenlaten musical mouw kussens meeting rechtsaf klaren tactische danste motieven mosterd voorspeld uitmaakte peters madonna tol executeren zege tennis breuken relatief oostelijke rapporteer ontcijferen bewonderen zeeman contanten leidinggevende tegenkomt gunstig eenvoudiger psychologisch enzovoort opduiken vleermuizen kruising chic vergaderingen beoordeeld rails katoen docent weinige make adviseren geluksdag dorpelingen stelsel yoghurt biechten kanselier ruggen walgelijke broeken neergestort beschrijft verlangens onderofficier waarna boosheid streven kopers aardiger filmster stekker daarentegen rammen snoepjes deelnemers stommeling doder plaatjes getalenteerd aanbeveling bedwang vastbinden werkster klaagde oogsten ledematen taxichauffeur uitgeroeid verlossen oneens betovering hoeveelheden versus staak dolle teruggetrokken verdedigde kabels transplantatie consulaat opsluiting roedel baal antwoordde indiaanse lichter si ballonnen bijdragen legendarische lof wieg gemanipuleerd zending noodgevallen intimideren sprekend disco dwaze sliepen geacht zwaai improviseren druppels arriveren volmaakt ingeluisd buur genegenheid jus narcotica lucifers wenkbrauwen wrijven zakdoek verdoen kanalen mijlen uitroeien opnam gezongen gemogen verlieten meespelen zwaarste onderbreking zonet predikant interessanter stiefmoeder doormaakt bestelwagen dollen winnende gepest taaie dwergen doorgemaakt uitzenden harmonie conventie verprutst verhoogde vermomming komeet verzon doorbreken veelbelovend weggeven overblijfselen vrijgegeven buikpijn terugsturen schoonmoeder milt innen overgang wederom kwaadaardige zonnige evenals kleedt doodden uitbraak permanente onderscheppen vergoeding bedek overblijft opkomst teruggaat trouwerij kabinet joggen verknallen parkeergarage verzamelde ome verleid darm hierbuiten aanvoerder oceanen tijdlijn verkouden tanken landt lorraine slaagde schakelaar fransman machtigste bladzijde arriveert zondebok verbrandt eromheen hevig formatie aria gemakkelijke maker bezat noot vage verdoven opbiechten opdrinken vermoordden legale methodes werkloos gepasseerd lens afslag akte recentelijk mislukken millimeter zegenen dageraad bordje rits gelachen erdoorheen manchester beroving nadien blondje blouse email vanbinnen farao muzikant brievenbus aangevraagd wettelijke omhelzen glee belazeren superieur rinkelen oorspronkelijk stilletjes opgeheven hongerige verkrachtte kieskeurig klom optillen vertoont agressieve elleboog dumpt bullshit reuze chemo slikt personages opzicht mislukkeling wachtten ronden onnozel compromis boekhouder snacks daaronder gelieve galerie brede kindertijd karate buitenaardsen aanbidden elektronische antwoordapparaat marina pin zwemt transactie tijgers verdronk vuurgevecht koninklijk flippen minderjarige lava klaarstaan krankzinnige doolhof pass reservaat vlinders ace landde eroverheen uitkleden prostituees cowboys noteer deprimerend rotzooien kikkers rechtvaardigen suggesties beschamend beroemdheden kosmische sprongen aangericht bluft tegenslag perfectie schoften dreigement ongelegen verbazend tradities rijen ongewoons motivatie stick hemels vertrouwelijke tasje geschut fictie gelijkenis beklimmen dinosaurussen uitgehaald voogd overgegeven keurig procedures aannemer vervanging kalf jegens hallucinaties turk mina afkoelen hockey wake shilling waarnaar pauzeren klonen eiste meeslepen toepassing aardbeien desnoods penthouse yankee geks categorie limousine bewaring nadeel lade middelpunt aanmerking minderheid wegliep judas afblazen versla naaste opgeknapt saboteren toegeeft gereageerd zaden selectie geschoren amateurs laagste venster ingeslagen belandde aanbevolen verdoemd chocolademelk glijden dorpje creatieve claim verdedigd lachten vin adjudant opgestaan ingeschakeld verlagen medaillon beklaagde ontbrekende bont exploderen walg nederig huurt onderdrukken posters afgevallen camp geachte gelach voorschijn tienduizend opgraven handjes ontwikkelingen bestolen keizerlijke suggereren zaag brigade rib voldoening sterling heengaat straalt essentie zen levendig gesnapt toelaat kas bezeerd gelanceerd opvangen doms ombrengen politiewerk farm rellen schoorsteen uitbarsting pal beperkingen eersten voorspel dwang rijkste stallen trucje scalpel bowl bussen bevechten klif optrekken visser roofdier dringende uien aandringen lekkerder gehoorzaam slaapkamers ooggetuige opgaan uitslagen onderbroken isoleren spijker morgenmiddag lichaamsdelen manuscript ertussen trance bloedde dragon pokeren telefoongegevens deelden fluiten mededeling grietje aangestoken opgemaakt hertogin gekraakt zelfstandig statistieken aanwijzen knokken opinie geile samengewerkt scooter zwaait doktoren intentie verven verbintenis bevoegd gehaast cabine westelijke timer schotse krokodil verbouwen veranderden dikzak allereerste terreur paddy flits grieken boeddha kweken ontwaken ingreep spiegels professionals bezighouden meesterwerk nota komedie spugen onafhankelijkheid kapotmaken islam oplost begraaf bijpraten afwijzen taliban downloaden boulevard lokaliseren safe verman gewed veer kroop beul vuurwapens buitengesloten beschikbare handtekeningen regenboog conversatie brandde hulpje badkuip intieme opbrengst monniken doorsnee beheren onderschept ongemak tevens zwakker deals relaxen achterop orgasme onstabiel nadenk baken hotdogs republikeinen nederige hip zelfverzekerd telescoop bekken losgelaten passend ontmaskeren sessies vorst afwas schatjes gesteente frustrerend sprookjes hierom verpestte wereldwijde naties aanbevelen vochtig schoonzoon opvallend betalingen behandelingen smeerlappen peper voorover gestoten geheimzinnig terugvinden bedroefd collier gokker thuisgekomen discretie ontkenning nerds decennia bovennatuurlijke eventueel lichamelijke geiten hufters huurlingen verminkt assisteren binnenste liefhebbende onopgeloste bewondering dierbaar dealen pittig onthoofd nummerplaat pasje gewijd voorlopige afsnijden theoretisch technieken terugnemen instantie bezielt geklets gezonken slagader verliep records verbieden imbeciel zend inwendige echtgenoten indrukwekkende bosjes hits bestaande bedorven gebogen piramide noodlot herberg getraceerd inleveren zijnde fondsen orkest geldig overbrengen knoeien uil laars cookie driehoek jatten wachtkamer aanranding nature verdoezelen chemisch tussenpersoon som trucks franco sensatie hydra sleepte eenmalig zwoer riskeer oneindige schrift marathon astronauten blije bewijsstuk mysteries grotendeels financieren weggenomen marcheren zintuigen vergissen aandenken gesloopt gilde evenmin brandstichting profetie amuseren materialen fotograferen eigenaars eergisteren roddelen gebit omgeven vrijgezellenfeest inschrijven oostkust brancard rotzakken blijk beledigt angels leidingen chirurgen aanschouw uitje blikje gekeerd inbraken dwazen besta schort presenteer verassing ingesloten aannam belonen kringen draaiende wast inslaan monument aantrekkingskracht botsen lekkerste arresteerde simulatie sinterklaas voornaamste ontevreden kring fenomeen ruit buitenaf eervol eetkamer geallieerde bevindingen veroverd nachtelijke omging verdubbelen handelaar smoes jackpot schuim amendement religieus vuurwapen onverwachts staven kraag aanspreken tijdmachine etenstijd longontsteking samenkomen dilemma vervoerd vondst opgejaagd onrustig care buffet hectare manen zond solide overdragen onthuld veracht meega buitenlanders veiligheidsdienst steunde noodsituatie spier neutraal begaat geleerde bruggen wars patriot gen nieuweling vreesde beschadigde hoest protesteren verwonden tree advocate waterdicht tankstation beau haan seal rade lap overtuig introduceren dope cockpit uurtjes tweetjes klei lichtjes omgedraaid uitlachen debiel worsteling versleten gestort afgebrand spectaculair verklappen beloften verheugd fluitje scotch stranden puntje taarten bam uitgedrukt mg heerser uitgaande ontvanger tweehonderd proeftijd court bemachtigen nutteloze gefocust knoflook plaatsgevonden krachtveld verstaat weinigen gescoord hef grip uitverkoop voetafdrukken heffen berekenen chemie beveelt zozeer overweldigend schreven centen slee bereikte wreedheid logeerkamer uitverkocht cc parasiet aansteken binnengaan opslagruimte gedoemd naait wijken tapes uitoefenen schopt cloud ciao opmerkelijke onderdrukt opgegraven luider zuinig soepel immigratie gecodeerd lastiger invallen homoseksueel klikken meegegaan eigendommen kleuterschool vastleggen goochelaar bewakingscamera wijsneus buitenstaander nietsnut uitgebreide kronen logo port bof verpletterd bruidsmeisje kerker knettergek zusjes onenigheid paranormale drogen vermoedt huiselijk stroming dagvaarding favorieten jassen opladen lekke vacht percentage intern hypothetisch kennismaken italiaan verbrandde druiven lil dansvloer paranoia wandel opgescheept aantrekt jurylid aantallen afkicken vasteland appartementen ontnomen procureur linie werkelijke kunstwerk spionage baden doop afstuderen zwelling visuele kakkerlakken feestdag voorgeschreven schrikt toeren overweegt wachter hartje vloeibare kinderbescherming getikt avondklok gelovig tachtig tegenkwam alimentatie referenties typen rammel panda vonk kloon strop uitdagingen lynch streken haarzelf smoel ingewikkelde directie afgaat voetballen wegloopt tij bedreig lette scheikunde controlekamer kg alzheimer samenwerkt voetstappen opgewekt joker welles martelaar bloedgroep opsplitsen verschijning primitieve afslaan goddelijk verloop comfort laffe culturen erkenning eropaf infanterie herzien ontwaakt fat knapper berekend explosies astma milaan matrix termen benadering bange strenge geheimhouding aanbiedt bunny onaangenaam overschat cornflakes eenden cocktails honk racist verleend ontslaat fabrieken doodvallen beugel neerschiet opbellen scans opjagen langere vertaler uitdagen rijker cricket opeet gootsteen overzicht glippen cheerleaders milligram wol neergehaald ontsloeg society schrappen gluren smoesjes overlopen creatie noteren kauwgum roomservice hevige part incidenten toestellen games stalken kolen betaalden corps vip verlinkt knappen verblind paden uitgaven restjes verte flora walden doneren rationeel aanzienlijk plunderen cup medailles toegewijde schending worstjes objectief exotische zwem opgepast groepje legitimatie frietjes gerechtelijk mattie tweelingen doodskist klos onderkant wettige oen betoverd waken omtrek sufferd zuipen culturele portie panty nippertje omtrent schuilt vloeibaar getwijfeld erewoord veteranen vreest achten veiligste item gala zaaien sabotage uitgedroogd gevestigd gemengd levensvormen magnetron inspirerend hingen parkeer uitlaten genadig onredelijk sluier hekserij brute mini es kruisen knielen gevaarlijkste benijd verwonding overneemt mep hagedis overuren gezamenlijk scherpschutter aankondigen baseball vertraagd zoogdieren amuseer mankeer serienummer vermomd gevierd geplast schetsen field opgeborgen beschrijf drol teruggegaan schelden koele overgebracht afkomen vleermuis mirakel orgaan advocatenkantoor domkop nachtdienst gelet ravijn recepten bedankje kapitaal gezonden tref stakker aankon tezamen verwant gelekt hooi shirts diabetes hooggerechtshof exemplaren windt context democraten doodgegaan vermelden ginder latino infiltreren kwadrant keten adel geestig overeenkomt bijstaan doofpot lijd rondes beschouwt parels oesters wagon ondergaat verpleger vooraleer onwetendheid hapjes plasma hole vanille verschuilen vervalsing precieze propaganda western inbeelden keizerin belast schoonvader aardbevingen voorbije uranium aangesteld produceert kerstboom reuzen beleefdheid verzorging vermoeid ingevuld verkochten opvoeren boe vreemder joeg operatiekamer keen series nagedachtenis nietes externe blanco verpletteren verveeld schets prof kwetst stelden bakboord aardappels vergiftigde ruige potten gladde sollen plaatsvond eerbetoon aapje marketing stokje sleept sluw hoefden aanrichten bruut afsluiting mietjes mi zakenpartner gebrand deskundige schuil pr mouwen ingaat aardappel huilend hechte afvuren cara buizen bewogen pompoen zebra halleluja communist blaffen gemarkeerd communistische chauffeurs gedaald mustang verdrijven citaat waterval verbrande entertainment rodeo premie vertoning neuzen aanbetaling overhaast reporter geluksvogel muffin vreedzaam beschaafde reusachtige hok hoekje atoombom impulsief bezielde molen repareer exclusieve pupillen achtervolgde bijdehand opzichten jaloerse alma tevergeefs garden voodoo terras barkeeper aquarium dronkaard maandenlang verstoppertje trager overspel volslagen afwachting aankoop samenstelling souvenir shampoo werpt aankunt verhelpen racistisch rivaal haaks stomkop wand afstandelijk methoden deksel onzekerheid opvrolijken urenlang verbied getalenteerde technicus toerist geslikt bedrading niveaus kortere eigenschap grill anomalie technici ontsteker vloeien minderjarig oogcontact kunstenaars teruggebeld thuishoort gegraven ambtenaren vormden wonde borstkas juryleden meldingen amigo drugshandel basisschool aangemeld charleston vulkanen kletst vuisten gekleurde verwijdert snack reizigers levensverzekering getto gips samengesteld terminal regende portaal maanlicht panama beheer gastvrouw pion arbeid licentie spenderen deelnemen tori reinigen goeiedag torens verstoort opzichte arabieren epidemie echtscheiding editie boor reiziger vergiftiging plastische mankracht getrainde primitief instincten bloedige menens stripclub regenwoud dot aftellen bespaard geschonken intimiteit juichen verwachtten babysitten vervang kano zomers mest verwisselen langzame straatverbod vrachtschip gesneuveld slijmen verpleegkundige speeksel buggy bespreek volop radicale diarree bediening ongevoelig doormaken idealen onkosten antenne geworpen ruzies varkensvlees vergaat dagenlang opzichter zwervers toekomt verspilde middelste handleiding hachje krat meeneem heiligen indirect ede huisvrouw freaks gronden blues aftrekken vervangt traint opgaf bommenwerpers kramp belangrijkere pleeg optredens slachten individuele erlangs bruikbaar verstond grijns preken omelet baren arrogantie immigranten dijen brandend kasten stijlvol regime legden slijm platte opstaat grendel ondraaglijk ophef weerwolven punch bakkerij krokodillen instellen verwachte verscheuren bespaart roof jeuk fouilleren jongelui tenten bars blokkade planken verkoudheid opkijken ontwikkelt ontbrak seksleven struikelde behoud kleins struiken huurder bil pleeggezin bevond ongelofelijke stern antieke wafels opgelicht hendel schikken kortste motorkap afspelen zenders verliezers beenderen lesbische sirene onbewust aangeeft kriebels pleister lazarus hardlopen kostschool hiertoe verworpen werkers verraste nuttigs strike verhinderen tolk advertenties afbeelding dierbaren afgegeven ziekenwagen bloede maagdelijkheid terugdraaien telefoongesprek laken bajes beschavingen leningen foetus plak partnerschap tablet opleggen dienstmeisje mot wereldkampioen etter kereltje vormde zodanig geruild paneel historie aanraden leder gehaat voorruit puree verveelde telde glorieuze loslaat sarcasme kouder po scheurde uitkwam elektrisch rolt scout nodigt spoorweg bezopen versterkingen meeging opgevolgd automaat cynisch schoolbal hybride rituelen roodharige betuigen ziekten stelling huurders straft overeenkomen kettingen schooltijd woordenboek overwonnen gewezen vrolijken loer bestuurt column verkies opvang organische sofa coyote nova gunnen ba nageven bandiet gossip primaire smeekt inschenken omarmen ondankbaar ingericht minnaars demo verscheidene dubbelganger argumenten inventaris tombe artefact ondeugend giet felle lappen geschud petitie apache speld flauwgevallen helling vooroordelen sensors lozen verwaand pact gevangenissen onsterfelijkheid zondaars ondermijnen trol algoritme moffen minimum criminaliteit schaak plezierig levenslange ban kennismaking slagroom frustratie daarstraks gekte reparatie voorman geloofwaardigheid afwijkingen stewardess schenkt conflicten moedervlek niemandsland schoonmaakster grappigs haas wangen schonk bloedvergieten halfjaar labs patat krater bekwaam staarde vasthield ontvluchten paardrijden veronderstelling wasmachine informanten steekwonden stuurman verkeert ingestemd negentien elektronica citeer klimt bodyguard bestonden gerelateerd gedoopt natuurtalent studeerkamer afdoen operationeel zwijgt glimp stations naarmate krot woeste gewaagd ingevoerd verdwalen law impuls liefdesleven uitgegaan strippers dreun smeergeld verwennen dance afgedaan uitverkorene wissel tijdreizen kwesties valentijn inbegrepen toorn naai renden alsmaar scheten stootte slapende kritisch veroordeelt tropische belandt duiden experimenteren groeiende hippie verkenning groters verhuizing onoverwinnelijk drop eindjes cameraman stabiliseren klikt bezwaren doorzetten turken aspect wippen volume kaviaar contacteren graal ontnemen zwakheid moskee tweedehands stafchef aanraakte zakte codenaam bezem tienen visum bidt virtuele oprapen ontdaan private doodga geanalyseerd nablijven kaken ongeschikt hengst aanmoedigen opslaan vuurkracht spa aanhangers opstel referentie besmetting uitstapje plaatsje slotte insigne baat assistenten hoertje gezondigd politieauto aangebracht kritieke ongestraft bleken dichtst chet voorrang omega sollicitatie tao specifieker gedownload vrijmaken voltooien tonnen release scheidsrechter wantrouwen omgang margarita dramatische schatting voorjaar speet zinloze lezers imponeren zendt transformatie meelopen eigenaardig teller snuffelen dolfijn oever overweging beat schorsing kerken warenhuis lokt arresteert binnenplaats dove veteraan papegaai proper bevatte ambities kogelvrij republikeinse macho flarden zonneschijn wrijf hangar hypnose organisch ontmoetingen rondrijden horloges ondankbare linken namaak schroevendraaier eminentie reservering medici misbruiken toveren abnormaal strekken hack krachtiger heft stinkend erachteraan audities muzikanten bedreven dezer bloederige vechters gezondheidszorg toegediend inhuurde aarzelen verbiedt rundvlees zorgden gepromoveerd onaardig vermoedens kei barbaren begroef plattegrond erven slikte overtredingen archieven wis bedelen ondergedoken kleinkind formele verdediger bevrijding pervers vijfhonderd meineed bereikbaar oplossingen bakt kuil gelofte ingegaan case dokken music imperium onderscheid wending amulet bushalte benoemen geniale lastpak gevangenschap wethouder dansers assepoester sluwe schenden kolonisten toezien doodgeslagen teruggegeven geleerden sloerie dirk vloeren studiebeurs omweg bijgeloof parasieten cappuccino opeisen verdwaalde onacceptabel oplopen verstandige buitenste handvol vermijd string verwarren vooruitzicht eigenaren slachting gewoonweg fractie sarcastisch onderscheiding amazone verzwijgen spannen meren buigt geroosterd gentleman onopvallend aanbood mechanisme magnetisch gemotiveerd schipper landbouw uitnodigingen smalle trio indrukken kruispunt geweldpleging kakkerlak landingsbaan dates bijkomen cement uitstraling kortom crackers geplant crime investeringen dwarszit drijf strafbaar werkplek werkdag horror geneigd lokte bewees visueel wekt akelige uitzonderlijke irrelevant drones schoonmaak overvallers jojo gastenlijst bezetting spreuken hoesten bessen opslagplaats plande wegdoen tegenhoudt verknalt atleet dombo ongezien handicap autorijden gezochte combineren strikken stoornis tikje landhuis psychisch inbreuk tikken versnelling tin vervalsen buskruit beheerder prop nevel geantwoord schudt domein financiering telefoneren zwendel kutwijf espresso bluf secret compensatie overname ruimtes premiejager waters burrito bespelen democratische gebreken gazon hopper piet startte fossielen merci parochie merkwaardig verzeild gaatjes konijntje voetsporen begeeft verzenden episode meters soul mondje coco treed friet intense geruststellend stuiver verwoesting getipt sovjets ongesteld vlieger kloot organiseert pedofiel kinderkamer cafetaria gassen strijdkrachten binnenstad verdrinkt stapelgek verjaardagen aangebroken verpakt toonbank tap gokje onkruid sneden scheef eeuwenlang boffen shots paco servers denkend mollen hiv reparaties gerekend ietsje vitamine aldoor begroet tuinen zinvol reclasseringsambtenaar zelfbeheersing voordoet transacties hekken oplichten overvaller isolatie fitness thuisbrengen prikkeldraad verdienden gerealiseerd expertise stiller wereldje capaciteit neerstorten vissers bult correctie hoedje seriemoordenaars ongewenste bug werkend geplukt opperbevelhebber vijandelijk forceren horn compagnon hoogstens seizoenen metgezel spektakel dancing mijnwerkers cyanide diplomaat onweer bewuste koek navraag peetvader stabiliteit vlaggen wierp second eigenwijs verlos heftige miljardair blootstelling voldaan niettemin weggevaagd duurder schoonzus handelingen springer cap eervolle gerend opgefokt labo lingerie interesses zuivere omkomen journaliste rekruten oord meningen voorganger aanleggen ontmantelen tiran sprakeloos daken badjas geverfd spiritueel daagde opstarten mummie graaft cold ingeslikt containers lijsten luchtruim droogte playboy zure beroofde kwetsbare slaappillen knipperen ontwerper kleermaker ethiek smurf waagt vulling lasagne zwijnen uitwisseling wekker muffins doorsnijden rubberen opsturen erkend reiken herhaalt substantie bonnetje fornuis denkbeeldige stars sul filter heterdaad logeer onnodige allee opgestuurd opvalt trust kwellen vluchteling vleugje fez pootjes rek luidruchtig groeiden noordwaarts verveling scheen verzorgt spotten faculteit verknoeid bloedonderzoek wegrijden verwarde gevat verhaaltjes verzachten gelost weggekomen kampioenen slank verzwegen speculatie onweerstaanbaar bovenkant verfrissend schept drummer lult kruistocht linies spectaculaire buitenlander slaperig wijlen adviseurs godvergeten raadsels handboek machten magneet opperhoofd bruiloften halsband reikt behoorde jacuzzi onderhandeling gemenebest triomf ernaartoe metamorfose weddenschappen brunch spijkers drempel insuline vergelijkbaar messias stokken vastberadenheid schreeuwend goor petto dinges rondleiden salvo rabbi strategische elektromagnetische oplichters wilder shop concurrent afvallen gezellige afvraagt migraine beledig gedaagde rijtuig legioen deuk heimwee verhuren doorgedraaid flipte verdreven gemeten masseren stimuleren luchten lichtjaren overwerken koppels weggejaagd sonar neutrale gloednieuwe opgezwollen teruggestuurd leukemie verwijderde lat mokken mechanische hemzelf roddel allergie schepping verbindingen koopje burgerlijke taalgebruik toom obligaties verdachts weed havens zondaar beproeving gezagvoerder lama maagden kijkend organisaties speaker uitzonderingen lok beek verbeeld ventilator beheert stagiaire uitzie gedeeltelijke registreren wiskundige verhoogt bewakingsbeelden vetzak juwelier zigeuners plaatsvindt meedogenloze pleidooi irriteren beroeps verbod verknoeien overbelast lantaarn proppen gezuiverd jacks bankroet civiele uitsterven zuidelijk voedde deelneming behagen verdorven geblazen snik inspecteren introductie heiligdom handdruk register bestuurd overgeslagen kondigen aanzienlijke omkoping voed rommelig irriteert voorbeelden aarzel latte gebombardeerd veroordelingen klussen architectuur sportief schaakmat doodmoe geklopt zeiken gestationeerd spookt uitsluitend formaat puck mascotte entree verwikkeld ruiters belazert leun verkenners grootgebracht toetsen metropolis afschrikken injecties leunen precisie mannelijkheid zwerm smart hasj beweer neergeslagen ongevaarlijk scheurt fooien domste schadelijk kistje consul titan curry zakenreis viering knapste militie vergrendeld tolereren verzorg rouge voortdurende kratten alarmnummer aa watts overdoen geprezen jurisdictie juweel hoofdwond nero hologram interventie verzekeringen zittend afwijzing verstikking offensief reanimeren twaalfde helderziend aangerand engeltje hijs zeurt onverantwoordelijk inspireren legendes wilskracht rekende est traditioneel heerschappij benaderde riskeerde lounge liggend verlengen page ontwijkt ingesproken beveiligingsbeelden pascal domoor luiden bedragen zakgeld enveloppe permissie verlovingsring binnenlopen functioneert cox gaar doorgenomen sauna office gamma tribune kalmte inschakelen ophield opium blauwdrukken accepteerde schuitje binnengebracht viert ietwat omschrijving graffiti verneukt uitvinder binnengelaten kruit liefdevol delicate roes cipier ontbinding puntjes sluitingstijd ingeschat vervroegd zeebodem verhuisden poets geproduceerd herhaaldelijk oudjes wijde nuttige bloei omgebracht lomp holle lachend gelinkt jappen invalide bemanningsleden tok daagt besturing visite piemel bijstand sound benzinestation witwassen verhoorkamer gefascineerd onvolwassen opdringen miskraam vastgoed verwart visitekaartje intellectueel magistraat organisme notitie rapen vermeende rassen vlakte bat onbereikbaar definitieve zessen opgedoken rotdag doeleinden hoofdje meekomt neurale spoedgeval tandpasta erkent pratende duikboot pi onaanvaardbaar honderdduizenden rivalen oplichting scheermes ontkende opsporingsbevel verval droger verbrijzeld tegenkom ontmaskerd makkelijkste vervalste profeten break ontbeten overige zelfmedelijden gezogen stipt greppel doodop jubileum sultan genereus huwelijksnacht aangekondigd eekhoorns beven broekzak registratie liefdevolle waardige voegt slingeren onthult trilt catering chirurgische teleurstellend verlosser rillingen lsd gesaboteerd schildpadden spoort body camouflage serge digitaal bankrekeningen lolly tactisch middeleeuwen poppy manipulatie raadplegen humeurig telefoonboek klauw ginds uiteindelijke brunette overeenstemming jaarlijks meisjesnaam ontstoken doordringen verhullen opmerken polo zogezegd gesignaleerd werp rechtmatige infrarood lijve vrijgeven klaarkomen bloeien klaargemaakt rampen ontspanning leent koest verstreken gelegenheden dikwijls bedwingen eureka geleidelijk gevulde muggen biljoen wetend beschermende luchtsluis hens vijven races bespraken pokken finish zelfgemaakte artistieke ros mits wellington buitenlands obstakel cruciale constructie levensvorm jobs kwijtraakt kusjes wegbrengen genootschap sentimentele microscoop bubbelbad factoren argwaan karaoke nalatigheid betreur misleiding breiden riepen toespraken mank rommelen bloody huurling beschermengel bindt speeltjes fin ondervraag amusant loopbaan trick verdoet muiterij chick loods buitenstaanders randen ijdelheid gekwalificeerd plannetje verpakking ompraten nietig vrucht koppige halsketting bloedverlies fraaie individuen ballistiek voorzorg aanbrengen vrijkomen joepie catalogus illusies schilderde verzamelaar toedoen gepost pletter sol dwongen gebroeders compenseren verwijst kniel blijvend sollicitatiegesprek laatje stereo bekrompen zeemeermin kortsluiting handlangers tractor scouts ijsberg onvermijdelijke driemaal vergaderzaal millennium fascinerende videoband verschonen aanvielen teer herkomst quiz afvoer droevige afgelast chanteerde maestro verheven onsterfelijke vulde onderpand doven keur authentiek getuigde schepsels aandeelhouders onervaren zoveelste onderdanen glijdt opgegaan onopgemerkt onderschatten radioactieve sletten familiebedrijf doorbrengt onderbewustzijn gebak blussen uitwerken liggende goal rukker schorpioen watjes rijmt getuigenbescherming geklaagd drager haken concurreren uitverkoren terugbelt schudde mad dictator veerboot promoten geklaard escort farmer jurist makkers toegebracht opwindende afkeer woningen overtroffen pol dansje reserveren hokje kameel vijfduizend nadruk pension gemengde blikjes toevluchtsoord afgevaardigde zakendoen macaroni dreigementen genees pracht spanningen geraak temperaturen verwekt flesjes kledij kreupel oei overwinningen soda goeden herten verjaardagsfeestje vernielde gewikkeld sleur gescand gelijken afstaan geheimzinnige mengsel co toegetakeld bluffen mejuffrouw oorbel gemorst gemaakte dolblij islamitische ontroerd echtpaar loopgraven ergers golfbaan charge weerhoudt wekenlang toelating behoeden particuliere saloon noodoproep vertraagt navigatie beademing prime noordelijk doorgronden verstrikt vertrouwden gemeenteraad verbazingwekkende bekenden gerukt lunchtijd dwalen depot vorderingen jaarboek overstroming waarschuwt gevoelloos opheffen onveilig obstakels racistische overtreffen uitspraken gezichtsherkenning kwelling ijskoude superster fiasco hoofdcommissaris inktvis voorspelde besliste vlooien schoolhoofd vuurtoren uitgedaagd spoorlijn uitvoert voorspellingen behoeftes schaars gedeelde servet marionet scoorde gewoonten opgeladen masturberen eenhoorn waargenomen identiteiten begrafenissen citeren heroverwegen gloed grafsteen duwtje verdubbel omzet olijven omslag speeltuin zongen stoorde gepijpt reptielen waterstof afging demonstreren afzien bombardement privileges overnieuw cirkels schuift lak zwaaide onterecht ultra wijden boerderijen putten formaliteit dia uitkering borgsom turbulentie ooggetuigen tomaat sterrenstelsel goudmijn blaren arsenaal ouderdom potentie sluiting ski apotheker afkomt noodsignaal ooms afdelingen trekje nucleair handmatig smal verzekerde afwerken strikte bobo beschermend kathedraal installatie ethische homoseksuele garderobe hooiberg misgegaan bacterie vrijgevig zenuwstelsel banger haha zichtbare luisterden bomaanslag firewall zetje verslaggevers ouderschap immuunsysteem ondertiteld muzikale rel voorzorgsmaatregelen opvatten pantser bladen toedienen irritante aanstelling bevredigen koester dichte telefonisch wijsmaken arbeider chow meteoriet gehangen jozef mild trouwjurk gekropen klasgenoten strips beschikken sneu kristen papiertje axel ijskast vrijwilligerswerk misselijkheid benauwd hopeloze mensenlevens aanpakt weerzien handvat richtingen belastingdienst toer melodie losgeslagen pip kapotgemaakt aanpassing stoofpot godsdienst hackers gesmeekt spioneren zeventig peilingen veters concurrenten continenten dring interpretatie koppeling rabbijn omleggen staakt upper welpen azen doorhad hanteren fulltime voerden zielsveel achtbaan investeerder bijwonen keurt zelfrespect westkust gieren blanche onofficieel pluk komiek gloeiend opbergen cheeseburger herschrijven verduren verontrust kindjes parking bieder oplichterij lollig gelovigen geweldigs huidskleur kousen rechtszaken vastzat geserveerd heller inwoner bendeleden terugkomst flats aspecten vervloek aangemoedigd gescheurde fysica motorfiets flexibel atleten achterwerk schildert klinische vreemdste onklaar voorschriften petje landgenoten bewonderde gehandicapt bandensporen berger tegenop minimale vaartuig afhouden dichtdoen aanvallers revolutionaire schotwonden mededogen kampvuur bestelt verkopers scanners kunsten implantaten organismen kreupele nijdig beveiligen parel milkshake uitziende suggereer analist dar huls verbijsterd schietbaan radioactief rockster staaf meningsverschil gehersenspoeld overleefden gronde sirenes acceptabel doodeng lux jaguar voortreffelijk luchtaanval binnenhalen rampzalig respectloos aanbid meteoor vijfentwintig woordvoerder vergezocht mega gedetailleerd onwetend levenswerk wasserette gepassioneerd desondanks plichten bevredigend vlugger verkloten triootje stofzuiger ergst meenamen avondmaal aorta langdurige strakker knecht gemaskerde bestudeer onderkomen aanvankelijk gepoetst bands schijven wenden revolutionair bumper loopjongen vacature laster kade levendige werf aluminium voorleggen strik overtreedt verbazing trotseren stroop aankijkt vloed spons kosmos coup vuiligheid notaris verbaasde inheemse geplande heter ananas gezwollen files isoleercel tal presidentschap signalement bieb resterende proosten embryo heropenen gangpad alvorens volgers machinegeweer voorbarig afhakken verkiest instabiel erectie regionale tantes hoorns hartstocht tweeduizend passeert inkopen moleculen routes spijbelen gemeenschappelijk geavanceerd schrijfster sein piekeren experimentele hour blaadjes hoogtevrees heengegaan duo nichten aangelegd onnozele pieper tai volbrengen klikte terugval langsgekomen aanrijding beestjes bestellingen vatbaar lachertje ingenieurs schiep aanvaardt misgaan overspoeld wetgeving uitermate lus oppositie bette pineut koord uitwisselen wetsvoorstel begrafenisondernemer asbak zwavel haastig mythologie clip wandelende plechtig samenstellen kusten bijkomende troef plakband eetzaal nabijheid spijkerbroek boei onmisbaar praktische psychiatrie trainde imitatie wonderbaarlijke galerij omhulsel verteren audio symptoom meubilair omheining collectief weerzinwekkend gemold onbetaalbaar biopsie sympathiek gulle kris vloeiend terechtkomen aardigs vennoot bewoner aanleg sovjet corrigeren tegenspoed weggingen terughoudend regeringen afhangt vallende beveiligingssysteem benutten blijdschap schroef metal vervagen ziekelijk frequenties hanger patrouilles uitbreiding dominion jongetjes bankoverval gemeentehuis beging capaciteiten superieuren richel baantjes schroeven netwerken tegenspreken tegenstand kever verbeterde lampje free ontdekkingen rugby opwekken verzorgde tube harteloos doorwerken kersen gebruiker noedels zweeft vierkant griezelige ouden comeback verwelkom opkwam tussenbeide schooldag bookmaker charmes instemmen ineen receptioniste opgelegd patrouilleren verzette oerwoud geluncht flauwvallen elegante titels jeugdgevangenis schakelt verlinken roest baba balletje mineralen ui verras illegaals herladen linden gestrand hola versierd zoeker koraal rauwe afschieten goeienavond driehonderd mayonaise viagra wouden sceptisch schacht beestje mutatie gloednieuw schrammetje borstvoeding aanvoelen filosoof verziekt zwerven proefwerk kras korst betoverend pronken wachtlijst romance augurken zonnen morgana malaria helpe vernieling overleving karwei traan havik onderwijzen kammen kutje decennium fragmenten onvindbaar dommer groetjes geselecteerd eland groeven protocollen romans bezetten bijkomt moederschip orakel pestkop blaft bofkont gedonder ezels shoppen atomen veldslag praktijken strategisch hoofdbureau vuurde gibbons omgezet narigheid onbruikbaar benadrukken valium geschrapt luchtpijp son snuiven duurste bladzijden ikke toevertrouwd atelier getuigenbank onderhandelaar nadoen syfilis afgevaardigden losser aannemelijk excellent tweelingbroer drugsdealers weghouden moleculaire psychiatrisch gestikt zenuw reep hieronder quark verrekijker prepaid aankomende exotisch louter bonnen acute zegevieren werven alfabet perverse commanderen kalmeert pennen piepen inkomend loyale intensive erwten klassen vindingrijk zalf flikkers populairste solliciteren sneeuwstorm strandhuis leveranciers deo metingen overviel eeuwenoude stabiele hyena doorboord onderdrukking uitzitten rund fokken wederzijdse flyer claimen worstelt drastisch regelrecht hersentumor huiszoeking ongekende ijdel bloederig inladen afgegaan belemmering artefacten klooien ontvoeringen kennissen instructeur nullen patent diesel essay vreedzame voordien hippe lezingen ruimt unaniem ne perron sterkere gerechtshof hardware verdeel kernwapens zendertje polsslag tiet ontruimen beeldje python legitieme consult bevind vergaderen racisme verjagen zot rechtsgang verschrikkelijks kraaien vandalisme ping nieuwelingen edelen behoor vrijgekomen invoeren vakanties peel filmde trompet betreuren stikstof zwakheden derby chimpansees dixie flyers verspreidde samenzijn gebraden eruitzien verstikt vrolijker yup waarnemen ruis onwettig rovers knopje kennende mystieke inzoomen rimpels waartegen voorvaderen steentje gekste achterstevoren keuren verplichte dergelijk instort aanmelden afgehaald vruchtbaar bink legendarisch drukker zoo hemelen doeken boeman matrozen hoerenzoon ontelbare herrijzen kansloos bas verzwijgt explosieve building xtc tippen zigeuner dimensies";
+var Spelling = (function () {
+  var rang = null, woorden = null;
+  function laad() {
+    if (rang) return;
+    woorden = NL_LIJST.split(" "); rang = {};
+    for (var i = 0; i < woorden.length; i++) rang[woorden[i]] = i;
+  }
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[m][n];
+  }
+  function varianten(w) {
+    // veelgemaakte fouten: ij/ei, au/ou, d/t, enkele/dubbele klinker of medeklinker
+    var uit = [], paren = [["ij","ei"],["ei","ij"],["au","ou"],["ou","au"],["d","t"],["t","d"],["isch","ies"],["c","k"],["k","c"],["ph","f"],["th","t"]], i, j, p, k;
+    for (i = 0; i < paren.length; i++) {
+      p = paren[i]; k = w.indexOf(p[0]);
+      while (k >= 0) { uit.push(w.slice(0, k) + p[1] + w.slice(k + p[0].length)); k = w.indexOf(p[0], k + 1); }
+    }
+    for (j = 0; j < w.length; j++) {
+      if (j > 0 && w[j] === w[j-1]) uit.push(w.slice(0, j) + w.slice(j + 1));
+      if ("aeiou".indexOf(w[j]) >= 0 || (j > 0)) uit.push(w.slice(0, j) + w[j] + w.slice(j));
+    }
+    return uit;
+  }
+  function verdubbeld(w, v) {
+    // v ontstaat uit w door een klinker te verdubbelen: ros -> roos, bom -> boom
+    if (v.length !== w.length + 1) return false;
+    for (var i = 0; i < v.length; i++) {
+      if (v.slice(0, i) + v.slice(i + 1) === w && "aeiou".indexOf(v[i]) >= 0 && ((i > 0 && v[i-1] === v[i]) || (i + 1 < v.length && v[i+1] === v[i]))) return true;
+    }
+    return false;
+  }
+  function bekijk(woord, context) {
+    laad();
+    var w = woord.toLowerCase(), bekend = rang.hasOwnProperty(w), kand = [], i, v, d, maxD = w.length <= 3 ? 1 : w.length <= 6 ? 2 : 2;
+    if (w.length < 3) return null;
+    var vs = varianten(w);
+    for (i = 0; i < woorden.length; i++) {
+      v = woorden[i];
+      if (v === w || Math.abs(v.length - w.length) > maxD) continue;
+      d = lev(w, v);
+      if (d <= maxD || (d <= maxD + 1 && vs.indexOf(v) >= 0)) kand.push([d - (verdubbeld(w, v) ? 0.5 : 0), i, v, d]);
+    }
+    if (!kand.length) return null;
+    kand.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    if (!bekend) return kand.slice(0, 2).map(function (x) { return x[2]; });
+    var eigen = rang[w], beste = null;
+    if (bekend && eigen < 150) return null;
+    if (bekend && /(dt|t|d)$/.test(w)) return null; // werkwoordsvormen zoals "raadt" blijven staan // heel gewone woorden zoals "het" blijven staan
+    if (eigen < 1500 && !kand.some(function (x) { return verdubbeld(w, x[2]); })) return null;
+    if (eigen < 1500) kand = kand.filter(function (x) { return verdubbeld(w, x[2]); });
+    for (i = 0; i < kand.length; i++) {
+      if (verdubbeld(w, kand[i][2]) && kand[i][1] < 12000) { beste = kand[i]; break; }
+    }
+    if (!beste && context) {
+      for (i = 0; i < kand.length; i++) if (kand[i][0] <= 1 && context.indexOf(kand[i][2]) >= 0) { beste = kand[i]; break; }
+    }
+    return beste ? [beste[2]] : null;
+  }
+  return {bekijk: bekijk};
+})();
+
+
+/* ---------- Hulp: gewone Nederlandse zinnen omzetten naar Wendetaal (regelgebaseerd, lokaal) ---------- */
+var Vertaler = (function () {
+  var KLEURVORM = {rode:"rood", rooie:"rood", blauwe:"blauw", groene:"groen", gele:"geel", gouden:"goud", roze:"roze", paarse:"paars", oranje:"oranje", witte:"wit", zwarte:"zwart", bruine:"bruin", grijze:"grijs",};
+  KLEURVORM.turkooizen = "turkoois";
+  var KLEUREN = Object.keys(TAAL.KLEUREN);
+  var VORMWOORD = {hart:"hart", hartje:"hart", ster:"ster", sterretje:"ster", cirkel:"cirkel", rondje:"cirkel", rond:"cirkel", vierkant:"vierkant", vierkantje:"vierkant", blokje:"vierkant", roos:"ster", bloem:"ster", bloemetje:"ster", blom:"ster", bloempje:"ster"};
+  var GETALWOORD = {nul:0, een:1, twee:2, drie:3, vier:4, vijf:5, zes:6, zeven:7, acht:8, negen:9, tien:10};
+  var SPEL = /\b(spel|spelletje|game|spelle?tjes)\b/;
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[m][n];
+  }
+  function dichtbij(w, lijst, max) {
+    var beste = null, bd = max + 1;
+    lijst.forEach(function (k) { var d = lev(w, k); if (d < bd) { bd = d; beste = k; } });
+    return beste;
+  }
+  function verbeterWoord(w) {
+    // spelling: ros -> roos, en tikfouten in bekende hulpwoorden
+    var s = Spelling.bekijk(w, "");
+    if (s && s.length) {
+      // alleen overnemen als het een bekend hulpwoord oplevert of het woord zelf onbekend is
+      return s[0];
+    }
+    return w;
+  }
+  var VAST = {een:1, het:1, een:1, de:1, en:1, in:1, op:1, is:1, zet:1, maak:1, ros:0, blom:1, hoi:1, teken:1, zeg:1, naar:1, met:1, van:1, voor:1, dan:1, als:1, bij:1, tot:1, keer:1, kleur:1, vorm:1};
+  function woordenVan(zin) {
+    return zin.toLowerCase().replace(/[.,!?;:]+$/g, "").replace(/[“”]/g, '"').split(/\s+/).filter(Boolean);
+  }
+  function kleurIn(ws) {
+    var i, w, k;
+    for (i = 0; i < ws.length; i++) {
+      w = ws[i];
+      if (KLEUREN.indexOf(w) >= 0) return w;
+      if (KLEURVORM[w]) return KLEURVORM[w];
+      var basis = w.replace(/(e)$/, "");
+      if (KLEUREN.indexOf(basis) >= 0 && w.length > 3) return basis;
+    }
+    for (i = 0; i < ws.length; i++) {
+      w = ws[i];
+      if (w.length >= 4) { k = dichtbij(w, KLEUREN, 1); if (k) return k; k = dichtbij(w.replace(/e$/, ""), KLEUREN, 1); if (k && w.length > 4) return k; }
+    }
+    return null;
+  }
+  function vormIn(ws) {
+    var i, w, v;
+    for (i = 0; i < ws.length; i++) { w = ws[i]; if (VORMWOORD[w]) return {vorm: VORMWOORD[w], woord: w}; }
+    for (i = 0; i < ws.length; i++) {
+      w = ws[i];
+      if (w.length >= 4) { v = dichtbij(w, Object.keys(VORMWOORD), 1); if (v) return {vorm: VORMWOORD[v], woord: v}; }
+    }
+    return null;
+  }
+  function plekIn(ws) {
+    var t = " " + ws.join(" ") + " ", x = 300, y = 200;
+    if (/ midden /.test(t)) { x = 300; y = 200; }
+    if (/ links/.test(t)) x = 120;
+    if (/ rechts/.test(t)) x = 480;
+    if (/ boven/.test(t)) y = 90;
+    if (/ onder/.test(t)) y = 320;
+    if (/ linksboven /.test(t)) { x = 120; y = 90; }
+    if (/ rechtsboven /.test(t)) { x = 480; y = 90; }
+    if (/ linksonder /.test(t)) { x = 120; y = 320; }
+    if (/ rechtsonder /.test(t)) { x = 480; y = 320; }
+    return [x, y];
+  }
+  function grootteIn(ws) {
+    var t = " " + ws.join(" ") + " ";
+    if (/ (grote|groot|enorme|heel groot) /.test(t)) return 180;
+    if (/ (kleine|klein|mini) /.test(t)) return 60;
+    return 120;
+  }
+  function getalIn(ws) {
+    var i;
+    for (i = 0; i < ws.length; i++) {
+      if (/^\d+$/.test(ws[i])) return parseInt(ws[i], 10);
+      if (GETALWOORD[ws[i]] !== undefined && ws[i] !== "een") return GETALWOORD[ws[i]];
+    }
+    return null;
+  }
+  function tekstUit(zin) {
+    var m = zin.match(/"([^"]*)"/);
+    if (m) return m[1];
+    m = zin.match(/^(?:zeg|zegt|laat|schrijf|toon|vertel|vraag)\s+(?:eens\s+)?(?:dat\s+)?(.+)$/i);
+    if (m) return m[1].replace(/[.!?]+$/, "").trim();
+    return null;
+  }
+  function eenZin(zin) {
+    var origineel = zin.trim();
+    if (/\b(spel|spelletje|spelletjes|game|games)\b/i.test(origineel)) return {spel: true};
+    origineel = origineel.replace(/[a-zà-ÿ]+/gi, function (w) {
+      if (w.length < 3 || w[0] !== w[0].toLowerCase()) return w;
+      var lw = w.toLowerCase();
+      if (VAST[lw]) return w;
+      var sg = Spelling.bekijk(lw, "");
+      return sg && sg.length ? sg[0] : w;
+    });
+    var ws = woordenVan(origineel), t = " " + ws.join(" ") + " ", uit = null;
+    if (!ws.length) return null;
+    if (SPEL.test(t) && /\b(maak|bouw|bedenk|verzin|schrijf|programmeer|wil|graag)\b/.test(t)) return {spel: true};
+    var kleur = kleurIn(ws), vorm = vormIn(ws), plek = plekIn(ws), gr = grootteIn(ws), n = getalIn(ws);
+    var heeft = function (re) { return re.test(t); };
+    // achtergrond
+    if (heeft(/ achtergrond| scherm | achtergrondkleur /) && kleur && !vorm) return {regels: ["achtergrond " + kleur]};
+    if (heeft(/^( maak| zet| kleur| verf)? ?(de |het )?achtergrond /) && kleur) return {regels: ["achtergrond " + kleur]};
+    // herhalen
+    if (heeft(/ herhaal | herhalen | keer /) && n !== null && heeft(/ keer /)) {
+      var binnen = origineel.replace(/^.*?\bkeer\b[:,]?\s*/i, "").trim();
+      var b2 = binnen ? eenZin(binnen) : null;
+      if (b2 && b2.regels) return {regels: ["herhaal " + n + " keer"].concat(b2.regels.map(function (r) { return "  " + r; })).concat(["einde"])};
+      return {regels: ["herhaal " + n + " keer", '  zeg "Hoera!"', "einde"]};
+    }
+    // tekenen
+    if (vorm && (heeft(/ teken| tekenen| maak | zet | plaats | laat .* zien /) || ws.length <= 4)) {
+      var kl = kleur || (vorm.woord === "roos" || vorm.woord.indexOf("bloem") === 0 ? "roze" : "blauw");
+      if (vorm.woord === "roos" || vorm.woord.indexOf("bloem") === 0) {
+        return {regels: ["teken ster " + (kleur || "roze") + " " + plek[0] + " " + (plek[1] - 20) + " " + Math.round(gr * 1.1), "teken cirkel geel " + plek[0] + " " + (plek[1] - 20) + " " + Math.round(gr * 0.4)]};
+      }
+      return {regels: ["teken " + vorm.vorm + " " + kl + " " + plek[0] + " " + plek[1] + " " + gr]};
+    }
+    // gevoel
+    if (heeft(/ voel| blij| verdriet| trots| kijk /)) {
+      var em = null;
+      TAAL.EMOTIES.forEach(function (e) { if (t.indexOf(" " + e + " ") >= 0) em = e; });
+      if (heeft(/ gelukkig /)) em = "blij";
+      if (em && heeft(/ voel| laat| kijk| wees| zijn| worden /)) return {regels: ["voel " + em]};
+    }
+    // geluid
+    if (heeft(/ geluid| speel af| laat .* horen /)) {
+      var g = null; TAAL.GELUIDEN.forEach(function (x) { if (t.indexOf(" " + x + " ") >= 0) g = x; });
+      return {regels: ["speel " + (g || "blij") + " geluid"]};
+    }
+    // punten
+    if (heeft(/ punt| punten| score /) && n !== null) return {regels: ["geef " + n + " punten"]};
+    // onthouden
+    var mo = origineel.match(/^(?:onthoud|bewaar|sla op)\s+(?:dat\s+)?([a-zà-ÿ_]+)\s+(?:is|wordt|=)\s+(.+)$/i);
+    if (mo) { var w3 = mo[2].trim().replace(/[.!]$/, ""); if (!/^".*"$/.test(w3) && !/^-?\d+$/.test(w3)) w3 = '"' + w3 + '"'; return {regels: ["onthoud " + mo[1].toLowerCase() + " is " + w3]}; }
+    // zeggen
+    if (/^(zeg|zegt|laat|schrijf|toon|vertel|vraag)\b/i.test(origineel) || /^"/.test(origineel)) {
+      var tekst = tekstUit(origineel.replace(/^laat\s+(de\s+)?(computer\s+)?(zien|zeggen)\s*/i, "zeg "));
+      if (/^"/.test(origineel)) tekst = origineel.replace(/"/g, "");
+      if (tekst) {
+        // spelling in de tekst
+        tekst = tekst.replace(/[a-zà-ÿ]+/gi, function (w) { if (w[0] !== w[0].toLowerCase() || VAST[w.toLowerCase()]) return w; var s = Spelling.bekijk(w, ""); return s && s.length ? s[0] : w; });
+        return {regels: ['zeg "' + tekst + '"']};
+      }
+    }
+    return null;
+  }
+  function vertaal(tekst) {
+    if (TekstControle.controleer(tekst)) return {soort: "geweigerd"};
+    var zinnen = tekst.split(/\n|(?<=[.!?])\s+(?=[a-zà-ÿ"])|\s+(?:en dan|daarna|dan|en)\s+/i).map(function (z) { return z.trim(); }).filter(Boolean);
+    if (!zinnen.length) return {soort: "leeg"};
+    var regels = [], i, r, onbekend = [];
+    for (i = 0; i < zinnen.length; i++) {
+      r = eenZin(zinnen[i]);
+      if (r && r.spel) return {soort: "spel"};
+      if (r && r.regels) regels = regels.concat(r.regels); else onbekend.push(zinnen[i]);
+    }
+    if (!regels.length) return {soort: "onbekend"};
+    // volgorde: zoals genoemd, alleen een achtergrond komt eerst
+    regels = regels.filter(function (x) { return /^achtergrond\b/.test(x.trim()); }).concat(regels.filter(function (x) { return !/^achtergrond\b/.test(x.trim()); }));
+    if (onbekend.length) return {soort: "deels", regels: regels, onbekend: onbekend};
+    return {soort: "ok", regels: regels};
+  }
+  return {vertaal: vertaal, eenZin: eenZin};
+})();
+
+var TypHulp = (function () {
+  var WACHT = 1000;
+  var COMM = ["zeg","onthoud","tel","haal","vermenigvuldig","deel","geef","als","anders","einde","herhaal","maak","doe","voeg","voor","achtergrond","teken","speel","bewaar","kies","opmerking","voel","karakter"];
+  var SLEUTELWOORDEN = COMM.concat(["is","bij","op","van","af","met","door","punten","punt","keer","dan","opdracht","lijst","toe","aan","elk","item","in","tekst","geluid","verhaal","doek","schoon","willekeurig","getal","tussen","en","groter","kleiner","gelijk","niet"]);
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[m][n];
+  }
+  function dichtste(w, lijst, maxAfstand) {
+    var uit = [], i, d;
+    for (i = 0; i < lijst.length; i++) { d = lev(w, lijst[i]); if (d <= maxAfstand && lijst[i] !== w) uit.push([d, lijst[i]]); }
+    uit.sort(function (a, b) { return a[0] - b[0]; });
+    return uit.map(function (x) { return x[1]; });
+  }
+  function grens(w) { return w.length <= 3 ? 1 : w.length <= 6 ? 2 : 3; }
+  function kleuren() { return Object.keys(TAAL.KLEUREN); }
+  // woorden van een regel, met hun plek; tekst tussen aanhalingstekens blijft heel
+  function woorden(regel) {
+    var uit = [], re = /"[^"]*"?|[^\s"]+/g, m;
+    while ((m = re.exec(regel)) !== null) uit.push({t: m[0], i: m.index});
+    return uit;
+  }
+  function vervang(regel, w, nieuw) { return regel.slice(0, w.i) + nieuw + regel.slice(w.i + w.t.length); }
+  function isWoord(t) { return /^[a-zà-ÿ_]+$/i.test(t); }
+  function syntaxFout(t) {
+    try { TAAL.ontleed(t); return null; } catch (e) { return {melding: e.melding || String(e), tip: e.tip || "", regel: e.regel}; }
+  }
+  function regelFout(regel, heel) {
+    // klopt de regel op zichzelf? blokregels krijgen een einde erbij. Alleen de schrijfwijze telt, niet of een naam al bestaat.
+    var r = syntaxFout(regel);
+    if (!r) {
+      var echt = TAAL.voerUit(regel, 1);
+      if (!echt.ok && echt.regel === null && echt.melding === "Dat kan hier niet.") return echt;
+      if (!echt.ok && /kleur|gevoelens|karakters|geluiden/.test(echt.melding)) return echt;
+      return null;
+    }
+    var eerste = woorden(regel)[0], kop = eerste ? eerste.t.toLowerCase() : "";
+    if (/^(als|herhaal|voor|maak)$/.test(kop) && /sluit nergens af|einde/.test(r.melding + r.tip)) {
+      var r2 = syntaxFout(regel + "\n  zeg \"x\"\neinde");
+      if (!r2) return null;
+      if (r2.ok || (r2.regel !== 1)) return null;
+      return r2;
+    }
+    return r;
+  }
+  function kandidaten(regel) {
+    var ws = woorden(regel), uit = [], i, k, d, w, lw, lijst;
+    function voeg(s) { s = s.replace(/\s+$/, ""); if (s && s !== regel.trim() && uit.indexOf(s) < 0) uit.push(s); }
+    if (!ws.length) return uit;
+    // 1. ontbrekend aanhalingsteken
+    var aanhaling = (regel.match(/"/g) || []).length;
+    if (aanhaling % 2 === 1) voeg(regel.trim() + '"');
+    // 2. zeg zonder aanhalingstekens
+    if (ws[0].t.toLowerCase() === "zeg" && aanhaling === 0 && ws.length > 1) voeg('zeg "' + regel.trim().slice(ws[1].i) + '"');
+    // 3. eerste woord lijkt op een opdrachtwoord
+    var eerste = ws[0].t.toLowerCase();
+    if (isWoord(eerste) && COMM.indexOf(eerste) < 0) {
+      dichtste(eerste, COMM, grens(eerste)).slice(0, 3).forEach(function (c) { voeg(vervang(regel, ws[0], c)); });
+      // aan elkaar geschreven: zeghallo
+      for (k = 0; k < COMM.length; k++) if (eerste.indexOf(COMM[k]) === 0 && eerste.length > COMM[k].length && COMM[k] === "zeg") voeg('zeg "' + eerste.slice(3) + (ws.length > 1 ? " " + regel.trim().slice(ws[1].i) : "") + '"');
+    }
+    // 4. andere woorden die op een bekend woord lijken
+    var naamPlek = naamPlekken(ws, eerste);
+    for (i = 1; i < ws.length; i++) {
+      if (naamPlek[i]) continue;
+      w = ws[i]; lw = w.t.toLowerCase();
+      if (!isWoord(lw) || SLEUTELWOORDEN.indexOf(lw) >= 0) continue;
+      lijst = SLEUTELWOORDEN.concat(kleuren(), TAAL.VORMEN, TAAL.EMOTIES, TAAL.KARAKTERS, TAAL.GELUIDEN);
+      d = dichtste(lw, lijst, grens(lw)).slice(0, 3);
+      d.forEach(function (c) { voeg(vervang(regel, w, c)); });
+    }
+    // 5. eerste woord goed, maar ook daar een tikfout in een samengesteld woord zoals "herhaall"
+    return uit;
+  }
+  function naamPlekken(ws, kop) {
+    // plekken waar een eigen naam staat (bakje, lijst, opdracht): die niet "verbeteren"
+    var p = {}, n = ws.length;
+    if (kop === "onthoud" || kop === "vermenigvuldig" || kop === "deel" || kop === "doe") p[1] = 1;
+    if (kop === "tel" || kop === "haal") p[3] = 1;
+    if (kop === "voeg") p[4] = 1;
+    if (kop === "voor") p[4] = 1;
+    if (kop === "kies") p[7] = 1;
+    if (kop === "maak" && n > 2) p[2] = 1;
+    return p;
+  }
+  function volgorde(regel) {
+    // verkeerde volgorde: probeer bekende patronen
+    var ws = woorden(regel).map(function (x) { return x.t; }), uit = [], kop = ws.length ? ws[0].toLowerCase() : "";
+    var getallen = ws.filter(function (t) { return /^-?\d+([.,]\d+)?$/.test(t); });
+    var namen = ws.filter(function (t, i) { return i > 0 && isWoord(t) && SLEUTELWOORDEN.indexOf(t.toLowerCase()) < 0; });
+    if (kop === "tel" || kop === "haal") {
+      if (getallen.length === 1 && ws.length >= 3) {
+        var vz = kop === "tel" ? "bij" : "van", pi = -1, naamK = null, q;
+        for (q = 1; q < ws.length; q++) if (dichtste(ws[q].toLowerCase(), [vz], 1).length || ws[q].toLowerCase() === vz) { pi = q; break; }
+        if (pi >= 0 && ws[pi + 1] && isWoord(ws[pi + 1])) naamK = ws[pi + 1];
+        if (!naamK && pi > 1 && isWoord(ws[pi - 1])) naamK = ws[pi - 1];
+        if (!naamK) naamK = namen.length ? namen[namen.length - 1] : null;
+        if (!naamK) return uit;
+        uit.push(kop + " " + getallen[0] + " " + vz + " " + naamK.toLowerCase() + (kop === "tel" ? " op" : " af"));
+      }
+    }
+    if (kop === "herhaal" && getallen.length === 1) uit.push("herhaal " + getallen[0] + " keer");
+    if (kop === "geef" && getallen.length === 1) uit.push("geef " + getallen[0] + " punten");
+    if (kop === "onthoud" && ws.length >= 3) {
+      var is = ws.indexOf("is");
+      if (is < 0 && namen.length >= 1) { var rest = ws.slice(1).filter(function (t) { return t.toLowerCase() !== namen[0].toLowerCase(); }); if (rest.length) uit.push("onthoud " + namen[0].toLowerCase() + " is " + rest.join(" ")); }
+    }
+    if (kop === "vermenigvuldig" && getallen.length === 1 && namen.length >= 1) uit.push("vermenigvuldig " + (isWoord(ws[1]) ? ws[1] : namen[0]).toLowerCase() + " met " + getallen[0]);
+    if (kop === "deel" && getallen.length === 1 && namen.length >= 1) uit.push("deel " + (isWoord(ws[1]) ? ws[1] : namen[0]).toLowerCase() + " door " + getallen[0]);
+    return uit;
+  }
+  function losStaand(k) { return /^(einde|anders)$/.test(k.trim()); }
+  var GEVALLEN = null;
+  function syntaxFoutRegel(regel) { return syntaxFout(regel); }
+  function extraKandidaten(regel) {
+    var uit = [], t = regel.trim(), m, kop;
+    function voeg(x) { if (x && x !== t && uit.indexOf(x) < 0) uit.push(x); }
+    var ws = woorden(t);
+    kop = ws.length ? ws[0].t.toLowerCase() : "";
+    // lidwoord of extra woordje: teken een hart ...
+    if (/^(teken|achtergrond|voel|speel|karakter)\s+(een|de|het)\s+/i.test(t)) voeg(t.replace(/^(\S+)\s+(een|de|het)\s+/i, "$1 "));
+    // = of == in plaats van is
+    if (/^onthoud\b/i.test(t) && /\s=+\s/.test(t)) voeg(t.replace(/\s=+\s/, " is "));
+    // 3x in plaats van 3 keer
+    if (/^herhaal\b/i.test(t)) voeg(t.replace(/^(\s*herhaal\s+\d+)\s*x\b/i, "$1 keer"));
+    // getal als woord: drie -> 3
+    var getalwoord = {een:1, twee:2, drie:3, vier:4, vijf:5, zes:6, zeven:7, acht:8, negen:9, tien:10};
+    if (/^(herhaal|tel|haal|geef)\b/i.test(t)) {
+      var w2 = t.split(/\s+/);
+      for (var i = 1; i < w2.length; i++) if (getalwoord[w2[i].toLowerCase()]) { var c = w2.slice(); c[i] = String(getalwoord[w2[i].toLowerCase()]); voeg(c.join(" ")); break; }
+    }
+    // vergelijkingstekens
+    if (/^als\b/i.test(t)) {
+      voeg(t.replace(/\s*>=\s*/, " groter is dan ").replace(/\s*<=\s*/, " kleiner is dan ").replace(/\s*>\s*/, " groter is dan ").replace(/\s*<\s*/, " kleiner is dan ").replace(/\s*==?\s*/, " gelijk is aan "));
+      // als ... groter dan ... : is ontbreekt
+      if (/\b(groter|kleiner)\s+dan\b/i.test(t) && !/\bis\s+dan\b/i.test(t)) voeg(t.replace(/\b(groter|kleiner)\s+dan\b/i, "$1 is dan"));
+      if (!/\bdan\s*$/i.test(t) && /\b(groter is dan|kleiner is dan|gelijk is aan)\b/i.test(t)) voeg(t + " dan");
+    }
+    // ontbrekend laatste woord
+    if (/^tel\b/i.test(t) && /\bbij\b/i.test(t) && !/\bop\s*$/i.test(t)) voeg(t + " op");
+    if (/^haal\b/i.test(t) && /\bvan\b/i.test(t) && !/\baf\s*$/i.test(t)) voeg(t + " af");
+    if (/^speel\b/i.test(t) && woorden(t).length === 2) voeg(t + " geluid");
+    if (/^herhaal\s+\d+\s*$/i.test(t)) voeg(t + " keer");
+    // teken met te weinig getallen
+    if (/^teken\b/i.test(t) && !/^teken\s+tekst\b/i.test(t)) {
+      var d = t.split(/\s+/), get = d.filter(function (x) { return /^-?\d+$/.test(x); });
+      if (d.length >= 3 && get.length < 3 && d.length === 2 + get.length + 1) {
+        var basis = d.slice();
+        if (get.length === 0) voeg(basis.join(" ") + " 300 200 100");
+        if (get.length === 2) voeg(basis.join(" ") + " 100");
+        if (get.length === 1) voeg(basis.join(" ") + " 200 100");
+      }
+    }
+    // andere woorden voor zeg
+    if (/^(schrijf|print|toon|zeggen)\b/i.test(t)) voeg(t.replace(/^\S+/, "zeg"));
+    if (/^laat\s+zien\b/i.test(t)) voeg(t.replace(/^laat\s+zien/i, "zeg"));
+    // regel zonder opdrachtwoord die tekst is
+    if (ws.length && kop && /^[a-zà-ÿ]+$/i.test(kop) && COMM.indexOf(kop) < 0 && dichtste(kop, COMM, grens(kop)).length === 0 && !/^["“]/.test(t)) voeg('zeg "' + t.replace(/"/g, "") + '"');
+    return uit;
+  }
+  function spellingSuggesties(tekst, regelNr) {
+    var regels = tekst.split("\n"), regel = regels[regelNr], uit = [], m, re = /"([^"]*)"/g, context = tekst.toLowerCase(), gezien = {};
+    var tuin = /bloem|tuin|roos|roze|blad/.test(context);
+    while ((m = re.exec(regel)) !== null) {
+      var inhoud = m[1], wr = /[a-zà-ÿ]+/gi, w;
+      while ((w = wr.exec(inhoud)) !== null) {
+        var woord = w[0];
+        if (woord[0] !== woord[0].toLowerCase()) continue;
+        if (gezien[woord.toLowerCase()]) continue;
+        if (/[\w}]/.test(inhoud[w.index + woord.length] || "") || inhoud[w.index - 1] === "{") continue; // een plek zoals {getal} blijft staan
+        gezien[woord.toLowerCase()] = 1;
+        var sug = Spelling.bekijk(woord, tuin ? context + " roos" : "");
+        if (!sug) continue;
+        sug.forEach(function (nw) {
+          var nieuw = woord[0] === woord[0].toUpperCase() && woord[0] !== woord[0].toLowerCase() ? nw.charAt(0).toUpperCase() + nw.slice(1) : nw;
+          var begin = m.index + 1 + w.index;
+          var regel2 = regel.slice(0, begin) + nieuw + regel.slice(begin + woord.length);
+          uit.push({regel: regel2.trim(), woord: woord, nieuw: nieuw});
+        });
+      }
+    }
+    return uit;
+  }
+  function herschikWoorden(regel) {
+    // woorden in de verkeerde volgorde: zoek het opdrachtwoord en zet de onderdelen in de goede volgorde
+    var ws = woorden(regel).map(function (x) { return x.t; }), laag = ws.map(function (x) { return x.toLowerCase(); }), uit = [];
+    if (ws.length < 2 || ws.length > 9) return uit;
+    var ki = -1, i;
+    for (i = 0; i < laag.length; i++) if (COMM.indexOf(laag[i]) >= 0 && laag[i] !== "einde" && laag[i] !== "anders") { ki = i; break; }
+    if (ki <= 0) return uit;
+    var kop = laag[ki], rest = ws.filter(function (x, j) { return j !== ki; }), restL = rest.map(function (x) { return x.toLowerCase(); });
+    var kleuren = Object.keys(TAAL.KLEUREN);
+    var vormen = restL.filter(function (x) { return TAAL.VORMEN.indexOf(x) >= 0 || x === "tekst"; });
+    var kl = restL.filter(function (x) { return kleuren.indexOf(x) >= 0; });
+    var get = rest.filter(function (x) { return /^-?\d+([.,]\d+)?$/.test(x); });
+    var str = rest.filter(function (x) { return /^"/.test(x); });
+    if (kop === "teken" && vormen.length === 1 && vormen[0] !== "tekst" && kl.length === 1 && get.length === 3) uit.push("teken " + vormen[0] + " " + kl[0] + " " + get.join(" "));
+    if (kop === "teken" && vormen[0] === "tekst" && str.length === 1 && kl.length === 1 && get.length === 2) uit.push("teken tekst " + str[0] + " " + kl[0] + " " + get.join(" "));
+    if (kop === "achtergrond" && kl.length === 1 && rest.length === 1) uit.push("achtergrond " + kl[0]);
+    if (kop === "zeg" && str.length === 1 && rest.length === 1) uit.push("zeg " + str[0]);
+    if (kop === "voel") { var e = restL.filter(function (x) { return TAAL.EMOTIES.indexOf(x) >= 0; }); if (e.length === 1 && rest.length === 1) uit.push("voel " + e[0]); }
+    if (kop === "speel") { var g = restL.filter(function (x) { return TAAL.GELUIDEN.indexOf(x) >= 0; }); if (g.length === 1 && restL.indexOf("geluid") >= 0) uit.push("speel " + g[0] + " geluid"); }
+    if (kop === "karakter") { var ka = restL.filter(function (x) { return TAAL.KARAKTERS.indexOf(x) >= 0; }); if (ka.length === 1 && rest.length === 1) uit.push("karakter " + ka[0]); }
+    if (kop === "herhaal" && get.length === 1 && restL.indexOf("keer") >= 0 && rest.length === 2) uit.push("herhaal " + get[0] + " keer");
+    if (kop === "geef" && get.length === 1 && (restL.indexOf("punten") >= 0 || restL.indexOf("punt") >= 0) && rest.length === 2) uit.push("geef " + get[0] + " punten");
+    return uit;
+  }
+  function achtergrondVolgorde(tekst) {
+    // een achtergrond na een tekening overschildert die tekening: stel voor hem bovenaan te zetten
+    var regels = tekst.split("\n"), eersteTeken = -1, late = [], i, t;
+    for (i = 0; i < regels.length; i++) {
+      t = regels[i].trim().toLowerCase();
+      if (/^teken\b/.test(t) && eersteTeken < 0) eersteTeken = i;
+      if (/^achtergrond\b/.test(t) && eersteTeken >= 0 && i > eersteTeken) late.push(i);
+    }
+    if (!late.length) return null;
+    var verplaats = late.map(function (j) { return regels[j]; });
+    var over = regels.filter(function (r, j) { return late.indexOf(j) < 0; });
+    var nieuw = verplaats.concat(over);
+    if (nieuw.join("\n") === tekst) return null;
+    return {regels: nieuw, aantal: late.length};
+  }
+  function suggesties(tekst, regelNr) {
+    var basis = suggestiesCommando(tekst, regelNr);
+    if (TekstControle.controleer(tekst)) return [];
+    var sp = spellingSuggesties(tekst, regelNr).map(function (x) { return x.regel; });
+    sp.forEach(function (x) { if (basis.indexOf(x) < 0 && basis.length < 3) basis.push(x); });
+    return basis;
+  }
+  function suggestiesCommando(tekst, regelNr) {
+    var regels = tekst.split("\n"), regel = regels[regelNr], kaal = regel.trim();
+    if (!kaal || kaal[0] === "#") return [];
+    if (/^opmerking\b/i.test(kaal)) return [];
+    var fout = regelFout(kaal);
+       if (!fout) {
+      // de regel klopt op zichzelf; kijk of het hele programma een fout op deze regel geeft (bijvoorbeeld een onbekende kleur of een naam)
+      var heel = TAAL.voerUit(tekst, 1);
+      if (heel.ok || heel.regel !== regelNr + 1) return [];
+      fout = heel;
+    }
+    if (fout.melding === "Dat kan hier niet.") return [];
+    var heel0 = TAAL.voerUit(tekst, 1);
+    if (!heel0.ok && heel0.melding === "Dat kan hier niet.") return [];
+    var orde = herschikWoorden(kaal).filter(function (c) { return !regelFout(c) || losStaand(c); });
+    if (orde.length) return orde.slice(0, 3);
+    var kand = herschikWoorden(kaal).concat(volgorde(kaal)).concat(extraKandidaten(kaal)).concat(kandidaten(kaal)), goed = [], i, k;
+    // ook: kandidaten nog eens door de woordverbetering halen (twee fouten in één regel)
+    var extra = [];
+    kand.forEach(function (c) { kandidaten(c).forEach(function (x) { extra.push(x); }); });
+    kand = kand.concat(extra);
+    for (i = 0; i < kand.length && goed.length < 3; i++) {
+      k = kand[i].trim();
+      if (!k || k === kaal || goed.indexOf(k) >= 0) continue;
+      if (!regelFout(k) || losStaand(k)) {
+        var proef = regels.slice(); proef[regelNr] = regel.slice(0, regel.length - regel.replace(/^\s+/, "").length) + k;
+        var rp = syntaxFout(proef.join("\n"));
+        if (rp && rp.melding === "Dat kan hier niet.") continue;
+        if (rp && rp.regel === regelNr + 1 && !losStaand(k)) continue;
+        if (regelFout(k) && !losStaand(k)) continue;
+        goed.push(k);
+      }
+    }
+    return goed;
+  }
+  function vak(b) {
+    var v = $(".typhulp", b.wortel);
+    if (!v) {
+      v = document.createElement("div"); v.className = "typhulp"; v.hidden = true; v.setAttribute("role", "status"); v.setAttribute("aria-live", "polite");
+      b.ta.parentNode.insertBefore(v, b.ta.nextSibling);
+    }
+    return v;
+  }
+  function verberg(b) { var v = $(".typhulp", b.wortel); if (v) v.hidden = true; }
+  function regelVanCursor(ta) { return ta.value.slice(0, ta.selectionStart).split("\n").length - 1; }
+  function toon(b) {
+    var v = vak(b), tekst = b.ta.value, nr, lijst, i;
+    v.textContent = ""; v.hidden = true;
+    if (!tekst.trim()) return;
+    if (TekstControle.controleer(tekst)) {
+      var m = document.createElement("p"); m.className = "typhulp-nee"; m.textContent = "Dat kan hier niet."; v.appendChild(m); v.hidden = false; return;
+    }
+    var volgOrde = achtergrondVolgorde(tekst);
+    if (volgOrde && b.volgDicht !== tekst) {
+      var kv = document.createElement("p"); kv.className = "typhulp-kop"; kv.textContent = "Bedoel je dit? Zet de achtergrond bovenaan, anders overschildert hij je tekening."; v.appendChild(kv);
+      var rv = document.createElement("div"); rv.className = "typhulp-rij";
+      var pv = document.createElement("pre"); pv.className = "hulp-code"; pv.textContent = volgOrde.regels.join("\n"); v.appendChild(pv);
+      var jv = document.createElement("button"); jv.type = "button"; jv.className = "knop typhulp-keuze"; jv.textContent = "Ja, zet de achtergrond bovenaan";
+      jv.addEventListener("click", function () { b.undo.push(b.ta.value); b.ta.value = volgOrde.regels.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); verberg(b); b.ta.focus(); });
+      var nv = document.createElement("button"); nv.type = "button"; nv.className = "knop typhulp-nee-knop"; nv.textContent = "Nee";
+      nv.addEventListener("click", function () { b.volgDicht = b.ta.value; verberg(b); });
+      rv.appendChild(jv); rv.appendChild(nv); v.appendChild(rv); v.hidden = false; return;
+    }
+    var cursor = regelVanCursor(b.ta), regels = tekst.split("\n"), volgordeNrs = [cursor];
+    for (i = 0; i < regels.length; i++) if (i !== cursor) volgordeNrs.push(i);
+    for (i = 0; i < volgordeNrs.length; i++) {
+      nr = volgordeNrs[i]; lijst = suggesties(tekst, nr);
+      if (lijst.length) break;
+    }
+    if (!lijst || !lijst.length) {
+      // gewone zin die geen Wendetaal is: probeer te vertalen
+      var zinNr = cursor, zin = (regels[zinNr] || "").trim(), vt = null;
+      var zinGeldig = false; if (zin) { try { TAAL.ontleed(zin); zinGeldig = true; } catch (e) { zinGeldig = false; } }
+      if (zin && !zinGeldig && !/^opmerking\b/i.test(zin)) { try { vt = Vertaler.vertaal(zin); } catch (e) { vt = null; } }
+      if (!vt || vt.soort !== "ok") return;
+      var kop2 = document.createElement("p"); kop2.className = "typhulp-kop"; kop2.textContent = "Bedoel je: " + vt.regels.join(" / ") + "?"; v.appendChild(kop2);
+      var rij2 = document.createElement("div"); rij2.className = "typhulp-rij";
+      var ja = document.createElement("button"); ja.type = "button"; ja.className = "knop typhulp-keuze"; ja.textContent = "Ja, zet dit neer";
+      ja.addEventListener("click", function () {
+        var r = b.ta.value.split("\n"), oud = r[zinNr] || "", inspring = oud.slice(0, oud.length - oud.replace(/^\s+/, "").length);
+        b.undo.push(b.ta.value); r.splice.apply(r, [zinNr, 1].concat(vt.regels.map(function (x) { return inspring + x.replace(/^\s+/, ""); })));
+        b.ta.value = r.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); verberg(b); b.ta.focus();
+      });
+      var nee2 = document.createElement("button"); nee2.type = "button"; nee2.className = "knop typhulp-nee-knop"; nee2.textContent = "Nee";
+      nee2.addEventListener("click", function () { b.typDicht = b.ta.value; verberg(b); });
+      rij2.appendChild(ja); rij2.appendChild(nee2); v.appendChild(rij2); v.hidden = false; return;
+    }
+    var kop = document.createElement("p"); kop.className = "typhulp-kop"; kop.textContent = "Bedoel je dit?" + (regels.length > 1 ? " (regel " + (nr + 1) + ")" : ""); v.appendChild(kop);
+    var rij = document.createElement("div"); rij.className = "typhulp-rij";
+    lijst.forEach(function (s) {
+      var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = s;
+      kn.addEventListener("click", function () {
+        var r = b.ta.value.split("\n"), inspring = r[nr].slice(0, r[nr].length - r[nr].replace(/^\s+/, "").length);
+        b.undo.push(b.ta.value); r[nr] = inspring + s; b.ta.value = r.join("\n");
+        if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
+        verberg(b); b.ta.focus();
+      });
+      rij.appendChild(kn);
+    });
+    var nee = document.createElement("button"); nee.type = "button"; nee.className = "knop typhulp-nee-knop"; nee.textContent = "Nee";
+    nee.addEventListener("click", function () { b.typDicht = b.ta.value; verberg(b); });
+    rij.appendChild(nee); v.appendChild(rij); v.hidden = false;
+  }
+  function koppel(b) {
+    if (!b.ta || b.ta.readOnly) return;
+    b.ta.addEventListener("input", function () {
+      verberg(b); b.typDicht = null; clearTimeout(b.typTimer);
+      b.typTimer = setTimeout(function () { if (b.typDicht === b.ta.value) return; try { toon(b); } catch (e) { verberg(b); } }, WACHT);
+    });
+  }
+  function init() { borden.forEach(koppel); }
+  return {init: init, suggesties: suggesties, achtergrondVolgorde: achtergrondVolgorde};
+})();
+
+
+/* ---------- Hulp: één hulponderdeel per bord ---------- */
+var Hulp = (function () {
+  var VOORBEELDEN = ["teken een hart", "maak de achtergrond blauw", 'zeg "Hallo"'];
+  function maak(b) {
+    if (!b.ta || b.ta.readOnly || $(".hulp", b.wortel)) return;
+    var rij = document.createElement("div"); rij.className = "knoprij hulp-rij";
+    var knop = document.createElement("button"); knop.type = "button"; knop.className = "knop hulpknop"; knop.textContent = "Hulp"; knop.setAttribute("aria-expanded", "false");
+    rij.appendChild(knop);
+    var vak = document.createElement("section"); vak.className = "paneel hulp"; vak.hidden = true; vak.setAttribute("aria-label", "Hulp");
+    vak.innerHTML = '<h3>Hulp</h3><div class="hulp-uitleg" aria-live="polite"></div><div class="hulp-suggesties typhulp-rij"></div>' +
+      '<label class="fs-label">Typ in gewone woorden wat je wilt doen</label><textarea class="fs-veld hulp-zin" maxlength="500" rows="2" spellcheck="false" placeholder="bijvoorbeeld: teken een rode roos in het midden"></textarea>' +
+      '<div class="knoprij"><button type="button" class="knop vol hulp-vertaal">Zet om naar Wendetaal</button></div><div class="hulp-vertaal-uit" aria-live="polite"></div>' +
+      '<div class="knoprij hulp-links"><button type="button" class="knop hulp-fouten">Naar mijn foutenschrift</button><button type="button" class="knop hulp-mis">Ging er iets mis?</button><button type="button" class="knop hulp-sluit">Sluit</button></div>';
+    var paneel = b.ta.closest("section");
+    paneel.parentNode.insertBefore(rij, paneel.nextSibling);
+    rij.parentNode.insertBefore(vak, rij.nextSibling);
+    knop.addEventListener("click", function () { if (vak.hidden) open(b, vak, knop); else sluit(vak, knop); });
+    $(".hulp-sluit", vak).addEventListener("click", function () { sluit(vak, knop); });
+    $(".hulp-fouten", vak).addEventListener("click", function () { ga("fouten"); });
+    $(".hulp-mis", vak).addEventListener("click", function () { $("#mis-knop").click(); });
+    $(".hulp-vertaal", vak).addEventListener("click", function () { vertaalInvoer(b, vak); });
+    b.hulpVak = vak;
+  }
+  function sluit(vak, knop) { vak.hidden = true; knop.setAttribute("aria-expanded", "false"); }
+  function regelVanCursor(ta) { return ta.value.slice(0, ta.selectionStart).split("\n").length - 1; }
+  function knopSuggestie(b, tekst, regel, label) {
+    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = label || tekst;
+    kn.addEventListener("click", function () {
+      if (Array.isArray(regel)) { invoegen(b, regel); }
+      else {
+        var r = b.ta.value.split("\n"), oud = r[regel.nr] || "";
+        var inspring = oud.slice(0, oud.length - oud.replace(/^\s+/, "").length);
+        b.undo.push(b.ta.value); r[regel.nr] = inspring + regel.tekst; b.ta.value = r.join("\n");
+        if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
+      }
+      if (b.hulpVak) open(b, b.hulpVak, $(".hulpknop", b.hulpVak.previousSibling));
+    });
+    return kn;
+  }
+  function invoegen(b, regels) {
+    b.undo.push(b.ta.value);
+    var v = b.ta.value;
+    b.ta.value = (v.trim() ? v.replace(/\s+$/, "") + "\n" : "") + regels.join("\n");
+    if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
+  }
+  function vertaalRegel(regel) {
+    var t = regel.trim();
+    if (!t || /^[a-zà-ÿ]+\b/i.test(t) === false) return null;
+    var uit = Vertaler.eenZin ? Vertaler.eenZin(t) : null;
+    return uit;
+  }
+  function uitlegRegel(tekst, nr) {
+    var regels = tekst.split("\n"), regel = (regels[nr] || "").trim();
+    if (!regel) return {goed: false, leeg: true, tekst: "Deze regel is leeg. Typ hier een opdracht, of tik op een blok."};
+    if (TekstControle.controleer(tekst)) return {geweigerd: true, tekst: "Dat kan hier niet."};
+    var proef = TAAL.voerUit(tekst, 1);
+    var sug = TypHulp.suggesties(tekst, nr);
+    if (sug.length) return {goed: false, tekst: "In deze regel zit iets wat de app niet snapt.", suggesties: sug, nr: nr};
+    // zin in gewone woorden?
+    var vert = Vertaler.vertaal(regel);
+    var isCommando = /^(zeg|onthoud|tel|haal|vermenigvuldig|deel|geef|als|anders|einde|herhaal|maak|doe|voeg|voor|achtergrond|teken|speel|bewaar|kies|opmerking|voel|karakter)\b/i.test(regel);
+    if (!isCommando && vert.soort === "ok") return {goed: false, tekst: "Dit is een gewone zin, nog geen Wendetaal.", vertaal: vert.regels, nr: nr};
+    if (!proef.ok && proef.regel === nr + 1) return {goed: false, tekst: proef.melding + (proef.tip ? " " + proef.tip : ""), nr: nr};
+    if (!proef.ok && proef.regel === null && proef.melding === "Dat kan hier niet.") return {geweigerd: true, tekst: "Dat kan hier niet."};
+    return {goed: true, tekst: "Deze regel is goed."};
+  }
+  function open(b, vak, knop) {
+    vak.hidden = false; if (knop) knop.setAttribute("aria-expanded", "true");
+    var uit = $(".hulp-uitleg", vak), lijst = $(".hulp-suggesties", vak);
+    uit.textContent = ""; lijst.textContent = "";
+    var tekst = b.ta.value, nr = regelVanCursor(b.ta), u;
+    try { u = uitlegRegel(tekst, nr); } catch (e) { u = {tekst: "Dat snap ik nog niet."}; }
+    var kop = document.createElement("p"); kop.className = "hulp-regelkop"; kop.textContent = "Regel " + (nr + 1) + ": "; uit.appendChild(kop);
+    var p = document.createElement("p"); p.className = "fs-t"; p.textContent = u.tekst; uit.appendChild(p);
+    if (u.suggesties) u.suggesties.forEach(function (s) { lijst.appendChild(knopSuggestie(b, s, {nr: u.nr, tekst: s}, "Bedoel je: " + s + "?")); });
+    if (u.vertaal) lijst.appendChild(knopSuggestie(b, "", u.vertaal, "Bedoel je: " + u.vertaal.join(" / ") + "?"));
+  }
+  function vertaalInvoer(b, vak) {
+    var zin = $(".hulp-zin", vak).value.trim(), uit = $(".hulp-vertaal-uit", vak);
+    uit.textContent = "";
+    function p(t) { var e = document.createElement("p"); e.className = "fs-t"; e.textContent = t; uit.appendChild(e); }
+    if (!zin) { p("Typ eerst een zin in gewone woorden."); return; }
+    var v = Vertaler.vertaal(zin);
+    if (v.soort === "geweigerd") { p("Dat kan hier niet."); return; }
+    if (v.soort === "spel") { p("Dat bouw je zelf, stap voor stap. Typ wat je eerst wilt zien."); return; }
+    if (v.soort !== "ok" && v.soort !== "deels") {
+      p("Dat snap ik nog niet. Probeer bijvoorbeeld:");
+      var ul = document.createElement("ul"); VOORBEELDEN.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); }); uit.appendChild(ul); return;
+    }
+    p("In Wendetaal:");
+    var pre = document.createElement("pre"); pre.className = "hulp-code"; pre.textContent = v.regels.join("\n"); uit.appendChild(pre);
+    if (v.soort === "deels") p("Een deel snapte ik nog niet: " + v.onbekend.join(" / "));
+    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop vol"; kn.textContent = "Zet op mijn bord";
+    kn.addEventListener("click", function () { invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; uit.textContent = ""; p("Op je bord gezet."); });
+    uit.appendChild(kn);
+  }
+  function naAfspelen(b, res, src) {
+    if (!b.ta || b.ta.readOnly) return;
+    var oud = $(".hulp-na-play", b.wortel); if (oud) oud.remove();
+    var vak = document.createElement("div"); vak.className = "typhulp hulp-na-play"; vak.setAttribute("role", "status");
+    b.melding.parentNode.insertBefore(vak, b.melding.nextSibling);
+    if (res.melding === "Dat kan hier niet.") { vak.remove(); return; }
+    var volgOrde = TypHulp.achtergrondVolgorde(src);
+    if (volgOrde && b.volgDicht !== src) {
+      var k0 = document.createElement("p"); k0.className = "typhulp-kop"; k0.textContent = "Bedoel je dit? Zet de achtergrond bovenaan, anders overschildert hij je tekening."; vak.appendChild(k0);
+      var r0 = document.createElement("div"); r0.className = "typhulp-rij";
+      var j0 = document.createElement("button"); j0.type = "button"; j0.className = "knop typhulp-keuze"; j0.textContent = "Ja, zet de achtergrond bovenaan";
+      j0.addEventListener("click", function () { b.undo.push(b.ta.value); b.ta.value = volgOrde.regels.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value); vak.remove(); speel(b); });
+      var n0 = document.createElement("button"); n0.type = "button"; n0.className = "knop"; n0.textContent = "Nee";
+      n0.addEventListener("click", function () { b.volgDicht = b.ta.value; vak.remove(); });
+      r0.appendChild(j0); r0.appendChild(n0); vak.appendChild(r0); return;
+    }
+    if (res.ok) { vak.remove(); return; }
+    var nr = res.regel ? res.regel - 1 : 0, sug = [], regels = src.split("\n");
+    try { sug = TypHulp.suggesties(src, nr); } catch (e) { sug = []; }
+    var regelTekst = (regels[nr] || "").trim(), vert = null;
+    if (!sug.length && regelTekst) { var v = Vertaler.vertaal(regelTekst); if (v.soort === "ok") vert = v.regels; }
+    if (!sug.length && !vert) { vak.remove(); return; }
+    var kop = document.createElement("p"); kop.className = "typhulp-kop"; kop.textContent = "Bedoel je dit?"; vak.appendChild(kop);
+    var uitleg = document.createElement("p"); uitleg.className = "fs-t"; uitleg.textContent = "Tik op een voorstel om de regel te verbeteren."; vak.appendChild(uitleg);
+    var rij = document.createElement("div"); rij.className = "typhulp-rij";
+    function zet(nieuweRegels, label) {
+      var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = label;
+      kn.addEventListener("click", function () {
+        var r = b.ta.value.split("\n"), oud2 = r[nr] || "", inspring = oud2.slice(0, oud2.length - oud2.replace(/^\s+/, "").length);
+        b.undo.push(b.ta.value);
+        r.splice.apply(r, [nr, 1].concat(nieuweRegels.map(function (x) { return inspring + x; })));
+        b.ta.value = r.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
+        vak.remove(); speel(b);
+      });
+      rij.appendChild(kn);
+    }
+    sug.forEach(function (s) { zet([s], s); });
+    if (vert) zet(vert, vert.join(" / "));
+    var nee = document.createElement("button"); nee.type = "button"; nee.className = "knop"; nee.textContent = "Nee"; nee.addEventListener("click", function () { vak.remove(); });
+    rij.appendChild(nee); vak.appendChild(rij);
+  }
+  function init() { borden.forEach(maak); }
+  return {init: init, naAfspelen: naAfspelen, uitlegRegel: uitlegRegel};
+})();
+
 function start() {
   $(".hoofdnav").innerHTML = NAV.map(function (n) { return '<button type="button" data-ga="' + n[0] + '">' + ico(n[2]) + "<span>" + n[1] + "</span></button>"; }).join("");
   $("#merk-logo").innerHTML = logoSvg();
@@ -1750,13 +2730,13 @@ function start() {
     else if (t.dataset.doe === "leegboek") { staat.verhalen = []; bewaarStaat(); verhalenboek(); }
     else if (t.dataset.spel) { spelKies(t.dataset.spel); }
   });
-  spelBord = maakBord($("#bord-spelen"), {start: staat.programma !== null ? staat.programma : STARTPROGRAMMA, omzet: true, opInvoer: function (v) { staat.programma = v; bewaarStaat(); }});
-  rondeBord = maakBord($("#bord-oefenen"), {naKlaar: rondeKlaar});
+  spelBord = maakBord($("#bord-spelen"), {volg: true, start: staat.programma !== null ? staat.programma : STARTPROGRAMMA, omzet: true, opInvoer: function (v) { staat.programma = v; bewaarStaat(); }});
+  rondeBord = maakBord($("#bord-oefenen"), {volg: true, naKlaar: rondeKlaar});
   voorbeeldBord = maakBord($("#bord-voorbeeld"), {start: spelIdee(voorbeeldKeuze).code, omzet: false});
   alleenLezen(voorbeeldBord);
-  spelBord2 = maakBord($("#bord-spel"), {start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
+  spelBord2 = maakBord($("#bord-spel"), {volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
   spelChips();
-  uitlegBouw(); verhalenboek(); pasToe();
+  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init();
   kiesRonde(staat.ronde || 0);
   ga("spelen");
 }
