@@ -3026,6 +3026,7 @@ var SlimVak = (function () {
     var beste = null;
     CATS.forEach(function (c) { var z = zoek(c, t.w, cx); if (z && (!beste || z.d < beste.d)) beste = {cat: c, waarde: z.waarde, bron: z.bron, d: z.d}; });
     if (beste) { t.cat = beste.cat; t.val = beste.waarde; t.bron = beste.bron; }
+    if (VVLEX[t.w] && (!beste || beste.d > 0 || beste.cat === "grootte")) { t.cat = "vervorm"; t.val = VVLEX[t.w]; t.bron = "exact"; }
     else if (!/^\d+$/.test(t.w) && vervormVan(t.w)) { t.cat = "vervorm"; t.val = vervormVan(t.w); t.bron = "exact"; }
     else if (!/^\d+$/.test(t.w)) { var dg0 = Betekenis.ding(t.w); if (dg0) { t.cat = "ding"; t.val = dg0; t.bron = "exact"; } }
     var n = /^\d+$/.test(t.w) ? parseInt(t.w, 10) : (GETAL[t.w] !== undefined ? GETAL[t.w] : null);
@@ -5603,6 +5604,6 @@ html[data-prikkelarm=aan] #hulpbal span{animation:none}
   plan();
   window.HulpBal = {plaats: plaats, bal: bal, wolk: wolk};
 })();
-<\/script>
+</script>
 </body>
 </html>
