@@ -274,6 +274,39 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 .puntenstand{display:inline-block;font-weight:800;border:2px solid var(--lijn);border-radius:999px;padding:.2rem .7rem;margin:.2rem 0}
 .typhulp-uitleg{margin:.2rem 0}
 
+
+/* ---------- Mijn spelletje: neon (14 december 2026) ---------- */
+#v-spel.neon{--papier:#0a0c1f;--paneel:#11142e;--inkt:#e8ecff;--zacht:#a9b4e6;--lijn:#2a3170;--accent:#19f0ff;--accentinkt:#06101c;--code:#070920;background:radial-gradient(120% 60% at 50% 0%,#1a1f52 0%,#0a0c1f 60%);color:var(--inkt);border-radius:var(--straal);padding:.9rem .8rem 1.2rem;border:2px solid #2a3170}
+#v-spel.neon .titel{color:#fff;text-shadow:0 0 14px rgba(25,240,255,.55)}
+#v-spel .spel-zelf{margin:.1rem 0 .6rem;font-size:1.6rem;font-weight:900;letter-spacing:.01em;color:#7df9ff;text-shadow:0 0 12px rgba(25,240,255,.7),0 0 32px rgba(255,123,213,.35)}
+#v-spel.neon .paneel{background:linear-gradient(180deg,#141838,#0f1230);border-color:#2a3170;box-shadow:0 0 0 1px rgba(25,240,255,.06),0 8px 28px rgba(0,0,0,.35);margin-top:.8rem}
+#v-spel.neon .knop{background:transparent;color:#7df9ff;border-color:#19f0ff;box-shadow:0 0 10px rgba(25,240,255,.25)}
+#v-spel.neon .knop:hover{background:rgba(25,240,255,.1)}
+#v-spel.neon .knop.vol{background:linear-gradient(180deg,#52fbff,#19d8ea);color:#05111d;border-color:#7df9ff;box-shadow:0 0 18px rgba(25,240,255,.55)}
+#v-spel.neon .knop:focus-visible,#v-spel.neon .chip:focus-visible,#v-spel.neon .g-pijl:focus-visible,#v-spel.neon .gh-blok:focus-visible,#v-spel.neon textarea:focus-visible,#v-spel.neon input:focus-visible{outline:3px solid #ff7bd5;outline-offset:2px}
+#v-spel.neon .chip{background:transparent;color:#cfd8ff;border:2px solid #2a3170}
+#v-spel.neon .chip[aria-pressed=true]{background:rgba(255,123,213,.14);border-color:#ff7bd5;color:#fff;box-shadow:0 0 12px rgba(255,123,213,.4)}
+#v-spel.neon pre.code{background:#070920;color:#bfe9ff;border:2px solid #232a66;border-radius:var(--straal);padding:.6rem .7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5}
+#v-spel.neon .fs-veld{background:#070920;color:#e8ecff;border-color:#2a3170}
+#v-spel.neon .melding.fout{color:#ff8fa3}#v-spel.neon .melding.goed{color:#7dffb0}
+#v-spel.neon .uitleg,#v-spel.neon .lead{color:#b9c3ee}
+.g-status{margin:.1rem 0 .5rem;font-weight:800;color:#7df9ff}
+.g-doek{display:block;width:100%;max-width:420px;aspect-ratio:2/3;margin:0 auto;background:#070920;border:2px solid #19f0ff;border-radius:18px;box-shadow:0 0 22px rgba(25,240,255,.45),0 0 60px rgba(255,123,213,.18);touch-action:none;-webkit-user-select:none;user-select:none;outline:none}
+.g-knoppen{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:.6rem;max-width:420px;margin:.7rem auto 0}
+.g-pijl{min-height:3.8rem;border-radius:18px;border:2px solid #19f0ff;background:rgba(25,240,255,.08);color:#7df9ff;font-size:1.4rem;font-weight:900;touch-action:none;-webkit-user-select:none;user-select:none;box-shadow:0 0 12px rgba(25,240,255,.3)}
+.g-pijl.ingedrukt{background:rgba(25,240,255,.3);transform:scale(.97)}
+.g-spring{border-color:#ff7bd5;color:#ffb0e6;box-shadow:0 0 12px rgba(255,123,213,.35);font-size:1.05rem}
+.g-rij{justify-content:center}.g-tip{text-align:center;font-size:.85rem}
+.g-hintblokken{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.45rem;margin-top:.6rem}
+.gh-blok{display:flex;flex-direction:column;gap:.15rem;text-align:left;padding:.55rem .7rem;border-radius:14px;border:2px solid #2a3170;background:#0c0f27;color:#e8ecff;font:inherit}
+.gh-blok strong{color:#7df9ff}.gh-blok span{font-size:.82rem;color:#a9b4e6}
+.gh-blok[aria-pressed=true]{border-color:#ff7bd5;box-shadow:0 0 12px rgba(255,123,213,.4)}
+.g-detail{margin-top:.6rem;padding:.6rem .7rem;border:2px solid #ff7bd5;border-radius:14px;background:#0c0f27}.g-detail h4{margin:.1rem 0 .3rem;color:#ffb0e6}
+.g-woorden{margin-top:.8rem}.oudspel{margin-top:1rem}.oudspel>summary{cursor:pointer;font-weight:800;color:#b9c3ee;padding:.4rem 0}
+#v-spel[hidden],.g-hint[hidden],.g-detail[hidden],.gstage[hidden]{display:none}
+html[data-prikkelarm=aan] #v-spel .spel-zelf,html[data-prikkelarm=aan] #v-spel .titel{text-shadow:none}
+html[data-prikkelarm=aan] .g-doek,html[data-prikkelarm=aan] #v-spel.neon .knop,html[data-prikkelarm=aan] .g-pijl,html[data-prikkelarm=aan] #v-spel.neon .paneel{box-shadow:none}
+@media(max-width:420px){#v-spel .spel-zelf{font-size:1.35rem}.g-hintblokken{grid-template-columns:1fr 1fr}}
 </style></style>
 </head>
 <body>
@@ -354,19 +387,56 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 
   <section class="scherm" id="v-spel" hidden>
     <h2 class="titel">Mijn spelletje</h2>
-    <p class="lead">Bekijk eerst een voorbeeld, schrijf daarna zelf je spelletje.</p>
-    <section class="voorbeelddeel" aria-labelledby="voorbeeld-kop">
+    <p class="spel-zelf" id="spel-zelf">Je maakt zelf je game.</p>
+    <p class="lead">Bouw je eigen game met blokken. Bekijk eerst het voorbeeld, speel het af en maak daarna jouw eigen game. Elk blok dat je gebruikt levert punten op.</p>
+    <section class="paneel voorbeelddeel" aria-labelledby="voorbeeld-kop">
       <h3 id="voorbeeld-kop">Voorbeeld om te bekijken</h3>
+      <p class="uitleg">Lees de blokken en druk op Speel af. Een voorbeeld kun je niet aanpassen en niet in je eigen game zetten: jij maakt je eigen game.</p>
+      <div class="vergelijk-chips" id="gv-chips" role="group" aria-label="Kies een voorbeeld om te bekijken"></div>
+      <p class="spel-uitleg" id="gv-uitleg" aria-live="polite"></p>
+      <pre class="code gv-code" id="gv-code" aria-label="De blokken van het voorbeeld, alleen om te lezen"></pre>
+      <div class="knoprij"><button type="button" class="knop vol groot" id="gv-speel">Speel af</button></div>
+    </section>
+    <section class="paneel gstage" id="g-stage" aria-label="Je game" hidden>
+      <p class="g-status" id="g-status" role="status" aria-live="polite"></p>
+      <canvas id="g-doek" class="g-doek" role="img" aria-label="Je game. Sleep met je vinger of gebruik de pijltjestoetsen." tabindex="0"></canvas>
+      <div class="g-knoppen">
+        <button type="button" class="g-pijl" id="g-links" aria-label="Naar links">&#9664;</button>
+        <button type="button" class="g-pijl g-spring" id="g-spring" aria-label="Spring">Spring</button>
+        <button type="button" class="g-pijl" id="g-rechts" aria-label="Naar rechts">&#9654;</button>
+      </div>
+      <div class="knoprij g-rij"><button type="button" class="knop vol" id="g-opnieuw" hidden>Nog een keer</button><button type="button" class="knop" id="g-geluid" aria-pressed="true">Geluid: aan</button></div>
+      <p class="uitleg g-tip">Computer: pijltjestoetsen of A en D, spatie om te springen, P voor pauze.</p>
+    </section>
+    <section class="paneel eigendeel" aria-labelledby="eigen-kop">
+      <h3 id="eigen-kop">Bouw zelf je game</h3>
+      <p class="uitleg">Typ één blok per regel. Weet je niet welk blok? Druk op Hint. Daar staan alle blokken met een klein voorbeeld.</p>
+      <textarea id="g-ta" class="fs-veld g-ta" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="2000" aria-label="Jouw game in blokken" placeholder="Typ hier je eerste blok, bijvoorbeeld: speler hart roze"></textarea>
+      <p class="uitleg" id="g-voortgang" aria-live="polite"></p>
+      <div class="knoprij"><button type="button" class="knop" id="g-hintknop" aria-expanded="false">Hint</button><button type="button" class="knop" id="g-ongedaan">Ongedaan maken</button><button type="button" class="knop" id="g-leeg">Leeg maken</button></div>
+      <div class="g-hint" id="g-hint" hidden>
+        <div class="g-hintblokken" id="g-hintblokken"></div>
+        <div class="g-detail" id="g-detail" hidden><h4 id="gd-naam"></h4><p id="gd-uitleg"></p><pre class="code" id="gd-snippet"></pre><div class="knoprij"><button type="button" class="knop vol" id="g-zet">Zet dit blok in mijn programma</button></div></div>
+      </div>
+      <div class="g-woorden"><label class="fs-label" for="g-woorden">Typ in gewone woorden één blok</label><input id="g-woorden" class="fs-veld" maxlength="120" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld: een rode vijand">
+        <div class="knoprij"><button type="button" class="knop" id="g-maak">Maak één blok</button><button type="button" class="knop vol" id="g-zetblok" hidden>Zet dit blok in mijn programma</button></div><p class="uitleg" id="g-blok-uit" aria-live="polite"></p></div>
+      <div class="evenaar"><button type="button" class="knop vol groot" id="g-speel">Speel je game</button></div>
+      <p class="melding" id="g-melding" role="status" aria-live="polite"></p>
+    </section>
+    <details class="oudspel"><summary>Mijn eerdere spelletje met gewone Wendetaal</summary>
+    <section class="voorbeelddeel" aria-labelledby="oud-voorbeeld-kop">
+      <h3 id="oud-voorbeeld-kop">Voorbeeld om te bekijken</h3>
       <p class="uitleg">Kies een voorbeeld. Je kunt de Wendetaal-code lezen en op Speel af drukken om te zien wat er op het scherm gebeurt. Een voorbeeld kun je niet aanpassen en niet in je eigen spelletje zetten.</p>
       <div class="vergelijk-chips" id="spel-chips" role="group" aria-label="Kies een voorbeeld om te bekijken"></div>
       <p class="spel-uitleg" id="spel-uitleg" aria-live="polite"></p>
       <div id="bord-voorbeeld" class="bord voorbeeld"></div>
     </section>
-    <section class="eigendeel" aria-labelledby="eigen-kop">
-      <h3 id="eigen-kop">Schrijf zelf je spelletje</h3>
+    <section class="eigendeel" aria-labelledby="oud-eigen-kop">
+      <h3 id="oud-eigen-kop">Schrijf zelf je spelletje in Wendetaal</h3>
       <p class="uitleg">Je begint met een leeg bord. Je schrijft je eigen spelletje zelf in Wendetaal. De app vertaalt het alleen en speelt het af op een scherm in de app.</p>
       <div id="bord-spel" class="bord"></div>
     </section>
+    </details>
   </section>
 
   <section class="scherm" id="v-fouten" hidden>
@@ -1528,7 +1598,7 @@ function diplomaSvg(id, kar, metNaamruimte) {
 /* ---------- instellingen en opslag ---------- */
 var SLEUTEL = "wendespeelplek-voortgang";
 var STARTPROGRAMMA = "achtergrond warmgeel\nteken hart roze midden groot\nvoel blij\nzeg \"Mijn eerste tekening\"";
-var staat = {modus: "standaard", prikkelarm: false, geluid: false, karakter: "mila", klaar: {}, beste: 0, ritme: null, drempel: 0.5, programma: null, eigenSpel: null, spelKeuze: "dobbel", ronde: 0, verhalen: [], toets: {}, diploma: {}};
+var staat = {modus: "standaard", prikkelarm: false, geluid: false, karakter: "mila", klaar: {}, beste: 0, ritme: null, drempel: 0.5, programma: null, eigenSpel: null, gameCode: "", gameKeuze: "regen", spelKeuze: "dobbel", ronde: 0, verhalen: [], toets: {}, diploma: {}};
 var sessieReeks = 0;
 // Een eerder bewaard, klaargezet beginsel telt niet als eigen spel; zelf geschreven of aangepaste spellen blijven bewaard.
 /* Vingerafdrukken (lengte en controlegetal) van de vroegere klaargezette beginsels in Mijn spelletje. */
@@ -2365,6 +2435,342 @@ var Vertaler = (function () {
 })();
 
 
+/* ---------- slim vak: elke zin omzetten naar Wendetaal (14 december 2026) ---------- */
+var SlimVak = (function () {
+  function L(s) { return s.split(/\s+/).filter(Boolean); }
+  function lex(o) { var u = {}; Object.keys(o).forEach(function (v) { L(o[v]).forEach(function (w) { u[w] = v; }); }); return u; }
+  var LEX = {
+    kleur: lex({rood:"rood rode rooie rooi karmozijn bordeaux kersrood", blauw:"blauw blauwe blouw blaauw", groen:"groen groene", geel:"geel gele", goud:"goud gouden gouwe goudkleurig", roze:"roze rose pink",
+      paars:"paars paarse purper lila violet", oranje:"oranje", wit:"wit witte", zwart:"zwart zwarte", hemelsblauw:"hemelsblauw hemelsblauwe lichtblauw lichtblauwe", warmgeel:"warmgeel lichtgeel crème creme beige",
+      nachtblauw:"nachtblauw donkerblauw donkerblauwe marineblauw marine", bruin:"bruin bruine", grijs:"grijs grijze zilver zilveren", turkoois:"turkoois turkooizen turquoise mintgroen aqua cyaan"}),
+    vorm: lex({hart:"hart harten hartje hartjes liefde valentijn", ster:"ster sterren sterretje sterretjes star", cirkel:"cirkel cirkels rondje rondjes rond ronde bal ballen bol bolletje ballon munt zon maan",
+      vierkant:"vierkant vierkantje vierkanten blok blokje doos kubus raam ruit tegel kader rechthoek", roos:"roos roosje rozen bloem bloemen bloemetje bloempje tulp madeliefje zonnebloem"}),
+    plek: lex({links:"links linker linkerkant linkse linkerzijde", rechts:"rechts rechter rechterkant rechtse rechterzijde", boven:"boven bovenaan bovenin bovenkant bovenste", onder:"onder onderaan onderin onderkant onderste",
+      midden:"midden middenin centrum centraal gecentreerd", linksboven:"linksboven linkerbovenhoek linksbovenin linksbovenaan", rechtsboven:"rechtsboven rechterbovenhoek rechtsbovenin rechtsbovenaan",
+      linksonder:"linksonder linkeronderhoek linksonderin linksonderaan", rechtsonder:"rechtsonder rechteronderhoek rechtsonderin rechtsonderaan"}),
+    grootte: lex({"heel klein":"piepklein minuscuul miniem microscopisch", klein:"klein kleine kleintje mini tiny kleiner", middel:"middel middelgroot middelgrote medium normaal normale",
+      groot:"groot grote flink flinke big grotere", "heel groot":"enorm enorme gigantisch gigantische reusachtig reusachtige supergroot massief"}),
+    emotie: lex({blij:"blij blije gelukkig vrolijk vrolijke happy tevreden lachen lachend glimlach", nieuwsgierig:"nieuwsgierig nieuwsgierige benieuwd curious", nadenkend:"nadenkend denken denkt peinzen twijfel twijfelen piekeren verdrietig verdriet boos bang moe",
+      trots:"trots trotse stoer fier", verrast:"verrast verrassing wow schrik schrikken geschrokken verbaasd verbaasde", aanmoedigend:"aanmoedigend aanmoedigen moed bemoedigend steun steunen"}),
+    geluid: lex({lief:"lief zacht rustig rustige", feest:"feest feestje hoera party applaus", tik:"tik tikken klop kloppen klik"}),
+    karakter: lex({mila:"mila", joris:"joris", fenna:"fenna", daan:"daan", sam:"sam"}),
+    cue: lex({teken:"teken tekenen tekent", maak:"maak maken maakt zet zetten plaats plaatsen plak schilder schilderen bouw wil wilt graag doe toon kleur kleuren verf verven laat krijg",
+      zeg:"zeg zegt zeggen roep roept schreeuw fluister praat spreek vertel meld noem begroet", schrijf:"schrijf typ print noteer", achtergrond:"achtergrond background scherm wand muur behang canvas tekenbord ondergrond lucht hemel nacht avond",
+      geluid:"geluid geluidje muziek piep klank liedje afspelen speel", voel:"voel voelt voelen gevoel", karakter:"karakter figuur poppetje personage mascotte",
+      onthoud:"onthoud onthouden bewaar bewaren", punten:"punten punt", tel:"tel optellen plus erbij", haal:"haal aftrekken min eraf", vermenigvuldig:"vermenigvuldig vermenigvuldigen", deel:"deel delen gedeeld", dobbel:"dobbel dobbelen dobbelsteen dobbelstenen gooi gooien",
+      tekst:"tekst woord titel letters"})
+  };
+  var CATS = ["kleur", "vorm", "plek", "grootte", "emotie", "geluid", "karakter", "cue"];
+  var STOP = {}; L("een de het in op aan naar van met voor door bij tot uit om dat dit die deze dan en of maar want ook nog toch even eens graag wil ik jij je mij me mijn jouw wij we ons hem haar hen ze zij hij is zijn ben wordt worden kan kun kunnen mag moet zou zouden wel niet geen er hier daar nu zo heel erg zeer mooi mooie leuk leuke lief lieve fijn fijne prachtig prachtige gewoon alsjeblieft alsjeblief aub please hoi hallo wat hoe waar ga gaan als plek groep stel stem staat stad stuk goed goede veel deel geel heel keer maal daarna dan na eerst later weer terug nieuwe nieuw andere ander paar hele alle alles iets niets elke elk zelf samen allemaal onze uw hun dus omdat toen terwijl nodig juist precies ongeveer bijna misschien eigenlijk lekker snel langzaam hard zacht flinke".replace(/ flinke$/, "")).forEach(function (w) { STOP[w] = 1; });
+  ["heel", "veel", "deel", "geel", "goed", "plek", "groep", "stel", "keer"].forEach(function (w) { STOP[w] = 1; });
+  var GETAL = {nul:0, twee:2, drie:3, vier:4, vijf:5, zes:6, zeven:7, acht:8, negen:9, tien:10, elf:11, twaalf:12, dertien:13, veertien:14, vijftien:15, twintig:20, dertig:30, vijftig:50, honderd:100};
+  var MODW = {heel:1, erg:1, zeer:1, super:1, ontzettend:1, extra:1};
+  var PLEK_XY = {midden:[300,200], links:[130,200], rechts:[470,200], boven:[300,110], onder:[300,290], linksboven:[130,110], rechtsboven:[470,110], linksonder:[130,290], rechtsonder:[470,290]};
+  var GROOTTE_PX = {"heel klein":30, klein:50, middel:100, groot:150, "heel groot":200};
+  var STDKLEUR = {hart:"rood", ster:"geel", cirkel:"blauw", vierkant:"groen", roos:"roze"};
+  var VORMKLEUR = {zon:"geel", maan:"goud"};
+  var OPTIES = {kleur: Object.keys(TAAL.KLEUREN), vorm: ["hart", "ster", "cirkel", "vierkant", "roos"], plek: ["midden", "links", "rechts", "boven", "onder", "linksboven", "rechtsboven", "linksonder", "rechtsonder"],
+    grootte: ["heel klein", "klein", "middel", "groot", "heel groot"], emotie: TAAL.EMOTIES.slice(), geluid: TAAL.GELUIDEN.slice(), karakter: TAAL.KARAKTERS.slice()};
+  function osa(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+    }
+    return d[m][n];
+  }
+  function varianten(w) { var u = []; if (/en$/.test(w) && w.length > 4) u.push(w.slice(0, -2)); if (/(je|jes)$/.test(w) && w.length > 4) u.push(w.replace(/jes?$/, "")); if (/[es]$/.test(w) && w.length > 3) u.push(w.slice(0, -1)); return u; }
+  function samengesteld(cat, w) {
+    if (w.length < 6) return null;
+    var lx = LEX[cat], best = null, bl = 0;
+    for (var k in lx) {
+      if (k.length < 4 || (cat === "vorm" && !/^(hart|cirkel|vierkant|bloem|harten)$/.test(k))) continue;
+      if (w.length > k.length + 2 && (w.slice(-k.length) === k || w.slice(-k.length - 1) === k + "e") && k.length > bl) { best = k; bl = k.length; }
+    }
+    if (!best) return null;
+    var waarde = lx[best];
+    if (cat === "kleur") { var vz = w.slice(0, w.indexOf(best)); if (/^licht/.test(w) && waarde === "blauw") waarde = "hemelsblauw"; else if (/^licht/.test(w) && waarde === "geel") waarde = "warmgeel"; else if (/^donker/.test(w) && waarde === "blauw") waarde = "nachtblauw"; }
+    return waarde;
+  }
+  function fuzzy(cat, w) {
+    if (w.length < 4 || STOP[w] || NL_SET[w]) return null;
+    var lx = LEX[cat], beste = null, bd = 99, max = w.length <= 6 ? 1 : 2;
+    for (var k in lx) {
+      if (k.length < 3 || k[0] !== w[0] || Math.abs(k.length - w.length) > max) continue;
+      if (w.length === 4 && k[k.length - 1] !== w[3]) continue;
+      var d = osa(w, k); if (d <= max && d < bd) { bd = d; beste = lx[k]; }
+    }
+    return beste === null ? null : {waarde: beste, d: bd};
+  }
+  var NL_SET = {}; try { L(NL_LIJST).forEach(function (w) { NL_SET[w] = 1; }); } catch (e) { /* lijst ontbreekt */ }
+  ["rood","blauw","groen","geel","goud","roze","paars","oranje","wit","zwart","hart","ster","cirkel","vierkant","links","rechts","boven","onder","midden","groot","klein","teken","zeg","blij","trots","verrast"].forEach(function (w) { delete NL_SET[w]; });
+  function zoek(cat, w, cx) {
+    var sl = cat + ":" + w, lx = LEX[cat], i, v;
+    if (cx.over[sl] !== undefined) return {waarde: cx.over[sl], bron: "keuze", d: 0};
+    if (lx[w] !== undefined) return {waarde: lx[w], bron: "exact", d: 0};
+    v = varianten(w); for (i = 0; i < v.length; i++) if (lx[v[i]] !== undefined) return {waarde: lx[v[i]], bron: "exact", d: 0};
+    if (cx.kennis[sl] !== undefined) return {waarde: cx.kennis[sl], bron: "leer", d: 0};
+    if (cat === "kleur" || cat === "vorm") { var s = samengesteld(cat, w); if (s) return {waarde: s, bron: "tik", d: 1}; }
+    var f = fuzzy(cat, w); if (f) return {waarde: f.waarde, bron: "tik", d: f.d};
+    return null;
+  }
+  function classificeer(t, cx) {
+    var beste = null;
+    CATS.forEach(function (c) { var z = zoek(c, t.w, cx); if (z && (!beste || z.d < beste.d)) beste = {cat: c, waarde: z.waarde, bron: z.bron, d: z.d}; });
+    if (beste) { t.cat = beste.cat; t.val = beste.waarde; t.bron = beste.bron; }
+    var n = /^\d+$/.test(t.w) ? parseInt(t.w, 10) : (GETAL[t.w] !== undefined ? GETAL[t.w] : null);
+    if (n !== null) { t.num = n; if (!beste) t.cat = "getal"; }
+    else { var m = t.w.match(/^(\d+)x$/); if (m) { t.num = parseInt(m[1], 10); t.cat = "getal"; } }
+    return t;
+  }
+  function tokens(tekst) {
+    var uit = [], re = /"([^"]*)"|[\p{L}\p{N}_]+/gu, m;
+    while ((m = re.exec(tekst)) !== null) uit.push(m[1] !== undefined ? {q: m[1], i: m.index, e: m.index + m[0].length, w: ""} : {o: m[0], w: m[0].toLowerCase(), i: m.index, e: m.index + m[0].length});
+    return uit;
+  }
+  function schoonTekst(t) { return String(t).replace(/["“”\\]/g, "").replace(/(^|\s)'+/g, "$1").replace(/'+(\s|$)/g, "$1").replace(/\s+/g, " ").trim().slice(0, 100); }
+  function hoofd(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+  function gebruik(cx, t, cat) { if (t && t.bron && t.bron !== "exact") { var sl = (cat || t.cat) + ":" + t.w; if (!cx.gisSet[sl]) { cx.gisSet[sl] = 1; cx.gis.push({cat: cat || t.cat, woord: t.w, waarde: t.val, bron: t.bron}); } } }
+  function plekVan(ts) {
+    var lr = null, bo = null, mid = null, vol = null;
+    ts.forEach(function (t) { var v = t.val; if (v === "links" || v === "rechts") lr = lr && lr !== v ? "midden" : v; else if (v === "boven" || v === "onder") bo = bo && bo !== v ? "midden" : v; else if (v === "midden") mid = v; else vol = v; });
+    if (vol) return vol; if (lr && bo && lr !== "midden" && bo !== "midden") return lr + bo; return lr && lr !== "midden" ? lr : (bo && bo !== "midden" ? bo : (mid || (lr || bo ? "midden" : null)));
+  }
+  function grootteVan(ts, alle) {
+    var uit = null;
+    ts.forEach(function (t) { var v = t.val; var vorig = alle[alle.indexOf(t) - 1]; if ((v === "klein" || v === "groot") && vorig && MODW[vorig.w]) v = "heel " + v; uit = v; });
+    return uit;
+  }
+  function getalWoorden(alle) { return alle.filter(function (t) { return t.num !== undefined; }); }
+  function tekenRegels(p) {
+    var uit = [], n = p.aantal || 1, kl = p.kleur || VORMKLEUR[p.woord] || STDKLEUR[p.vorm] || "blauw", pl = p.plek || "midden", i, x, y, g;
+    if (n === 1 && p.vorm !== "roos") return ["teken " + p.vorm + " " + kl + " " + pl + (p.groot ? " " + p.groot : "")];
+    var xy = PLEK_XY[pl], gp = p.groot ? GROOTTE_PX[p.groot] : (n > 1 ? (n > 5 ? 40 : 60) : 100);
+    var lo = /links/.test(pl) ? 70 : (/rechts/.test(pl) ? 340 : 80), hi = /links/.test(pl) ? 260 : (/rechts/.test(pl) ? 530 : 520);
+    for (i = 0; i < n; i++) {
+      x = n === 1 ? xy[0] : Math.round(lo + (hi - lo) * i / (n - 1)); y = xy[1]; g = gp;
+      if (p.vorm === "roos") { uit.push("teken ster " + (p.kleur || "roze") + " " + x + " " + (y - 20) + " " + Math.round(g * 1.1)); uit.push("teken cirkel geel " + x + " " + (y - 20) + " " + Math.round(g * 0.4)); }
+      else uit.push("teken " + p.vorm + " " + kl + " " + x + " " + y + " " + g);
+    }
+    return uit;
+  }
+  var FILL = /^(dat|eens|maar|even|graag|hardop|nu|dan)\s+/i;
+  function zegTekst(zin, t) {
+    var rest = zin.slice(t.e).replace(/^[\s:,]+/, ""), k = 0;
+    while (FILL.test(rest) && k++ < 4) rest = rest.replace(FILL, "");
+    rest = rest.replace(/^tegen\s+\S+\s+/i, "").replace(/[.!?]+$/, "").trim();
+    if (!rest) { rest = zin.slice(0, t.i).replace(/\b(kun je|kan je|wil je|ik wil|laat|dat|de computer|het|hij|zij|mag|moet)\b/gi, "").replace(/[.!?]+$/, "").trim(); }
+    return rest;
+  }
+  function heeftWoord(ts) { return ts.some(function (t) { return t.w && (t.cat === "kleur" || t.cat === "vorm" || t.cat === "cue" || t.cat === "emotie" || t.cat === "geluid" || t.cat === "karakter" || t.cat === "getal"); }); }
+  var COMPARE = {groter:"groter", meer:"groter", kleiner:"kleiner", minder:"kleiner", gelijk:"gelijk", even:"gelijk"};
+  function analyseer(zin, cx) {
+    var ts = tokens(zin).map(function (t) { return t.q !== undefined ? t : classificeer(t, cx); }), w = ts.filter(function (t) { return t.q === undefined; });
+    var Q = ts.filter(function (t) { return t.q !== undefined; })[0];
+    function cat(c) { return w.filter(function (t) { return t.cat === c; }); }
+    function cue(v) { return w.filter(function (t) { return t.cat === "cue" && t.val === v; })[0] || null; }
+    var K = cat("kleur"), V = cat("vorm"), P = cat("plek"), G = cat("grootte"), E = cat("emotie"), S = cat("geluid"), C = cat("karakter"), N = getalWoorden(w);
+    var cZeg = cue("zeg"), cSchrijf = cue("schrijf"), cAch = cue("achtergrond"), cGel = cue("geluid"), cVoel = cue("voel"), cKar = cue("karakter"), cOnt = cue("onthoud"), cPunt = cue("punten"), cTel = cue("tel"), cHaal = cue("haal"),
+      cVerm = cue("vermenigvuldig"), cDeel = cue("deel"), cDob = cue("dobbel"), cTeken = cue("teken") || cue("maak"), cTekst = cue("tekst");
+    var zeggen = (cZeg && cZeg.i <= zin.length * 0.6) || (Q && !V.length) ;
+    // zeg / schrijf
+    if ((cZeg || cSchrijf || Q) && !V.length && !(cDob || cGel && !Q && !cZeg)) {
+      var tx = Q ? Q.q : zegTekst(zin, cZeg || cSchrijf || {e: 0, i: zin.length});
+      if (!Q && !cZeg && !cSchrijf) tx = "";
+      if (tx || Q) {
+        if (P.length) tx = tx.replace(/\s+(in|op|aan)\s+(het|de)\s+[\p{L}]+$/iu, "").replace(/\s+(links|rechts|boven|onder|midden)[\p{L}]*$/iu, "");
+        tx = schoonTekst(tx) || "Hallo"; var metPlek = P.length || K.length || cTekst || /scherm|doek/.test(zin.toLowerCase());
+        if (!cZeg && (cSchrijf || cTekst) && metPlek) { K.forEach(function (t) { gebruik(cx, t); }); P.forEach(function (t) { gebruik(cx, t); });
+          return {soort: "tekst", regels: ['teken tekst "' + hoofd(tx) + '" ' + (K[0] ? K[0].val : "paars") + " " + (plekVan(P) || "midden")]}; }
+        return {soort: "zeg", regels: ['zeg "' + hoofd(tx) + '"']};
+      }
+    }
+    if (cGel || (S.length && !V.length)) {
+      var st = S[0]; if (st) gebruik(cx, st);
+      return {soort: "geluid", regels: ["speel " + (st ? st.val : "blij") + " geluid"]};
+    }
+    if (cVoel || (E.length && !V.length && !cZeg)) {
+      var em = E[0]; if (em) gebruik(cx, em);
+      if (!em && cVoel) cx.std.push("gevoel blij");
+      return {soort: "voel", regels: ["voel " + (em ? em.val : "blij")]};
+    }
+    var mn0 = zin.match(/\b(?:mijn naam is|ik heet)\s+([\p{L}]+)/iu);
+    if (mn0 && !V.length) return {soort: "onthoud", regels: ['onthoud naam is "' + hoofd(schoonTekst(mn0[1])) + '"']};
+    if (cOnt && !V.length) {
+      var mo0 = zin.match(/(?:onthoud|onthouden|bewaar|bewaren)\s+(?:dat\s+)?(?:mijn\s+)?([a-zà-ÿ_]+)\s+(?:is|=|wordt)\s+(.+)$/i);
+      if (mo0) { var wa0 = mo0[2].trim().replace(/[.!]+$/, ""); if (!/^-?\d+$/.test(wa0)) wa0 = '"' + schoonTekst(wa0) + '"'; return {soort: "onthoud", regels: ["onthoud " + mo0[1].toLowerCase() + " is " + wa0]}; }
+    }
+    if (cKar || (C.length && !V.length)) { var ka = C[0]; if (ka) gebruik(cx, ka); return {soort: "karakter", regels: ["karakter " + (ka ? ka.val : "mila")]}; }
+    if (cPunt && N.length) return {soort: "punten", regels: ["geef " + Math.min(N[0].num, 1000) + " punten"]};
+    if (cOnt) {
+      var mo = zin.match(/(?:onthoud|onthouden|bewaar|bewaren)\s+(?:dat\s+)?(?:mijn\s+)?([a-zà-ÿ_]+)\s+(?:is|=|wordt)\s+(.+)$/i);
+      if (mo) { var wa = mo[2].trim().replace(/[.!]+$/, ""); if (!/^-?\d+$/.test(wa)) wa = '"' + schoonTekst(wa) + '"'; return {soort: "onthoud", regels: ["onthoud " + mo[1].toLowerCase() + " is " + wa]}; }
+    }
+    var mn = zin.match(/\b(?:mijn naam is|ik heet|ik ben)\s+([\p{L}]+)/iu);
+    if (mn && !V.length) return {soort: "onthoud", regels: ['onthoud naam is "' + hoofd(schoonTekst(mn[1])) + '"']};
+    var vn = null; w.forEach(function (t) { if (!t.cat && !STOP[t.w] && /^[a-zà-ÿ_]+$/.test(t.w) && t.w.length > 2 && !vn) vn = t.w; });
+    if ((cTel || cHaal || cVerm || cDeel) && N.length) {
+      var nn = Math.min(N[0].num, 1000), nm = vn || "getal";
+      if (cTel) return {soort: "reken", regels: ["tel " + nn + " bij " + nm + " op"], vars: [nm]};
+      if (cHaal) return {soort: "reken", regels: ["haal " + nn + " van " + nm + " af"], vars: [nm]};
+      if (cVerm) return {soort: "reken", regels: ["vermenigvuldig " + nm + " met " + nn], vars: [nm]};
+      return {soort: "reken", regels: ["deel " + nm + " door " + (nn || 1)], vars: [nm]};
+    }
+    if (cDob) return {soort: "dobbel", regels: ["kies willekeurig van 1 tot 6 in dobbelsteen", 'zeg "Je gooide een {dobbelsteen}"']};
+    // tekenen
+    if (V.length || (cTeken && !cAch && !K.length)) {
+      var vt = V[V.length - 1], vorm = vt ? vt.val : null, kleurT = null, achtK = null;
+      if (cAch && K.length) {
+        K.forEach(function (t) { var d = Math.abs(t.i - cAch.i); if (!achtK || d < Math.abs(achtK.i - cAch.i)) achtK = t; });
+        if (K.length === 1 && Math.abs(achtK.i - (vt ? vt.i : 0)) < Math.abs(achtK.i - cAch.i)) achtK = null;
+        K.forEach(function (t) { if (t !== achtK && !kleurT) kleurT = t; });
+      } else if (K.length) kleurT = K[0];
+      var pT = P.filter(function (t) { return !cAch || t.i < cAch.i - 0 || true; });
+      var woordOnbekend = null;
+      if (!vorm) {
+        w.forEach(function (t) { if (!t.cat && !STOP[t.w] && t.w.length >= 3 && /^[a-zà-ÿ]+$/.test(t.w)) woordOnbekend = t; });
+        if (woordOnbekend) { vorm = "hart"; cx.gis.push({cat: "vorm", woord: woordOnbekend.w, waarde: "hart", bron: "gok"}); cx.gisSet["vorm:" + woordOnbekend.w] = 1; }
+        else { vorm = "hart"; cx.std.push("vorm hart"); }
+      } else gebruik(cx, vt);
+      if (kleurT) gebruik(cx, kleurT);
+      pT.forEach(function (t) { gebruik(cx, t); }); G.forEach(function (t) { gebruik(cx, t); });
+      var aantal = 1, plural = /^(harten|sterren|cirkels|bloemen|rozen|vierkanten|ballen|blokken|rondjes|hartjes|sterretjes|blokjes|vierkantjes)$/.test(vt ? vt.w : "");
+      var nt = N.filter(function (t) { return t.num >= 2 && Math.abs(t.i - (vt ? vt.i : 0)) < 40; })[0];
+      if (nt) aantal = Math.min(nt.num, 8); else if (plural) aantal = 3; else if (/\b(paar|meerdere)\b/.test(zin.toLowerCase())) aantal = 3;
+      var p = {vorm: vorm === "roos" ? "roos" : vorm, woord: vt ? vt.w : "", kleur: kleurT ? kleurT.val : null, plek: plekVan(pT), groot: grootteVan(G, w), aantal: aantal};
+      if (!p.kleur) cx.std.push("kleur " + (VORMKLEUR[p.woord] || STDKLEUR[p.vorm] || "blauw"));
+      var res = {soort: "teken", params: p, regels: []};
+      if (achtK) { gebruik(cx, achtK); res.bg = achtK.val; }
+      return res;
+    }
+    if (!cAch && K.length && /\b(het|hem|die|dat|ze)\b/i.test(zin)) { K.forEach(function (t) { gebruik(cx, t); }); return {soort: "mod", mod: {kleur: K[0].val, plek: plekVan(P), groot: grootteVan(G, w)}}; }
+    if (cAch || (K.length && !G.length && !P.length && (cTeken || w.length <= 3))) {
+      var kb = K[0]; if (kb) gebruik(cx, kb);
+      var impl = null; if (!kb) { var wl = zin.toLowerCase(); impl = /nacht|avond|donker/.test(wl) ? "nachtblauw" : (/lucht|hemel|dag/.test(wl) ? "hemelsblauw" : "warmgeel"); cx.std.push("kleur " + impl); }
+      return {soort: "achtergrond", regels: ["achtergrond " + (kb ? kb.val : impl)]};
+    }
+    if (K.length || G.length || P.length) { K.forEach(function (t) { gebruik(cx, t); }); G.forEach(function (t) { gebruik(cx, t); }); P.forEach(function (t) { gebruik(cx, t); });
+      return {soort: "mod", mod: {kleur: K[0] ? K[0].val : null, plek: plekVan(P), groot: grootteVan(G, w)}}; }
+    var tx2 = schoonTekst(zin.replace(/^(en|ook|dan)\s+/i, ""));
+    return {soort: "leeg", tekst: tx2, heeft: heeftWoord(w)};
+  }
+  function splitsKlauzen(tekst) {
+    var q = [], t = tekst.replace(/"[^"]*"/g, function (m) { q.push(m); return "\u0001" + (q.length - 1) + "\u0001"; });
+    var delen = t.split(/(\n|[.!?;]+\s+|[.!?;]+$|,\s*|\s+en dan\s+|\s+daarna\s+|\s+vervolgens\s+|\s+en\s+|\s+ook\s+)/i), uit = [], i;
+    var herstel = function (s) { return s.replace(/\u0001(\d+)\u0001/g, function (m, n) { return q[+n]; }); };
+    for (i = 0; i < delen.length; i += 2) { var s = herstel(delen[i]).trim(); if (s) uit.push({t: s, dl: i > 0 ? herstel(delen[i - 1]) : ""}); }
+    return uit;
+  }
+  function herhaalVoorloop(tekst) {
+    var m = tekst.match(/(?:^|\s)(\d+|twee|drie|vier|vijf|zes|zeven|acht|negen|tien)\s*(keer|maal|x)\b[:,]?\s*/i);
+    if (!m) { var m2 = tekst.match(/(?:^|\s)(\d+)x\b[:,]?\s*/i); if (!m2) return null; m = m2; }
+    var n = /^\d+$/.test(m[1]) ? parseInt(m[1], 10) : GETAL[m[1].toLowerCase()];
+    var voor = tekst.slice(0, m.index).replace(/\b(herhaal|herhalen|doe dat|doe|laat|en|dan|ook)\s*$/i, "").replace(/[,:\s]+$/, "").trim(), na = tekst.slice(m.index + m[0].length).trim();
+    return {n: Math.max(1, Math.min(n, 30)), voor: voor.replace(/\b(herhaal|herhalen)\b/gi, "").trim(), na: na.replace(/^(en|dan)\s+/i, "")};
+  }
+  function bouwDeel(tekst, cx, diepte) {
+    var regels = [];
+    var hm = diepte < 2 ? herhaalVoorloop(tekst) : null;
+    if (hm) {
+      var inner, buiten = [];
+      if (hm.na && heeftIntent(hm.na, cx)) { inner = bouwDeel(hm.na, cx, diepte + 1); if (hm.voor) buiten = bouwDeel(hm.voor, cx, diepte + 1); }
+      else if (hm.voor && heeftIntent(hm.voor, cx)) inner = bouwDeel(hm.voor, cx, diepte + 1);
+      else inner = ['zeg "Hoera!"'];
+      if (!inner.length) inner = ['zeg "Hoera!"'];
+      return buiten.concat(["herhaal " + hm.n + " keer"], inner.map(function (r) { return "  " + r; }), ["einde"]);
+    }
+    var al = diepte < 2 ? tekst.match(/\b(?:als|indien)\s+([a-zà-ÿ_]+)\s+(groter|meer|kleiner|minder|gelijk|even)(?:\s+is)?(?:\s+(?:dan|aan|als))?\s+(\d+)\s*(?:dan\s*)?[,:]?\s*(.*)$/i) : null;
+    if (al) {
+      var voorAl = tekst.slice(0, al.index).trim(), uitAl = voorAl ? bouwDeel(voorAl, cx, diepte + 1) : [], binnen = al[4] ? bouwDeel(al[4], cx, diepte + 1) : ['zeg "Ja!"'];
+      var nm = al[1].toLowerCase(), cm = COMPARE[al[2].toLowerCase()], verb = cm === "gelijk" ? "gelijk is aan" : cm + " is dan";
+      cx.vars[nm] = 1;
+      return uitAl.concat(["als " + nm + " " + verb + " " + al[3] + " dan"], binnen.map(function (r) { return "  " + r; }), ["einde"]);
+    }
+    var klauzen = splitsKlauzen(tekst), items = [], i;
+    for (i = 0; i < klauzen.length; i++) {
+      var it = analyseer(klauzen[i].t, cx);
+      var vorig = items[items.length - 1];
+      if (vorig && (vorig.soort === "zeg" || vorig.soort === "tekst") && it.soort === "leeg" && !it.heeft) { vorig.regels = null; var ms = analyseer(vorig.bron + klauzen[i].dl + klauzen[i].t, cx); ms.bron = vorig.bron + klauzen[i].dl + klauzen[i].t; items[items.length - 1] = ms; continue; }
+      it.bron = klauzen[i].t; items.push(it);
+    }
+    for (i = 0; i < items.length; i++) {
+      var m = items[i];
+      if (m.soort === "mod") {
+        var pv = items[i - 1], nx = items[i + 1];
+        if (pv && pv.soort === "teken") { if (m.mod.kleur) pv.params.kleur = m.mod.kleur; if (m.mod.plek) pv.params.plek = m.mod.plek; if (m.mod.groot) pv.params.groot = m.mod.groot; m.soort = "weg"; }
+        else if (nx && nx.soort === "teken") { if (m.mod.kleur && !nx.params.kleur) nx.params.kleur = m.mod.kleur; if (m.mod.plek && !nx.params.plek) nx.params.plek = m.mod.plek; if (m.mod.groot && !nx.params.groot) nx.params.groot = m.mod.groot; m.soort = "weg"; }
+        else if (m.mod.kleur && !m.mod.plek && !m.mod.groot) { m.soort = "achtergrond"; m.regels = ["achtergrond " + m.mod.kleur]; }
+        else { m.soort = "teken"; m.params = {vorm: "hart", woord: "", kleur: m.mod.kleur, plek: m.mod.plek, groot: m.mod.groot, aantal: 1}; cx.std.push("vorm hart"); }
+      }
+    }
+    items.forEach(function (m) {
+      if (m.soort === "weg") return;
+      if (m.soort === "teken") { if (m.bg) regels.push("achtergrond " + m.bg); tekenRegels(m.params).forEach(function (r) { regels.push(r); }); }
+      else if (m.soort === "leeg") {
+        if (!m.tekst) return;
+        if (m.heeft) { cx.skip.push(m.tekst); return; }
+        cx.gok = true; cx.vals.push(m.tekst); regels.push('zeg "' + hoofd(m.tekst) + '"');
+      } else if (m.regels) { m.regels.forEach(function (r) { regels.push(r); }); if (m.vars) m.vars.forEach(function (v) { cx.vars[v] = 1; }); }
+    });
+    return regels;
+  }
+  function heeftIntent(tekst, cx) {
+    var tmp = {kennis: cx.kennis, over: cx.over, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: []};
+    return splitsKlauzen(tekst).some(function (k) { var r = analyseer(k.t, tmp); return r.soort !== "leeg" || r.heeft; });
+  }
+  function eerstAchtergrond(regels) {
+    var bg = [], rest = [];
+    regels.forEach(function (r) { if (/^achtergrond\b/.test(r)) bg.push(r); else rest.push(r); });
+    return bg.concat(rest);
+  }
+  function voegVarsToe(regels, vars) {
+    var gedef = {score: 1}; regels.forEach(function (r) { var m = r.match(/^\s*onthoud\s+([a-zà-ÿ_]+)\s+is\b/); if (m) gedef[m[1]] = 1; var k = r.match(/^\s*kies\b.*\bin\s+([a-zà-ÿ_]+)\s*$/); if (k) gedef[k[1]] = 1; });
+    var nieuw = []; Object.keys(vars).forEach(function (v) { if (!gedef[v] && /^[a-zà-ÿ_][a-zà-ÿ0-9_]*$/.test(v)) nieuw.push("onthoud " + v + " is 0"); });
+    return nieuw.length ? eerstAchtergrond(regels).filter(function (r) { return /^achtergrond\b/.test(r); }).concat(nieuw, regels.filter(function (r) { return !/^achtergrond\b/.test(r); })) : regels;
+  }
+  function valideer(regels) {
+    var weg = 0, k;
+    for (k = 0; k < 12; k++) {
+      if (!regels.length) return {regels: regels, weg: weg, ok: false};
+      var r = TAAL.voerUit(regels.join("\n"), 1);
+      if (r.ok) return {regels: regels, weg: weg, ok: true};
+      if (r.melding === "Dat kan hier niet.") return {regels: [], weg: weg, ok: false, geweigerd: true};
+      var nr = (r.regel || 1) - 1; if (nr < 0 || nr >= regels.length) nr = 0;
+      var l = regels[nr], eind = nr;
+      if (/^(herhaal|als|maak|voor)\b/.test(l.trim())) { var diep = 0; for (var j = nr; j < regels.length; j++) { if (/^\s*(herhaal|als|maak|voor)\b/.test(regels[j])) diep++; if (/^\s*einde\b/.test(regels[j])) { diep--; if (diep === 0) { eind = j; break; } } } }
+      else if (/^\s*einde\b/.test(l)) { eind = nr; }
+      if (r.regel === null) { regels = []; break; }
+      regels = regels.slice(0, nr).concat(regels.slice(eind + 1)); weg++;
+    }
+    return {regels: regels, weg: weg, ok: regels.length ? TAAL.voerUit(regels.join("\n"), 1).ok : false};
+  }
+  function vertaal(zin, kennis, over) {
+    zin = String(zin == null ? "" : zin).trim().slice(0, 500);
+    if (!zin) return {soort: "leeg"};
+    if (TekstControle.controleer(zin)) return {soort: "geweigerd"};
+    if (/\b(spel|spelletje|spelletjes|game|games)\b/i.test(zin)) return {soort: "spel"};
+    var cx = {kennis: kennis || {}, over: over || {}, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: [], gok: false};
+    var regels = bouwDeel(zin, cx, 0), notitie = "";
+    regels = voegVarsToe(eerstAchtergrond(regels), cx.vars);
+    var v = valideer(regels);
+    if (v.geweigerd) return {soort: "geweigerd"};
+    regels = v.regels;
+    if (!v.ok || !regels.length) { regels = ['zeg "' + hoofd(schoonTekst(zin) || "Hallo") + '"']; cx.gok = true; notitie = "Dit lukte niet in een blok, dus ik koos het blok zeg: dat laat de app jouw woorden zeggen."; if (!TAAL.voerUit(regels.join("\n"), 1).ok) regels = ['zeg "Hallo"']; }
+    else if (v.weg) { cx.gok = true; notitie = "Een stukje kon ik niet in een blok zetten. Dat heb ik weggelaten."; }
+    if (regels.some(function (r) { return TekstControle.controleer(r); })) return {soort: "geweigerd"};
+    if (cx.gok && !notitie) notitie = "Ik snapte niet alles, dus ik koos het blok zeg. Je kunt het hieronder aanpassen of anders typen.";
+    var gok = cx.gok || cx.gis.length > 0 || cx.skip.length > 0 || v.weg > 0 || !!notitie;
+    return {soort: "ok", regels: regels, gis: cx.gis.slice(0, 6), std: cx.std, skip: cx.skip, gok: gok, notitie: notitie};
+  }
+  function geldigeWaarde(cat, waarde) { return !!OPTIES[cat] && OPTIES[cat].indexOf(waarde) >= 0; }
+  function exacteWoorden(cat, woord) { return !!(LEX[cat] && LEX[cat][woord] !== undefined); }
+  return {vertaal: vertaal, OPTIES: OPTIES, geldigeWaarde: geldigeWaarde, exact: exacteWoorden, LEX: LEX, osa: osa};
+})();
+/* ---------- einde slim vak ---------- */
+
+
 /* ---------- zelf lerend geheugen: alleen op dit apparaat (14 december 2026) ---------- */
 var LeerGeheugen = (function () {
   var SLEUTEL_LG = "wendetaal_leer_geheugen", DREMPEL = 2, MAX_PAREN = 200;
@@ -2392,17 +2798,19 @@ var LeerGeheugen = (function () {
     karakter: "Typ: karakter mila.",
     einde: "Zet einde op een eigen regel. Zo sluit je een blok af."
   };
-  function leeg() { return {v: 1, paren: {}, fouten: {}, hints: {}}; }
+  function leeg() { return {v: 1, paren: {}, fouten: {}, hints: {}, woorden: {}, beestje: {}, game: {}}; }
   function lees() {
     try {
       var o = JSON.parse(localStorage.getItem(SLEUTEL_LG) || "null");
       if (!o || typeof o !== "object") return leeg();
       var u = leeg();
-      ["paren", "fouten", "hints"].forEach(function (k) { if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) u[k] = o[k]; });
+      ["paren", "fouten", "hints", "woorden", "beestje", "game"].forEach(function (k) { if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) u[k] = o[k]; });
+      if (typeof o.opgeruimd === "number") u.opgeruimd = o.opgeruimd;
+      ["slecht", "nieuw", "nieuwB"].forEach(function (k) { if (o[k] && typeof o[k] === "object") u[k] = o[k]; });
       return u;
     } catch (e) { return leeg(); }
   }
-  function schrijf(o) { try { localStorage.setItem(SLEUTEL_LG, JSON.stringify(o)); } catch (e) { /* geen opslag */ } }
+  function schrijf(o) { try { begrens(o); localStorage.setItem(SLEUTEL_LG, JSON.stringify(o)); } catch (e) { /* geen opslag */ } }
   function geweigerd(t) { try { return !!(window.TekstControle && TekstControle.controleer(String(t))); } catch (e) { return false; } }
   function schoon(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   function woordenVan(regel) {
@@ -2434,8 +2842,8 @@ var LeerGeheugen = (function () {
     var p = verschil(oud, nieuw);
     if (!p || geweigerd(p.van) || geweigerd(p.naar)) return false;
     var o = lees(), k = sleutel(p), bestaand = o.paren[k], nieuwPaar = false;
-    if (bestaand && bestaand.naar === p.naar) bestaand.n = (bestaand.n || 0) + 1;
-    else { o.paren[k] = {soort: p.soort, van: p.van, naar: p.naar, n: 1}; nieuwPaar = !bestaand; }
+    if (bestaand && bestaand.naar === p.naar) { bestaand.n = (bestaand.n || 0) + 1; bestaand.t = dag(); }
+    else { o.paren[k] = {soort: p.soort, van: p.van, naar: p.naar, n: 1, e: dag(), t: dag()}; nieuwPaar = !bestaand; }
     var ks = Object.keys(o.paren);
     if (ks.length > MAX_PAREN) { ks.sort(function (x, y) { return (o.paren[x].n || 0) - (o.paren[y].n || 0); }); delete o.paren[ks[0]]; }
     schrijf(o);
@@ -2552,6 +2960,161 @@ var LeerGeheugen = (function () {
       b.lgFout = null;
     }
   }
+
+  /* ---------- opruimen, grens van 20 KB en vals-spel-filter (14 december 2026) ---------- */
+  var MAX_BYTES = 20000, MAX_WOORDEN = 200, MAX_BEESTJE = 60, DAG_OUD = 30, DAG_ONBEV = 7;
+  var klokFn = function () { return Date.now(); };
+  function dag() { return Math.floor(klokFn() / 86400000); }
+  function zetKlok(f) { klokFn = f || function () { return Date.now(); }; }
+  function bytes(o) { try { var s = JSON.stringify(o); return typeof TextEncoder !== "undefined" ? new TextEncoder().encode(s).length : s.length; } catch (e) { return 0; } }
+  var GROEPEN = ["paren", "woorden", "beestje"];
+  function begrens(o) {
+    var k = 0;
+    while (bytes(o) > MAX_BYTES && k++ < 3000) {
+      var kand = [];
+      GROEPEN.forEach(function (g) { Object.keys(o[g] || {}).forEach(function (s) { var e = o[g][s]; kand.push({g: g, s: s, n: (e && e.n) || 0, t: (e && (e.t || e.e)) || 0}); }); });
+      if (kand.length) { kand.sort(function (a, b) { return a.n - b.n || a.t - b.t; }); delete o[kand[0].g][kand[0].s]; continue; }
+      var fk = Object.keys(o.fouten || {}); if (fk.length) { delete o.fouten[fk[0]]; continue; }
+      var hk = Object.keys(o.hints || {}); if (hk.length) { delete o.hints[hk[0]]; continue; }
+      o.game = {}; o.slecht = null; o.nieuw = null; o.nieuwB = null; break;
+    }
+    return o;
+  }
+  function opruimen(forceer) {
+    var o = lees(), d = dag();
+    if (!forceer && o.opgeruimd === d) return false;
+    GROEPEN.forEach(function (g) {
+      Object.keys(o[g]).forEach(function (s) {
+        var e = o[g][s];
+        if (!e || typeof e !== "object") { delete o[g][s]; return; }
+        if (!e.t) e.t = d; if (!e.e) e.e = e.t;
+        var oud = d - e.t;
+        if (e.blok) { if (oud > DAG_OUD) delete o[g][s]; return; }
+        var bev = (e.n || 0) >= (g === "beestje" ? 2 : DREMPEL);
+        if (oud > DAG_OUD || (!bev && oud > DAG_ONBEV)) delete o[g][s];
+      });
+    });
+    o.opgeruimd = d;
+    schrijf(o); werkWeergaven();
+    return true;
+  }
+  // wartaal-filter: gewone woorden mogen, losse letters en toetsenbordrommel niet
+  var TOETSEN = ["qwertyuiop", "asdfghjkl", "zxcvbnm", "poiuytrewq", "lkjhgfdsa", "mnbvcxz"];
+  function woordOk(w) {
+    w = String(w || "").toLowerCase();
+    if (/^\d{1,6}$/.test(w)) return true;
+    if (w.length < 2 || w.length > 24 || !/^[a-zà-ÿ'-]+$/.test(w)) return false;
+    if (!/[aeiouyà-ÿ]/.test(w)) return false;
+    if (/(.)\1\1/.test(w)) return false;
+    if (/[^aeiouyà-ÿ'-]{5,}/.test(w)) return false;
+    for (var i = 0; i + 4 <= w.length; i++) { var s = w.slice(i, i + 4); if (TOETSEN.some(function (r) { return r.indexOf(s) >= 0; })) return false; }
+    return true;
+  }
+  var STAM = ["kut", "kanker", "tering", "tyfus", "klootzak", "flikker", "neuk", "fuck", "godver", "goddomme", "duivel", "satan", "nazi", "stront", "hitler", "jezus", "allah"];
+  var HELE = ["hoer", "hoeren", "hoertje", "slet", "sletten", "lul", "lullen", "lulletje", "shit", "bitch", "mongool", "debiel", "god", "goden", "rotzak", "trut", "eikel", "pik"];
+  function eenLetter(s) { return s.replace(/(.)\1+/g, "$1"); }
+  function ongepast(tekst) {
+    var t = String(tekst || "").toLowerCase();
+    if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    t = t.replace(/[01345@$]/g, function (c) { return {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "@": "a", "$": "s"}[c]; });
+    var ws = t.split(/[^a-z]+/).filter(Boolean), i, j;
+    for (i = 0; i < ws.length; i++) {
+      var a = ws[i], b = eenLetter(ws[i]);
+      for (j = 0; j < STAM.length; j++) { var st = STAM[j], sb = eenLetter(st); if (a.indexOf(st) === 0 || b.indexOf(sb) === 0) return true; }
+      for (j = 0; j < HELE.length; j++) { var h = HELE[j]; if (a === h || b === eenLetter(h)) return true; }
+    }
+    return false;
+  }
+  function slechtTel(o) { var d = dag(); if (!o.slecht || o.slecht.d !== d) o.slecht = {d: d, n: 0}; return o.slecht; }
+  function woordKennis() {
+    var o = lees(), u = {};
+    Object.keys(o.woorden).forEach(function (k) { var e = o.woorden[k]; if (e && !e.blok && e.n >= DREMPEL && e.c && e.v) u[k] = e.v; });
+    return u;
+  }
+  function trimWoorden(o) {
+    var ks = Object.keys(o.woorden);
+    while (ks.length > MAX_WOORDEN) { ks.sort(function (x, y) { return (o.woorden[x].n || 0) - (o.woorden[y].n || 0) || (o.woorden[x].t || 0) - (o.woorden[y].t || 0); }); delete o.woorden[ks[0]]; ks = Object.keys(o.woorden); }
+  }
+  // een woord-betekenis onthouden; pas na twee keer bevestigen wordt hij gebruikt
+  function leerWoord(cat, woord, waarde) {
+    woord = String(woord || "").toLowerCase(); waarde = String(waarde || "");
+    if (!window.SlimVak) return "uit";
+    if (SlimVak.exact(cat, woord)) return "bekend";
+    var o = lees(), d = dag(), sl = slechtTel(o);
+    if (sl.n >= 8) { schrijf(o); return "pauze"; }
+    var geldig = SlimVak.geldigeWaarde(cat, waarde) && woordOk(woord) && !/^\d+$/.test(woord) && !ongepast(woord) && !geweigerd(woord) && woord !== waarde;
+    if (!geldig) { sl.n++; schrijf(o); return "afgewezen"; }
+    var k = cat + ":" + woord, e = o.woorden[k];
+    if (e && e.blok) return "geblokkeerd";
+    if (e) {
+      if (e.v === waarde) { e.n = (e.n || 0) + 1; e.t = d; }
+      else { e.x = (e.x || 0) + 1; e.t = d; if (e.x >= 3) { e.blok = 1; e.n = 0; } else { e.v = waarde; e.n = 1; } }
+    } else {
+      if (!o.nieuw || o.nieuw.d !== d) o.nieuw = {d: d, n: 0};
+      if (o.nieuw.n >= 20) return "vol";
+      o.nieuw.n++;
+      o.woorden[k] = {c: cat, w: woord, v: waarde, n: 1, x: 0, e: d, t: d};
+      trimWoorden(o);
+    }
+    schrijf(o); werkWeergaven();
+    return "ok";
+  }
+  function afwijzenWoord(cat, woord) {
+    var o = lees(), k = cat + ":" + String(woord || "").toLowerCase(), e = o.woorden[k];
+    if (!e || e.blok) return false;
+    e.n = Math.max(0, (e.n || 0) - 1); e.x = (e.x || 0) + 1; e.t = dag(); if (e.x >= 3) { e.blok = 1; e.n = 0; }
+    schrijf(o); werkWeergaven(); return true;
+  }
+  // ---------- het beestje: leer het een zin ----------
+  function normB(t) {
+    t = String(t || "").toLowerCase();
+    if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    return t.replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function zinOk(t) {
+    var n = normB(t); if (!n || n.length > 60) return "lang";
+    var ws = n.split(" "); if (ws.length > 10) return "lang";
+    for (var i = 0; i < ws.length; i++) if (!woordOk(ws[i])) return "wartaal";
+    if (ongepast(t) || geweigerd(t)) return "ongepast";
+    return "ok";
+  }
+  function beestjeLeer(vraag, antwoord) {
+    var kv = normB(vraag), ka = normB(antwoord);
+    if (!kv || !ka) return {ok: false, reden: "leeg"};
+    var o = lees(), d = dag(), sl = slechtTel(o);
+    if (sl.n >= 8) { schrijf(o); return {ok: false, reden: "pauze"}; }
+    var a = zinOk(vraag), b = zinOk(antwoord);
+    if (a !== "ok" || b !== "ok") { var r = a !== "ok" ? a : b; if (r !== "lang") sl.n++; schrijf(o); return {ok: false, reden: r}; }
+    var e = o.beestje[kv], tonen = String(vraag).replace(/\s+/g, " ").trim().slice(0, 60), toonA = String(antwoord).replace(/\s+/g, " ").trim().slice(0, 60);
+    if (e && e.blok) return {ok: false, reden: "blok"};
+    if (e) {
+      if (e.a === toonA) { e.n = (e.n || 0) + 1; e.t = d; }
+      else { e.x = (e.x || 0) + 1; e.t = d; if (e.x >= 5) { e.blok = 1; schrijf(o); return {ok: false, reden: "blok"}; } e.a = toonA; e.n = (e.n || 0) + 1; }
+    } else {
+      if (!o.nieuwB || o.nieuwB.d !== d) o.nieuwB = {d: d, n: 0};
+      if (o.nieuwB.n >= 15) return {ok: false, reden: "vol"};
+      o.nieuwB.n++;
+      o.beestje[kv] = {v: tonen, a: toonA, n: 1, x: 0, e: d, t: d};
+      var ks = Object.keys(o.beestje);
+      while (ks.length > MAX_BEESTJE) { ks.sort(function (x, y) { return (o.beestje[x].n || 0) - (o.beestje[y].n || 0) || (o.beestje[x].t || 0) - (o.beestje[y].t || 0); }); delete o.beestje[ks[0]]; ks = Object.keys(o.beestje); }
+    }
+    schrijf(o); werkWeergaven();
+    return {ok: true};
+  }
+  function beestjeZoek(tekst) {
+    var k = normB(tekst); if (!k) return null;
+    var o = lees(), e = o.beestje[k], gevonden = e && !e.blok ? k : null;
+    if (!gevonden && k.length >= 4) {
+      var max = k.length <= 8 ? 1 : 2, bd = 99;
+      Object.keys(o.beestje).forEach(function (s) { var x = o.beestje[s]; if (!x || x.blok || Math.abs(s.length - k.length) > max) return; var dd = levKlein(k, s); if (dd <= max && dd < bd) { bd = dd; gevonden = s; } });
+    }
+    if (!gevonden) return null;
+    e = o.beestje[gevonden]; e.n = (e.n || 0) + 1; e.t = dag(); schrijf(o); werkWeergaven();
+    return e.a;
+  }
+  function gameGeheugen() { var o = lees(); return o.game || {}; }
+  function gameBewaar(g) { var o = lees(); o.game = g || {}; schrijf(o); }
+
   // ---------- tip: Let op ----------
   function tipTekst(c) { return "Let op: vorige keer ging " + c + " lastig. Zo doe je het: " + HOE[c]; }
   function tipLesTekst(i) { var r = RONDES[i]; return "Let op: vorige keer ging deze les lastig. Zo doe je het: " + r.hint; }
@@ -2589,9 +3152,13 @@ var LeerGeheugen = (function () {
     lijst.textContent = "";
     var paren = Object.keys(o.paren).map(function (k) { return o.paren[k]; }).filter(function (p) { return p && p.van && p.naar && !geweigerd(p.van) && !geweigerd(p.naar); });
     paren.sort(function (a, b) { return (b.n || 0) - (a.n || 0); });
-    if (!paren.length) uitleg.textContent = "De app heeft nog niets van jou geleerd. Als je een voorstel van de hulp kiest, onthoudt de app dat hier.";
+    var wl = Object.keys(o.woorden).map(function (k) { return o.woorden[k]; }).filter(function (e) { return e && !e.blok && e.w && e.v && !geweigerd(e.w) && !ongepast(e.w); }).sort(function (a, b) { return (b.n || 0) - (a.n || 0); });
+    var bl = Object.keys(o.beestje).map(function (k) { return o.beestje[k]; }).filter(function (e) { return e && !e.blok && e.v && e.a; }).sort(function (a, b) { return (b.n || 0) - (a.n || 0); });
+    if (!paren.length && !wl.length && !bl.length) uitleg.textContent = "De app heeft nog niets van jou geleerd. Als je een voorstel van de hulp kiest, onthoudt de app dat hier.";
     else uitleg.textContent = "Dit heeft de app van jou geleerd. Het blijft alleen op dit apparaat.";
     paren.forEach(function (p) { var li = document.createElement("li"); li.textContent = zin(p); lijst.appendChild(li); });
+    wl.forEach(function (e) { var li = document.createElement("li"); li.textContent = e.n >= DREMPEL ? "Met " + e.w + " bedoel jij: " + e.v + ". De app snapt dat nu meteen." : "Jij bedoelde met " + e.w + ": " + e.v + ". Nog één keer, dan onthoudt de app het."; lijst.appendChild(li); });
+    bl.forEach(function (e) { var li = document.createElement("li"); li.textContent = "Het beestje zegt: " + e.a + " als jij zegt: " + e.v + "."; lijst.appendChild(li); });
     var lastig = Object.keys(o.fouten).filter(function (c) { return c !== "?" && HOE[c] && o.fouten[c] >= DREMPEL; });
     var lessen = Object.keys(o.hints).filter(function (k) { return o.hints[k] >= DREMPEL; }).map(function (k) { return Number(k.slice(3)); }).filter(function (i) { return RONDES[i]; });
     if (lastig.length || lessen.length) {
@@ -2599,7 +3166,7 @@ var LeerGeheugen = (function () {
       lastig.forEach(function (c) { var li = document.createElement("li"); li.textContent = "Het woord " + c + ". Zo doe je het: " + HOE[c]; lijst.appendChild(li); });
       lessen.forEach(function (i) { var li = document.createElement("li"); li.textContent = "Les " + (i + 1) + ": " + RONDES[i].titel + ". Zo doe je het: " + RONDES[i].hint; lijst.appendChild(li); });
     }
-    knop.hidden = !(paren.length || Object.keys(o.fouten).length || Object.keys(o.hints).length);
+    knop.hidden = !(paren.length || wl.length || bl.length || Object.keys(o.fouten).length || Object.keys(o.hints).length);
     $(".lg-bevestig", vak).hidden = true;
   }
   function maakWeergave(plek) {
@@ -2623,6 +3190,7 @@ var LeerGeheugen = (function () {
   }
   function werkWeergaven() { $$(".lg-vak").forEach(vulWeergave); }
   function init() {
+    try { opruimen(false); } catch (e) { /* opruimen mag de app niet storen */ }
     var fs = $("#v-fouten"); if (fs) maakWeergave(fs);
     var stijl = document.createElement("style");
     stijl.textContent = ".lg-vak{margin-top:.8rem}.lg-lijst{padding-left:1.2rem}.lg-lijst li{margin:.25rem 0}.lg-lijst .lg-kop{list-style:none;margin-left:-1.2rem;font-weight:800;margin-top:.6rem}.lg-bevestig{margin-top:.5rem;padding:.5rem .7rem;border:2px solid var(--lijn);border-radius:var(--straal)}.lg-bevestig[hidden],.lg-vergeet[hidden],.leertip[hidden]{display:none}.lg-open{margin:.4rem 0}.leertip{border-left:4px solid var(--accent)}";
@@ -2643,7 +3211,9 @@ var LeerGeheugen = (function () {
     if (typeof kiesRonde === "function") tipBijLes(staat.ronde || 0);
   }
   return {init: init, leer: leer, meng: meng, heeftGeleerd: heeftGeleerd, geleerdeVoor: geleerdeVoor, naAfspelen: naAfspelen, noteerHint: noteerHint,
-    vaakstFout: vaakstFout, lesLastig: lesLastig, tipBijLes: tipBijLes, lesCommando: lesCommando, werkWeergaven: werkWeergaven, geheugen: lees, DREMPEL: DREMPEL};
+    vaakstFout: vaakstFout, lesLastig: lesLastig, tipBijLes: tipBijLes, lesCommando: lesCommando, werkWeergaven: werkWeergaven, geheugen: lees, DREMPEL: DREMPEL,
+    woordKennis: woordKennis, leerWoord: leerWoord, afwijzenWoord: afwijzenWoord, opruimen: opruimen, beestjeLeer: beestjeLeer, beestjeZoek: beestjeZoek, ongepast: ongepast, woordOk: woordOk,
+    gameGeheugen: gameGeheugen, gameBewaar: gameBewaar, zetKlok: zetKlok, dag: dag, bytes: function () { return bytes(lees()); }, MAX_BYTES: MAX_BYTES, schrijfRuw: function (o) { schrijf(o); }};
 })();
 window.LeerGeheugen = LeerGeheugen;
 
@@ -3118,25 +3688,50 @@ var Hulp = (function () {
     if (u.suggesties) u.suggesties.forEach(function (s) { lijst.appendChild(knopSuggestie(b, s, {nr: u.nr, tekst: s}, "Bedoel je: " + s + "?")); });
     if (u.vertaal) lijst.appendChild(knopSuggestie(b, "", u.vertaal, "Bedoel je: " + u.vertaal.join(" / ") + "?"));
   }
+  function slimToon(b, vak, zin) {
+    var uit = $(".hulp-vertaal-uit", vak); uit.textContent = "";
+    function p(t, kl) { var e = document.createElement("p"); e.className = "fs-t" + (kl ? " " + kl : ""); e.textContent = t; uit.appendChild(e); return e; }
+    var kennis = {}; try { kennis = LeerGeheugen.woordKennis(); } catch (e) { kennis = {}; }
+    var v = SlimVak.vertaal(zin, kennis, vak.slimOver || {});
+    if (v.soort === "geweigerd") { p("Dat kan hier niet."); return; }
+    if (v.soort === "spel") { p("Dat bouw je zelf, stap voor stap. Typ wat je eerst wilt zien."); return; }
+    if (v.soort !== "ok") { p("Typ eerst een zin in gewone woorden."); return; }
+    p(v.gok ? "Ik denk dat je dit bedoelt:" : "In Wendetaal:");
+    var pre = document.createElement("pre"); pre.className = "hulp-code"; pre.textContent = v.regels.join("\n"); uit.appendChild(pre);
+    if (v.notitie) p(v.notitie);
+    if (v.std && v.std.length) p("Dit vulde ik zelf in: " + v.std.join(", ") + ".");
+    if (v.skip && v.skip.length) p("Deze woorden sloeg ik over: " + v.skip.join(", ") + ".");
+    v.gis.forEach(function (g, nr) {
+      var rij = document.createElement("div"); rij.className = "knoprij slim-gok";
+      var lab = document.createElement("label"); lab.className = "fs-label"; lab.textContent = (g.bron === "gok" ? "Ik wist niet wat " : "Ik las ") + g.woord + (g.bron === "gok" ? " is. Ik koos:" : " als:"); lab.setAttribute("for", "slim-keuze-" + nr);
+      var sel = document.createElement("select"); sel.className = "fs-veld"; sel.id = "slim-keuze-" + nr; sel.style.maxWidth = "14rem";
+      SlimVak.OPTIES[g.cat].forEach(function (o) { var op = document.createElement("option"); op.value = o; op.textContent = o; if (o === g.waarde) op.selected = true; sel.appendChild(op); });
+      sel.addEventListener("change", function () { vak.slimOver = vak.slimOver || {}; vak.slimOver[g.cat + ":" + g.woord] = sel.value; slimToon(b, vak, zin); });
+      rij.appendChild(lab); rij.appendChild(sel); uit.appendChild(rij);
+    });
+    var knoppen = document.createElement("div"); knoppen.className = "knoprij";
+    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop vol"; kn.textContent = "Zet op mijn bord";
+    kn.addEventListener("click", function () {
+      Punten.geef(2, "hulp");
+      v.gis.forEach(function (g) { try { LeerGeheugen.leerWoord(g.cat, g.woord, g.waarde); } catch (e) { /* leren mag de hulp niet storen */ } });
+      invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; vak.slimOver = {}; uit.textContent = ""; p("Op je bord gezet.");
+    });
+    knoppen.appendChild(kn);
+    if (v.gis.length) {
+      var nee = document.createElement("button"); nee.type = "button"; nee.className = "knop"; nee.textContent = "Dat klopt niet";
+      nee.addEventListener("click", function () { v.gis.forEach(function (g) { try { LeerGeheugen.afwijzenWoord(g.cat, g.woord); } catch (e) { /* gewoon */ } }); var m = document.createElement("p"); m.className = "fs-t"; m.textContent = "Oké, dat leer ik niet. Kies hierboven wat je bedoelde, of typ het anders."; uit.appendChild(m); });
+      knoppen.appendChild(nee);
+    }
+    uit.appendChild(knoppen);
+  }
   function vertaalInvoer(b, vak) {
     var zin = $(".hulp-zin", vak).value.trim(), uit = $(".hulp-vertaal-uit", vak);
     uit.textContent = "";
-    function p(t) { var e = document.createElement("p"); e.className = "fs-t"; e.textContent = t; uit.appendChild(e); }
-    if (!zin) { p("Typ eerst een zin in gewone woorden."); return; }
-    var v = Vertaler.vertaal(zin);
-    if (v.soort === "geweigerd") { p("Dat kan hier niet."); return; }
-    if (v.soort === "spel") { p("Dat bouw je zelf, stap voor stap. Typ wat je eerst wilt zien."); return; }
-    if (v.soort !== "ok" && v.soort !== "deels") {
-      p("Dat snap ik nog niet. Probeer bijvoorbeeld:");
-      var ul = document.createElement("ul"); VOORBEELDEN.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); }); uit.appendChild(ul); return;
-    }
-    p("In Wendetaal:");
-    var pre = document.createElement("pre"); pre.className = "hulp-code"; pre.textContent = v.regels.join("\n"); uit.appendChild(pre);
-    if (v.soort === "deels") p("Een deel snapte ik nog niet: " + v.onbekend.join(" / "));
-    var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop vol"; kn.textContent = "Zet op mijn bord";
-    kn.addEventListener("click", function () { Punten.geef(2, "hulp"); invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; uit.textContent = ""; p("Op je bord gezet."); });
-    uit.appendChild(kn);
+    if (!zin) { var e = document.createElement("p"); e.className = "fs-t"; e.textContent = "Typ eerst een zin in gewone woorden."; uit.appendChild(e); return; }
+    vak.slimOver = {};
+    slimToon(b, vak, zin);
   }
+
   function naAfspelen(b, res, src) {
     if (!b.ta || b.ta.readOnly) return;
     var oud = $(".hulp-na-play", b.wortel); if (oud) oud.remove();
@@ -3184,6 +3779,560 @@ var Hulp = (function () {
   return {init: init, naAfspelen: naAfspelen, uitlegRegel: uitlegRegel};
 })();
 
+
+/* ---------- het beestje: praten en leren praten (14 december 2026) ---------- */
+var Beestje = (function () {
+  var GROET = /\b(hoi|hallo|hey|hee|goedemorgen|goedemiddag|goedenavond)\b/, DOEI = /\b(doei|tot ziens|dag dag|tot later|tot morgen|bye|welterusten)\b/;
+  var REGELS = [
+    [DOEI, "Tot snel! Ik wacht hier op je.", "blij"],
+    [/\b(hoe gaat het|hoe is het|alles goed|hoe voel je je)\b/, "Het gaat goed! En met jou?", "blij"],
+    [/\b(hoe heet je|wie ben je|jouw naam|je naam|hoe heet jij)\b/, "Ik ben {naam}. Leuk dat je er bent.", "blij"],
+    [/\b(ik hou van je|ik hou van jou|ik vind je lief|ik vind jou lief)\b/, "Ik vind jou ook lief.", "blij"],
+    [/\b(bedankt|dankjewel|dank je|dank u|dankje|thanks)\b/, "Graag gedaan!", "trots"],
+    [/\b(goed gedaan|knap|gaaf|geweldig|super|top)\b/, "Dankjewel! Jij ook.", "trots"],
+    [/\b(verdrietig|verdriet|moe|boos|bang|rot|eenzaam)\b/, "Ik ben er voor je. Zullen we samen even rustig ademen?", "aanmoedigend"],
+    [/\b(blij|gelukkig|vrolijk|leuk|fijn)\b/, "Wat fijn! Ik word daar ook blij van.", "blij"],
+    [/\b(wat kan je|wat kun je|wat doe je|hulp|help)\b/, "Ik kan praten. Je kunt mij ook nieuwe woorden en zinnen leren.", "nieuwsgierig"],
+    [/\b(grap|mop)\b/, "Waarom ging de computer naar de dokter? Hij had een virus!", "blij"],
+    [/\b(zing|lied|liedje)\b/, "La la la! Dat was mijn liedje.", "blij"],
+    [/\b(dans|dansen)\b/, "Ik dans een beetje met mijn staart.", "blij"],
+    [/^(ja|jawel|zeker)$/, "Fijn, dan zijn we het eens!", "blij"],
+    [/^(nee|nope|niet)$/, "Oké, dat is ook goed.", "nadenkend"],
+    [GROET, "Hoi! Fijn dat je er bent.", "blij"]
+  ];
+  var ONBEKEND = ["Dat woord ken ik nog niet. Je kunt mij leren wat ik dan zeg.", "Hm, dat weet ik nog niet. Leer het mij hieronder!", "Ik snap het nog niet helemaal. Wil je mij het leren?"];
+  function naamNu() { try { return KARAKTER_INFO[staat.karakter].naam; } catch (e) { return "het beestje"; } }
+  function antwoord(tekst) {
+    var t = String(tekst == null ? "" : tekst).trim();
+    if (!t) return {a: "Zeg maar iets. Ik luister.", e: "nieuwsgierig", soort: "leeg"};
+    if (TekstControle.controleer(t)) return {a: "Dat kan hier niet.", e: "aanmoedigend", soort: "geweigerd"};
+    if (LeerGeheugen.ongepast(t)) return {a: "Zo praat ik niet. Zeg maar iets liefs.", e: "aanmoedigend", soort: "ongepast"};
+    var g = null; try { g = LeerGeheugen.beestjeZoek(t); } catch (e) { g = null; }
+    if (g) return {a: g, e: "blij", soort: "geleerd"};
+    var n = t.toLowerCase().replace(/[^a-z0-9àâäçéèêëîïôöùûüñ ]+/g, " ").replace(/\s+/g, " ").trim(), i;
+    for (i = 0; i < REGELS.length; i++) if (REGELS[i][0].test(n)) return {a: REGELS[i][1].replace("{naam}", naamNu()), e: REGELS[i][2], soort: "vast"};
+    if (/\?\s*$/.test(t) || /^(wat|waar|wie|wanneer|waarom|hoe|welke)\b/.test(n)) return {a: "Goede vraag! Dat weet ik nog niet. Leer het mij hieronder.", e: "nieuwsgierig", soort: "vraag"};
+    var h = 0; for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+    return {a: ONBEKEND[h % ONBEKEND.length], e: "nieuwsgierig", soort: "onbekend"};
+  }
+  var REDENEN = {leeg: "Vul allebei de vakjes in.", lang: "Dat is te lang. Gebruik korte zinnen, tot tien woorden.", wartaal: "Een woord snap ik niet. Gebruik gewone woorden.", ongepast: "Daar praat ik niet over. Kies een lief woord.", pauze: "Even rust. Probeer het morgen weer.", blok: "Dit heb ik al heel vaak veranderd. Kies een andere zin.", vol: "Dat zijn genoeg nieuwe zinnen voor vandaag. Probeer het morgen weer."};
+  function leer(vraag, antw) {
+    var r = LeerGeheugen.beestjeLeer(vraag, antw);
+    if (r.ok) return {ok: true, tekst: "Dankjewel! Als je " + String(vraag).trim() + " zegt, zeg ik: " + String(antw).trim() + "."};
+    return {ok: false, tekst: REDENEN[r.reden] || "Dat lukt nu niet. Probeer een andere zin."};
+  }
+  function toon(vak, a) {
+    $(".bs-bubbel", vak).textContent = a.a;
+    $(".bs-kar", vak).innerHTML = karakterSvg(staat.karakter, a.e || "blij");
+    $(".bs-label", vak).textContent = naamNu() + " voelt zich " + (a.e || "blij") + ".";
+    var kn = $(".bs-bord", vak); kn.hidden = !(a.soort === "geleerd" || a.soort === "vast" || a.soort === "onbekend" || a.soort === "vraag"); kn.dataset.tekst = a.a;
+    try { Klank.speel(a.e === "blij" ? "blij" : "lief"); } catch (e) { /* geluid mag falen */ }
+  }
+  function maak() {
+    var plek = $("#v-spelen"); if (!plek || $(".beestje", plek)) return;
+    var vak = document.createElement("section"); vak.className = "paneel beestje"; vak.setAttribute("aria-label", "Praat met je beestje"); vak.style.marginTop = ".8rem";
+    vak.innerHTML = '<h3>Praat met je beestje</h3><p class="uitleg">Zeg iets tegen het beestje. Je kunt het ook nieuwe woorden en zinnen leren. Dit blijft alleen op dit apparaat.</p>' +
+      '<div class="karakter-vak"><div class="kar bs-kar"></div><div><div class="bubbel bs-bubbel" aria-live="polite">Hoi! Zeg maar iets tegen mij.</div><div class="kar-label bs-label"></div></div></div>' +
+      '<label class="fs-label" for="bs-zeg">Zeg iets tegen het beestje</label><input id="bs-zeg" class="fs-veld bs-zeg" maxlength="60" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld: hoi, hoe gaat het?">' +
+      '<div class="knoprij"><button type="button" class="knop vol bs-zeg-knop">Zeg het</button><button type="button" class="knop bs-bord" hidden>Zet dit als zeg-regel op mijn bord</button></div>' +
+      '<details class="bs-leerdoos" open><summary><strong>Leer het beestje iets</strong></summary>' +
+      '<label class="fs-label" for="bs-vraag">Als jij dit zegt</label><input id="bs-vraag" class="fs-veld bs-vraag" maxlength="60" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld: wat is je lievelingskleur">' +
+      '<label class="fs-label" for="bs-antw">dan zegt het beestje dit</label><input id="bs-antw" class="fs-veld bs-antw" maxlength="60" autocomplete="off" spellcheck="false" placeholder="bijvoorbeeld: Paars, net als jij!">' +
+      '<div class="knoprij"><button type="button" class="knop bs-leer-knop">Leer het beestje</button></div><p class="melding bs-melding" role="status" aria-live="polite"></p></details>';
+    var bord = $("#bord-spelen"); bord.parentNode.insertBefore(vak, bord.nextSibling);
+    toon(vak, {a: "Hoi! Zeg maar iets tegen mij.", e: "blij", soort: "start"});
+    function zeg() { var inv = $(".bs-zeg", vak); var a = antwoord(inv.value); toon(vak, a); if (window.Punten && a.soort !== "leeg") { try { Punten.geef(1, "beestje", "beestje-praat"); } catch (e) { /* gewoon */ } } }
+    $(".bs-zeg-knop", vak).addEventListener("click", zeg);
+    $(".bs-zeg", vak).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); zeg(); } });
+    $(".bs-leer-knop", vak).addEventListener("click", function () {
+      var r = leer($(".bs-vraag", vak).value, $(".bs-antw", vak).value), m = $(".bs-melding", vak);
+      m.textContent = r.tekst; m.className = "melding bs-melding " + (r.ok ? "goed" : "fout");
+      if (r.ok) { $(".bs-vraag", vak).value = ""; $(".bs-antw", vak).value = ""; if (window.Punten) { try { Punten.geef(2, "beestje", "beestje-leer"); } catch (e) { /* gewoon */ } } toon(vak, {a: "Dankjewel! Ik heb iets nieuws geleerd.", e: "trots", soort: "start"}); }
+    });
+    $(".bs-bord", vak).addEventListener("click", function (e) {
+      var t = String(e.currentTarget.dataset.tekst || "").replace(/["\\]/g, ""); if (!t) return;
+      var b = spelBord; b.undo.push(b.ta.value); var v = b.ta.value;
+      b.ta.value = (v.trim() ? v.replace(/\s+$/, "") + "\n" : "") + 'zeg "' + t + '"';
+      if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
+      $(".bs-melding", vak).textContent = "Gezet op je bord hierboven."; $(".bs-melding", vak).className = "melding bs-melding goed";
+    });
+    document.addEventListener("click", function (e) { var k = e.target.closest && e.target.closest("[data-karakter]"); if (k) setTimeout(function () { $(".bs-label", vak).textContent = naamNu() + " voelt zich blij."; $(".bs-kar", vak).innerHTML = karakterSvg(staat.karakter, "blij"); }, 0); });
+  }
+  return {init: maak, antwoord: antwoord, leer: leer};
+})();
+/* ---------- einde beestje ---------- */
+
+/* ---------- game-blokken: je bouwt zelf je game (14 december 2026) ---------- */
+var GameTaal = (function () {
+  var BLOKKEN = [
+    {id: "titel", naam: "titel", kort: "Geef je game een naam", uitleg: "De naam komt boven je game te staan. Zet hem tussen aanhalingstekens.", snippet: 'titel "Mijn game"'},
+    {id: "achtergrond", naam: "achtergrond", kort: "Kies de kleur van je wereld", uitleg: "Dit is de kleur van je achtergrond. Donkere kleuren laten het neon het mooist stralen.", snippet: "achtergrond nachtblauw"},
+    {id: "speler", naam: "speler", kort: "Wie of wat speel jij?", uitleg: "Kies een vorm: hart, ster, cirkel, vierkant of beestje. Daarna een kleur. Met beestje speel je met je eigen karakter.", snippet: "speler hart roze"},
+    {id: "snelheid", naam: "snelheid", kort: "Hoe snel valt alles?", uitleg: "Een getal van 1 tot 10. Hoe hoger, hoe sneller. Het spel wordt vanzelf ook steeds sneller.", snippet: "snelheid 5"},
+    {id: "levens", naam: "levens", kort: "Hoeveel kansen heb je?", uitleg: "Een getal van 1 tot 9. Bij elke botsing met een vijand raak je een leven kwijt.", snippet: "levens 3"},
+    {id: "munt", naam: "munt", kort: "Iets om te vangen", uitleg: "Munten vang je voor punten. Vang er meer achter elkaar voor een combo. Je mag tot drie kleuren munt gebruiken.", snippet: "munt goud"},
+    {id: "vijand", naam: "vijand", kort: "Iets om te ontwijken", uitleg: "Vijanden kosten een leven. Ontwijk ze. Je mag tot drie kleuren vijand gebruiken.", snippet: "vijand rood"},
+    {id: "bonus", naam: "bonus", kort: "Een schild om je te beschermen", uitleg: "Pak je een bonus, dan krijg je een schild. Het schild vangt één botsing op.", snippet: "bonus paars"},
+    {id: "springen", naam: "springen", kort: "Spring over gevaar", uitleg: "Met springen aan kun je omhoog hupsen. Dan komen er ook vijanden over de grond rollen. Spring er overheen!", snippet: "springen aan"},
+    {id: "punten", naam: "punten", kort: "Hoeveel is een munt waard?", uitleg: "Een getal van 1 tot 50. Zoveel punten krijg je voor elke munt, keer je combo.", snippet: "punten 2"},
+    {id: "tijd", naam: "tijd", kort: "Een klok die aftelt", uitleg: "Het aantal seconden dat je game duurt, van 10 tot 180. Zonder dit blok gaat je game door tot je geen levens meer hebt.", snippet: "tijd 60"},
+    {id: "winnen", naam: "winnen", kort: "Wanneer heb je gewonnen?", uitleg: "Zoveel punten heb je nodig om te winnen. Kies een getal van 1 tot 5000.", snippet: "winnen bij 50 punten"},
+    {id: "geluid", naam: "geluid", kort: "Geluid aan of uit", uitleg: "Zet het geluid van je game aan of uit. Je kunt het ook met de knop onder je game doen.", snippet: "geluid aan"}
+  ];
+  var KLEUR = TAAL.KLEUREN, VORMEN = ["hart", "ster", "cirkel", "vierkant", "beestje"];
+  function osa(a, b) { return SlimVak.osa(a, b); }
+  function dichtbij(w, lijst, max) { var b = null, bd = max + 1; lijst.forEach(function (k) { var d = osa(w, k); if (d < bd) { bd = d; b = k; } }); return b; }
+  function num(t, lo, hi) { if (!/^-?\d+$/.test(t || "")) return null; var n = parseInt(t, 10); return n >= lo && n <= hi ? n : false; }
+  function kleurFout(w, blok) {
+    var s = dichtbij(w, Object.keys(KLEUR), 2);
+    return "Die kleur ken ik niet." + (s ? " Bedoel je " + s + "?" : " Probeer bijvoorbeeld: goud, roze, turkoois of rood.");
+  }
+  function parse(tekst) {
+    var cfg = {titel: "Mijn game", bg: "nachtblauw", speler: null, snelheid: 4, levens: 3, munten: [], vijanden: [], bonussen: [], springen: false, ptn: 1, tijd: 0, winnen: 0, geluid: true};
+    var fouten = [], gebruikt = {}, regels = String(tekst == null ? "" : tekst).split("\n");
+    if (TekstControle.controleer(String(tekst))) return {ok: false, geweigerd: true, fouten: [{regel: 0, melding: "Dat kan hier niet.", tip: ""}], cfg: cfg, gebruikt: {}};
+    regels.forEach(function (rr, i) {
+      var r = rr.trim(), nr = i + 1;
+      if (!r || /^(opmerking\b|#|\/\/)/i.test(r)) return;
+      function fout(m, tip) { fouten.push({regel: nr, melding: "Regel " + nr + ": " + m, tip: tip || ""}); }
+      var q = r.match(/"([^"]*)"/), kaal = r.replace(/"[^"]*"/g, " ").toLowerCase().replace(/[.!]+$/, "").trim().split(/\s+/).filter(Boolean);
+      var c = kaal[0], ids = BLOKKEN.map(function (b) { return b.id; });
+      if (ids.indexOf(c) < 0) {
+        var s = dichtbij(c, ids, 2), bl = s ? BLOKKEN.filter(function (b) { return b.id === s; })[0] : null;
+        return fout("dat blok ken ik niet." + (bl ? " Bedoel je " + bl.id + "?" : ""), bl ? "Zo gaat het goed: " + bl.snippet : "Open Hint om alle blokken te zien.");
+      }
+      var bl2 = BLOKKEN.filter(function (b) { return b.id === c; })[0], tip = "Zo gaat het goed: " + bl2.snippet;
+      if (c === "titel") { if (!q || !q[1].trim()) return fout("zet de naam tussen aanhalingstekens.", tip); if (TekstControle.controleer(q[1])) return fout("die naam kan hier niet.", tip); cfg.titel = q[1].trim().slice(0, 30); }
+      else if (c === "achtergrond") { if (!KLEUR[kaal[1]]) return fout(kleurFout(kaal[1] || "", c), tip); cfg.bg = kaal[1]; }
+      else if (c === "speler") {
+        if (VORMEN.indexOf(kaal[1]) < 0) { var vs = dichtbij(kaal[1] || "", VORMEN, 2); return fout("kies een vorm: hart, ster, cirkel, vierkant of beestje." + (vs ? " Bedoel je " + vs + "?" : ""), tip); }
+        if (kaal[2] && !KLEUR[kaal[2]]) return fout(kleurFout(kaal[2], c), tip);
+        cfg.speler = {vorm: kaal[1], kleur: kaal[2] || "turkoois"};
+      }
+      else if (c === "snelheid") { var n1 = num(kaal[1], 1, 10); if (!n1) return fout("kies een getal van 1 tot 10.", tip); cfg.snelheid = n1; }
+      else if (c === "levens") { var n2 = num(kaal[1], 1, 9); if (!n2) return fout("kies een getal van 1 tot 9.", tip); cfg.levens = n2; }
+      else if (c === "munt" || c === "vijand" || c === "bonus") {
+        if (!KLEUR[kaal[1]]) return fout(kleurFout(kaal[1] || "", c), tip);
+        var lijst = c === "munt" ? cfg.munten : (c === "vijand" ? cfg.vijanden : cfg.bonussen);
+        if (lijst.indexOf(kaal[1]) < 0) { if (lijst.length >= 3) return fout("je mag maximaal drie kleuren " + c + " gebruiken.", tip); lijst.push(kaal[1]); }
+      }
+      else if (c === "springen") { if (kaal[1] !== "aan" && kaal[1] !== "uit") return fout("typ aan of uit.", tip); cfg.springen = kaal[1] === "aan"; }
+      else if (c === "punten") { var n3 = num(kaal[1], 1, 50); if (!n3) return fout("kies een getal van 1 tot 50.", tip); cfg.ptn = n3; }
+      else if (c === "tijd") { var n4 = num(kaal[1], 10, 180); if (!n4) return fout("kies een aantal seconden van 10 tot 180.", tip); cfg.tijd = n4; }
+      else if (c === "winnen") { var n5 = num(kaal[1] === "bij" ? kaal[2] : kaal[1], 1, 5000); if (!n5) return fout("kies hoeveel punten je nodig hebt, van 1 tot 5000.", tip); cfg.winnen = n5; }
+      else if (c === "geluid") { if (kaal[1] !== "aan" && kaal[1] !== "uit") return fout("typ aan of uit.", tip); cfg.geluid = kaal[1] === "aan"; }
+      gebruikt[c] = 1;
+    });
+    if (!cfg.speler && !fouten.length) fouten.push({regel: 0, melding: "Je game heeft nog geen speler.", tip: "Zet een blok speler, zoals: speler hart roze"});
+    return {ok: fouten.length === 0, fouten: fouten, cfg: cfg, gebruikt: gebruikt};
+  }
+  // één blok uit gewone woorden; nooit een hele game
+  function zinNaarBlok(zin) {
+    var z = String(zin || "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim();
+    if (!z) return {soort: "leeg"};
+    if (TekstControle.controleer(z)) return {soort: "geweigerd"};
+    if (/\b(maak|bouw|verzin|bedenk|genereer)\b.*\b(game|spel|spelletje)\b|\b(game|spel|spelletje)\b.*\b(voor mij|helemaal|compleet|klaar)\b/.test(z)) return {soort: "zelf", tekst: "Je maakt zelf je game. Ik help met één blok per keer. Vertel me welk blok je wilt, bijvoorbeeld: een rode vijand."};
+    var ws = z.split(" "), kleur = null, vorm = null, n = null;
+    ws.forEach(function (w) {
+      var k = SlimVak.LEX.kleur[w]; if (!k && w.length > 3) { var f = Object.keys(SlimVak.LEX.kleur).filter(function (x) { return x[0] === w[0] && SlimVak.osa(w, x) <= 1; })[0]; if (f) k = SlimVak.LEX.kleur[f]; }
+      if (k && !kleur) kleur = k;
+      var v = SlimVak.LEX.vorm[w]; if (v && !vorm && v !== "roos") vorm = v;
+      if (/^\d+$/.test(w) && n === null) n = parseInt(w, 10);
+    });
+    var minuut = /\bminuut|minuten\b/.test(z), has = function (re) { return re.test(z); };
+    var regel = null, wat = null;
+    if (has(/\b(vijand|vijanden|monster|monsters|obstakel|gevaar|hindernis|blokken?)\b/)) { regel = "vijand " + (kleur || "rood"); wat = "vijand"; }
+    else if (has(/\b(munt|munten|geld|diamant|diamanten|schat|beloning)\b/)) { regel = "munt " + (kleur || "goud"); wat = "munt"; }
+    else if (has(/\b(bonus|schild|kracht|power|beschermen)\b/)) { regel = "bonus " + (kleur || "paars"); wat = "bonus"; }
+    else if (has(/\b(springen|spring|hupsen|huppelen)\b/)) { regel = "springen " + (has(/\b(niet|uit|zonder)\b/) ? "uit" : "aan"); wat = "springen"; }
+    else if (has(/\b(winnen|win|gewonnen|doel)\b/)) { regel = "winnen bij " + Math.max(1, Math.min(n || 50, 5000)) + " punten"; wat = "winnen"; }
+    else if (has(/\b(levens|leven|kansen|hartjes)\b/)) { regel = "levens " + Math.max(1, Math.min(n || 3, 9)); wat = "levens"; }
+    else if (has(/\b(tijd|seconden|seconde|klok|minuut|minuten)\b/)) { var sec = n === null ? 60 : (minuut ? n * 60 : n); regel = "tijd " + Math.max(10, Math.min(sec, 180)); wat = "tijd"; }
+    else if (has(/\b(snelheid|sneller|snel|langzaam|langzamer|rustig)\b/)) { var sn = n !== null ? n : (has(/\b(langzaam|langzamer|rustig)\b/) ? 3 : 8); regel = "snelheid " + Math.max(1, Math.min(sn, 10)); wat = "snelheid"; }
+    else if (has(/\b(achtergrond|lucht|wereld|nacht)\b/)) { regel = "achtergrond " + (kleur || "nachtblauw"); wat = "achtergrond"; }
+    else if (has(/\b(geluid|muziek|stil)\b/)) { regel = "geluid " + (has(/\b(uit|stil|zonder)\b/) ? "uit" : "aan"); wat = "geluid"; }
+    else if (has(/\b(speler|spelen|ik|figuur|poppetje|beestje|karakter|held)\b/) || vorm) { regel = "speler " + (has(/\b(beestje|karakter|poppetje)\b/) ? "beestje" : (vorm || "hart")) + " " + (kleur || "roze"); wat = "speler"; }
+    else if (has(/\b(punten|punt|score)\b/)) { regel = "punten " + Math.max(1, Math.min(n || 2, 50)); wat = "punten"; }
+    else if (has(/\b(titel|naam|heet)\b/)) { regel = 'titel "Mijn game"'; wat = "titel"; }
+    if (!regel) return {soort: "onbekend", tekst: "Dat snap ik nog niet. Zeg bijvoorbeeld: een rode vijand, een gouden munt, springen aan of snelheid 6."};
+    return {soort: "ok", regel: regel, wat: wat};
+  }
+  var VOORBEELDEN = [
+    {id: "regen", naam: "Neon Regen", uitleg: "Vang de munten, ontwijk de rode blokken en spring over de wielen. Pak de paarse bonus voor een schild.",
+     code: 'opmerking Neon Regen: vang de munten en ontwijk de rode blokken.\ntitel "Neon Regen"\nachtergrond nachtblauw\nspeler beestje turkoois\nsnelheid 5\nlevens 3\nmunt goud\nmunt turkoois\nvijand rood\nbonus paars\nspringen aan\npunten 2\ntijd 60\nwinnen bij 80 punten'},
+    {id: "sterren", naam: "Sterrenjacht", uitleg: "Geen vijanden, maar de klok tikt. Vang zoveel mogelijk sterren voor een grote combo.",
+     code: 'opmerking Sterrenjacht: de klok tikt, vang de sterren.\ntitel "Sterrenjacht"\nachtergrond nachtblauw\nspeler ster roze\nsnelheid 7\nmunt geel\nmunt oranje\npunten 1\ntijd 40\nwinnen bij 40 punten'},
+    {id: "baan", naam: "Hindernisbaan", uitleg: "Veel vijanden en maar één doel: blijf heel. Springen is hier je beste vriend.",
+     code: 'opmerking Hindernisbaan: blijf heel en spring over de wielen.\ntitel "Hindernisbaan"\nachtergrond zwart\nspeler vierkant hemelsblauw\nsnelheid 8\nlevens 5\nvijand oranje\nvijand rood\nmunt groen\nbonus wit\nspringen aan\npunten 3\nwinnen bij 100 punten'}
+  ];
+  return {BLOKKEN: BLOKKEN, parse: parse, zinNaarBlok: zinNaarBlok, VOORBEELDEN: VOORBEELDEN, KLEUR: KLEUR};
+})();
+
+var GameSpel = (function () {
+  var W = 360, H = 540, GROND = 468, PR = 17;
+  function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function mix(h, f) { var c = hex2rgb(h); return "rgb(" + Math.round(c[0] * f) + "," + Math.round(c[1] * f) + "," + Math.round(c[2] * f) + ")"; }
+  function neon(h) { var c = hex2rgb(h), m = Math.max(c[0], c[1], c[2], 1), f = m < 150 ? 1.9 : 1.12; return "rgb(" + Math.min(255, Math.round(c[0] * f + 22)) + "," + Math.min(255, Math.round(c[1] * f + 22)) + "," + Math.min(255, Math.round(c[2] * f + 22)) + ")"; }
+  function maak(canvas, cfg, opts) {
+    opts = opts || {};
+    var ctx = canvas.getContext("2d"), dpr = Math.min(2, opts.dpr || (typeof window !== "undefined" && window.devicePixelRatio) || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    var rnd = opts.rnd || Math.random, kleuren = TAAL.KLEUREN;
+    var S = null, raf = 0, laatste = 0, ac = null, master = null, stil = !cfg.geluid, muziekT = 0, nootNr = 0, pauze = false, afb = null, afbKlaar = false;
+    var keys = {l: false, r: false, j: false}, doel = null;
+    var sterren = []; for (var i = 0; i < 70; i++) sterren.push({x: rnd() * W, y: rnd() * H, z: 0.2 + rnd() * 0.8, f: rnd() * 6});
+    function geluidKan() { return !stil && !opts.prikkelarm && typeof (window.AudioContext || window.webkitAudioContext) !== "undefined"; }
+    function audio() {
+      if (!geluidKan()) return null;
+      try {
+        if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); var comp = ac.createDynamicsCompressor(); master = ac.createGain(); master.gain.value = 0.5; master.connect(comp); comp.connect(ac.destination); }
+        if (ac.state === "suspended") ac.resume();
+      } catch (e) { ac = null; }
+      return ac;
+    }
+    function toon(f, d, type, vol, naar, wacht) {
+      var a = audio(); if (!a) return;
+      try {
+        var t = a.currentTime + (wacht || 0), o = a.createOscillator(), g = a.createGain();
+        o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if (naar) o.frequency.exponentialRampToValueAtTime(naar, t + d);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.03);
+      } catch (e) { /* geluid mag falen */ }
+    }
+    function ruis(d, vol) {
+      var a = audio(); if (!a) return;
+      try {
+        var n = Math.floor(a.sampleRate * d), b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0), k;
+        for (k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * (1 - k / n);
+        var s = a.createBufferSource(), g = a.createGain(), fl = a.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 900;
+        s.buffer = b; g.gain.value = vol || 0.3; s.connect(fl); fl.connect(g); g.connect(master); s.start();
+      } catch (e) { /* geluid mag falen */ }
+    }
+    var KL = {
+      munt: function (c) { var p = [523, 587, 659, 784, 880, 1047]; var f = p[Math.min(c, p.length - 1)]; toon(f, 0.14, "triangle", 0.22); toon(f * 2, 0.1, "sine", 0.08, null, 0.02); },
+      raak: function () { toon(160, 0.28, "sawtooth", 0.25, 45); ruis(0.22, 0.35); },
+      schild: function () { toon(440, 0.12, "square", 0.12); toon(880, 0.18, "square", 0.1, null, 0.08); },
+      bonus: function () { [523, 659, 784, 1047].forEach(function (f, i) { toon(f, 0.14, "triangle", 0.2, null, i * 0.06); }); },
+      spring: function () { toon(260, 0.16, "sine", 0.18, 620); },
+      combo: function () { [784, 988, 1175].forEach(function (f, i) { toon(f, 0.12, "square", 0.1, null, i * 0.05); }); },
+      golf: function () { toon(196, 0.5, "sawtooth", 0.14, 392); },
+      tel: function (hoog) { toon(hoog ? 880 : 440, 0.16, "square", 0.14); },
+      win: function () { [523, 659, 784, 1047, 1319].forEach(function (f, i) { toon(f, 0.22, "triangle", 0.22, null, i * 0.1); }); },
+      verlies: function () { [392, 330, 262, 196].forEach(function (f, i) { toon(f, 0.3, "sawtooth", 0.16, f * 0.9, i * 0.16); }); }
+    };
+    function geluid(n, a) { try { KL[n](a); } catch (e) { /* geluid */ } }
+    var PENT = [110, 130.8, 146.8, 164.8, 196];
+    function muziek(dt) {
+      if (!S || S.stand !== "bezig" || !audio()) return;
+      muziekT -= dt; var stap = Math.max(0.16, 0.3 - S.golf * 0.02);
+      if (muziekT > 0) return; muziekT += stap; nootNr++;
+      var n = PENT[(nootNr * 3 + (nootNr >> 2)) % PENT.length]; if (nootNr % 8 === 0) n /= 2;
+      toon(n, stap * 1.6, "triangle", 0.075); if (nootNr % 2 === 0) toon(n * 4, 0.05, "square", 0.025);
+    }
+    function nieuw() {
+      return {stand: "tel", tel: 3.2, t: 0, tijd: cfg.tijd || 0, score: 0, combo: 0, beste: 0, lev: cfg.levens, schild: 0, onkwets: 0, golf: 0, volgGolf: 18, spawn: 0.8,
+        px: W / 2, py: GROND, vy: 0, vx: 0, grond: true, items: [], deeltjes: [], teksten: [], spoor: [], shake: 0, flits: 0, flitsK: "255,60,90", pop: 0, banner: null, tel3: 3, eind: null, verzameld: 0, geraakt: 0};
+    }
+    function stuur(S2) { S = S2; }
+    function start() { S = nieuw(); doel = null; pauze = false; if (!raf) { laatste = 0; raf = requestAnimationFrame(lus); } audio(); geluid("tel", false); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function deelt(x, y, kleur, n, kracht, last) {
+      if (!S) return; var max = opts.prikkelarm ? 6 : 220; n = opts.prikkelarm ? Math.min(n, 4) : n;
+      for (var k = 0; k < n && S.deeltjes.length < max; k++) { var a = rnd() * 6.283, v = (0.3 + rnd()) * (kracht || 140); S.deeltjes.push({x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, l: 0, m: 0.45 + rnd() * 0.5, c: kleur, r: 1.5 + rnd() * 2.5, g: last === undefined ? 260 : last}); }
+    }
+    function tekst(x, y, s, kleur, groot) { if (S.teksten.length < 12) S.teksten.push({x: x, y: y, s: s, c: kleur, l: 0, m: 0.9, g: groot || 14}); }
+    function schud(n) { if (!opts.prikkelarm) S.shake = Math.max(S.shake, n); }
+    function spawn() {
+      var heeftM = cfg.munten.length > 0, heeftV = cfg.vijanden.length > 0, heeftB = cfg.bonussen.length > 0;
+      if (!heeftM && !heeftV) return;
+      var kans = rnd(), soort;
+      if (heeftB && kans < 0.07) soort = "bonus"; else if (heeftM && heeftV) soort = rnd() < 0.58 ? "munt" : "vijand"; else soort = heeftM ? "munt" : "vijand";
+      var basis = (90 + cfg.snelheid * 26) * (1 + Math.min(S.t, 120) * 0.011) * (1 + S.golf * 0.1), lijst = soort === "munt" ? cfg.munten : (soort === "vijand" ? cfg.vijanden : cfg.bonussen);
+      var k = lijst[Math.floor(rnd() * lijst.length)];
+      if (soort === "vijand" && cfg.springen && rnd() < 0.34) { var r = rnd() < 0.5; S.items.push({soort: "rol", k: k, x: r ? -20 : W + 20, y: GROND + 4, vx: (r ? 1 : -1) * (110 + cfg.snelheid * 14 + S.golf * 12), vy: 0, r: 14, rot: 0}); return; }
+      S.items.push({soort: soort, k: k, x: 28 + rnd() * (W - 56), y: -24, vx: 0, vy: basis * (0.9 + rnd() * 0.3), r: soort === "munt" ? 11 : (soort === "bonus" ? 13 : 15), rot: rnd() * 6, ph: rnd() * 6});
+    }
+    function eind(win, titel) {
+      S.stand = "eind"; var best = S.score;
+      S.eind = {win: win, titel: titel, score: S.score, beste: S.beste};
+      if (opts.onEind) opts.onEind({win: win, score: S.score, beste: S.beste, tijd: S.t});
+      geluid(win ? "win" : "verlies"); schud(win ? 0 : 14);
+      for (var i = 0; i < 40; i++) deelt(W / 2, H / 2 - 20, win ? ["#ffe08a", "#7df9ff", "#ff7bd5"][i % 3] : "#ff4d6d", 1, 220, 120);
+    }
+    function stap(dt) {
+      if (!S) return; if (dt > 0.05) dt = 0.05;
+      S.pop = Math.max(0, S.pop - dt * 4); S.shake = Math.max(0, S.shake - dt * 30); S.flits = Math.max(0, S.flits - dt * 2.6);
+      var i;
+      for (i = S.deeltjes.length - 1; i >= 0; i--) { var d = S.deeltjes[i]; d.l += dt; if (d.l > d.m) { S.deeltjes.splice(i, 1); continue; } d.x += d.vx * dt; d.y += d.vy * dt; d.vy += d.g * dt; }
+      for (i = S.teksten.length - 1; i >= 0; i--) { var tt = S.teksten[i]; tt.l += dt; if (tt.l > tt.m) S.teksten.splice(i, 1); else tt.y -= 36 * dt; }
+      sterren.forEach(function (s) { s.y += (14 + s.z * 40 + (S.stand === "bezig" ? S.golf * 6 : 0)) * dt; if (s.y > H) { s.y = -2; s.x = rnd() * W; } });
+      if (S.stand === "tel") { S.tel -= dt; var n3 = Math.ceil(S.tel); if (n3 !== S.tel3 && n3 >= 1) { S.tel3 = n3; geluid("tel", false); } if (S.tel <= 0) { S.stand = "bezig"; geluid("tel", true); S.banner = {s: "GO!", l: 0, m: 0.8}; } beweegSpeler(dt); return; }
+      if (S.stand === "eind") return;
+      muziek(dt);
+      S.t += dt; if (S.banner) { S.banner.l += dt; if (S.banner.l > S.banner.m) S.banner = null; }
+      if (cfg.tijd) S.tijd = Math.max(0, cfg.tijd - S.t);
+      if (S.onkwets > 0) S.onkwets -= dt;
+      if (S.t > S.volgGolf) { S.golf++; S.volgGolf += 18; S.banner = {s: "SNELLER!", l: 0, m: 1.3}; S.flits = 0.5; S.flitsK = "125,249,255"; geluid("golf"); }
+      beweegSpeler(dt);
+      S.spawn -= dt; if (S.spawn <= 0) { spawn(); S.spawn = Math.max(0.26, (1.05 - cfg.snelheid * 0.055) / (1 + S.t * 0.017 + S.golf * 0.08)); }
+      for (i = S.items.length - 1; i >= 0; i--) {
+        var it = S.items[i]; it.rot += dt * 4; it.x += it.vx * dt; it.y += it.vy * dt;
+        var dx = it.x - S.px, dy = it.y - S.py, hit = dx * dx + dy * dy < (it.r + PR - 3) * (it.r + PR - 3);
+        if (it.soort === "munt" && hit) {
+          S.combo++; S.beste = Math.max(S.beste, S.combo); var mult = Math.min(5, 1 + Math.floor(S.combo / 5)), win = cfg.ptn * mult; S.score += win; S.verzameld++; S.pop = 1;
+          deelt(it.x, it.y, neon(kleuren[it.k]), 16, 170); tekst(it.x, it.y - 10, "+" + win, neon(kleuren[it.k]), 16 + mult);
+          geluid("munt", S.combo % 6); if (S.combo > 0 && S.combo % 5 === 0) { geluid("combo"); tekst(S.px, S.py - 44, "COMBO x" + mult, "#ffe08a", 18); schud(5); }
+          S.items.splice(i, 1);
+        } else if ((it.soort === "vijand" || it.soort === "rol") && hit && S.onkwets <= 0) {
+          S.items.splice(i, 1);
+          if (S.schild) { S.schild = 0; S.onkwets = 0.6; deelt(S.px, S.py, "#bfefff", 22, 200); geluid("schild"); tekst(S.px, S.py - 40, "GEBLOKT", "#bfefff", 16); schud(4); }
+          else { S.lev--; S.combo = 0; S.geraakt++; S.onkwets = 1.1; S.flits = 0.7; S.flitsK = "255,60,90"; schud(14); deelt(S.px, S.py, "#ff5c7a", 30, 230); geluid("raak"); tekst(S.px, S.py - 40, "AU!", "#ff8fa3", 18); if (S.lev <= 0) { eind(false, "GAME OVER"); return; } }
+        } else if (it.soort === "bonus" && hit) {
+          S.schild = 1; S.items.splice(i, 1); deelt(it.x, it.y, neon(kleuren[it.k]), 24, 200); geluid("bonus"); tekst(it.x, it.y - 10, "SCHILD!", neon(kleuren[it.k]), 16); S.pop = 1;
+        } else if (it.y > H + 30 || it.x < -40 || it.x > W + 40) {
+          if (it.soort === "munt" && it.y > GROND + 20) { if (S.combo >= 3) tekst(it.x, GROND - 10, "combo weg", "#9aa6c8", 12); S.combo = 0; }
+          S.items.splice(i, 1);
+        }
+      }
+      if (cfg.winnen && S.score >= cfg.winnen) return eind(true, "GEWONNEN!");
+      if (cfg.tijd && S.tijd <= 0) return eind(cfg.winnen ? S.score >= cfg.winnen : true, cfg.winnen && S.score < cfg.winnen ? "TIJD OM" : "KLAAR!");
+    }
+    function beweegSpeler(dt) {
+      var dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), doelV = dir * 330;
+      if (doel !== null) { var v = (doel - S.px) * 11; doelV = Math.max(-620, Math.min(620, v)); }
+      S.vx += (doelV - S.vx) * Math.min(1, dt * 16); S.px = Math.max(PR + 4, Math.min(W - PR - 4, S.px + S.vx * dt));
+      if (cfg.springen && (keys.j) && S.grond && S.stand === "bezig") { S.vy = -560; S.grond = false; geluid("spring"); deelt(S.px, GROND + PR, "#cfe9ff", 8, 90, 80); }
+      S.vy += 1550 * dt; S.py += S.vy * dt; if (S.py >= GROND) { if (!S.grond && S.vy > 200) deelt(S.px, GROND + PR, "#cfe9ff", 6, 80, 60); S.py = GROND; S.vy = 0; S.grond = true; }
+      S.spoor.unshift({x: S.px, y: S.py}); if (S.spoor.length > 7) S.spoor.pop();
+    }
+    function vorm(c, v, x, y, r) {
+      c.beginPath();
+      if (v === "cirkel") c.arc(x, y, r, 0, 6.2832);
+      else if (v === "vierkant") { var q = r * 0.86; c.moveTo(x - q + 4, y - q); c.arcTo(x + q, y - q, x + q, y + q, 4); c.arcTo(x + q, y + q, x - q, y + q, 4); c.arcTo(x - q, y + q, x - q, y - q, 4); c.arcTo(x - q, y - q, x + q, y - q, 4); }
+      else if (v === "ster") { for (var k = 0; k < 10; k++) { var a = -1.5708 + k * 0.6283, rr = k % 2 ? r * 0.45 : r * 1.12; if (k) c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); else c.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } }
+      else if (v === "hart") { var s = r / 15; c.moveTo(x, y + 13 * s); c.bezierCurveTo(x - 22 * s, y - 2 * s, x - 13 * s, y - 17 * s, x, y - 6 * s); c.bezierCurveTo(x + 13 * s, y - 17 * s, x + 22 * s, y - 2 * s, x, y + 13 * s); }
+      else if (v === "ruit") { c.moveTo(x, y - r * 1.15); c.lineTo(x + r * 0.9, y); c.lineTo(x, y + r * 1.15); c.lineTo(x - r * 0.9, y); }
+      c.closePath();
+    }
+    function gloed(c, kleur, blur) { if (opts.prikkelarm) return; c.shadowColor = kleur; c.shadowBlur = blur; }
+    function tekenWereld(c) {
+      var bg = kleuren[cfg.bg] || kleuren.nachtblauw, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mix(bg, 0.28)); g.addColorStop(0.7, mix(bg, 0.5)); g.addColorStop(1, mix(bg, 0.7));
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      sterren.forEach(function (s) { var tw = 0.55 + 0.45 * Math.sin(S.t * 2 + s.f); c.globalAlpha = (0.25 + s.z * 0.55) * tw; c.fillStyle = s.z > 0.7 ? "#bff6ff" : "#ffffff"; c.fillRect(s.x, s.y, 1 + s.z * 1.5, 1 + s.z * 1.5); });
+      c.globalAlpha = 1;
+      var gl = neon(kleuren[cfg.speler.kleur] || "#2bb3b1");
+      c.save(); c.strokeStyle = gl; c.globalAlpha = 0.22; c.lineWidth = 1;
+      var vlak = GROND + PR + 4, k; c.beginPath(); for (k = -6; k <= 6; k++) { c.moveTo(W / 2 + k * 14, vlak); c.lineTo(W / 2 + k * 70, H); } for (k = 1; k < 5; k++) { var y = vlak + Math.pow(k / 5, 1.7) * (H - vlak); c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); c.restore();
+      c.save(); gloed(c, gl, 16); c.strokeStyle = gl; c.lineWidth = 2.5; c.beginPath(); c.moveTo(0, vlak); c.lineTo(W, vlak); c.stroke(); c.restore();
+    }
+    function tekenItem(c, it) {
+      var kl = neon(kleuren[it.k]);
+      c.save(); gloed(c, kl, 16);
+      if (it.soort === "munt") { var sx = Math.abs(Math.cos(it.rot)) * 0.7 + 0.3; c.translate(it.x, it.y); c.scale(sx, 1); c.fillStyle = kl; c.beginPath(); c.arc(0, 0, it.r, 0, 6.2832); c.fill(); c.shadowBlur = 0; c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(-it.r * 0.3, -it.r * 0.3, it.r * 0.3, 0, 6.2832); c.fill(); c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, it.r * 0.62, 0, 6.2832); c.stroke(); }
+      else if (it.soort === "vijand") { c.translate(it.x, it.y); c.rotate(it.rot * 0.5); c.fillStyle = "#14070d"; c.strokeStyle = kl; c.lineWidth = 3; c.beginPath(); for (var k = 0; k < 8; k++) { var a = k * 0.7854, rr = k % 2 ? it.r * 0.68 : it.r * 1.15; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.stroke(); c.shadowBlur = 0; c.fillStyle = kl; c.beginPath(); c.arc(0, 0, 3.5, 0, 6.2832); c.fill(); }
+      else if (it.soort === "rol") { c.translate(it.x, it.y); c.rotate(it.rot * (it.vx > 0 ? 1 : -1) * 1.4); c.strokeStyle = kl; c.lineWidth = 3; c.fillStyle = "#14070d"; c.beginPath(); c.arc(0, 0, it.r, 0, 6.2832); c.fill(); c.stroke(); c.beginPath(); for (var j = 0; j < 4; j++) { c.moveTo(0, 0); c.lineTo(Math.cos(j * 1.5708) * it.r * 1.5, Math.sin(j * 1.5708) * it.r * 1.5); } c.stroke(); }
+      else { c.translate(it.x, it.y); var p = 1 + Math.sin(S.t * 8 + it.ph) * 0.1; c.fillStyle = kl; c.strokeStyle = "#fff"; c.lineWidth = 2; vorm(c, "ruit", it.r * p, 0, 0, 0); c.fill(); c.stroke(); c.shadowBlur = 0; c.globalAlpha = 0.5; c.beginPath(); c.arc(0, 0, it.r * 1.6 * p, 0, 6.2832); c.stroke(); }
+      c.restore();
+    }
+    function tekenSpeler(c) {
+      var kl = neon(kleuren[cfg.speler.kleur] || "#2bb3b1"), v = cfg.speler.vorm;
+      if (S.stand === "eind" && !S.eind.win) return;
+      var knip = S.onkwets > 0 && Math.floor(S.t * 18) % 2 === 0;
+      for (var i = S.spoor.length - 1; i > 0; i--) { var sp = S.spoor[i]; c.globalAlpha = 0.07 * (7 - i) * (Math.abs(S.vx) > 40 || !S.grond ? 1 : 0.3); c.fillStyle = kl; if (v !== "beestje") { vorm(c, v, sp.x, sp.y, PR * (0.6 + 0.05 * (7 - i))); c.fill(); } else { c.beginPath(); c.arc(sp.x, sp.y, PR * 0.7, 0, 6.2832); c.fill(); } }
+      c.globalAlpha = knip ? 0.35 : 1;
+      var squash = S.grond ? 1 : 1 - Math.min(0.18, Math.abs(S.vy) / 4000), tilt = Math.max(-0.35, Math.min(0.35, S.vx / 1100));
+      c.save(); c.translate(S.px, S.py + (S.grond ? 0 : 0)); c.rotate(tilt); c.scale(1 / squash, squash);
+      if (!S.grond || true) { c.fillStyle = "rgba(0,0,0,.35)"; }
+      c.restore();
+      c.save(); c.globalAlpha = (knip ? 0.35 : 0.28) * Math.max(0.3, 1 - (GROND - S.py) / 140); c.fillStyle = kl; c.beginPath(); c.ellipse(S.px, GROND + PR + 3, PR * (1.1 - (GROND - S.py) / 400), 4, 0, 0, 6.2832); c.fill(); c.restore();
+      c.save(); c.globalAlpha = knip ? 0.35 : 1; c.translate(S.px, S.py); c.rotate(tilt); c.scale(1 / squash, squash); gloed(c, kl, 20);
+      if (v === "beestje") {
+        if (afbKlaar && afb) { c.drawImage(afb, -PR * 1.35, -PR * 1.5, PR * 2.7, PR * 2.95); }
+        else { c.fillStyle = kl; c.beginPath(); c.arc(0, 0, PR, 0, 6.2832); c.fill(); }
+      } else { c.fillStyle = kl; vorm(c, v, 0, 0, PR); c.fill(); c.shadowBlur = 0; c.fillStyle = "rgba(255,255,255,.35)"; vorm(c, v, -3, -4, PR * 0.55); c.fill(); }
+      c.restore();
+      if (S.schild) { c.save(); c.globalAlpha = 0.6 + 0.3 * Math.sin(S.t * 9); c.strokeStyle = "#bfefff"; c.lineWidth = 2.5; gloed(c, "#7df9ff", 18); c.beginPath(); c.arc(S.px, S.py, PR + 9 + Math.sin(S.t * 6) * 1.5, 0, 6.2832); c.stroke(); c.restore(); }
+    }
+    function tekstRand(c, s, x, y, kl, px) { c.font = "800 " + px + "px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"; c.textAlign = "center"; c.lineWidth = 4; c.strokeStyle = "rgba(5,6,20,.85)"; c.strokeText(s, x, y); c.fillStyle = kl; c.fillText(s, x, y); }
+    function hud(c) {
+      var neonK = neon(kleuren[cfg.speler.kleur] || "#2bb3b1");
+      c.save(); c.textBaseline = "alphabetic";
+      var sc = 1 + S.pop * 0.18; c.save(); c.translate(W / 2, 46); c.scale(sc, sc); gloed(c, neonK, 14); tekstRand(c, String(S.score), 0, 0, "#ffffff", 40); c.restore();
+      c.save(); c.textAlign = "left"; c.font = "700 11px system-ui,sans-serif"; c.fillStyle = "#9fb4e0"; c.fillText(cfg.titel.toUpperCase(), 12, 20); c.restore();
+      for (var i = 0; i < cfg.levens; i++) { c.save(); var aan = i < S.lev; c.globalAlpha = aan ? 1 : 0.22; c.fillStyle = aan ? "#ff5c7a" : "#6b7399"; if (aan) gloed(c, "#ff5c7a", 10); vorm(c, "hart", 18 + i * 20, 40, 8); c.fill(); c.restore(); }
+      if (S.combo >= 2) { var mult = Math.min(5, 1 + Math.floor(S.combo / 5)); c.save(); c.textAlign = "right"; gloed(c, "#ffe08a", 10); tekstRand(c, "COMBO " + S.combo, W - 12, 32, "#ffe08a", 14); c.font = "800 11px system-ui,sans-serif"; c.shadowBlur = 0; c.fillStyle = "#cfd8ff"; c.fillText("x" + mult + " punten", W - 12, 48); c.restore(); }
+      if (cfg.tijd) { var f = S.tijd / cfg.tijd; c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(0, 0, W, 5); c.save(); gloed(c, f < 0.25 ? "#ff5c7a" : neonK, 10); c.fillStyle = f < 0.25 ? "#ff5c7a" : neonK; c.fillRect(0, 0, W * f, 5); c.restore(); c.save(); c.textAlign = "right"; c.font = "700 11px system-ui,sans-serif"; c.fillStyle = "#cfd8ff"; if (S.combo < 2) c.fillText(Math.ceil(S.tijd) + " s", W - 12, 22); c.restore(); }
+      if (cfg.winnen) { var w2 = Math.min(1, S.score / cfg.winnen); c.fillStyle = "rgba(255,255,255,.1)"; c.fillRect(W / 2 - 60, 56, 120, 4); c.save(); gloed(c, "#ffe08a", 8); c.fillStyle = "#ffe08a"; c.fillRect(W / 2 - 60, 56, 120 * w2, 4); c.restore(); c.textAlign = "center"; c.font = "700 10px system-ui,sans-serif"; c.fillStyle = "#9fb4e0"; c.fillText("doel " + cfg.winnen, W / 2, 74); }
+      c.restore();
+    }
+    function overlay(c) {
+      if (S.stand === "tel") { c.fillStyle = "rgba(4,5,18,.55)"; c.fillRect(0, 0, W, H); var f = S.tel - Math.floor(S.tel), sch = 1 + (1 - f) * 0.5; c.save(); c.translate(W / 2, H / 2 - 20); c.scale(sch, sch); c.globalAlpha = Math.min(1, f * 3 + 0.3); gloed(c, "#7df9ff", 30); tekstRand(c, String(Math.max(1, Math.ceil(S.tel))), 0, 30, "#ffffff", 96); c.restore(); tekstRand(c, cfg.titel, W / 2, H / 2 - 120, "#7df9ff", 26); c.font = "600 13px system-ui,sans-serif"; c.fillStyle = "#cfd8ff"; c.textAlign = "center"; c.fillText(cfg.springen ? "Sleep of ◀ ▶ om te bewegen · spring met de knop" : "Sleep of ◀ ▶ om te bewegen", W / 2, H / 2 + 80); return; }
+      if (S.banner) { var b = S.banner, a = Math.min(1, b.l * 6, (b.m - b.l) * 4); c.save(); c.globalAlpha = Math.max(0, a); c.translate(W / 2, H / 2 - 60); c.scale(0.8 + a * 0.2, 0.8 + a * 0.2); gloed(c, "#7df9ff", 26); tekstRand(c, b.s, 0, 0, "#ffffff", 42); c.restore(); }
+      if (S.stand === "eind") {
+        c.fillStyle = "rgba(4,5,18,.72)"; c.fillRect(0, 0, W, H); var e = S.eind, kl = e.win ? "#ffe08a" : "#ff6b8a";
+        c.save(); gloed(c, kl, 28); tekstRand(c, e.titel, W / 2, H / 2 - 60, kl, 40); c.restore();
+        tekstRand(c, "Score " + e.score, W / 2, H / 2 - 12, "#ffffff", 30);
+        c.font = "700 14px system-ui,sans-serif"; c.fillStyle = "#cfd8ff"; c.textAlign = "center"; c.fillText("Beste combo " + e.beste + " · munten " + S.verzameld, W / 2, H / 2 + 18);
+        if (opts.isRecord && opts.isRecord() && e.score > 0) { c.save(); gloed(c, "#7df9ff", 18); tekstRand(c, "NIEUW RECORD!", W / 2, H / 2 + 56, "#7df9ff", 22); c.restore(); }
+        else if (opts.record) { c.fillText("Record " + opts.record(), W / 2, H / 2 + 52); }
+        c.fillStyle = "#9fb4e0"; c.font = "600 13px system-ui,sans-serif"; c.fillText("Tik op Nog een keer om het beter te doen", W / 2, H / 2 + 92);
+      }
+    }
+    function teken() {
+      if (!S) return; var c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      c.save(); if (S.shake > 0 && !opts.prikkelarm) c.translate((rnd() - 0.5) * S.shake, (rnd() - 0.5) * S.shake);
+      tekenWereld(c);
+      S.items.forEach(function (it) { tekenItem(c, it); });
+      tekenSpeler(c);
+      S.deeltjes.forEach(function (d) { var a = 1 - d.l / d.m; c.globalAlpha = Math.max(0, a); c.fillStyle = d.c; if (!opts.prikkelarm) { c.shadowColor = d.c; c.shadowBlur = 8; } c.beginPath(); c.arc(d.x, d.y, d.r * (0.4 + a * 0.6), 0, 6.2832); c.fill(); });
+      c.globalAlpha = 1; c.shadowBlur = 0;
+      S.teksten.forEach(function (t) { c.globalAlpha = Math.max(0, 1 - t.l / t.m); tekstRand(c, t.s, t.x, t.y, t.c, t.g); }); c.globalAlpha = 1;
+      if (S.flits > 0 && !opts.prikkelarm) { c.fillStyle = "rgba(" + S.flitsK + "," + (S.flits * 0.28) + ")"; c.fillRect(0, 0, W, H); }
+      var v = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,8,.55)"); c.fillStyle = v; c.fillRect(0, 0, W, H);
+      hud(c); overlay(c); c.restore();
+    }
+    function lus(ts) {
+      raf = requestAnimationFrame(lus);
+      if (pauze) { laatste = ts; return; }
+      var dt = laatste ? (ts - laatste) / 1000 : 0.016; laatste = ts; stap(dt); teken();
+    }
+    function x2l(clientX) { var r = canvas.getBoundingClientRect(); return (clientX - r.left) / r.width * W; }
+    var luisteraars = [];
+    function op(el, ev, fn, o2) { el.addEventListener(ev, fn, o2); luisteraars.push([el, ev, fn, o2]); }
+    function bind() {
+      op(canvas, "pointerdown", function (e) { doel = x2l(e.clientX); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* kan niet */ } e.preventDefault(); });
+      op(canvas, "pointermove", function (e) { if (doel !== null) { doel = x2l(e.clientX); e.preventDefault(); } });
+      var los = function () { doel = null; };
+      op(canvas, "pointerup", los); op(canvas, "pointercancel", los); op(canvas, "lostpointercapture", los);
+      op(document, "keydown", function (e) {
+        if (!actief()) return; var k = e.key;
+        if (k === "ArrowLeft" || k === "a" || k === "A") { keys.l = true; e.preventDefault(); } else if (k === "ArrowRight" || k === "d" || k === "D") { keys.r = true; e.preventDefault(); }
+        else if (k === " " || k === "ArrowUp" || k === "w" || k === "W") { keys.j = true; e.preventDefault(); }
+        else if (k === "p" || k === "P") { pauze = !pauze; if (pauze) { stilleMuziek(); } }
+      });
+      op(document, "keyup", function (e) { var k = e.key; if (k === "ArrowLeft" || k === "a" || k === "A") keys.l = false; else if (k === "ArrowRight" || k === "d" || k === "D") keys.r = false; else if (k === " " || k === "ArrowUp" || k === "w" || k === "W") keys.j = false; });
+      op(document, "visibilitychange", function () { if (document.hidden) pauze = true; else pauze = false; });
+    }
+    function actief() { return !!S && !!canvas.offsetParent; }
+    function stilleMuziek() { /* tonen zijn kort; niets te stoppen */ }
+    function ontbind() { luisteraars.forEach(function (l) { l[0].removeEventListener(l[1], l[2], l[3]); }); luisteraars = []; }
+    function beestjeAfb(svg) { try { afb = new Image(); afb.onload = function () { afbKlaar = true; }; afb.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="132" ')); } catch (e) { afb = null; } }
+    if (cfg.speler.vorm === "beestje" && opts.beestjeSvg) beestjeAfb(opts.beestjeSvg);
+    bind();
+    return {start: start, stop: function () { stop(); ontbind(); try { if (ac) ac.close(); } catch (e) { /* weg */ } ac = null; }, stap: stap, teken: teken, stil: function (s) { stil = !!s; if (stil && ac) { try { ac.suspend(); } catch (e) { /* weg */ } } }, isStil: function () { return stil; },
+      links: function (b) { keys.l = !!b; }, rechts: function (b) { keys.r = !!b; }, spring: function (b) { keys.j = !!b; }, pauze: function (p) { pauze = !!p; },
+      stand: function () { return S; }, doel: function (x) { doel = x; }, W: W, H: H};
+  }
+  return {maak: maak, W: W, H: H};
+})();
+/* ---------- einde game-blokken ---------- */
+
+var GameBouw = (function () {
+  var spel = null, laatst = null, voorKeuze = "regen", ongedaan = [];
+  function g(id) { return document.getElementById(id); }
+  function geheugen() { try { return LeerGeheugen.gameGeheugen(); } catch (e) { return {}; } }
+  function bewaar(x) { try { LeerGeheugen.gameBewaar(x); } catch (e) { /* geen opslag */ } }
+  function geef(n, sl) { try { if (window.Punten) Punten.geef(n, "gameblok", sl); } catch (e) { /* gewoon */ } }
+  function melding(tekst, soort) { var m = g("g-melding"); m.textContent = tekst || ""; m.className = "melding" + (soort ? " " + soort : ""); }
+  function foutenLijst(r) {
+    var m = g("g-melding"); m.className = "melding fout"; m.textContent = "";
+    var k = document.createElement("strong"); k.textContent = r.geweigerd ? "Dat kan hier niet." : "Er is nog iets te verbeteren:"; m.appendChild(k);
+    if (!r.geweigerd) { var ul = document.createElement("ul"); r.fouten.slice(0, 4).forEach(function (f) { var li = document.createElement("li"); li.textContent = f.melding + (f.tip ? " " + f.tip + "." : ""); ul.appendChild(li); }); m.appendChild(ul); }
+  }
+  function status(tekst) { g("g-status").textContent = tekst; }
+  function zetStilKnop() {
+    var kn = g("g-geluid"), stil = spel ? spel.isStil() : !!geheugen().stil;
+    kn.setAttribute("aria-pressed", String(!stil)); kn.textContent = stil || staat.prikkelarm ? "Geluid: uit" : "Geluid: aan"; kn.disabled = !!staat.prikkelarm;
+  }
+  function start(tekst, sleutel, bron) {
+    var r = GameTaal.parse(tekst);
+    if (bron === "eigen") { if (!r.ok) { foutenLijst(r); return; } melding(""); }
+    if (!r.ok) return;
+    if (spel) { spel.stop(); spel = null; }
+    var gh = geheugen(), cfg = r.cfg;
+    laatst = {tekst: tekst, sleutel: sleutel, bron: bron};
+    var hs = (gh.hs && gh.hs[sleutel]) || 0, nieuwRecord = false;
+    spel = GameSpel.maak(g("g-doek"), cfg, {prikkelarm: !!staat.prikkelarm, beestjeSvg: karakterSvg(staat.karakter, "blij"), record: function () { return hs; }, isRecord: function () { return nieuwRecord; },
+      onEind: function (res) {
+        var x = geheugen(); x.hs = x.hs || {};
+        if (res.score > (x.hs[sleutel] || 0)) { x.hs[sleutel] = res.score; hs = res.score; nieuwRecord = true; }
+        var ks = Object.keys(x.hs); while (ks.length > 10) { delete x.hs[ks.shift()]; ks = Object.keys(x.hs); }
+        bewaar(x);
+        status((res.win ? "Gewonnen met " : "Je score: ") + res.score + " punten. Record: " + hs + ".");
+        g("g-opnieuw").hidden = false; g("g-opnieuw").focus();
+        geef(res.win ? 3 : 1, "gr:" + sleutel + ":" + (res.win ? "w" : "v"));
+        if (bron === "eigen" && res.win) geef(5, "gb:gewonnen");
+      }});
+    spel.stil(!cfg.geluid || !!gh.stil);
+    if (bron === "eigen") Object.keys(r.gebruikt).forEach(function (id) { geef(2, "gb:" + id); });
+    status("Je speelt: " + cfg.titel + ". Record: " + hs + ".");
+    g("g-opnieuw").hidden = true; g("g-stage").hidden = false; zetStilKnop();
+    spel.start();
+    try { g("g-stage").scrollIntoView({block: "start", behavior: beweging() ? "smooth" : "auto"}); } catch (e) { /* gewoon */ }
+  }
+  function voorbeeldKies(id) {
+    var v = GameTaal.VOORBEELDEN.filter(function (x) { return x.id === id; })[0] || GameTaal.VOORBEELDEN[0];
+    voorKeuze = v.id; staat.gameKeuze = v.id; bewaarStaat();
+    g("gv-chips").innerHTML = GameTaal.VOORBEELDEN.map(function (x) { return '<button type="button" class="chip" data-gvoorbeeld="' + x.id + '" aria-pressed="' + (x.id === v.id) + '">' + x.naam + "</button>"; }).join("");
+    g("gv-uitleg").textContent = v.uitleg; g("gv-code").textContent = v.code;
+  }
+  function telGebruikt() {
+    var r = GameTaal.parse(g("g-ta").value), n = Object.keys(r.gebruikt).length;
+    g("g-voortgang").textContent = "Blokken die je gebruikt: " + n + " van " + GameTaal.BLOKKEN.length + (n === GameTaal.BLOKKEN.length ? ". Alle blokken gebruikt, wat knap!" : ".");
+    return r;
+  }
+  function zetRegel(regel) {
+    var ta = g("g-ta"), v = ta.value, cmd = regel.split(" ")[0], uniek = {titel: 1, achtergrond: 1, speler: 1, snelheid: 1, levens: 1, springen: 1, punten: 1, tijd: 1, winnen: 1, geluid: 1}[cmd], lijnen = v.split("\n"), i, gezet = false;
+    ongedaan.push(v);
+    if (uniek) for (i = 0; i < lijnen.length; i++) if (lijnen[i].trim().split(/\s+/)[0].toLowerCase() === cmd) { lijnen[i] = regel; gezet = true; break; }
+    if (!gezet) { if (lijnen.length === 1 && !lijnen[0].trim()) lijnen = [regel]; else lijnen.push(regel); }
+    ta.value = lijnen.join("\n"); invoer();
+  }
+  function invoer() { var ta = g("g-ta"); staat.gameCode = ta.value.slice(0, 2000); bewaarStaat(); telGebruikt(); }
+  function blokDetail(id) {
+    var b = GameTaal.BLOKKEN.filter(function (x) { return x.id === id; })[0]; if (!b) return;
+    var d = g("g-detail"); d.hidden = false; d.dataset.blok = id;
+    g("gd-naam").textContent = b.naam + ": " + b.kort; g("gd-uitleg").textContent = b.uitleg; g("gd-snippet").textContent = b.snippet;
+    $$(".gh-blok").forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.blok === id)); });
+    geef(1, "gh:" + id);
+  }
+  function init() {
+    var sec = g("v-spel"); if (!sec || !g("g-ta")) return;
+    sec.classList.add("neon");
+    g("g-hintblokken").innerHTML = GameTaal.BLOKKEN.map(function (b) { return '<button type="button" class="gh-blok" data-blok="' + b.id + '" aria-pressed="false"><strong>' + b.naam + "</strong><span>" + b.kort + "</span></button>"; }).join("");
+    g("g-ta").value = staat.gameCode || ""; telGebruikt();
+    voorbeeldKies(staat.gameKeuze || "regen");
+    sec.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t || !sec.contains(t)) return;
+      if (t.dataset.gvoorbeeld) voorbeeldKies(t.dataset.gvoorbeeld);
+      else if (t.id === "gv-speel") { var v = GameTaal.VOORBEELDEN.filter(function (x) { return x.id === voorKeuze; })[0]; start(v.code, "voorbeeld:" + v.id, "voorbeeld"); }
+      else if (t.id === "g-speel") start(g("g-ta").value, "eigen", "eigen");
+      else if (t.id === "g-opnieuw") { if (laatst) start(laatst.tekst, laatst.sleutel, laatst.bron); }
+      else if (t.id === "g-hintknop") { var p = g("g-hint"); p.hidden = !p.hidden; t.setAttribute("aria-expanded", String(!p.hidden)); if (!p.hidden) { try { Punten.geef(1, "hint"); } catch (x) { /* gewoon */ } } }
+      else if (t.classList.contains("gh-blok")) blokDetail(t.dataset.blok);
+      else if (t.id === "g-zet") { var b = GameTaal.BLOKKEN.filter(function (x) { return x.id === g("g-detail").dataset.blok; })[0]; if (b) { zetRegel(b.snippet); geef(1, "gz:" + b.id); melding("Blok gezet. Pas het aan zoals jij het wilt.", "goed"); } }
+      else if (t.id === "g-ongedaan") { if (ongedaan.length) { g("g-ta").value = ongedaan.pop(); invoer(); } }
+      else if (t.id === "g-leeg") { if (g("g-ta").value) ongedaan.push(g("g-ta").value); g("g-ta").value = ""; invoer(); melding(""); }
+      else if (t.id === "g-geluid") { var s = spel ? !spel.isStil() : !geheugen().stil; if (spel) spel.stil(s); var gh = geheugen(); gh.stil = s ? 1 : 0; bewaar(gh); zetStilKnop(); }
+      else if (t.id === "g-maak") {
+        var uit = g("g-blok-uit"), z = GameTaal.zinNaarBlok(g("g-woorden").value); uit.textContent = ""; g("g-zetblok").hidden = true;
+        if (z.soort === "ok") { uit.textContent = "Ik denk dat je dit blok bedoelt: " + z.regel; g("g-zetblok").hidden = false; g("g-zetblok").dataset.regel = z.regel; }
+        else if (z.soort === "geweigerd") uit.textContent = "Dat kan hier niet."; else if (z.soort === "leeg") uit.textContent = "Typ eerst een zin, bijvoorbeeld: een rode vijand."; else uit.textContent = z.tekst;
+      }
+      else if (t.id === "g-zetblok") { zetRegel(t.dataset.regel); geef(1, "gz:woorden"); t.hidden = true; g("g-blok-uit").textContent = "Blok gezet in je programma."; g("g-woorden").value = ""; }
+    });
+    g("g-ta").addEventListener("input", invoer);
+    g("g-woorden").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); g("g-maak").click(); } });
+    [["g-links", "links"], ["g-rechts", "rechts"], ["g-spring", "spring"]].forEach(function (p) {
+      var kn = g(p[0]);
+      var aan = function (e) { e.preventDefault(); if (spel) spel[p[1]](true); kn.classList.add("ingedrukt"); }, uit = function () { if (spel) spel[p[1]](false); kn.classList.remove("ingedrukt"); };
+      kn.addEventListener("pointerdown", aan); kn.addEventListener("pointerup", uit); kn.addEventListener("pointerleave", uit); kn.addEventListener("pointercancel", uit);
+    });
+    zetStilKnop();
+  }
+  return {init: init, start: start};
+})();
+/* ---------- einde game bouwen ---------- */
 
 /* ---------- punten: alleen erbij, nooit eraf (14 december 2026) ---------- */
 var Punten = (function () {
@@ -3369,7 +4518,7 @@ function start() {
   alleenLezen(voorbeeldBord);
   spelBord2 = maakBord($("#bord-spel"), {volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
   spelChips();
-  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init(); Punten.init(); LeerGeheugen.init();
+  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init(); Punten.init(); LeerGeheugen.init(); Beestje.init(); GameBouw.init();
   kiesRonde(staat.ronde || 0);
   ga("spelen");
 }
