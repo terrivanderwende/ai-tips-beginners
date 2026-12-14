@@ -2974,7 +2974,7 @@ var LeerGeheugen = (function () {
     while (bytes(o) > MAX_BYTES && k++ < 3000) {
       var kand = [];
       GROEPEN.forEach(function (g) { Object.keys(o[g] || {}).forEach(function (s) { var e = o[g][s]; kand.push({g: g, s: s, n: (e && e.n) || 0, t: (e && (e.t || e.e)) || 0}); }); });
-      if (kand.length) { kand.sort(function (a, b) { return a.n - b.n || a.t - b.t; }); delete o[kand[0].g][kand[0].s]; continue; }
+      if (kand.length) { var dg = dag(); kand.sort(function (a, b) { return ((a.t === dg) - (b.t === dg)) || a.n - b.n || a.t - b.t; }); delete o[kand[0].g][kand[0].s]; continue; }
       var fk = Object.keys(o.fouten || {}); if (fk.length) { delete o.fouten[fk[0]]; continue; }
       var hk = Object.keys(o.hints || {}); if (hk.length) { delete o.hints[hk[0]]; continue; }
       o.game = {}; o.slecht = null; o.nieuw = null; o.nieuwB = null; break;
@@ -3034,7 +3034,7 @@ var LeerGeheugen = (function () {
   }
   function trimWoorden(o) {
     var ks = Object.keys(o.woorden);
-    while (ks.length > MAX_WOORDEN) { ks.sort(function (x, y) { return (o.woorden[x].n || 0) - (o.woorden[y].n || 0) || (o.woorden[x].t || 0) - (o.woorden[y].t || 0); }); delete o.woorden[ks[0]]; ks = Object.keys(o.woorden); }
+    while (ks.length > MAX_WOORDEN) { var dg = dag(); ks.sort(function (x, y) { return ((o.woorden[x].t === dg) - (o.woorden[y].t === dg)) || (o.woorden[x].n || 0) - (o.woorden[y].n || 0) || (o.woorden[x].t || 0) - (o.woorden[y].t || 0); }); delete o.woorden[ks[0]]; ks = Object.keys(o.woorden); }
   }
   // een woord-betekenis onthouden; pas na twee keer bevestigen wordt hij gebruikt
   function leerWoord(cat, woord, waarde) {
@@ -3097,7 +3097,7 @@ var LeerGeheugen = (function () {
       o.nieuwB.n++;
       o.beestje[kv] = {v: tonen, a: toonA, n: 1, x: 0, e: d, t: d};
       var ks = Object.keys(o.beestje);
-      while (ks.length > MAX_BEESTJE) { ks.sort(function (x, y) { return (o.beestje[x].n || 0) - (o.beestje[y].n || 0) || (o.beestje[x].t || 0) - (o.beestje[y].t || 0); }); delete o.beestje[ks[0]]; ks = Object.keys(o.beestje); }
+      while (ks.length > MAX_BEESTJE) { var dg = dag(); ks.sort(function (x, y) { return ((o.beestje[x].t === dg) - (o.beestje[y].t === dg)) || (o.beestje[x].n || 0) - (o.beestje[y].n || 0) || (o.beestje[x].t || 0) - (o.beestje[y].t || 0); }); delete o.beestje[ks[0]]; ks = Object.keys(o.beestje); }
     }
     schrijf(o); werkWeergaven();
     return {ok: true};
