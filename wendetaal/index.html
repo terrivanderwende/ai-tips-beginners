@@ -1640,7 +1640,7 @@ function maakBord(wortel, opt) {
   b.ta.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); speel(b); } });
   wortel.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || !wortel.contains(t)) return;
-    if (t.classList.contains("hintknop")) { var hi = $(".hintinhoud", wortel), openH = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!openH)); hi.hidden = openH; if (!openH) { hintVul(b); if (window.Punten) Punten.geef(1, "hint"); } return; }
+    if (t.classList.contains("hintknop")) { var hi = $(".hintinhoud", wortel), openH = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!openH)); hi.hidden = openH; if (!openH) { hintVul(b); if (window.Punten) Punten.geef(1, "hint"); if (b.wortel.id === "bord-oefenen") { try { LeerGeheugen.noteerHint(staat.ronde || 0); } catch (e) {} } } return; }
     if (t.classList.contains("uitlegknop")) { var uv = $(".uitlegvak", wortel), openU = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!openU)); uv.hidden = openU; if (!openU) { uitlegVakVul(b, uv); if (window.Punten) Punten.geef(1, "uitleg"); } return; }
     if (t.classList.contains("meer2")) { var open2 = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!open2)); $(".meer-blokken", wortel).hidden = open2; t.textContent = open2 ? "Meer voorbeelden" : "Minder voorbeelden"; return; }
     if (t.classList.contains("meer")) { var open = t.getAttribute("aria-expanded") === "true"; t.setAttribute("aria-expanded", String(!open)); $(".allehints", wortel).hidden = open; t.textContent = open ? "Laat alle voorbeelden zien" : "Verberg de voorbeelden"; return; }
@@ -1780,6 +1780,7 @@ function speel(b) {
     if (b.opt.volg) FoutenSchrift.volg(b, res, src);
     MisMelder.naAfspelen(b, res);
     Hulp.naAfspelen(b, res, src);
+    try { LeerGeheugen.naAfspelen(b, res, src); } catch (e) { /* leren mag het afspelen niet storen */ }
     if (b.opt.naKlaar) b.opt.naKlaar(b, res, src);
     if (res.ok && src.trim() && b.laatsteGespeeld !== src) { b.laatsteGespeeld = src; Punten.geef(b.hintGebruikt ? 2 : 3, "speel"); b.hintGebruikt = false; }
   }
@@ -1912,6 +1913,7 @@ function kiesRonde(i) {
   $("#ronde-titel").textContent = "Ronde " + (i + 1) + ": " + r.titel; $("#ronde-opdracht").textContent = r.opdracht;
   $("#ronde-hint").textContent = "Hint: " + r.hint; rondeUitlegToon(i); if (typeof huidig !== "undefined" && huidig === "oefenen") Punten.geef(1, "ronde-uitleg", "ronde" + i); $("#ronde-hint").hidden = true; $("[data-doe=hint]").setAttribute("aria-expanded", "false");
   $("#beloning").hidden = true;
+  try { LeerGeheugen.tipBijLes(i); } catch (e) { /* gewoon */ }
   rondeBord.ta.value = r.start; rondeBord.undo = []; wis(rondeBord); zetGevoel(rondeBord, "nieuwsgierig", "Lees de opdracht. Je mag zo vaak proberen als je wilt.");
   oefenKop();
   $("[data-doe=vorige]").disabled = i === 0; $("[data-doe=volgende]").disabled = i === RONDES.length - 1;
@@ -2362,6 +2364,289 @@ var Vertaler = (function () {
   return {vertaal: vertaal, eenZin: eenZin};
 })();
 
+
+/* ---------- zelf lerend geheugen: alleen op dit apparaat (14 december 2026) ---------- */
+var LeerGeheugen = (function () {
+  var SLEUTEL_LG = "wendetaal_leer_geheugen", DREMPEL = 2, MAX_PAREN = 200;
+  var COMM = ["zeg","onthoud","tel","haal","vermenigvuldig","deel","geef","als","anders","einde","herhaal","maak","doe","voeg","voor","achtergrond","teken","speel","bewaar","kies","voel","karakter"];
+  var HOE = {
+    zeg: 'Typ: zeg "Hallo". De zin staat tussen aanhalingstekens.',
+    onthoud: 'Typ: onthoud naam is "Sam".',
+    tel: "Typ: tel 3 bij getal op.",
+    haal: "Typ: haal 1 van getal af.",
+    vermenigvuldig: "Typ: vermenigvuldig getal met 2.",
+    deel: "Typ: deel getal door 2.",
+    geef: "Typ: geef 3 punten.",
+    als: "Typ: als getal groter is dan 5 dan. Zet aan het eind einde.",
+    herhaal: 'Typ: herhaal 3 keer. Zet aan het eind einde.',
+    maak: "Typ: maak opdracht groet. Zet aan het eind einde.",
+    doe: "Typ: doe groet.",
+    voor: 'Typ: voor elk item in namen. Zet aan het eind einde.',
+    achtergrond: "Typ: achtergrond hemelsblauw. Zet de achtergrond bovenaan.",
+    teken: "Typ: teken hart roze midden groot.",
+    tekst: 'Typ: teken tekst "Hallo" paars midden.',
+    speel: "Typ: speel blij geluid.",
+    bewaar: 'Typ: bewaar verhaal "Ik leer Wendetaal."',
+    kies: "Typ: kies willekeurig van 1 tot 6 in dobbelsteen.",
+    voel: "Typ: voel trots.",
+    karakter: "Typ: karakter mila.",
+    einde: "Zet einde op een eigen regel. Zo sluit je een blok af."
+  };
+  function leeg() { return {v: 1, paren: {}, fouten: {}, hints: {}}; }
+  function lees() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SLEUTEL_LG) || "null");
+      if (!o || typeof o !== "object") return leeg();
+      var u = leeg();
+      ["paren", "fouten", "hints"].forEach(function (k) { if (o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) u[k] = o[k]; });
+      return u;
+    } catch (e) { return leeg(); }
+  }
+  function schrijf(o) { try { localStorage.setItem(SLEUTEL_LG, JSON.stringify(o)); } catch (e) { /* geen opslag */ } }
+  function geweigerd(t) { try { return !!(window.TekstControle && TekstControle.controleer(String(t))); } catch (e) { return false; } }
+  function schoon(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
+  function woordenVan(regel) {
+    var uit = [], re = /[\p{L}\p{N}_]+|\S/gu, m;
+    while ((m = re.exec(regel)) !== null) uit.push({t: m[0], i: m.index});
+    return uit;
+  }
+  // wat verschilt er tussen twee regels?
+  function verschil(oud, nieuw) {
+    oud = String(oud); nieuw = String(nieuw);
+    var insO = oud.slice(0, oud.length - oud.replace(/^\s+/, "").length), insN = nieuw.slice(0, nieuw.length - nieuw.replace(/^\s+/, "").length);
+    var a = oud.trim(), b = nieuw.trim();
+    if (!a || !b || a === b || a.length > 200 || b.length > 200) return null;
+    var wa = woordenVan(a), wb = woordenVan(b);
+    if (wa.length === wb.length) {
+      var anders = [];
+      for (var i = 0; i < wa.length; i++) if (wa[i].t.toLowerCase() !== wb[i].t.toLowerCase()) anders.push(i);
+      if (anders.length === 1) {
+        var va = wa[anders[0]].t, vb = wb[anders[0]].t;
+        if (/^[a-zà-ÿ]+$/i.test(va) && /^[a-zà-ÿ]+$/i.test(vb) && va.toLowerCase() !== vb.toLowerCase()) return {soort: "woord", van: va.toLowerCase(), naar: vb.toLowerCase()};
+      }
+    }
+    return {soort: "regel", van: a, naar: b};
+  }
+  function sleutel(p) { return p.soort + ":" + p.van; }
+  // een correctie onthouden; geeft terug of het een nieuwe correctie is
+  function leer(oud, nieuw) {
+    if (geweigerd(oud) || geweigerd(nieuw)) return false;
+    var p = verschil(oud, nieuw);
+    if (!p || geweigerd(p.van) || geweigerd(p.naar)) return false;
+    var o = lees(), k = sleutel(p), bestaand = o.paren[k], nieuwPaar = false;
+    if (bestaand && bestaand.naar === p.naar) bestaand.n = (bestaand.n || 0) + 1;
+    else { o.paren[k] = {soort: p.soort, van: p.van, naar: p.naar, n: 1}; nieuwPaar = !bestaand; }
+    var ks = Object.keys(o.paren);
+    if (ks.length > MAX_PAREN) { ks.sort(function (x, y) { return (o.paren[x].n || 0) - (o.paren[y].n || 0); }); delete o.paren[ks[0]]; }
+    schrijf(o);
+    if (nieuwPaar && window.Punten) Punten.geef(1, "geleerd", "leer:" + k + ">" + p.naar);
+    werkWeergaven();
+    return nieuwPaar;
+  }
+  function geleerd(o) {
+    return Object.keys(o.paren).map(function (k) { return o.paren[k]; }).filter(function (p) { return p && p.n >= DREMPEL && typeof p.van === "string" && typeof p.naar === "string"; });
+  }
+  function commandoVan(regel) {
+    var t = String(regel || "").trim().toLowerCase(), m = t.match(/^[a-zà-ÿ]+/);
+    if (!m) return null;
+    if (m[0] === "teken" && /^teken\s+tekst\b/.test(t)) return "tekst";
+    if (COMM.indexOf(m[0]) >= 0) return m[0];
+    // fout getypt opdrachtwoord, zoals tekn: tel het bij het bedoelde woord
+    var beste = null, bd = 99, w = m[0];
+    COMM.forEach(function (c) {
+      if (Math.abs(c.length - w.length) > 2) return;
+      var d = levKlein(w, c);
+      if (d < bd) { bd = d; beste = c; }
+    });
+    return beste && bd <= (w.length <= 3 ? 1 : 2) ? beste : null;
+  }
+  function levKlein(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function noteerFout(regel) {
+    if (geweigerd(regel)) return;
+    var c = commandoVan(regel); if (!c) { var m = String(regel || "").trim().toLowerCase().match(/^[a-zà-ÿ]+/); c = m ? "?" : null; }
+    if (!c) return;
+    var o = lees(); o.fouten[c] = (o.fouten[c] || 0) + 1; schrijf(o); werkWeergaven();
+  }
+  function noteerHint(les) {
+    var o = lees(); o.hints["les" + les] = (o.hints["les" + les] || 0) + 1; schrijf(o); werkWeergaven();
+  }
+  function vaakstFout() {
+    var o = lees(), beste = null;
+    Object.keys(o.fouten).forEach(function (c) { if (c === "?" || !HOE[c]) return; if (o.fouten[c] >= DREMPEL && (!beste || o.fouten[c] > o.fouten[beste])) beste = c; });
+    return beste;
+  }
+  function lesLastig(i) {
+    var o = lees(); return (o.hints["les" + i] || 0) >= DREMPEL;
+  }
+  // geleerde voorstellen voor één regel
+  function geleerdeVoor(regel) {
+    var uit = [], a = String(regel).trim();
+    if (!a || geweigerd(regel)) return uit;
+    var g = geleerd(lees());
+    g.filter(function (p) { return p.soort === "regel" && p.van === a; }).forEach(function (p) { uit.push(p.naar); });
+    var ws = woordenVan(a);
+    g.filter(function (p) { return p.soort === "woord"; }).sort(function (x, y) { return y.n - x.n; }).forEach(function (p) {
+      ws.forEach(function (w) {
+        if (w.t.toLowerCase() !== p.van) return;
+        var nieuw = (a.slice(0, w.i) + p.naar + a.slice(w.i + w.t.length)).trim();
+        if (nieuw !== a && uit.indexOf(nieuw) < 0) uit.push(nieuw);
+      });
+    });
+    return uit.filter(function (x) { return !geweigerd(x); });
+  }
+  function heeftGeleerd(tekst) {
+    var regels = String(tekst).split("\n");
+    for (var i = 0; i < regels.length; i++) if (geleerdeVoor(regels[i]).length) return true;
+    return false;
+  }
+  function meng(tekst, nr, basis) {
+    var regels = String(tekst).split("\n"), g = geleerdeVoor(regels[nr] || "");
+    if (!g.length) return basis;
+    var uit = g.slice();
+    basis.forEach(function (s) { if (uit.indexOf(s) < 0) uit.push(s); });
+    return uit.slice(0, Math.max(3, g.length));
+  }
+  // handmatig verbeteren: een foute regel, daarna een goede regel met een kleine verandering
+  function kleineVerandering(a, b) {
+    a = schoon(a).toLowerCase(); b = schoon(b).toLowerCase();
+    if (!a || !b || a === b) return false;
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[m][n] <= Math.max(2, Math.ceil(Math.max(m, n) * 0.34));
+  }
+  function regelOk(regel) {
+    try { TAAL.ontleed(regel); } catch (e) { return false; }
+    return true;
+  }
+  function naAfspelen(b, res, src) {
+    if (!b.ta || b.ta.readOnly) return;
+    src = String(src);
+    if (!src.trim() || geweigerd(src)) { b.lgFout = null; return; }
+    if (b.lgLaatst === src) return;
+    b.lgLaatst = src;
+    var regels = src.split("\n");
+    if (!res.ok) {
+      var nr = res.regel ? res.regel - 1 : -1;
+      if (nr < 0 || nr >= regels.length || !regels[nr].trim()) { nr = -1; for (var i = 0; i < regels.length; i++) if (regels[i].trim() && !regelOk(regels[i])) { nr = i; break; } }
+      if (nr < 0) nr = 0;
+      noteerFout(regels[nr]);
+      if (b.wortel.id === "bord-oefenen" && !staat.klaar[staat.ronde || 0]) { /* fouten in een les tellen ook mee */ }
+      b.lgFout = {regel: regels[nr].trim(), alle: regels.map(function (r) { return r.trim(); })};
+      tipNaFout(b, regels[nr]);
+      return;
+    }
+    if (b.lgFout) {
+      var f = b.lgFout, nu = regels.map(function (r) { return r.trim(); }), beste = null;
+      // zelfde regelnummer eerst, anders elke regel die nog niet eerder goed was
+      var kandidaten = nu.filter(function (r) { return r && f.alle.indexOf(r) < 0; });
+      kandidaten.forEach(function (r) { if (kleineVerandering(f.regel, r) && (!beste || !kleineVerandering(f.regel, beste))) beste = r; });
+      if (beste) leer(f.regel, beste);
+      b.lgFout = null;
+    }
+  }
+  // ---------- tip: Let op ----------
+  function tipTekst(c) { return "Let op: vorige keer ging " + c + " lastig. Zo doe je het: " + HOE[c]; }
+  function tipLesTekst(i) { var r = RONDES[i]; return "Let op: vorige keer ging deze les lastig. Zo doe je het: " + r.hint; }
+  function tipVak(b) {
+    var v = $(".leertip", b.wortel);
+    if (!v) {
+      v = document.createElement("p"); v.className = "leertip hint"; v.hidden = true; v.setAttribute("role", "note");
+      var hb = $("section.hintblok", b.wortel);
+      if (hb) hb.appendChild(v); else b.ta.parentNode.appendChild(v);
+    }
+    return v;
+  }
+  function toonTip(b, t) { var v = tipVak(b); v.textContent = t || ""; v.hidden = !t; }
+  function tipNaFout(b, regel) {
+    var c = commandoVan(regel), o = lees();
+    if (c && (o.fouten[c] || 0) >= DREMPEL) toonTip(b, tipTekst(c));
+  }
+  function tipBijLes(i) {
+    if (!rondeBord) return;
+    if (lesLastig(i)) { toonTip(rondeBord, tipLesTekst(i)); return; }
+    var o = lees(), titel = RONDES[i].titel, c = LES_COMMANDO[titel];
+    if (c && (o.fouten[c] || 0) >= DREMPEL) { toonTip(rondeBord, tipTekst(c)); return; }
+    toonTip(rondeBord, "");
+  }
+  var LES_COMMANDO = {"Zeg hallo":"zeg","Twee zinnen":"zeg","Een naam onthouden":"onthoud","Kies een achtergrond":"achtergrond","Teken een hart":"teken","Drie vormen":"teken","Laat het karakter trots zijn":"voel","Tellen":"tel","Herhalen":"herhaal","Een rij sterren":"herhaal","Punten":"geef","Groot of klein":"als","Dobbelsteen":"kies","Een lijstje":"voor","Je eigen blok":"maak","Rekenen":"vermenigvuldig","Woorden op de tekening":"tekst","Gevoel kiezen":"als","Dobbelspel":"herhaal","Een bloemenrij":"maak"};
+  function lesCommando(i) { return LES_COMMANDO[RONDES[i].titel] || null; }
+  // ---------- weergave: Wat de app van jou leerde ----------
+  function zin(p) {
+    var vaak = p.n >= DREMPEL;
+    if (p.soort === "woord") return vaak ? "Jij typt soms " + p.van + ". De app stelt dan meteen " + p.naar + " voor." : "Jij typte " + p.van + ". De app hielp je met " + p.naar + ". Nog één keer, dan onthoudt de app het.";
+    return vaak ? "Jij typt soms: " + p.van + ". De app stelt dan meteen voor: " + p.naar + "." : "Jij typte: " + p.van + ". De app hielp je met: " + p.naar + ". Nog één keer, dan onthoudt de app het.";
+  }
+  function vulWeergave(vak) {
+    var o = lees(), lijst = $(".lg-lijst", vak), uitleg = $(".lg-uitleg", vak), knop = $(".lg-vergeet", vak);
+    lijst.textContent = "";
+    var paren = Object.keys(o.paren).map(function (k) { return o.paren[k]; }).filter(function (p) { return p && p.van && p.naar && !geweigerd(p.van) && !geweigerd(p.naar); });
+    paren.sort(function (a, b) { return (b.n || 0) - (a.n || 0); });
+    if (!paren.length) uitleg.textContent = "De app heeft nog niets van jou geleerd. Als je een voorstel van de hulp kiest, onthoudt de app dat hier.";
+    else uitleg.textContent = "Dit heeft de app van jou geleerd. Het blijft alleen op dit apparaat.";
+    paren.forEach(function (p) { var li = document.createElement("li"); li.textContent = zin(p); lijst.appendChild(li); });
+    var lastig = Object.keys(o.fouten).filter(function (c) { return c !== "?" && HOE[c] && o.fouten[c] >= DREMPEL; });
+    var lessen = Object.keys(o.hints).filter(function (k) { return o.hints[k] >= DREMPEL; }).map(function (k) { return Number(k.slice(3)); }).filter(function (i) { return RONDES[i]; });
+    if (lastig.length || lessen.length) {
+      var kop = document.createElement("li"); kop.className = "lg-kop"; kop.textContent = "Wat vorige keer lastig ging:"; lijst.appendChild(kop);
+      lastig.forEach(function (c) { var li = document.createElement("li"); li.textContent = "Het woord " + c + ". Zo doe je het: " + HOE[c]; lijst.appendChild(li); });
+      lessen.forEach(function (i) { var li = document.createElement("li"); li.textContent = "Les " + (i + 1) + ": " + RONDES[i].titel + ". Zo doe je het: " + RONDES[i].hint; lijst.appendChild(li); });
+    }
+    knop.hidden = !(paren.length || Object.keys(o.fouten).length || Object.keys(o.hints).length);
+    $(".lg-bevestig", vak).hidden = true;
+  }
+  function maakWeergave(plek) {
+    var vak = document.createElement("section"); vak.className = "paneel lg-vak"; vak.setAttribute("aria-label", "Wat de app van jou leerde");
+    vak.innerHTML = '<h3>Wat de app van jou leerde</h3><p class="uitleg lg-uitleg"></p><ul class="lg-lijst"></ul>' +
+      '<div class="knoprij"><button type="button" class="knop lg-vergeet">Vergeet alles wat de app leerde</button></div>' +
+      '<div class="lg-bevestig" hidden><p>Weet je het zeker? Dan vergeet de app wat hij van jou leerde. Je punten en je foutenschrift blijven.</p>' +
+      '<div class="knoprij"><button type="button" class="knop vol lg-ja">Ja, vergeet alles</button><button type="button" class="knop lg-nee">Nee, bewaar het</button></div></div>' +
+      '<p class="melding lg-melding" role="status" aria-live="polite"></p>';
+    plek.appendChild(vak);
+    $(".lg-vergeet", vak).addEventListener("click", function () { $(".lg-bevestig", vak).hidden = false; $(".lg-ja", vak).focus(); });
+    $(".lg-nee", vak).addEventListener("click", function () { $(".lg-bevestig", vak).hidden = true; $(".lg-vergeet", vak).focus(); });
+    $(".lg-ja", vak).addEventListener("click", function () {
+      try { localStorage.removeItem(SLEUTEL_LG); } catch (e) { /* geen opslag */ }
+      werkWeergaven();
+      $$(".lg-melding").forEach(function (m) { m.textContent = "De app is vergeten wat hij van jou leerde."; m.className = "melding lg-melding goed"; });
+      $$(".leertip").forEach(function (t) { t.hidden = true; });
+    });
+    vulWeergave(vak);
+    return vak;
+  }
+  function werkWeergaven() { $$(".lg-vak").forEach(vulWeergave); }
+  function init() {
+    var fs = $("#v-fouten"); if (fs) maakWeergave(fs);
+    var stijl = document.createElement("style");
+    stijl.textContent = ".lg-vak{margin-top:.8rem}.lg-lijst{padding-left:1.2rem}.lg-lijst li{margin:.25rem 0}.lg-lijst .lg-kop{list-style:none;margin-left:-1.2rem;font-weight:800;margin-top:.6rem}.lg-bevestig{margin-top:.5rem;padding:.5rem .7rem;border:2px solid var(--lijn);border-radius:var(--straal)}.lg-bevestig[hidden],.lg-vergeet[hidden],.leertip[hidden]{display:none}.lg-open{margin:.4rem 0}.leertip{border-left:4px solid var(--accent)}";
+    document.head.appendChild(stijl);
+    // in het Uitleg-paneel van elk bord: een knop die de lijst daar laat zien
+    $$(".uitlegvak").forEach(function (uv) {
+      var b = borden.filter(function (x) { return x.wortel && x.wortel.contains(uv); })[0];
+      var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop lg-openknop"; kn.textContent = "Wat de app van jou leerde"; kn.setAttribute("aria-expanded", "false");
+      var houder = document.createElement("div"); houder.className = "lg-houder"; houder.hidden = true;
+      uv.parentNode.insertBefore(kn, uv.nextSibling); kn.parentNode.insertBefore(houder, kn.nextSibling);
+      kn.classList.add("lg-open");
+      kn.addEventListener("click", function () {
+        houder.hidden = !houder.hidden; kn.setAttribute("aria-expanded", String(!houder.hidden));
+        if (!houder.hidden && !houder.firstChild) maakWeergave(houder);
+        if (!houder.hidden) werkWeergaven();
+      });
+    });
+    if (typeof kiesRonde === "function") tipBijLes(staat.ronde || 0);
+  }
+  return {init: init, leer: leer, meng: meng, heeftGeleerd: heeftGeleerd, geleerdeVoor: geleerdeVoor, naAfspelen: naAfspelen, noteerHint: noteerHint,
+    vaakstFout: vaakstFout, lesLastig: lesLastig, tipBijLes: tipBijLes, lesCommando: lesCommando, werkWeergaven: werkWeergaven, geheugen: lees, DREMPEL: DREMPEL};
+})();
+window.LeerGeheugen = LeerGeheugen;
+
 var TypHulp = (function () {
   var WACHT = 1000;
   var COMM = ["zeg","onthoud","tel","haal","vermenigvuldig","deel","geef","als","anders","einde","herhaal","maak","doe","voeg","voor","achtergrond","teken","speel","bewaar","kies","opmerking","voel","karakter"];
@@ -2617,6 +2902,7 @@ var TypHulp = (function () {
     if (TekstControle.controleer(tekst)) return [];
     var sp = spellingSuggesties(tekst, regelNr).map(function (x) { return x.regel; });
     sp.forEach(function (x) { if (basis.indexOf(x) < 0 && basis.length < 3) basis.push(x); });
+    try { basis = LeerGeheugen.meng(tekst, regelNr, basis); } catch (e) { /* leren mag de hulp niet storen */ }
     return basis;
   }
   function suggestiesCommando(tekst, regelNr) {
@@ -2718,13 +3004,16 @@ var TypHulp = (function () {
       rij2.appendChild(ja); rij2.appendChild(nee2); v.appendChild(rij2); v.hidden = false; return;
     }
     var kop = document.createElement("p"); kop.className = "typhulp-kop"; kop.textContent = "Bedoel je dit?" + (regels.length > 1 ? " (regel " + (nr + 1) + ")" : ""); v.appendChild(kop);
-    var uitl = document.createElement("p"); uitl.className = "typhulp-uitleg"; uitl.textContent = hulpUitlegZin(regels[nr] || "", lijst[0]); v.appendChild(uitl);
+    var uitl = document.createElement("p"); uitl.className = "typhulp-uitleg"; uitl.textContent = hulpUitlegZin(regels[nr] || "", lijst[0]);
+    try { if (LeerGeheugen.geleerdeVoor(regels[nr] || "").indexOf(lijst[0]) >= 0) uitl.textContent = "Dit heb je eerder ook zo verbeterd. Tik op het voorstel om het te verbeteren."; } catch (e) { /* gewoon */ }
+    v.appendChild(uitl);
     var rij = document.createElement("div"); rij.className = "typhulp-rij";
     lijst.forEach(function (s) {
       var kn = document.createElement("button"); kn.type = "button"; kn.className = "knop typhulp-keuze"; kn.textContent = s;
       kn.addEventListener("click", function () {
         Punten.geef(2, "hulp");
         var r = b.ta.value.split("\n"), inspring = r[nr].slice(0, r[nr].length - r[nr].replace(/^\s+/, "").length);
+        try { LeerGeheugen.leer(r[nr], s); b.lgLaatst = null; } catch (e) { /* leren mag de hulp niet storen */ }
         b.undo.push(b.ta.value); r[nr] = inspring + s; b.ta.value = r.join("\n");
         if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
         verberg(b); b.ta.focus();
@@ -2739,7 +3028,9 @@ var TypHulp = (function () {
     if (!b.ta || b.ta.readOnly) return;
     b.ta.addEventListener("input", function () {
       verberg(b); b.typDicht = null; clearTimeout(b.typTimer);
-      b.typTimer = setTimeout(function () { if (b.typDicht === b.ta.value) return; try { toon(b); } catch (e) { verberg(b); } }, WACHT);
+      var wacht = WACHT;
+      try { if (LeerGeheugen.heeftGeleerd(b.ta.value)) wacht = 0; } catch (e) { wacht = WACHT; }
+      b.typTimer = setTimeout(function () { if (b.typDicht === b.ta.value) return; try { toon(b); } catch (e) { verberg(b); } }, wacht);
     });
   }
   function init() { borden.forEach(koppel); }
@@ -2755,6 +3046,7 @@ var Hulp = (function () {
     var rij = document.createElement("div"); rij.className = "knoprij hulp-rij";
     var knop = document.createElement("button"); knop.type = "button"; knop.className = "knop hulpknop"; knop.textContent = "Hulp"; knop.setAttribute("aria-expanded", "false");
     rij.appendChild(knop);
+    var wijzer = document.createElement("p"); wijzer.className = "hulp-wijzer"; wijzer.style.cssText = "margin:.3rem 0 0;font-weight:700;flex-basis:100%"; wijzer.textContent = "Tik op Hulp en scroll naar beneden. Daar staat een vak. Typ daar wat je wilt maken, met de woorden van de blokken. Bijvoorbeeld: teken een groot roze hart in het midden. De app zet het om."; rij.appendChild(wijzer);
     var vak = document.createElement("section"); vak.className = "paneel hulp"; vak.hidden = true; vak.setAttribute("aria-label", "Hulp");
     vak.innerHTML = '<h3>Hulp</h3><div class="hulp-uitleg" aria-live="polite"></div><div class="hulp-suggesties typhulp-rij"></div>' +
       '<label class="fs-label">Typ in gewone woorden wat je wilt doen</label><textarea class="fs-veld hulp-zin" maxlength="500" rows="2" spellcheck="false" placeholder="bijvoorbeeld: teken een rode roos in het midden"></textarea>' +
@@ -2779,6 +3071,7 @@ var Hulp = (function () {
       if (Array.isArray(regel)) { invoegen(b, regel); }
       else {
         var r = b.ta.value.split("\n"), oud = r[regel.nr] || "";
+        try { LeerGeheugen.leer(oud, regel.tekst); } catch (e) { /* leren mag de hulp niet storen */ }
         var inspring = oud.slice(0, oud.length - oud.replace(/^\s+/, "").length);
         b.undo.push(b.ta.value); r[regel.nr] = inspring + regel.tekst; b.ta.value = r.join("\n");
         if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
@@ -2874,6 +3167,7 @@ var Hulp = (function () {
       kn.addEventListener("click", function () {
         Punten.geef(2, "hulp");
         var r = b.ta.value.split("\n"), oud2 = r[nr] || "", inspring = oud2.slice(0, oud2.length - oud2.replace(/^\s+/, "").length);
+        try { if (nieuweRegels.length === 1) LeerGeheugen.leer(oud2, nieuweRegels[0]); } catch (e) { /* leren mag de hulp niet storen */ }
         b.undo.push(b.ta.value);
         r.splice.apply(r, [nr, 1].concat(nieuweRegels.map(function (x) { return inspring + x; })));
         b.ta.value = r.join("\n"); if (b.opt.opInvoer) b.opt.opInvoer(b.ta.value);
@@ -2940,6 +3234,16 @@ function hintVul(b) {
   vak.textContent = "";
   var lijst = id ? BLOKKEN.filter(function (x) { return x.id === id; }) : BLOKKEN.filter(function (x) { return x.basis; }).slice(0, 4);
   tekst.textContent = id ? "Hier is een voorbeeld. Typ het zelf over, of tik erop." : "Hier zijn een paar voorbeelden. Typ er zelf een over, of tik erop.";
+  try {
+    var lastigB = LeerGeheugen.vaakstFout();
+    if (b.wortel.id === "bord-oefenen" && LeerGeheugen.lesLastig(staat.ronde || 0)) lastigB = LeerGeheugen.lesCommando(staat.ronde || 0) || lastigB;
+    var blokVan = {tekst: "tekst", geef: "punten", voor: "lijst", maak: "opdracht", doe: "opdracht", vermenigvuldig: "tel", deel: "tel", haal: "tel"};
+    var lastigId = lastigB ? (blokVan[lastigB] || lastigB) : null;
+    if (lastigId && !id) {
+      var eerst = BLOKKEN.filter(function (x) { return x.id === lastigId; });
+      if (eerst.length) { lijst = eerst.concat(lijst.filter(function (x) { return x.id !== lastigId; })).slice(0, 4); tekst.textContent = "Eerst een voorbeeld van " + lastigB + ". Dat ging vorige keer lastig. Daarna nog een paar voorbeelden."; }
+    }
+  } catch (e) { /* gewoon */ }
   lijst.forEach(function (bl) {
     var kn = document.createElement("button"); kn.type = "button"; kn.className = "blok"; kn.dataset.blok = bl.id;
     kn.innerHTML = ico(bl.id) + '<span class="naam">' + BLOK_NAAM[bl.id] + '</span><span class="kort">' + esc(kleurInBlok(bl.id, bl.maak(), b.kleur)) + "</span>";
@@ -3048,7 +3352,7 @@ function start() {
     else if (t.dataset.taal) { verg.taal = t.dataset.taal; vergelijkToon(); }
     else if (t.dataset.doe === "naarspelen") { var kk = KERN.filter(function (x) { return x.id === verg.keuze; })[0]; var txt = kk ? kk.wende : (verg.eigen || ""); spelBord.ta.value = txt; staat.programma = txt; bewaarStaat(); wis(spelBord); ga("spelen"); }
     else if (t.dataset.ronde !== undefined && t.closest("#badgerij")) kiesRonde(Number(t.dataset.ronde));
-    else if (t.dataset.doe === "hint") { var h = $("#ronde-hint"); h.hidden = !h.hidden; t.setAttribute("aria-expanded", String(!h.hidden)); if (!h.hidden) Punten.geef(1, "hint"); }
+    else if (t.dataset.doe === "hint") { var h = $("#ronde-hint"); h.hidden = !h.hidden; t.setAttribute("aria-expanded", String(!h.hidden)); if (!h.hidden) { Punten.geef(1, "hint"); try { LeerGeheugen.noteerHint(staat.ronde || 0); } catch (e) {} } }
     else if (t.dataset.doe === "voorbeeld") { rondeBord.undo.push(rondeBord.ta.value); rondeBord.ta.value = RONDES[staat.ronde].oplossing; Punten.geef(1, "hint"); wis(rondeBord); rondeBord.melding.textContent = "Dit is een voorbeeld. Tik op Speel af en kijk wat er gebeurt. Je reeks blijft zoals hij was."; zetGevoel(rondeBord, "nieuwsgierig", "Kijk goed hoe dit voorbeeld werkt."); }
     else if (t.dataset.doe === "vorige") kiesRonde(staat.ronde - 1);
     else if (t.dataset.doe === "volgende") kiesRonde(staat.ronde + 1);
@@ -3065,7 +3369,7 @@ function start() {
   alleenLezen(voorbeeldBord);
   spelBord2 = maakBord($("#bord-spel"), {volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
   spelChips();
-  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init(); Punten.init();
+  uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init(); Punten.init(); LeerGeheugen.init();
   kiesRonde(staat.ronde || 0);
   ga("spelen");
 }
