@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" role="img" aria-label="Wendetaal Makkelijk Leren app">
+  <rect width="512" height="512" rx="104" fill="#14204a"/>
+  <path d="M190 120 C150 120 150 160 150 200 C150 235 130 250 100 256 C130 262 150 277 150 312 C150 352 150 392 190 392" fill="none" stroke="#f7f3ea" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M322 120 C362 120 362 160 362 200 C362 235 382 250 412 256 C382 262 362 277 362 312 C362 352 362 392 322 392" fill="none" stroke="#f7f3ea" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 160 L277 220 L341 224 L291 264 L308 326 L256 292 L204 326 L221 264 L171 224 L235 220 Z" fill="#e2b33c" stroke="#b8651a" stroke-width="10" stroke-linejoin="round"/>
+</svg>

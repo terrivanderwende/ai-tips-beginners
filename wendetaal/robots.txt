@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://terrivanderwende.github.io/ai-tips-beginners/wendetaal/sitemap.xml
