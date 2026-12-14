@@ -542,7 +542,14 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
       <p class="lead">Zeven niveaus. Elk niveau is een stapje moeilijker. Een niveau gaat open als het vorige klaar is.</p>
       <section class="paneel" id="ls-overzicht" aria-label="De niveaus">
         <p class="melding" id="ls-tip" hidden></p>
+        <div class="knoprij"><button type="button" class="knop" data-ocgids="open" id="ls-oc-knop">Oercode stap voor stap</button></div>
         <div id="ls-niveaus"></div>
+      </section>
+      <section class="paneel" id="ls-oc" hidden aria-label="Oercode stap voor stap">
+        <h3 id="ocg-kop"></h3>
+        <div id="ocg-inhoud"></div>
+        <div class="knoprij"><button type="button" class="knop" id="ocg-vorige" data-ocgids="vorige">Vorige</button><button type="button" class="knop vol" id="ocg-volgende" data-ocgids="volgende">Volgende</button></div>
+        <div class="knoprij"><button type="button" class="knop" data-ocgids="sluit">Terug naar de niveaus</button></div>
       </section>
       <section class="paneel" id="ls-niveau" hidden aria-label="De lessen van dit niveau">
         <h3 id="ls-niv-titel"></h3><div id="ls-lijst"></div>
@@ -5952,6 +5959,15 @@ var OercodeLes = (function () {
     regels.push("Oercode: " + codeVan(w));
     return regels.join("\n");
   }
+  function rekenUit(w) {
+    w = String(w); var enc = new TextEncoder(), tekens = [], i, ch, by, samen = "", knip, stukjes, bij, orig, nrs;
+    Array.from(w).forEach(function (l) { by = Array.prototype.slice.call(enc.encode(l)); by.forEach(function (b, k) { tekens.push({l: by.length > 1 ? l + (k + 1) : l, getal: b, bits: ("00000000" + b.toString(2)).slice(-8)}); }); });
+    tekens.forEach(function (x) { samen += x.bits; });
+    knip = []; for (i = 0; i < samen.length; i += 6) knip.push(samen.slice(i, i + 6));
+    orig = knip[knip.length - 1] || ""; bij = orig.length ? 6 - orig.length : 0; stukjes = knip.slice(); if (bij) stukjes[stukjes.length - 1] = orig + new Array(bij + 1).join("0");
+    nrs = stukjes.map(function (x) { return parseInt(x, 2); });
+    return {woord: w, tekens: tekens, samen: samen, knip: knip, laatsteOrigineel: orig, bij: bij, stukjes: stukjes, nrs: nrs, tekensUit: nrs.map(function (n) { return ALF.charAt(n); }), code: codeVan(w)};
+  }
   var LESSEN = [
     {titel: "Oercode: wat is dat?", tekst: ["Oercode is een eigen code. Een code is een korte rij tekens die iets betekent.", "Vooraan staat de kop. Een kop ziet er zo uit: VWBQ:  De kop zegt wat voor soort code het is.", "De Q achter de kop betekent: dit is de nieuwe vorm. Die heet Oercode. Staat er geen Q, zoals bij VWB:  dan is het de oude vorm. Die heet Ex-oercode."],
       code: null, vraag: "Welke kop hoort bij de oude vorm, Ex-oercode?", soort: "kies", opties: ["VWB:", "VWBQ:", "PTBQ:"], goed: "VWB:", uitleg: "Zonder Q is het de oude vorm."},
@@ -5978,7 +5994,7 @@ var OercodeLes = (function () {
     if (l.soort === "kies") h += '<div role="group" aria-label="Antwoorden">' + l.opties.map(function (o, i) { return '<button type="button" class="optie" data-lesopt="' + i + '"><span class="optietekst">' + esc(o) + '</span></button>'; }).join("") + "</div>";
     else h += '<input type="text" class="vr-in" id="les-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord"><div class="knoprij"><button type="button" class="knop vol" data-lesdoe="check">Controleer</button></div>';
     h += '<p class="melding" id="les-melding" role="status" aria-live="polite" hidden></p>';
-    h += '<div class="knoprij"><button type="button" class="knop" data-lesdoe="opnieuw">Opnieuw beginnen</button></div>';
+    h += '<div class="knoprij"><button type="button" class="knop" data-lesdoe="opnieuw">Opnieuw beginnen</button><button type="button" class="knop" data-ocgids="open">Stap voor stap uitleg</button></div>';
     p.innerHTML = h; p.hidden = false;
   }
   function verberg() { var p = document.getElementById("oercode-les"); if (p) { p.hidden = true; p.innerHTML = ""; } huidigeLes = null; }
@@ -6012,7 +6028,7 @@ var OercodeLes = (function () {
       }
     });
   }
-  return {init: init, toon: toon, verberg: verberg, naRonde: naRonde, codeVan: codeVan, terugVan: terugVan, stappen: stappen, ALF: ALF, OUD: OUD, WOORDJES: WOORDJES, norm: norm, aantalLessen: LESSEN.length};
+  return {init: init, toon: toon, verberg: verberg, naRonde: naRonde, codeVan: codeVan, terugVan: terugVan, rekenUit: rekenUit, stappen: stappen, ALF: ALF, OUD: OUD, WOORDJES: WOORDJES, norm: norm, aantalLessen: LESSEN.length};
 })();
 
 var Vragenlijst = (function () {
@@ -6289,7 +6305,7 @@ var Lessen = (function () {
     return {les: k[0], reden: g <= 2 ? "Dit is nu een rustige stap." : "Dit is de volgende stap."};
   }
   function toonOverzicht() {
-    el("ls-overzicht").hidden = false; el("ls-niveau").hidden = true; el("ls-les").hidden = true; huidig = null; try { Neerzet.stop(); } catch (e) { /* gewoon */ }
+    el("ls-overzicht").hidden = false; el("ls-niveau").hidden = true; el("ls-les").hidden = true; huidig = null; try { Neerzet.stop(); OcGids.verberg(); } catch (e) { /* gewoon */ }
     var v = volgendeLes(), t = el("ls-tip");
     if (v) { t.hidden = false; t.innerHTML = "<strong>Tik stelt voor:</strong> les " + esc(v.les.id) + ", " + esc(v.les.t) + ". " + esc(v.reden) + ' <button type="button" class="knop vol" data-lsles="' + v.les.id + '">Open deze les</button>'; }
     else { t.hidden = false; t.textContent = "Alle lessen zijn klaar. Je mag ze nog een keer doen."; }
@@ -6300,7 +6316,7 @@ var Lessen = (function () {
   }
   function toonNiveau(n) {
     if (!nivOpen(n)) return;
-    el("ls-overzicht").hidden = true; el("ls-niveau").hidden = false; el("ls-les").hidden = true; try { Neerzet.niveau(n); } catch (e) { /* gewoon */ }
+    el("ls-overzicht").hidden = true; el("ls-niveau").hidden = false; el("ls-les").hidden = true; try { Neerzet.niveau(n); OcGids.verberg(); } catch (e) { /* gewoon */ }
     el("ls-niv-titel").textContent = "Niveau " + n + ": " + NIV[n - 1];
     el("ls-lijst").innerHTML = lessenVan(n).map(function (l) { return '<button type="button" class="lsknop" data-lsles="' + l.id + '"' + (klaar(l) ? ' data-staat="goed"' : "") + '><span class="optietekst">Les ' + l.id + ": " + esc(l.t) + '</span><span class="optiestaat">' + (klaar(l) ? "Klaar" : "") + "</span></button>"; }).join("");
   }
@@ -6313,7 +6329,7 @@ var Lessen = (function () {
   function meld(t, soort) { var m = el("ls-melding"); m.hidden = !t; m.textContent = t || ""; m.className = "melding" + (soort ? " " + soort : ""); }
   function toonLes(id) {
     var l = LS.filter(function (x) { return x.id === id; })[0]; if (!l || !nivOpen(l.n)) return;
-    huidig = l; hintOpen = false; hintGebruikt = false; geteld = {}; zetTekenvak(); try { Neerzet.stop(); } catch (e) { /* gewoon */ }
+    huidig = l; hintOpen = false; hintGebruikt = false; geteld = {}; zetTekenvak(); try { Neerzet.stop(); OcGids.verberg(); } catch (e) { /* gewoon */ }
     el("ls-overzicht").hidden = true; el("ls-niveau").hidden = true; el("ls-les").hidden = false;
     el("ls-les-titel").textContent = "Les " + l.id + ": " + l.t; el("ls-les-nr").textContent = "Niveau " + l.n;
     el("ls-doel").textContent = l.doel;
@@ -6368,6 +6384,61 @@ var Lessen = (function () {
   function open() { if (huidig && !el("ls-les").hidden) { if (huidig.soort === "ronde") toonLes(huidig.id); return; } toonOverzicht(); }
   function lijst() { return LS.map(function (l) { return {id: l.id, n: l.n, t: l.t, doel: l.doel, vb: l.vb, open: nivOpen(l.n)}; }); }
   return {init: init, open: open, naBord: naBord, lijst: lijst, alle: function () { return LS; }, klaar: klaar, nivOpen: nivOpen, volgende: volgendeLes, toonLes: toonLes, toonNiveau: toonNiveau, toonOverzicht: toonOverzicht};
+})();
+
+/* ---------- Oercode stap voor stap uitgelegd ---------- */
+var OcGids = (function () {
+  "use strict";
+  var stap = 0, WAARDEN8 = [128, 64, 32, 16, 8, 4, 2, 1], WAARDEN6 = [32, 16, 8, 4, 2, 1];
+  function el(i) { return document.getElementById(i); }
+  function pad(t, n) { t = String(t); while (t.length < n) t = " " + t; return t; }
+  function som(bits, waarden) { var d = [], t = 0; bits.split("").forEach(function (b, i) { if (b === "1") { d.push(waarden[i]); t += waarden[i]; } }); return (d.length ? d.join(" + ") : "0") + " = " + t; }
+  function rijen(R) { var f = OercodeLes.ALF, uit = [], i, r; for (i = 0; i < 64; i += 10) { r = []; for (var j = i; j < Math.min(64, i + 10); j++) r.push(f.charAt(j)); uit.push(pad(i, 2) + ":  " + r.join(" ")); } return uit.join("\n"); }
+  function stukjesTekst(R) { return R.stukjes.join("  "); }
+  function p(t) { return "<p>" + esc(t) + "</p>"; }
+  function c(t) { return '<pre class="code">' + esc(t) + "</pre>"; }
+  var STAPPEN = [
+    function (R) { return {t: "Wat is Oercode?", h: p("Oercode maakt van een woord een rij tekens.") + p("Het woord ik wordt hsU.") + p("We doen dat nu samen, in kleine stappen. Ga rustig verder.") + c("ik  wordt  " + R.code)}; },
+    function (R) { return {t: "Stap 1: elke letter is een getal", h: p("Een computer kent elke letter als een getal.") + c(R.tekens.map(function (x) { return x.l + " = " + x.getal; }).join("\n")) + p("Je hoeft deze getallen niet te onthouden. De computer weet ze.")}; },
+    function (R) { return {t: "Stap 2: een getal wordt bits", h: p("Een computer schrijft een getal met alleen 0 en 1. Zo'n 0 of 1 heet een bit.") + p("Een letter krijgt 8 bits. Elke plek heeft een eigen waarde. Die waarden staan boven de bits.") + c("   " + WAARDEN8.map(function (w) { return pad(w, 3); }).join("") + "\n" + R.tekens.map(function (x) { return (x.l + "   ").slice(0, 3) + x.bits.split("").map(function (b) { return pad(b, 3); }).join(""); }).join("\n")) + p("Tel de waarden op waar een 1 staat:") + c(R.tekens.map(function (x) { return x.l + ": " + som(x.bits, WAARDEN8); }).join("\n")) + p("Zo schrijf je de bits op:") + c(R.tekens.map(function (x) { return x.l + " = " + x.bits; }).join("\n"))}; },
+    function (R) { return {t: "Stap 3: alle bits achter elkaar", h: p("Zet de bits van alle letters achter elkaar.") + c(R.tekens.map(function (x) { return x.bits; }).join(" + ") + "\n= " + R.samen) + p("Dat zijn " + R.samen.length + " bits.")}; },
+    function (R) { var l = R.laatsteOrigineel; return {t: "Stap 4: knip in stukjes van 6", h: p("Oercode kijkt steeds naar 6 bits tegelijk. Knip de bits in stukjes van 6.") + c(R.knip.join(" | ")) + (R.bij ? p("Het laatste stukje heeft maar " + l.length + " bits. Vul het aan met " + R.bij + (R.bij === 1 ? " nul" : " nullen") + " tot het 6 bits is.") + c(l + "  wordt  " + R.stukjes[R.stukjes.length - 1]) : p("Het laatste stukje is precies 6 bits. Je hoeft niets aan te vullen.")) + p("Nu heb je " + R.stukjes.length + " stukjes van 6 bits:") + c(stukjesTekst(R))}; },
+    function (R) { return {t: "Stap 5: elk stukje is een nummer", h: p("Een stukje van 6 bits is een nummer van 0 tot en met 63. Elke plek heeft weer een eigen waarde.") + c("waarde  " + WAARDEN6.map(function (w) { return pad(w, 3); }).join("")) + p("Tel de waarden op waar een 1 staat:") + c(R.stukjes.map(function (s, i) { return s + " = " + som(s, WAARDEN6); }).join("\n"))}; },
+    function (R) { return {t: "Stap 6: zoek het teken", h: p("Dit zijn de 64 tekens van Oercode. Je telt vanaf 0. Het eerste teken is de 1.") + c(rijen(R)) + p("Zoek elk nummer op:") + c(R.nrs.map(function (n, i) { return "nummer " + n + " is " + R.tekensUit[i]; }).join("\n"))}; },
+    function (R) { return {t: "Klaar", h: p("Het woord " + R.woord + " is nu " + R.code + ".") + c("1. letters:  " + R.tekens.map(function (x) { return x.l; }).join(" ") + "\n2. getallen:  " + R.tekens.map(function (x) { return x.getal; }).join(" ") + "\n3. bits:  " + R.tekens.map(function (x) { return x.bits; }).join(" ") + "\n4. stukjes van 6:  " + stukjesTekst(R) + "\n5. nummers:  " + R.nrs.join(" ") + "\n6. tekens:  " + R.tekensUit.join(" ") + "\nOercode:  " + R.code)}; },
+    function (R) { var alles = R.stukjes.join(""), rest = alles.slice(R.tekens.length * 8); return {t: "Weer terug naar het woord", h: p("Terug gaat precies andersom.") + c(R.code + "\n1. nummers:  " + R.nrs.join(" ") + "\n2. bits:  " + stukjesTekst(R) + "\n3. achter elkaar:  " + alles + "\n4. knip in stukjes van 8:  " + R.tekens.map(function (x) { return x.bits; }).join(" | ") + (rest ? " | " + rest : "") + "\n5. getallen:  " + R.tekens.map(function (x) { return x.getal; }).join(" ") + "\n6. letters:  " + R.tekens.map(function (x) { return x.l; }).join(" ")) + (rest ? p("Blijven er te weinig bits over voor een hele letter? Dan gooi je ze weg. Hier zijn dat " + rest.length + " bits: " + rest + ".") : "")}; },
+    function (R) { return {t: "Nu jij", h: p("Typ een kort woord. Ik laat elke stap zien.") + '<input type="text" class="vr-in" id="ocg-in" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw woord">' + '<div class="knoprij"><button type="button" class="knop vol" data-ocgids="laat">Laat zien</button></div><div id="ocg-uit" aria-live="polite"></div>'}; }
+  ];
+  function uitwerking(w) { return OercodeLes.rekenUit(w); }
+  function toon() {
+    var R = uitwerking("ik"), s = STAPPEN[stap](R);
+    el("ocg-kop").textContent = "Stap " + (stap + 1) + " van " + STAPPEN.length + ": " + s.t;
+    el("ocg-inhoud").innerHTML = s.h;
+    el("ocg-vorige").disabled = stap === 0; el("ocg-volgende").hidden = stap === STAPPEN.length - 1;
+  }
+  function laat() {
+    var w = el("ocg-in").value.trim(), uit = el("ocg-uit");
+    if (!w) { uit.innerHTML = p("Typ eerst een woord."); return; }
+    var R = uitwerking(w);
+    uit.innerHTML = c("letters:  " + R.tekens.map(function (x) { return x.l; }).join(" ") + "\ngetallen:  " + R.tekens.map(function (x) { return x.getal; }).join(" ") + "\nbits:  " + R.tekens.map(function (x) { return x.bits; }).join(" ") + "\nstukjes van 6:  " + stukjesTekst(R) + (R.bij ? "  (laatste stukje aangevuld met " + R.bij + (R.bij === 1 ? " nul)" : " nullen)") : "") + "\nnummers:  " + R.nrs.join(" ") + "\ntekens:  " + R.tekensUit.join(" ") + "\nOercode:  " + R.code);
+  }
+  function open() {
+    try { ga("oefenen"); oefenTab("lessen"); } catch (e) { /* gewoon */ }
+    el("ls-overzicht").hidden = true; el("ls-niveau").hidden = true; el("ls-les").hidden = true; el("ls-oc").hidden = false;
+    stap = 0; toon(); try { el("ls-oc").scrollIntoView({block: "start"}); } catch (e2) { /* gewoon */ }
+  }
+  function verberg() { var g = el("ls-oc"); if (g) g.hidden = true; }
+  function init() {
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("button"), d = t && t.dataset.ocgids; if (!d) return;
+      if (d === "open") open();
+      else if (d === "vorige") { if (stap > 0) { stap--; toon(); } }
+      else if (d === "volgende") { if (stap < STAPPEN.length - 1) { stap++; toon(); } }
+      else if (d === "laat") laat();
+      else if (d === "sluit") { verberg(); Lessen.toonOverzicht(); }
+    });
+  }
+  return {init: init, open: open, verberg: verberg, aantal: STAPPEN.length, stap: function () { return stap; }};
 })();
 
 /* ---------- Tik zet iets neer: per niveau een voorbeeld met uitleg ---------- */
@@ -6571,7 +6642,7 @@ function diplomaBewaar(id) {
   } catch (e) { /* bewaren lukt niet in deze browser */ }
 }
 toetsInit();
-OercodeLes.init(); Vragenlijst.init(); Lessen.init(); Neerzet.init();
+OercodeLes.init(); Vragenlijst.init(); Lessen.init(); Neerzet.init(); OcGids.init();
 
 window.WendeSpeelplek = {SPELIDEEEN: SPELIDEEEN, TOETSEN: TOETSEN, GROTETOETSEN: GROTETOETSEN, diplomaSvg: diplomaSvg, TAAL: TAAL, RONDES: RONDES, KERN: KERN, VERSCHILLEN: VERSCHILLEN, WOORDEN: WOORDEN, staat: staat, borden: borden, karakterSvg: karakterSvg, badgeSvg: badgeSvg, ga: ga};
 start();
