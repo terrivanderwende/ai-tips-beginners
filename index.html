@@ -26,8 +26,19 @@
       <button type="button" class="vraagknop" id="vraagknop" aria-label="Wat is deze site?">?</button>
     </div>
     <p class="onderkop">40 tips voor beginners in gewone taal, met zinnen die je zo kunt typen</p>
+    <p class="tipsknoprij"><a class="knop tipsknop" id="tipsknop" href="#tips">Naar de tips</a></p>
   </div>
 </header>
+  <style>
+    .kop{flex-wrap:wrap}
+    .tipsknoprij{flex:1 0 100%;margin:10px 0 0;text-align:center}
+    a.tipsknop{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;min-height:44px;margin:0;padding:8px 22px;font-size:1.05rem;text-decoration:none}
+    a.tipsknop:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+    html[data-thema="dag"] a.tipsknop:focus-visible{outline-color:#10243a}
+    #tips h2:focus{outline:none}
+    #tips h2:focus-visible{outline:3px solid #ffffff;outline-offset:3px;border-radius:8px}
+    html[data-thema="dag"] #tips h2:focus-visible{outline-color:#10243a}
+  </style>
 
 <main>
 
@@ -35,6 +46,7 @@
     <h2>Wendetaal Makkelijk Leren app</h2>
     <p class="wendetaalknoprij"><a class="knop wendetaalknop" href="./wendetaal/">Klik hier om de leer-app te gebruiken</a></p>
     <p>Met de Wendetaal Makkelijk Leren app leer je Wendetaal, een codetaal in gewoon Nederlands. Daarna ontwerp je zelf een spelletje en speel je het meteen in de app. Je leert rustig, stap voor stap, zonder klok en zonder straf. Alles blijft op je eigen toestel.</p>
+    <p>De leer-app is iets anders dan de tips. Met de leer-app leer je makkelijk coderen in Wendetaal, in gewone taal zoals op de lagere school. In de leer-app zit ook een kleine spelvertaler en speler met een scherm: je schrijft je eigen spelletje in Wendetaal, de app vertaalt het en speelt het af op een scherm in de app zelf.</p>
   </section>
   <style>
     .wendetaalknoprij{margin:10px 0 12px}
@@ -225,7 +237,7 @@
   </section>
 
   <section id="tips">
-    <h2>De 13 tips om goed te vragen</h2>
+    <h2 tabindex="-1">De 13 tips om goed te vragen</h2>
     <ol class="tiplijst">
       <li><h3>Laat de chatbot eerst goed uitzoeken</h3><p>Vraag de chatbot om eerst goed na te denken en uit te zoeken. Dan wordt het antwoord beter.</p><div class="zin"><q>Leer, bestudeer en zoek het tot op de bodem uit: hoe werkt een elektrische fiets?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
       <li><h3>Zeg wat je wilt en voor wie</h3><p>Hoe duidelijker je vraag, hoe beter het antwoord.</p><div class="zin"><q>Leg het uit in eenvoudig Nederlands, voor iemand die er niets van weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
@@ -395,5 +407,21 @@
 
 <script src="app.js" defer></script>
 <script src="studio.js" defer></script>
+  <script>
+  // Knop "Naar de tips": rustig naar de kop van de tips, en de focus gaat mee naar die kop.
+  (function () {
+    var knop = document.getElementById("tipsknop");
+    var kop = document.querySelector("#tips h2");
+    if (!knop || !kop) return;
+    knop.addEventListener("click", function (e) {
+      e.preventDefault();
+      var stil = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var doel = document.getElementById("tips");
+      doel.scrollIntoView({ behavior: stil ? "auto" : "smooth", block: "start" });
+      kop.focus({ preventScroll: true });
+      if (window.history && history.replaceState) history.replaceState(null, "", "#tips");
+    });
+  })();
+  </script>
 </body>
 </html>
