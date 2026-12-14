@@ -3228,9 +3228,10 @@ var SlimVak = (function () {
     if (cx.gok && !notitie) notitie = "Ik snapte niet alles, dus ik koos het blok zeg. Je kunt het hieronder aanpassen of anders typen.";
     if (cx.soorten.length && cx.soorten.every(function (s) { return s === "teken" || s === "achtergrond" || s === "mod"; })) {
       var tmpcx = {kennis: cx.kennis, over: cx.over, gis: [], gisSet: {}, std: [], skip: [], vars: {}, vals: []};
-      tokens(zin).forEach(function (t) {
+      tokens(zin).forEach(function (t, ti) {
         if (t.q !== undefined || !/^[a-zà-ÿ]+$/.test(t.w)) return;
         classificeer(t, tmpcx);
+        if (/^(hoek|hoekje|zien|kijken|plekje|plek)$/.test(t.w) || (ti === 0 && osa(t.w, "teken") <= 2)) return;
         if (!t.cat && !STOP[t.w] && t.num === undefined && cx.skip.indexOf(t.w) < 0) cx.skip.push(t.w);
       });
     }
