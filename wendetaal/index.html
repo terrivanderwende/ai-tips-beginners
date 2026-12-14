@@ -3745,7 +3745,7 @@ var Hulp = (function () {
     rij.appendChild(knop);
     var wijzer = document.createElement("p"); wijzer.className = "hulp-wijzer"; wijzer.style.cssText = "margin:.3rem 0 0;font-weight:700;flex-basis:100%"; wijzer.textContent = "Tik op Hulp en scroll naar beneden. Daar staat een vak. Typ daar wat je wilt maken, met de woorden van de blokken. Bijvoorbeeld: teken een groot roze hart in het midden. De app zet het om."; rij.appendChild(wijzer);
     var vak = document.createElement("section"); vak.className = "paneel hulp"; vak.hidden = true; vak.setAttribute("aria-label", "Hulp");
-    vak.innerHTML = '<h3>Hulp</h3><div class="hulp-uitleg" aria-live="polite"></div><div class="hulp-suggesties typhulp-rij"></div>' +
+    vak.innerHTML = '<h3>Hulp</h3><p class="hulp-scrolltip">Scroll naar beneden naar je programma.</p><div class="hulp-uitleg" aria-live="polite"></div><div class="hulp-suggesties typhulp-rij"></div>' +
       '<label class="fs-label">Typ in gewone woorden wat je wilt doen</label><textarea class="fs-veld hulp-zin" maxlength="500" rows="2" spellcheck="false" placeholder="bijvoorbeeld: teken een rode roos in het midden"></textarea>' +
       '<div class="knoprij"><button type="button" class="knop vol hulp-vertaal">Zet om naar Wendetaal</button></div><div class="hulp-vertaal-uit" aria-live="polite"></div>' +
       '<div class="knoprij hulp-links"><button type="button" class="knop hulp-fouten">Naar mijn foutenschrift</button><button type="button" class="knop hulp-mis">Ging er iets mis?</button><button type="button" class="knop hulp-sluit">Sluit</button></div>';
@@ -3841,7 +3841,7 @@ var Hulp = (function () {
     kn.addEventListener("click", function () {
       Punten.geef(2, "hulp");
       v.gis.forEach(function (g) { try { LeerGeheugen.leerWoord(g.cat, g.woord, g.waarde); } catch (e) { /* leren mag de hulp niet storen */ } });
-      invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; vak.slimOver = {}; uit.textContent = ""; p("Op je bord gezet.");
+      invoegen(b, v.regels); $(".hulp-zin", vak).value = ""; vak.slimOver = {}; uit.textContent = ""; p("Op je bord gezet."); var st = p("Scroll naar beneden naar je programma."); st.className = "hulp-scrolltip";
     });
     knoppen.appendChild(kn);
     if (v.gis.length) {
@@ -3850,6 +3850,7 @@ var Hulp = (function () {
       knoppen.appendChild(nee);
     }
     uit.appendChild(knoppen);
+    var st2 = p("Scroll naar beneden naar je programma."); st2.className = "hulp-scrolltip";
   }
   function vertaalInvoer(b, vak) {
     var zin = $(".hulp-zin", vak).value.trim(), uit = $(".hulp-vertaal-uit", vak);
@@ -4807,6 +4808,9 @@ html body #appvraag-sluiten:focus-visible{outline-color:#ff7bd5}
 html[data-prikkelarm=aan] body #appvraag-knop{border-color:#6fd3dc;background:#11142c;color:#9fe3ea;box-shadow:none}
 html[data-prikkelarm=aan] body #appvraag-kaart{border-color:#6fd3dc;background:#151937;color:#dde2f5;box-shadow:none}
 html[data-prikkelarm=aan] body #appvraag-kaart h2,html[data-prikkelarm=aan] body #appvraag-kaart p{color:#dde2f5}
+
+/* v21: regel om naar het programma te scrollen, in het Hulp-vak */
+.hulp-scrolltip{margin:.35rem 0 .55rem;font-weight:800;color:#7df9ff}
 </style>
 <div id="appvraag-kaart" role="dialog" aria-modal="false" aria-labelledby="appvraag-kop" hidden>
 <h2 id="appvraag-kop">Wat is deze app?</h2>
