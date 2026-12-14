@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://nl.wikipedia.org https://nl.wiktionary.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6f73">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Praat met tik">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="stijl.css">
+<title>Praat met tik</title>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>Praat met tik</h1>
+    <p id="eigenaar" class="klein">Het geheugen van Terri Van der Wende</p>
+    <p id="status" class="klein"></p>
+  </header>
+
+  <section class="geluidsbalk" aria-label="Geluid en microfoon">
+    <button id="geluid-knop" type="button" class="groot" aria-pressed="false">
+      <span class="knoptitel">Geluid aan/uit</span><span id="geluid-staat" class="knopstaat">Nu: uit</span>
+    </button>
+    <button id="mic-knop" type="button" class="groot" aria-pressed="false">
+      <span class="knoptitel">Microfoon aan/uit</span><span id="mic-staat" class="knopstaat">Nu: uit</span>
+    </button>
+  </section>
+
+  <p id="melding" role="status" aria-live="polite"></p>
+  <section id="log" role="log" aria-live="polite" aria-label="Gesprek met tik"></section>
+
+  <div class="snel">
+    <button id="knop-bestuderen" type="button">Bestuderen</button>
+    <button id="knop-overhoren" type="button">Overhoren</button>
+    <button id="knop-menu" type="button">Menu</button>
+  </div>
+  <form id="formulier" autocomplete="off">
+    <label for="invoer" class="verborgen">Typ hier je bericht aan tik</label>
+    <input id="invoer" type="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" maxlength="1000" placeholder="Typ hier">
+    <button id="stuur" type="submit">Stuur</button>
+  </form>
+</main>
+
+<section id="menu" class="scherm" hidden aria-label="Menu">
+  <div class="kaart">
+    <h2>Menu</h2>
+    <p class="klein">Je geheugen is van <span>Terri Van der Wende</span> en blijft op deze telefoon.</p>
+    <button id="menu-bewaren" type="button" class="menuknop">Geheugen bewaren</button>
+    <p class="klein">Maakt één bestand. Kies daarna Bewaar in Bestanden, iCloud Drive of de Helios-schijf.</p>
+    <button id="menu-terugzetten" type="button" class="menuknop">Geheugen terugzetten</button>
+    <p class="klein">Kies een bestand van tik. Wat al op je telefoon staat, blijft staan.</p>
+    <button id="menu-pin" type="button" class="menuknop">PIN instellen</button>
+    <button id="menu-pin-uit" type="button" class="menuknop" hidden>PIN uitzetten</button>
+    <button id="menu-slot" type="button" class="menuknop" hidden>Nu vergrendelen</button>
+    <button id="menu-sluit" type="button" class="menuknop zacht">Terug naar het gesprek</button>
+  </div>
+</section>
+
+<section id="pin-dialoog" class="scherm" hidden aria-label="PIN">
+  <form id="pin-formulier" class="kaart" autocomplete="off">
+    <h2 id="pin-titel">PIN</h2>
+    <p id="pin-uitleg" class="klein"></p>
+    <label id="pin-label-huidig" for="pin-huidig">Je PIN</label>
+    <input id="pin-huidig" type="password" inputmode="numeric" autocomplete="off" maxlength="32">
+    <label id="pin-label-nieuw" for="pin-nieuw">Nieuwe PIN (6 tot 12 cijfers)</label>
+    <input id="pin-nieuw" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+    <label id="pin-label-herhaal" for="pin-herhaal">Nieuwe PIN nog een keer</label>
+    <input id="pin-herhaal" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+    <p id="pin-fout" class="fout" role="alert"></p>
+    <button id="pin-ok" type="submit" class="menuknop">Doorgaan</button>
+    <button id="pin-annuleer" type="button" class="menuknop zacht">Annuleren</button>
+  </form>
+</section>
+
+<section id="slot" class="scherm" hidden aria-label="Vergrendeld">
+  <form id="slot-formulier" class="kaart" autocomplete="off">
+    <h2>Vergrendeld</h2>
+    <p class="klein">Typ je PIN om verder te gaan.</p>
+    <label for="slot-pin">Je PIN</label>
+    <input id="slot-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="32">
+    <p id="slot-fout" class="fout" role="alert"></p>
+    <button id="slot-ok" type="submit" class="menuknop">Ontgrendelen</button>
+  </form>
+</section>
+
+<input id="bestand-kiezen" type="file" accept=".json,application/json" hidden>
+</body>
+</html>

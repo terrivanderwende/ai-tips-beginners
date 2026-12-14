@@ -1,0 +1,48 @@
+/* Praat met tik - rustig en duidelijk. Geen externe lettertypen, geen plaatjes van buiten. */
+:root { --achter: #f4f1ea; --tekst: #22303a; --zacht: #5b6b75; --hoofd: #2f6f73; --hoofd-donker: #245559; --kaart: #ffffff; --lijn: #d9d3c5; --terri: #dcebea; --fout: #a23b3b; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--achter); color: var(--tekst); font: 18px/1.45 system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+#app { display: flex; flex-direction: column; height: 100dvh; max-width: 720px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)); gap: 8px; }
+header h1 { margin: 0; font-size: 1.5rem; color: var(--hoofd-donker); }
+.klein { margin: 0; font-size: 0.85rem; color: var(--zacht); }
+.verborgen { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.geluidsbalk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.groot { min-height: 64px; border: 3px solid var(--hoofd); border-radius: 16px; background: var(--kaart); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
+.groot .knoptitel { font-weight: 700; font-size: 1.05rem; }
+.groot .knopstaat { font-size: 0.95rem; color: var(--zacht); }
+.groot[aria-pressed="true"] { background: var(--hoofd); color: #fff; }
+.groot[aria-pressed="true"] .knopstaat { color: #e6f2f2; }
+
+#melding { margin: 0; min-height: 1.3em; font-size: 0.9rem; color: var(--hoofd-donker); }
+#log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px; -webkit-overflow-scrolling: touch; }
+.bericht { max-width: 88%; padding: 10px 14px; border-radius: 16px; background: var(--kaart); border: 1px solid var(--lijn); }
+.bericht.van-terri { align-self: flex-end; background: var(--terri); border-color: #b9d3d1; }
+.bericht.van-tik { align-self: flex-start; }
+.bericht .wie { font-size: 0.75rem; color: var(--zacht); margin-bottom: 2px; }
+.bericht .tekst { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bericht a { color: var(--hoofd-donker); font-size: 0.85rem; }
+.bericht.wacht { color: var(--zacht); font-style: italic; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button, .snel button { min-height: 48px; padding: 8px 16px; border: 2px solid var(--hoofd); background: var(--kaart); border-radius: 24px; }
+.snel { display: flex; gap: 8px; }
+.snel button { flex: 1; }
+
+#formulier { display: flex; gap: 8px; }
+#invoer { flex: 1; min-width: 0; height: 52px; padding: 0 14px; font: inherit; border: 2px solid var(--lijn); border-radius: 14px; background: #fff; color: var(--tekst); }
+#invoer:focus, input:focus, button:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+#stuur { min-width: 84px; height: 52px; border: 0; border-radius: 14px; background: var(--hoofd); color: #fff; font-weight: 700; }
+
+.scherm { position: fixed; inset: 0; z-index: 10; background: rgba(34, 48, 58, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+#slot { background: var(--achter); z-index: 20; }
+.kaart { width: 100%; max-width: 420px; background: var(--kaart); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.kaart h2 { margin: 0; color: var(--hoofd-donker); }
+.kaart label { font-weight: 600; }
+.kaart input[type="password"] { height: 52px; padding: 0 14px; font: inherit; border: 2px solid var(--lijn); border-radius: 12px; }
+.menuknop { min-height: 54px; border: 0; border-radius: 14px; background: var(--hoofd); color: #fff; font-weight: 700; padding: 8px 16px; }
+.menuknop.zacht { background: #e8e4d8; color: var(--tekst); }
+.fout { margin: 0; color: var(--fout); min-height: 1.3em; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .bericht { animation: in 0.2s ease-out; } @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
