@@ -3,7 +3,7 @@
 <html lang="nl" data-modus="standaard" data-prikkelarm="uit">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Wendetaal Makkelijk Leren app: leer Wendetaal, een codetaal in gewoon Nederlands, en schrijf daarna zelf je eigen spelletje. Gratis en zonder internet.">
 <meta name="theme-color" content="#14204a">
 <link rel="canonical" href="https://terrivanderwende.github.io/ai-tips-beginners/wendetaal/">
@@ -232,6 +232,14 @@ textarea.fs-veld{min-height:5.5rem;resize:vertical;font-family:ui-monospace,SFMo
 .misvak{max-width:44rem;margin:.6rem auto 0}
 .misknop-bord[hidden]{display:none}
 .misvak .mis-auto{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:8px;padding:.45rem .6rem;font-size:.9rem;margin:.3rem 0 .5rem}
+
+
+/* v36: knop "Ging er iets mis?" vast onderin het scherm */
+:root{--mis-balk:4.4rem;--mis-onder:0px;--mis-zicht:100vh}
+body{padding-bottom:var(--mis-balk)}
+.misknop-rij{position:fixed;left:0;right:0;bottom:var(--mis-onder);z-index:2147481000;margin:0;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px));background:var(--papier);border-top:1px solid var(--lijn)}
+#mis-vak.misvak{position:fixed;left:0;right:0;bottom:calc(var(--mis-onder) + var(--mis-balk));z-index:2147481001;width:auto;max-width:44rem;max-height:calc(var(--mis-zicht) - var(--mis-balk) - 1rem);overflow:auto;margin:0 auto;box-sizing:border-box;padding-bottom:3.4rem;box-shadow:0 -6px 24px rgba(0,0,0,.45)}
+html[data-prikkelarm=aan] #mis-vak.misvak{box-shadow:none}
 
 /* typ-hulp */
 .typhulp{margin-top:.5rem;padding:.6rem .7rem;border:2px solid var(--lijn);border-radius:var(--straal);background:var(--paneel)}
@@ -5757,11 +5765,11 @@ html[data-prikkelarm=aan] #hulpbal span{animation:none}
     bal.style.transition = rustig() ? "none" : ""; wolk.style.transition = rustig() ? "none" : "";
     if (!veldOk(el)) {
       bal.setAttribute("data-typen", "nee"); wolk.hidden = true;
-      zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14); return;
+      zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14 - (window.MisBalk ? MisBalk.hoogte() : 0) + (window.MisBalk && MisBalk.open() ? Math.max(0, (window.MisBalk.hoogte() + bh) / 2 + 6) : 0)); return;
     }
     laatste = el; bal.setAttribute("data-typen", "ja");
     var c = caret(el), x, y;
-    if (c.y + c.h < k.y || c.y > k.y + k.h) { bal.setAttribute("data-typen", "nee"); wolk.hidden = true; zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14); return; }
+    if (c.y + c.h < k.y || c.y > k.y + k.h) { bal.setAttribute("data-typen", "nee"); wolk.hidden = true; zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14 - (window.MisBalk ? MisBalk.hoogte() : 0) + (window.MisBalk && MisBalk.open() ? Math.max(0, (window.MisBalk.hoogte() + bh) / 2 + 6) : 0)); return; }
     if (rustig()) { var vl = el.value, pe = el.selectionEnd == null ? vl.length : el.selectionEnd, eind = vl.indexOf("\n", pe); if (eind < 0) eind = vl.length; c = caret(el, eind); }
     x = c.x + 10; y = c.y + c.h / 2 - bh / 2;
     x = Math.max(k.x + 4, Math.min(x, k.x + k.w - bw - 4)); y = Math.max(k.y + 4, Math.min(y, k.y + k.h - bh - 4));
@@ -6126,6 +6134,31 @@ var Tikken = (function () {
   return {status: function () { return {ls: lsOk, idb: idbOk, grootte: grootte(), lim: LIM, log: S.log.length, pag: S.pag.length, typo: Object.keys(S.typo).length, frase: Object.keys(S.frase).length, cor: Object.keys(S.cor).length, doos: Object.keys(S.doos).length, g: S.bak.g, n: S.tik.n, k: S.tik.k, srt: S.srt}; },
     antwoord: antwoord, puls: puls, controleer: controleer, ketenVan: ketenVan, schat: schat, volgende: volgende, suggesties: suggesties, artimathesis: artimathesis, leerTypfout: leerTypfout, opruimen: opruimen, bewaar: bewaar, tempoFactor: tempoFactor,
     pagina: function () { return pagAlle(); }, klaar: function () { return klaar; }, staat: function () { return S; }, gewichten: function () { return S.gew; }, wacht: function () { return Object.keys(wacht); }, naAfspelen: naAfspelen};
+})();
+</script>
+
+<!-- v36: knop "Ging er iets mis?" vast onderin -->
+<script id="misbalk-script">
+window.MisBalk = (function () {
+  var rij = document.querySelector(".misknop-rij"), vak = document.getElementById("mis-vak"), hoogteNu = 0;
+  function meet() {
+    if (!rij) return;
+    hoogteNu = Math.ceil(rij.getBoundingClientRect().height);
+    var vv = window.visualViewport, onder = 0, zicht = window.innerHeight;
+    if (vv) { zicht = vv.height; onder = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); }
+    var st = document.documentElement.style;
+    st.setProperty("--mis-balk", hoogteNu + "px");
+    st.setProperty("--mis-onder", Math.round(onder) + "px");
+    st.setProperty("--mis-zicht", Math.round(zicht) + "px");
+    if (vak && !vak.hidden) { var t = document.getElementById("mis-tekst"); if (t && document.activeElement === t) { var r = t.getBoundingClientRect(), vr = vak.getBoundingClientRect(); if (r.bottom > vr.bottom - 4 || r.top < vr.top + 4) t.scrollIntoView({block: "nearest"}); } }
+  }
+  window.addEventListener("resize", meet);
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", meet); window.visualViewport.addEventListener("scroll", meet); }
+  if (window.ResizeObserver && rij) new ResizeObserver(meet).observe(rij);
+  if (vak) new MutationObserver(function () { meet(); try { document.dispatchEvent(new Event("scroll")); } catch (e) {} }).observe(vak, {attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("focusin", function () { setTimeout(meet, 50); });
+  meet();
+  return {hoogte: function () { return hoogteNu; }, open: function () { return !!(vak && !vak.hidden); }, meet: meet};
 })();
 </script>
 </body>
