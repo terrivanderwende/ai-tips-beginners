@@ -38,3 +38,6 @@ li{margin:4px 0}
 footer{border-top:2px solid var(--rand);padding:var(--g-f3) 14px;text-align:center;color:var(--zacht);font-size:.9rem}
 @media (max-width:480px){h1{font-size:1.45rem}section{padding:var(--g-f3);margin:var(--g-f3) 0}}
 @media (prefers-reduced-motion:no-preference){section{animation:erbij .5s ease both}section:nth-of-type(2){animation-delay:80ms}section:nth-of-type(3){animation-delay:130ms}section:nth-of-type(4){animation-delay:210ms}section:nth-of-type(5){animation-delay:340ms}@keyframes erbij{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}}
+
+/* lange reeksen tekens breken af, zodat niets buiten het scherm valt */
+p,li{overflow-wrap:anywhere}
