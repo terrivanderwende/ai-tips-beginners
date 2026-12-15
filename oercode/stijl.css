@@ -1,0 +1,40 @@
+/* Oercode leren. Copyright (c) 15 december 2026 Terri Van der Wende. Alle rechten voorbehouden. */
+:root{--g-phi:1.618;--g-f2:8px;--g-f3:13px;--g-f4:21px;--g-f5:34px;--bg:#06101f;--kaart:#0d1b30;--tekst:#f2f7ff;--zacht:#c3d3e6;--lijn:#90d8fc;--rand:#2b4a6b;--knop:#90d8fc;--opknop:#06101f;--goed:#7ee0a8;--fout:#ffc27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tekst);font:18px/var(--g-phi) -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.auteursrecht-boven{margin:0;padding:6px 14px;text-align:center;font-size:.85rem;line-height:1.3;color:var(--zacht);border-bottom:1px solid var(--rand)}
+.kop{padding:var(--g-f4) 14px;text-align:center;border-bottom:3px solid var(--lijn)}
+h1{font-size:1.62rem;font-weight:800;margin:0;line-height:1.2}
+.onderkop{margin:var(--g-f2) 0 0;color:var(--zacht)}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g-f2);margin-top:var(--g-f3)}
+.menu a{color:var(--tekst);border:2px solid var(--lijn);border-radius:8px;padding:8px 13px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:0 14px var(--g-f5)}
+section{background:var(--kaart);border:1px solid var(--rand);border-left:4px solid var(--lijn);border-radius:10px;padding:var(--g-f4);margin:var(--g-f4) 0}
+h2{font-size:1.38rem;font-weight:800;line-height:1.3;margin:0 0 var(--g-f3);padding-bottom:var(--g-f2);border-bottom:2px solid var(--rand)}
+h3{font-size:1.1rem;line-height:1.35;margin:var(--g-f4) 0 var(--g-f2)}
+p{margin:0 0 10px}
+a{color:var(--lijn)}
+.les{border-top:1px solid var(--rand);padding:var(--g-f3) 0}
+.les:first-child{border-top:0}
+.les h3{margin-top:0}
+.voorbeeld,.alfabet{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#081426;border-left:4px solid var(--lijn);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}
+.oefening{margin-top:var(--g-f3);padding:var(--g-f3);border:2px solid var(--rand);border-radius:8px}
+.oefening p{font-weight:700}
+.keuzes{display:flex;flex-wrap:wrap;gap:var(--g-f2)}
+label{display:block;font-weight:600;margin:var(--g-f3) 0 4px}
+input,select{font:inherit;font-size:1rem;width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--rand);border-radius:8px;background:#fff;color:#0d1b30}
+.knop{font:inherit;font-weight:700;min-height:44px;padding:10px 22px;border:0;border-radius:8px;background:var(--knop);color:var(--opknop);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop.klein{padding:8px 14px;font-size:.95rem}
+:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+.uitkomst{margin-top:var(--g-f3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;min-height:1.6em}
+.uitkomst.fout,.melding.fout{color:var(--fout)}
+.melding{font-weight:700;margin:var(--g-f2) 0 0}
+.melding.goed{color:var(--goed)}
+.tabelwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;border-bottom:1px solid var(--rand);padding:7px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+li{margin:4px 0}
+.terugrij{text-align:center;margin:var(--g-f4) 0}
+footer{border-top:2px solid var(--rand);padding:var(--g-f3) 14px;text-align:center;color:var(--zacht);font-size:.9rem}
+@media (max-width:480px){h1{font-size:1.45rem}section{padding:var(--g-f3);margin:var(--g-f3) 0}}
+@media (prefers-reduced-motion:no-preference){section{animation:erbij .5s ease both}section:nth-of-type(2){animation-delay:80ms}section:nth-of-type(3){animation-delay:130ms}section:nth-of-type(4){animation-delay:210ms}section:nth-of-type(5){animation-delay:340ms}@keyframes erbij{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}}

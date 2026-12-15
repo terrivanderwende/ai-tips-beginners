@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 15 december 2026 Terri Van der Wende. Alle rechten voorbehouden. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oercode leren</title>
+<meta name="description" content="Leer Oercode, de eigen bitcode van Terri Van der Wende, stap voor stap, met oefeningen en een vertaler.">
+<link rel="icon" href="../iconen/icoon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<p class="auteursrecht-boven">Copyright (c) 15 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p>
+<header class="kop">
+  <h1>Oercode leren</h1>
+  <p class="onderkop">De eigen bitcode van Terri Van der Wende, stap voor stap</p>
+  <nav class="menu" aria-label="Op deze pagina">
+    <a href="#lessen">Lessen</a><a href="#vertaler">Vertaler</a><a href="#lijst">Lijst met codes</a><a href="#verwijzingen">Verwijzingen</a>
+  </nav>
+</header>
+<main>
+  <section id="wat">
+    <h2>Wat is Oercode?</h2>
+    <p>Oercode is de eigen bitcode van Terri Van der Wende. Een bit is een 0 of een 1. Oercode schrijft bits op met 64 tekens, in de volgorde van het toetsenbord. De bestanden van Oercode heten .eb.</p>
+    <p>Hieronder leer je het rustig, van heel makkelijk naar wat moeilijker. Bij elke les is een kleine oefening die meteen nakijkt.</p>
+  </section>
+
+  <section id="lessen">
+    <h2>Lessen</h2>
+    <div id="lessenlijst"></div>
+  </section>
+
+  <section id="vertaler">
+    <h2>Vertaler</h2>
+    <p>De vertaler zet Oercode weer terug in de code die jij kiest. Je kunt kiezen uit gewone tekst, Ex-oercode, binair (0 en 1), hexadecimaal en Tiktaal. Alles gebeurt in je eigen browser. Er gaat niets naar internet.</p>
+    <label for="invoer">Typ hier een Oercode, bijvoorbeeld hsU</label>
+    <input id="invoer" type="text" autocomplete="off" spellcheck="false" value="hsU">
+    <label for="doel">Vertaal naar</label>
+    <select id="doel">
+      <option value="tekst">Gewone tekst</option>
+      <option value="exoercode">Ex-oercode (de oude vorm, zonder Q)</option>
+      <option value="binair">Binair (0 en 1)</option>
+      <option value="hex">Hexadecimaal</option>
+      <option value="tiktaal">Tiktaal (start, tik, piek, stilte)</option>
+    </select>
+    <p><button type="button" class="knop" id="vertaal">Vertaal</button></p>
+    <p class="uitkomst" id="uitkomst" role="status" aria-live="polite"></p>
+    <h3>Van gewone tekst naar Oercode</h3>
+    <label for="tekstin">Typ hier gewone tekst, bijvoorbeeld ik</label>
+    <input id="tekstin" type="text" autocomplete="off" spellcheck="false" value="ik">
+    <p><button type="button" class="knop" id="maak">Maak Oercode</button></p>
+    <p class="uitkomst" id="tekstuit" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="lijst">
+    <h2>Lijst met codes</h2>
+    <h3 id="alfabet">Het alfabet van Oercode (64 tekens, plek 0 tot en met 63)</h3>
+    <p class="alfabet">1234567890-qwertyuiopasdfghjklzxcvbnm_QWERTYUIOPASDFGHJKLZXCVBNM</p>
+    <h3 id="oudalfabet">Het alfabet van Ex-oercode</h3>
+    <p class="alfabet">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_</p>
+    <h3 id="koppen">Koppen</h3>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Ex-oercode (oud)</th><th>Oercode (nieuw)</th></tr></thead>
+      <tbody>
+        <tr><td>VWG:</td><td>VWGQ:</td></tr>
+        <tr><td>VWGz:</td><td>VWGzQ:</td></tr>
+        <tr><td>GL1:</td><td>GL1Q:</td></tr>
+        <tr><td>VWB:</td><td>VWBQ:</td></tr>
+        <tr><td>PTB:</td><td>PTBQ:</td></tr>
+        <tr><td>PT1:</td><td>PT1Q:</td></tr>
+        <tr><td>PT2:</td><td>PT2Q:</td></tr>
+      </tbody>
+    </table></div>
+    <h3 id="tiktaal">Tiktaal</h3>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Tik-woord</th><th>Bits</th></tr></thead>
+      <tbody><tr><td>start</td><td>00</td></tr><tr><td>tik</td><td>01</td></tr><tr><td>piek</td><td>10</td></tr><tr><td>stilte</td><td>11</td></tr></tbody>
+    </table></div>
+    <h3 id="voorbeelden">Voorbeelden</h3>
+    <div class="tabelwrap"><table>
+      <thead><tr><th>Gewone tekst of code</th><th>Oercode</th></tr></thead>
+      <tbody>
+        <tr><td>ik</td><td>hsU</td></tr>
+        <tr><td>Hallo</td><td>i76Uj7V</td></tr>
+        <tr><td>VWG:AwIGAgACBgMAAIhK</td><td>VWGQ:1A971c132cw119v-</td></tr>
+        <tr><td>VWB:KXYQ</td><td>VWBQ:-dfy</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="verwijzingen">
+    <h2>Verwijzingen</h2>
+    <h3>Op deze pagina</h3>
+    <ul>
+      <li><a href="#alfabet">Het alfabet van Oercode</a></li>
+      <li><a href="#koppen">De koppen van de codes</a></li>
+      <li><a href="#tiktaal">Tiktaal</a></li>
+      <li><a href="#voorbeelden">Voorbeelden</a></li>
+      <li><a href="#vertaler">De vertaler</a></li>
+    </ul>
+    <h3>Meer lezen</h3>
+    <ul>
+      <li><a href="https://nl.wikipedia.org/wiki/Bit">Bit</a> (Wikipedia)</li>
+      <li><a href="https://nl.wikipedia.org/wiki/Binair_talstelsel">Binair talstelsel</a> (Wikipedia)</li>
+      <li><a href="https://nl.wikipedia.org/wiki/Byte">Byte</a> (Wikipedia)</li>
+      <li><a href="https://nl.wikipedia.org/wiki/Hexadecimaal">Hexadecimaal</a> (Wikipedia)</li>
+      <li><a href="https://nl.wikipedia.org/wiki/Base64">Base64</a> (Wikipedia)</li>
+      <li><a href="https://nl.wikipedia.org/wiki/QWERTY">QWERTY</a> (Wikipedia)</li>
+    </ul>
+  </section>
+
+  <p class="terugrij"><a class="knop" href="../">Terug naar de tips</a></p>
+</main>
+<footer>
+  <p>Deze pagina gebruikt geen cookies en bewaart niets. Wat je typt, blijft in je eigen browser.</p>
+  <p>Copyright (c) 15 december 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
+</footer>
+<script src="vertaler.js" defer></script>
+<script src="lessen.js" defer></script>
+</body>
+</html>
