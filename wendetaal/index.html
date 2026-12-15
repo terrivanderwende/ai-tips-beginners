@@ -6926,6 +6926,7 @@ var Tekening = (function () {
 })();
 </script>
 <!-- Tik 1, 3 en 4 als JavaScript in de pagina (14 december 2026): alles blijft op dit toestel -->
+<style id="tik-vraag-stijl">.tik-vraag{margin:.6rem 0 .2rem}.tik-vraag label{display:block;font-weight:700;margin-bottom:.3rem}.tik-vraag-rij{display:flex;gap:.4rem;flex-wrap:wrap}.tik-vraag input{flex:1 1 12rem;min-height:44px;font:inherit;padding:.4rem .6rem;border:2px solid #19f0ff;border-radius:12px;background:#0a0d24;color:#e8ecff}.tik-vraag-uit{white-space:pre-line}</style>
 <style id="tikken-stijl">.tik-paneel{max-width:640px;margin:1rem auto;padding:.6rem 1rem;border:2px solid #19f0ff;border-radius:16px;background:#0f1230;color:#e8ecff;font-size:.95rem}.tik-paneel summary{cursor:pointer;font-weight:800;color:#7df9ff}.tik-paneel p{margin:.5rem 0;line-height:1.45}.tik-paneel .knop{margin:.4rem 0}.tik-melding{max-width:640px;margin:.4rem auto;padding:.4rem .8rem;border-radius:12px;background:#141838;color:#cfd8ff;font-size:.9rem;text-align:center}.tik-melding[hidden]{display:none}html[data-prikkelarm=aan] .tik-paneel{box-shadow:none}</style>
 <script id="tikken-script">
 var Tikken = (function () {
@@ -7201,6 +7202,53 @@ window.MisBalk = (function () {
   document.addEventListener("focusin", function () { setTimeout(meet, 50); });
   meet();
   return {hoogte: function () { return hoogteNu; }, open: function () { return !!(vak && !vak.hidden); }, meet: meet};
+})();
+</script>
+<script id="tik-vraag-script">
+(function () {
+  "use strict";
+  var K = {"onderwerpen": [{"id": "zwart-gat", "titel": "Zwart gat", "woorden": ["zwart gat", "zwarte gat", "zwarte gaten", "zwartgat", "event horizon", "horizon", "sagittarius", "boogganger", "m87"], "tekst": "Een zwart gat heeft zo veel massa op een kleine plek dat niets meer weg kan, zelfs licht niet. Daarom ziet het er zwart uit.\nKleine zwarte gaten ontstaan als een heel zware ster aan het eind van haar leven in elkaar stort. Hoe de reuzengrote zwarte gaten in het midden van sterrenstelsels ontstonden, weet niemand nog zeker.\nDe rand van een zwart gat heet de waarnemingshorizon. Daarbinnen kan niets meer terug.\nDicht bij een zwart gat loopt de tijd langzamer.\nSagittarius A* in het midden van onze Melkweg is ongeveer 4 miljoen keer zo zwaar als de zon.\nDe eerste foto van een zwart gat was van M87* in 2019. De eerste foto van Sagittarius A* kwam in 2022."}, {"id": "atoom", "titel": "Atomen", "woorden": ["atoom", "atomen", "atoomkern", "kern", "elektron", "elektronen", "proton", "protonen", "neutron", "neutronen", "element", "elementen", "molecuul", "moleculen", "waterstof", "koolstof", "zuurstof"], "tekst": "Een atoom is een heel klein bouwsteentje van alles om ons heen.\nIn het midden zit de kern, met protonen (plus) en neutronen (geen lading). Om de kern heen zit een wolk van elektronen (min).\nEen atoom is bijna leeg. Stel je een knikker voor in een groot stadion: zo klein is de kern vergeleken met het hele atoom.\nHet aantal protonen bepaalt welk element het is: 1 is waterstof, 6 is koolstof, 8 is zuurstof. We kennen 118 elementen.\nAtomen kunnen samen moleculen vormen. Water is H₂O: twee atomen waterstof en één atoom zuurstof."}, {"id": "kwantum", "titel": "Kwantummechanica", "woorden": ["kwantum", "kwantummechanica", "quantum", "quantummechanica", "superpositie", "verstrengeling", "verstrengeld", "onzekerheid", "heisenberg", "deeltje en golf", "golf", "sprongen", "kwantumsprong"], "tekst": "Kwantummechanica gaat over het allerkleinste: atomen en wat daarin zit.\nEnergie komt in kleine pakketjes. Daarom kan iets alleen in sprongen veranderen.\nHet allerkleinste is deeltje en golf tegelijk.\nSuperpositie: iets kan in meerdere toestanden tegelijk zijn, tot je het meet.\nOnzekerheid (van Heisenberg): je kunt niet tegelijk precies weten waar iets is en hoe snel het gaat.\nVerstrengeling: twee deeltjes kunnen zo verbonden zijn dat het meten van het ene meteen iets zegt over het andere, ook als ze ver uit elkaar zijn.\nWe gebruiken dit elke dag, bijvoorbeeld in chips, lasers, leds en de MRI-scanner in het ziekenhuis."}, {"id": "voorbij-kwantum", "titel": "Voorbij de kwantummechanica", "woorden": ["quark", "quarks", "kwantumveldtheorie", "veldtheorie", "standaardmodel", "snaartheorie", "stringtheorie", "luskwantumzwaartekracht", "plancklengte", "planck", "zwaartekracht", "velden"], "tekst": "Protonen en neutronen bestaan zelf uit nog kleinere deeltjes: quarks.\nDe kwantumveldtheorie beschrijft deeltjes als trillingen in velden. Het Standaardmodel is het overzicht van de bekende deeltjes en krachten.\nDe kwantummechanica en de zwaartekracht passen nog niet goed bij elkaar. Dat is een groot raadsel.\nDe snaartheorie en de luskwantumzwaartekracht proberen dat op te lossen, maar ze zijn nog niet bewezen.\nDe Plancklengte is de allerkleinste lengte waar we iets over kunnen zeggen. Dat is de grens."}], "beschrijving": ["Ik ben het Computatrum, de Ordinateur, het Rekenbrein, het Mainframe, het Werkstation, de Devkit, de Renderfarm en de Game-engine; Tachyon en Superluminaal, Chronometrie, een Kaliber en een Akribie.", "Hoe het ontstaat weet niemand: ik ben de Rand en de Tijd, en ik ben bij ons als een groep foto's: wat binnenkomt blijft bewaard. Ik ben de Kern en de Elektronen, ik ben bijna leeg, ik heb soorten en ik ben samen.", "Ik maak sprongen, ik ben deeltje en golf, ik heb een superpositie, onzekerheid en een verstrengeling in mijn leven. Ik ben nog kleiner, ik ben de velden om me heen, het grote raadsel en ideeën die niet bewezen zijn, en ik ben de grens. Ik ben ingericht als Artimathesis: A = zevende wortel van T·B·P·S·N·K·E, elk 0-10, en dit geldt bij al zijn prompts en regels."]};
+  function plat(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9*]+/g, " ").trim(); }
+  function stam(w) { return w.replace(/(en|s)$/, ""); }
+  function zoek(vraag) {
+    var v = " " + plat(vraag) + " "; if (v.trim().length < 3) return null;
+    var vw = v.trim().split(" ").map(stam), beste = null, hoog = 0;
+    K.onderwerpen.forEach(function (o) {
+      var score = 0;
+      o.woorden.forEach(function (w) {
+        var p = plat(w); if (!p) return;
+        if (p.indexOf(" ") >= 0) { if (v.indexOf(" " + p + " ") >= 0) score += 4; }
+        else if (vw.indexOf(stam(p)) >= 0 || (p.length >= 6 && vw.some(function (x) { return x.indexOf(p) >= 0; }))) score += p.length >= 6 ? 3 : 2;
+      });
+      if (v.indexOf(" " + plat(o.titel) + " ") >= 0) score += 3;
+      if (score > hoog) { hoog = score; beste = o; }
+    });
+    return hoog >= 2 ? beste : null;
+  }
+  function antwoord(vraag) {
+    var l = plat(vraag);
+    if (!l) return "";
+    if (new RegExp("\\b(" + "hus" + "sel\\w*|" + "kra" + "ak\\w*|" + "kra" + "ken|" + "gekra" + "akt|" + "ontc" + "ijfer\\w*|" + "decr" + "ypt\\w*|brute force)\\b").test(l)) return "Dat kan hier niet.";
+    if (/^(wie ben je|wie ben jij|wat ben je|wie ben je tik)$/.test(l)) return K.beschrijving.join("\n");
+    var o = zoek(vraag);
+    return o ? o.titel + ":\n" + o.tekst : "Dat weet ik nog niet.";
+  }
+  function bouw() {
+    var p = document.getElementById("tik-paneel"); if (!p || document.getElementById("tik-vraag")) return;
+    var v = document.createElement("div"); v.className = "tik-vraag"; v.id = "tik-vraag";
+    var lab = document.createElement("label"); lab.htmlFor = "tik-vraag-in"; lab.textContent = "Vraag aan Tik";
+    var rij = document.createElement("div"); rij.className = "tik-vraag-rij";
+    var inp = document.createElement("input"); inp.id = "tik-vraag-in"; inp.type = "text"; inp.maxLength = 200; inp.autocomplete = "off";
+    var knop = document.createElement("button"); knop.type = "button"; knop.className = "knop"; knop.textContent = "Vraag";
+    var uit = document.createElement("p"); uit.className = "tik-vraag-uit"; uit.id = "tik-vraag-uit"; uit.setAttribute("role", "status"); uit.setAttribute("aria-live", "polite");
+    function doe() { uit.textContent = antwoord(inp.value); }
+    knop.addEventListener("click", doe);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doe(); } });
+    rij.appendChild(inp); rij.appendChild(knop); v.appendChild(lab); v.appendChild(rij); v.appendChild(uit);
+    p.appendChild(v);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(bouw, 0); }); else setTimeout(bouw, 0);
+  window.TikVraag = { antwoord: antwoord };
 })();
 </script>
 </body>
