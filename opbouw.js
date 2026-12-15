@@ -8,7 +8,7 @@
 
   // 1. Rustig na elkaar verschijnen
   if (!stil && "IntersectionObserver" in window) {
-    var delen = [].slice.call(document.querySelectorAll("main > section, .tiplijst > li"));
+    var delen = [].slice.call(document.querySelectorAll("#wendetaal, main > section, .tiplijst > li"));
     delen.forEach(function (d) { d.classList.add("komt"); });
     var io = new IntersectionObserver(function (lijst) {
       var n = 0;

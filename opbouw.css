@@ -5,8 +5,8 @@ html body h1{font-size:1.62rem;font-weight:800;letter-spacing:-.01em;line-height
 html body h2{font-size:1.38rem;font-weight:800;line-height:1.3}
 html body h3{line-height:1.35}
 html body main{padding:var(--g-f4) 14px var(--g-f5)}
-html body main>section{margin:var(--g-f4) 0;padding:var(--g-f4);border-radius:10px;border-left:4px solid var(--s-ink,var(--blauw))}
-html body main>section>h2{padding-bottom:var(--g-f2);margin-bottom:var(--g-f3);border-bottom:2px solid var(--s-rand2,var(--rand))}
+html body main>section,html body #wendetaal{margin:var(--g-f4) 0;padding:var(--g-f4);border-radius:10px;border-left:4px solid var(--s-ink,var(--blauw))}
+html body main>section>h2,html body #wendetaal>h2{padding-bottom:var(--g-f2);margin-bottom:var(--g-f3);border-bottom:2px solid var(--s-rand2,var(--rand))}
 html body p{line-height:var(--g-phi)}
 html body .tiplijst>li{padding-top:var(--g-f3);padding-bottom:var(--g-f3)}
 html body .kopieer,html body .knop,html body .hulpknop{border-radius:8px}
@@ -21,8 +21,8 @@ html body h2{line-height:1.3}
 .tiplijst>li.gelezen::before{box-shadow:0 0 0 3px var(--s-glas-vast,#fff),0 0 0 5px #2e7d4f}
 /* rustig na elkaar verschijnen, in een Fibonacci-ritme */
 @media (prefers-reduced-motion:no-preference){
- html body:not(.prikkelarm) main>section.komt{opacity:0;transform:translateY(var(--g-f3))}
- html body:not(.prikkelarm) main>section.komt.er{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+ html body:not(.prikkelarm) main>section.komt,#wendetaal.komt{opacity:0;transform:translateY(var(--g-f3))}
+ html body:not(.prikkelarm) main>section.komt.er,#wendetaal.komt.er{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
  html body:not(.prikkelarm) .tiplijst>li.komt{opacity:0;transform:translateY(var(--g-f2))}
  html body:not(.prikkelarm) .tiplijst>li.komt.er{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
 }
@@ -30,6 +30,10 @@ body.prikkelarm .voortgang-vulling{transition:none}
 body.prikkelarm .tiplijst>li.gelezen::before{box-shadow:0 0 0 3px var(--s-glas-vast,#fff),0 0 0 5px var(--s-zacht,#8a959a)}
 @media (max-width:480px){
  html body h1{font-size:1.45rem}
- html body main>section{padding:var(--g-f3);margin:var(--g-f3) 0}
+ html body main>section,html body #wendetaal{padding:var(--g-f3);margin:var(--g-f3) 0}
 }
-@media print{.voortgang{display:none}main>section,.tiplijst>li{opacity:1!important;transform:none!important}}
+@media print{.voortgang{display:none}main>section,#wendetaal,.tiplijst>li{opacity:1!important;transform:none!important}}
+
+/* Leer-app-blok bovenaan, zelfde breedte en lijn als de blokken in main */
+html body #wendetaal{box-sizing:border-box;max-width:732px;width:calc(100% - 28px);margin-left:auto;margin-right:auto;margin-top:var(--g-f4)}
+@media (max-width:480px){html body #wendetaal{margin-top:var(--g-f3)}}
