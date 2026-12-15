@@ -104,6 +104,14 @@
     return zend(cfg.app + "-" + naam, "");
   }
 
+  /* zelfde als tel(), maar met de volledige naam (voor een klik die pas op de volgende pagina geteld kan worden) */
+  function telVolledig(naam) {
+    naam = String(naam || "").replace(/[^a-z0-9\-]/gi, "").toLowerCase().slice(0, 40);
+    if (!naam || !cfg.tellen || gedaan["t:" + naam] || nietVolgen()) return Promise.resolve(false);
+    gedaan["t:" + naam] = 1;
+    return zend(naam, "");
+  }
+
   /* ---------- fouten ---------- */
   function meldFout(bericht, regel, bron) {
     var b = bericht || "fout";
@@ -205,7 +213,7 @@
     return api;
   }
 
-  var api = {init: init, tel: tel, volgKlik: volgKlik, volgOnderdelen: volgOnderdelen, meldFout: meldFout, stuurTip: stuurTip, tipVak: tipVak,
+  var api = {init: init, tel: tel, telVolledig: telVolledig, volgKlik: volgKlik, volgOnderdelen: volgOnderdelen, meldFout: meldFout, stuurTip: stuurTip, tipVak: tipVak,
              logLezen: logLezen, logWis: logWis, schoon: kort, schoonMetInfo: schoon, browserSoort: browserSoort, aan: function () { return !!cfg.goatcounter; }};
   root.Bezoekers = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

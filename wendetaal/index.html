@@ -759,6 +759,7 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
   document.head.appendChild(st);
   Bezoekers.init({goatcounter: "wendetaal", app: "leerapp", versie: "45"});
   Bezoekers.tel("open"); Bezoekers.tel("deel-spelen");
+  try { if (sessionStorage.getItem("bezoekers_knop_leerapp") === "1") { Bezoekers.telVolledig("site-knop-leerapp").then(function (ok) { if (ok) { try { sessionStorage.removeItem("bezoekers_knop_leerapp"); } catch (e) { /* gewoon */ } } }); } } catch (e) { /* geen opslag */ }
   Bezoekers.volgOnderdelen();
   Bezoekers.tipVak(document.getElementById("bez-tip-houder"), {klassen: {vak: "paneel bez-tip", veld: "fs-veld", label: "fs-label", knop: "knop vol bez-knop", uitleg: "uitleg", melding: "melding bez-melding"}});
 })();

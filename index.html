@@ -435,7 +435,13 @@
   </script>
 <script src="bezoekers.js"></script>
 <script>
-(function () { if (!window.Bezoekers) return; Bezoekers.init({goatcounter: "wendetaal", app: "site", versie: "site", fouten: false, onderdelen: false}); Bezoekers.volgKlik("a.wendetaalknop", "knop-leerapp"); })();
+(function () { if (!window.Bezoekers) return; Bezoekers.init({goatcounter: "wendetaal", app: "site", versie: "site", fouten: false, onderdelen: false}); document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a.wendetaalknop[href="./wendetaal/"]'); if (!a) return;
+    /* Opent de link in een nieuw tabblad? Dan blijft deze pagina open en kan de telling hier meteen. */
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || (a.target && a.target !== "_self")) { Bezoekers.tel("knop-leerapp"); return; }
+    /* Anders gaat deze pagina weg en zou het verzoek worden afgebroken: de leer-app telt de klik zelf. Alleen een vlaggetje in dit tabblad, geen cookie. */
+    try { sessionStorage.setItem("bezoekers_knop_leerapp", "1"); } catch (e) { /* geen opslag: dan niet geteld */ }
+  }, true); })();
 </script>
 </body>
 </html>
