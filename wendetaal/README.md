@@ -1,8 +1,8 @@
 Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.
 
-# Wendetaal Makkelijk Leren app
+# Wendetaal Academia Magnifica
 
-Met de Wendetaal Makkelijk Leren app leer je Wendetaal, een codetaal in gewoon Nederlands. Daarna schrijf je zelf een spelletje en speel je het meteen in de app.
+Met de Wendetaal Academia Magnifica leer je Wendetaal, een codetaal in gewoon Nederlands. Daarna schrijf je zelf een spelletje en speel je het meteen in de app.
 
 ## Wat kun je doen?
 

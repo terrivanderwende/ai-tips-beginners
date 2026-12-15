@@ -18,12 +18,12 @@
 <link rel="stylesheet" href="opbouw.css">
 </head>
 <body>
-<p class="auteursrecht-boven">Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p>
+<p class="auteursrecht-boven" role="region" aria-label="Auteursrecht">Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p>
 
-  <section id="wendetaal" class="eerst wendetaalblok">
-    <h2>Wendetaal Makkelijk Leren app</h2>
+  <section id="wendetaal" class="eerst wendetaalblok" aria-labelledby="kop-leerapp">
+    <h2 id="kop-leerapp">Wendetaal Academia Magnifica</h2>
     <p class="wendetaalknoprij"><a class="knop wendetaalknop" href="./wendetaal/">Klik hier om de leer-app te gebruiken</a></p>
-    <p>Met de Wendetaal Makkelijk Leren app leer je Wendetaal, een codetaal in gewoon Nederlands. Bekijk eerst een voorbeeld, schrijf daarna zelf je spelletje. Je leert rustig, stap voor stap, zonder klok en zonder straf. Alles blijft op je eigen toestel.</p>
+    <p>Met de Wendetaal Academia Magnifica leer je Wendetaal, een codetaal in gewoon Nederlands. Bekijk eerst een voorbeeld, schrijf daarna zelf je spelletje. Je leert rustig, stap voor stap, zonder klok en zonder straf. Alles blijft op je eigen toestel.</p>
     <p>De leer-app is iets anders dan de tips. Met de leer-app leer je makkelijk coderen in Wendetaal, in gewone taal zoals op de lagere school. In de leer-app zit ook een kleine spelvertaler en speler met een scherm: je schrijft je eigen spelletje zelf in Wendetaal, en de app vertaalt het alleen en speelt het af op een scherm in de app.</p>
   </section>
   <style>
@@ -33,8 +33,8 @@
     html[data-thema="dag"] a.wendetaalknop:focus-visible{outline-color:#10243a}
   </style>
 
-  <section id="oercode" class="eerst oercodeblok">
-    <h2>Oercode leren</h2>
+  <section id="oercode" class="eerst oercodeblok" aria-labelledby="kop-oercode">
+    <h2 id="kop-oercode">Oercode leren</h2>
     <p class="wendetaalknoprij"><a class="knop wendetaalknop" href="./oercode/">Oercode leren</a></p>
     <p>Hier leer je Oercode, de eigen bitcode van Terri Van der Wende, stap voor stap. De vertaler zet Oercode weer terug in de code die jij kiest.</p>
   </section>
@@ -65,7 +65,7 @@
 
   <section id="lerenapp" class="proef">
     <div class="proefblok" id="leren">
-      <h3>Makkelijk Leren app</h3>
+      <h3 aria-level="2">Makkelijk Leren app</h3>
       <div class="mlintro" id="mlIntro">
         <p><strong>Welkom bij de Makkelijk Leren app.</strong> Dit is een gratis voorproefje van mijn eigen app. Je leert hier rustig, stap voor stap, een paar kleine dingen over chatbots, met kaartjes. Je krijgt een hint als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je met een paar rustige vragen terug op wat je geleerd hebt. Er is geen klok, geen cijfer en geen druk.</p>
         <p>Er zijn drie leeftijdsgroepen: Kind (6–12 jaar), Jongere (13–17 jaar) en Volwassene (18+). Je hebt geen account nodig. Het werkt ook zonder internet, en je voortgang wordt alleen op je eigen toestel opgeslagen; er gaat niets naar internet.</p>
@@ -76,7 +76,7 @@
           <li>Stap 3: Doe de Terugblik: een paar rustige vragen om te kijken wat je nog weet.</li>
         </ol>
       </div>
-      <h4>Stap 1: Kies je leeftijdsgroep</h4>
+      <h4 aria-level="3">Stap 1: Kies je leeftijdsgroep</h4>
       <p class="klein" id="mlVraag">Wat doe je hier? Tik op de groep die bij jou past. Dan krijg je kaartjes op jouw niveau. Welke leeftijdsgroep kies je?</p>
       <div class="mlrij" role="group" aria-labelledby="mlVraag">
         <button type="button" class="kopieer mlgroep" data-groep="kind" aria-pressed="false">Kind (6–12 jaar)</button>
@@ -92,13 +92,13 @@
       </div>
       <p class="klein" id="mlWisKlaar" aria-live="polite"></p>
       <div id="mlDeel" hidden>
-        <h4>Stap 2: Leerkaartjes</h4>
+        <h4 aria-level="3">Stap 2: Leerkaartjes</h4>
         <p class="klein">Wat doe je hier? Lees de vraag en denk even na. Weet je het niet? Tik op Even spieken (hint). Tik daarna op Draai om voor het antwoord, een voorbeeld en een korte zin om te onthouden.</p>
         <p class="klein" id="mlTeller"></p>
         <div class="mlkaart" id="mlKaart" aria-live="polite"></div>
         <p class="klein" id="mlHintTekst" aria-live="polite"></p>
         <div class="mlrij"><button type="button" class="kopieer" id="mlHint">Even spieken (hint)</button><button type="button" class="kopieer" id="mlDraai">Draai om</button><button type="button" class="kopieer" id="mlVolgende">Volgende kaartje</button></div>
-        <h4>Stap 3: Terugblik</h4>
+        <h4 aria-level="3">Stap 3: Terugblik</h4>
         <p class="klein">Wat gaat er gebeuren? Je krijgt een paar rustige vragen. Geen klok, geen cijfer, twijfel mag altijd: kies gewoon rustig een antwoord. Kies je een ander antwoord? Dan krijg je een vriendelijke tip en mag je opnieuw kiezen.</p>
         <p class="klein" id="mlTbTeller"></p>
         <p class="mlkaart" id="mlTbVraag"></p>

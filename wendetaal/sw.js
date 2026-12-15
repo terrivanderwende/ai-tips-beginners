@@ -1,4 +1,4 @@
-// Offline-opslag voor de Wendetaal Makkelijk Leren app.
+// Offline-opslag voor de Wendetaal Academia Magnifica.
 // Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.
 var CACHE = "wendetaal-leren-v46";
 var BESTANDEN = ["./", "./index.html", "./kalibratie.js", "./bezoekers.js", "./lucide.json", "./privacy.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];

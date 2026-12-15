@@ -37,3 +37,11 @@ body.prikkelarm .tiplijst>li.gelezen::before{box-shadow:0 0 0 3px var(--s-glas-v
 /* Leer-app-blok bovenaan, zelfde breedte en lijn als de blokken in main */
 html body #wendetaal{box-sizing:border-box;max-width:732px;width:calc(100% - 28px);margin-left:auto;margin-right:auto;margin-top:var(--g-f4)}
 @media (max-width:480px){html body #wendetaal{margin-top:var(--g-f3)}}
+
+/* Toegankelijkheid: duidelijke focus, grote tikvlakken, leesbare letters, minder beweging op verzoek */
+html body :focus-visible{outline:3px solid #fff;outline-offset:3px}
+html[data-thema="dag"] body :focus-visible{outline-color:#10243a}
+html body select,html body summary,html body .kopieer,html body .knop,html body .hulpknop,html body input:not([type=checkbox]):not([type=radio]){min-height:44px}
+html body .tipbron,html body .auteursrecht-boven,html body .klein,html body .label{font-size:1rem}
+html body .tipbron a,html body .bronlijst a{display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
