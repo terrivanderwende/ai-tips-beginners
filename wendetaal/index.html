@@ -6003,7 +6003,6 @@ var OercodeLes = (function () {
     var l = LESSEN[huidigeLes], m = document.getElementById("les-melding"); m.hidden = false;
     m.className = "melding" + (ok ? " goed" : "");
     m.textContent = ok ? "Goed. " + l.uitleg : "Nog niet. Het antwoord is " + juistTekst + ". " + l.uitleg;
-    try { Tikken.antwoord("v:les" + huidigeLes, ok, false); } catch (e) { /* gewoon */ }
   }
   function naRonde(nieuw, ouder) {
     if (!nieuw) return;
@@ -6132,30 +6131,15 @@ var Vragenlijst = (function () {
     });
   }
   var GROEPEN = [["oc", 5, function () { return OC; }], ["les", 4, lesPool], ["blok", 2, blokPool], ["teken", 3, function () { return TEKEN; }], ["reken", 3, function () { return REKEN; }], ["niveau", 3, nivPool]];
-  /* --- Tik: kennis van eerder --- */
-  function tikData() { try { return Tikken.staat(); } catch (e) { return null; } }
-  function dagNu() { return Math.floor(Date.now() / 86400000) + ((typeof Tikken !== "undefined" && Tikken.verschuif) || 0); }
-  function gewicht(c, T) {
-    var w = 3; if (!T) return w;
-    var g = (T.bak && T.bak.g) || 1, b = T.doos["v:" + c.id], t = T.tel["v:" + c.id];
-    if (b) w = b.v <= dagNu() ? (b.d === 1 ? 8 : 5) : 0.4;
-    if (t && t.p >= 2) w *= 1 + t.f / t.p;
-    if (c.niveau > g + 2) w *= 0.15;
-    return w;
-  }
-  function trek(pool, n, T) {
+  function trek(pool, n) {
     var rest = pool.slice(), uit = [];
-    while (uit.length < n && rest.length) {
-      var ws = rest.map(function (c) { return gewicht(c, T); }), som = ws.reduce(function (a, b) { return a + b; }, 0), x = Math.random() * som, i = 0;
-      while (i < rest.length - 1 && x >= ws[i]) { x -= ws[i]; i++; }
-      uit.push(rest[i]); rest.splice(i, 1);
-    }
+    while (uit.length < n && rest.length) { var i = Math.floor(Math.random() * rest.length); uit.push(rest[i]); rest.splice(i, 1); }
     return uit;
   }
   function maakLijst() {
-    var T = tikData(), gekozen = [], over = [];
-    GROEPEN.forEach(function (g) { var pool = g[2](), pak = trek(pool, g[1], T); gekozen = gekozen.concat(pak); over = over.concat(pool.filter(function (c) { return pak.indexOf(c) < 0; })); });
-    if (gekozen.length < N) gekozen = gekozen.concat(trek(over, N - gekozen.length, T));
+    var gekozen = [], over = [];
+    GROEPEN.forEach(function (g) { var pool = g[2](), pak = trek(pool, g[1]); gekozen = gekozen.concat(pak); over = over.concat(pool.filter(function (c) { return pak.indexOf(c) < 0; })); });
+    if (gekozen.length < N) gekozen = gekozen.concat(trek(over, N - gekozen.length));
     gekozen = gekozen.slice(0, N).map(function (c) { return {c: c, s: c.niveau + Math.random() * 2.5}; }).sort(function (a, b) { return a.s - b.s; }).map(function (x) { return x.c.maak(); });
     return gekozen;
   }
@@ -6175,7 +6159,6 @@ var Vragenlijst = (function () {
   }
   function klaarMet(q, ok) {
     st.klaar = true; if (ok) st.goed++;
-    try { Tikken.antwoord("v:" + q.id, ok, false); } catch (e) { /* gewoon */ }
     var m = el("vr-melding"); m.hidden = false; m.className = "melding" + (ok ? " goed" : "");
     m.textContent = ok ? "Goed. " + q.uitleg : "Nog niet. Het antwoord is " + q.juist + ". " + q.uitleg;
     el("vr-volgende").disabled = false;
@@ -6283,26 +6266,18 @@ var Lessen = (function () {
       return op >= 3 ? "" : "Schrijf 3 opmerkingen over wat je deed.";
     }})
   ];
-  var huidig = null, hintOpen = false, hintGebruikt = false, geteld = {}, tekenvakGezet = false;
+  var huidig = null, hintOpen = false, hintGebruikt = false, tekenvakGezet = false;
   function el(i) { return document.getElementById(i); }
   function klaar(l) { return l.soort === "ronde" ? !!staat.klaar[l.ronde - 1] : !!(staat.lessen && staat.lessen[l.id]); }
   function lessenVan(n) { return LS.filter(function (l) { return l.n === n; }); }
   function nivKlaar(n) { return lessenVan(n).every(klaar); }
   function nivOpen(n) { return n === 1 || nivKlaar(n - 1); }
-  function dagNu() { return Math.floor(Date.now() / 86400000) + ((typeof Tikken !== "undefined" && Tikken.verschuif) || 0); }
   function volgendeLes() {
-    var T = null; try { T = Tikken.staat(); } catch (e) { T = null; }
-    var d = dagNu(), g = (T && T.bak && T.bak.g) || 1, k;
-    if (T) {
-      var due = LS.filter(function (l) { var b = T.doos["z:" + l.id]; return l.soort !== "ronde" && klaar(l) && b && b.v <= d; }).sort(function (a, b) { return T.doos["z:" + a.id].v - T.doos["z:" + b.id].v; });
-      if (due.length) return {les: due[0], reden: "Nog een keer oefenen helpt je onthouden."};
-    }
-    k = LS.filter(function (l) { return nivOpen(l.n) && !klaar(l); });
+    var k = LS.filter(function (l) { return nivOpen(l.n) && !klaar(l); });
     if (!k.length) return null;
     var lo = Math.min.apply(null, k.map(function (l) { return l.n; }));
     k = k.filter(function (l) { return l.n === lo; });
-    if (g <= 2) k.sort(function (a, b) { return a.m - b.m; });
-    return {les: k[0], reden: g <= 2 ? "Dit is nu een rustige stap." : "Dit is de volgende stap."};
+    return {les: k[0], reden: "Dit is de volgende stap."};
   }
   function toonOverzicht() {
     el("ls-overzicht").hidden = false; el("ls-niveau").hidden = true; el("ls-les").hidden = true; huidig = null; try { Neerzet.stop(); OcGids.verberg(); } catch (e) { /* gewoon */ }
@@ -6329,7 +6304,7 @@ var Lessen = (function () {
   function meld(t, soort) { var m = el("ls-melding"); m.hidden = !t; m.textContent = t || ""; m.className = "melding" + (soort ? " " + soort : ""); }
   function toonLes(id) {
     var l = LS.filter(function (x) { return x.id === id; })[0]; if (!l || !nivOpen(l.n)) return;
-    huidig = l; hintOpen = false; hintGebruikt = false; geteld = {}; zetTekenvak(); try { Neerzet.stop(); OcGids.verberg(); } catch (e) { /* gewoon */ }
+    huidig = l; hintOpen = false; hintGebruikt = false; zetTekenvak(); try { Neerzet.stop(); OcGids.verberg(); } catch (e) { /* gewoon */ }
     el("ls-overzicht").hidden = true; el("ls-niveau").hidden = true; el("ls-les").hidden = false;
     el("ls-les-titel").textContent = "Les " + l.id + ": " + l.t; el("ls-les-nr").textContent = "Niveau " + l.n;
     el("ls-doel").textContent = l.doel;
@@ -6344,13 +6319,11 @@ var Lessen = (function () {
     meld(l.soort === "ronde" && klaar(l) ? "Deze les is klaar." : "");
     el("ls-volgende").hidden = true;
   }
-  function tikZeg(goed) { if (geteld[goed ? "g" : "f"]) return; geteld[goed ? "g" : "f"] = true; try { Tikken.antwoord("z:" + huidig.id, goed, !goed && hintGebruikt); } catch (e) { /* gewoon */ } }
   function afronden(tip) {
     if (!huidig) return;
-    if (tip) { meld("Nog niet. " + tip + " Je mag zo vaak proberen als je wilt.", "fout"); tikZeg(false); return; }
+    if (tip) { meld("Nog niet. " + tip + " Je mag zo vaak proberen als je wilt.", "fout"); return; }
     var nieuw = !staat.lessen[huidig.id], n = huidig.n, wasOpen = n < 7 ? nivOpen(n + 1) : true;
     if (nieuw) { staat.lessen[huidig.id] = 1; bewaarStaat(); try { Punten.geef(5, "les", "z" + huidig.id); } catch (e) { /* gewoon */ } }
-    tikZeg(true);
     var tekst = "Gelukt. Dat heb je zelf gedaan.";
     if (nieuw && !wasOpen && nivOpen(n + 1)) tekst += " Niveau " + n + " is klaar. Niveau " + (n + 1) + " is nu open.";
     meld(tekst, "goed");
@@ -6363,7 +6336,7 @@ var Lessen = (function () {
     if (!huidig || huidig.soort !== "game") return;
     var src = el("ls-ta").value, r = GameTaal.parse(src);
     if (!src.trim()) { meld("Typ eerst iets.", ""); return; }
-    if (!r.ok) { meld(r.geweigerd ? "Dat kan hier niet." : "Nog niet. " + (r.fouten[0] ? r.fouten[0].melding : "Kijk je regels nog een keer na.") + (r.fouten[0] && r.fouten[0].tip ? " " + r.fouten[0].tip + "." : ""), "fout"); if (!r.geweigerd) tikZeg(false); return; }
+    if (!r.ok) { meld(r.geweigerd ? "Dat kan hier niet." : "Nog niet. " + (r.fouten[0] ? r.fouten[0].melding : "Kijk je regels nog een keer na.") + (r.fouten[0] && r.fouten[0].tip ? " " + r.fouten[0].tip + "." : ""), "fout"); return; }
     var tip; try { tip = huidig.chk(r, src); } catch (e) { tip = "Kijk je regels nog een keer na."; }
     afronden(tip);
   }
@@ -6932,11 +6905,9 @@ var Tekening = (function () {
 var Tikken = (function () {
   "use strict";
   var SL = "wendetaal_tik", LIM = 12000, PAG_N = 30, MAX_PAG = 60, DAGMS = 86400000, MAXW = 3;
-  var GEW0 = {b: 0, nieuw: 0.35, zinlengte: 0.1, concepten: 0.4, regels: 0.35, beweging: 0.45, onthouden: 0.45, fouten: 4};
-  var KEN = ["nieuw", "zinlengte", "concepten", "regels", "beweging", "onthouden", "fouten"], DOZEN = {1: 0, 2: 1, 3: 3, 4: 7, 5: 14}, LET = ["T", "B", "P", "S", "N", "K", "E"];
   var S, lsOk = true, idbOk = typeof indexedDB !== "undefined", wacht = {}, bezig = [], keten = Promise.resolve(), klaar = null;
   function dagNr() { return Math.floor(Date.now() / DAGMS) + (Tikken.verschuif || 0); }
-  function leeg() { return {v: 1, dag: 0, tik: {n: 0, t: 0, k: "0000000000000000", kb: "0000000000000000", st: [], r: null, w: {}}, bak: {g: 1, ok: 0}, doos: {}, tel: {}, cor: {}, typo: {}, frase: {}, gb: {}, log: [], pag: [], gew: null, np: 1, srt: {}}; }
+  function leeg() { return {v: 1, dag: 0, tik: {n: 0, t: 0, k: "0000000000000000", kb: "0000000000000000", st: [], r: null, w: {}}, cor: {}, typo: {}, frase: {}, gb: {}, log: [], pag: [], np: 1, srt: {}}; }
   function melding(t) { var m = document.getElementById("tik-melding"); if (m) { m.textContent = t || ""; m.hidden = !t; } }
   // ---------- opslag: localStorage, anders alleen dit bezoek in het werkgeheugen ----------
   function lsTest() { try { var k = SL + "_t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; } }
@@ -6954,7 +6925,7 @@ var Tikken = (function () {
     var d = null;
     lsOk = lsTest(); ocOk = ocTest();
     if (lsOk) { try { d = JSON.parse(uitpak(localStorage.getItem(SL)) || "null"); } catch (e) { d = null; } }
-    S = leeg(); if (d && d.v === 1 && d.tik && d.bak) { Object.keys(S).forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); }
+    S = leeg(); if (d && d.v === 1 && d.tik) { Object.keys(S).forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); }
     if (!lsOk) melding("Geheugen staat uit op dit toestel, de app werkt wel.");
   }
   function grootte() { return JSON.stringify(S).length; }
@@ -7035,60 +7006,6 @@ var Tikken = (function () {
     if (!z.st.length) return Promise.resolve("terug waar je was (puls " + z.n + ")");
     return ketenVan(z.kb, z.st.map(function (x) { return [x[0], x[1]]; })).then(function (k) { return k === null ? "positie bewaard" : (k === z.st[z.st.length - 1][2] ? "terug waar je was: puls " + z.n + ", de code klopt" : "de code klopt niet, nieuw begin"); });
   }
-  // ---------- versnellingsbak (tik3): 4 keer goed op rij = 1 omhoog, fout = terug naar 1, hulp = geen straf ----------
-  function schakel(goed) { var b = S.bak; if (goed) { b.ok++; if (b.ok >= 4 && b.g < 9) { b.g++; b.ok = 0; return "opschakelen"; } return "houden"; } b.ok = 0; if (b.g > 1) { b.g = 1; return "terugschakelen"; } return "houden"; }
-  function tempoFactor() { return Math.max(0.7, Math.min(1.3, 1.3 - 0.07 * (S.bak.g - 1))); }
-  // ---------- tik4: moeilijkheid, dozen, logboek, suggesties ----------
-  function woorden(t) { return String(t || "").match(/[\p{L}\p{N}_']+/gu) || []; }
-  function kenm(i, fk) {
-    var r = RONDES[i], v = r.oplossing || "", regels = v.split("\n").filter(function (x) { return x.trim(); }), eerder = {}, gez = {}, uniek = {}, nieuw = 0, j;
-    for (j = 0; j < i; j++) woorden(RONDES[j].oplossing).forEach(function (w) { eerder[w.toLowerCase()] = 1; });
-    woorden(v).forEach(function (w) { w = w.toLowerCase(); uniek[w] = 1; if (!eerder[w] && !gez[w] && /^[a-zà-ÿ]+$/.test(w)) { gez[w] = 1; nieuw++; } });
-    return {nieuw: Math.min(nieuw, 6), zinlengte: Math.max.apply(null, regels.map(function (x) { return woorden(x).length; }).concat([0])) + woorden(r.opdracht).length, concepten: Object.keys(uniek).length, regels: regels.length,
-      beweging: /\b(herhaal|als|speel)\b/i.test(v) ? 1 : 0, onthouden: /\b(onthoud|lijst|tel|haal|vermenigvuldig|deel|kies)\b/i.test(v) ? 1 : 0, fouten: fk || 0};
-  }
-  function foutkans(i) { var d = S.tel[i]; return d && d.p >= 3 ? d.f / d.p : 0; }
-  function schat(i) { var g = S.gew || GEW0, f = kenm(i, foutkans(i)), ruw = g.b; KEN.forEach(function (n) { ruw += g[n] * f[n]; }); return Math.round(Math.min(10, Math.max(0, ruw)) * 100) / 100; }
-  function losOp(a, b) { var n = b.length, m = a.map(function (r, i) { return r.concat([b[i]]); }), c, r, p, k, f; for (c = 0; c < n; c++) { p = c; for (r = c; r < n; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r; k = m[c]; m[c] = m[p]; m[p] = k; for (r = 0; r < n; r++) if (r !== c) { f = m[r][c] / m[c][c]; m[r] = m[r].map(function (x, q) { return x - f * m[c][q]; }); } } return m.map(function (r, i) { return r[n] / r[i]; }); }
-  function kalibreer(vb, lam) {
-    var nm = ["b"].concat(KEN), w0 = GEW0, rij = vb.map(function (v) { return [1].concat(KEN.map(function (n) { return v[0][n]; })); }), y = vb.map(function (v) { return v[1]; }), k = nm.length, i, j;
-    var xtx = [], xty = []; for (i = 0; i < k; i++) { xtx.push([]); for (j = 0; j < k; j++) xtx[i].push(rij.reduce(function (s, r) { return s + r[i] * r[j]; }, 0) + (i === j && i > 0 ? lam : 0)); xty.push(rij.reduce(function (s, r, q) { return s + r[i] * y[q]; }, 0) + (i > 0 ? lam * w0[nm[i]] : 0)); }
-    var x = losOp(xtx, xty), nw = {}; nm.forEach(function (n, q) { nw[n] = Math.round(x[q] * 1000) / 1000; });
-    function fout(g) { return Math.sqrt(rij.reduce(function (s, r, q) { var p = nm.reduce(function (t, n, z) { return t + g[n] * r[z]; }, 0); return s + Math.pow(Math.min(10, Math.max(0, p)) - y[q], 2); }, 0) / y.length); }
-    return {gew: nw, voor: fout(w0), na: fout(nw)};
-  }
-  function stelBij() {
-    var ids = Object.keys(S.tel).filter(function (i) { return S.tel[i].p >= 3 && RONDES[i]; }); if (ids.length < 5) return null;
-    var k = kalibreer(ids.map(function (i) { return [kenm(+i, 0), 10 * S.tel[i].f / S.tel[i].p]; }), 2);
-    if (k.na <= k.voor + 1e-9 && KEN.concat(["b"]).every(function (n) { return isFinite(k.gew[n]); })) { S.gew = k.gew; return k; } return null;
-  }
-  function antwoord(les, goed, hulp) {
-    les = String(les); var d = dagNr(), t = S.tel[les] || (S.tel[les] = {p: 0, f: 0, h: 0}), b = S.doos[les] || (S.doos[les] = {d: 1, v: d}), actie;
-    t.p++; if (!goed && !hulp) t.f++; if (hulp) t.h++;
-    if (hulp) actie = "hulp (geen straf)"; else { actie = schakel(goed); b.d = goed ? Math.min(5, b.d + 1) : 1; b.v = d + DOZEN[b.d]; }
-    S.log.push([d, "a", les, goed ? 1 : 0, hulp ? 1 : 0]); stelBij(); bewaar(); return {actie: actie, versnelling: S.bak.g, doos: b.d, volgende_dag: b.v};
-  }
-  function volgende() {
-    var d = dagNr(), ids = Object.keys(S.doos).filter(function (i) { return /^\d+$/.test(i); }), due = ids.filter(function (i) { return S.doos[i].v <= d; }).sort(function (a, b) { return S.doos[a].v - S.doos[b].v || (a < b ? -1 : 1); });
-    if (due.length) return {id: +due[0], reden: "herhalen"};
-    var nieuw = RONDES.map(function (r, i) { return i; }).filter(function (i) { return !S.doos[i] && !(window.staat && staat.klaar && staat.klaar[i]); });
-    if (nieuw.length) { var toe = S.bak.g + 2, p = nieuw.filter(function (i) { return schat(i) <= toe; }); if (p.length) return {id: p[0], reden: "nieuw"}; return {id: nieuw.sort(function (a, b) { return schat(a) - schat(b); })[0], reden: "nieuw (de makkelijkste die er nog is)"}; }
-    if (ids.length) { return {id: +ids.sort(function (a, b) { return S.doos[a].d - S.doos[b].d || S.doos[a].v - S.doos[b].v; })[0], reden: "alles gezien: oefen de zwakste"}; }
-    return {id: null, reden: "geen lessen"};
-  }
-  function suggesties() {
-    var u = [];
-    Object.keys(S.cor).map(function (k) { return [k, S.cor[k].n]; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (x) { if (x[1] >= 3) { var p = x[0].split("|"); u.push("Het woord " + p[1].split(">")[0] + " wordt vaak verbeterd naar " + p[1].split(">")[1] + ". Tik heeft dat vastgezet."); } });
-    Object.keys(S.tel).filter(function (i) { return /^\d+$/.test(i); }).sort().forEach(function (i) { var d = S.tel[i]; if (d.p < 5) return; var k = d.f / d.p; if (k >= 0.5) u.push("Ronde " + (+i + 1) + " gaat vaak fout (" + Math.round(100 * k) + "% van " + d.p + " keer). Tik zet hem later."); else if (k === 0 && d.p >= 10) u.push("Ronde " + (+i + 1) + " gaat altijd goed. Hij mag eerder."); });
-    return u;
-  }
-  function artimathesis(c) {
-    var p = 1, zw = LET[0]; LET.forEach(function (l) { if (typeof c[l] !== "number" || !(c[l] >= 0 && c[l] <= 10)) throw new Error("cijfer " + l + " moet tussen 0 en 10 liggen"); p *= c[l]; if (c[l] < c[zw]) zw = l; });
-    var a = Math.pow(p, 1 / 7), rest = 1; LET.forEach(function (l) { if (l !== zw) rest *= c[l]; });
-    var nodig = rest === 0 ? null : Math.pow(8, 7) / rest, ok = nodig !== null && nodig <= 10 + 1e-9, u = {A: Math.round(a * 100) / 100, gehaald: a >= 8 - 1e-9, zwakste: zw};
-    u.advies = u.gehaald ? "Mag opgeleverd worden." : "Verbeter eerst " + zw + " (nu " + c[zw] + ")" + (ok ? " naar minstens " + nodig.toFixed(1) : ": alleen die letter verbeteren is niet genoeg") + ".";
-    return u;
-  }
   // ---------- live aanpassen: typfout-woordenlijst en zinnen, met veiligheidscontrole ----------
   function norm(z) { return String(z || "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80); }
   function geldig(r) { try { TAAL.ontleed(r.join("\n")); return true; } catch (e) { return false; } }
@@ -7118,7 +7035,6 @@ var Tikken = (function () {
     var regels = String(src || "").split("\n"), lijnen = regels.map(function (l) { return l.trim(); }).filter(Boolean), m = !res.ok && String(res.melding || "").match(/Regel (\d+)/), ft = m ? (regels[+m[1] - 1] || "").trim() : null;
     Object.keys(wacht).forEach(function (k) { var c = wacht[k]; if (Date.now() - c.t > 600000) { delete wacht[k]; return; } if (!c.r.every(function (r) { return lijnen.indexOf(r) >= 0; })) return; if (res.ok) bevestig(c); else if (ft !== null && c.r.indexOf(ft) >= 0) schuld(c); delete wacht[k]; });
     puls();
-    if (b && b.wortel && b.wortel.id === "bord-oefenen" && window.RONDES && RONDES[staat.ronde]) { var goed = false; try { goed = !!(res.ok && RONDES[staat.ronde].check(res, src)); } catch (e) { goed = false; } antwoord(staat.ronde, goed, !!b.hintGebruikt); }
     opruimen(); bewaar();
   }
   // ---------- aan de app koppelen ----------
@@ -7134,7 +7050,6 @@ var Tikken = (function () {
       return res;
     };
     var na = LeerGeheugen.naAfspelen; LeerGeheugen.naAfspelen = function (b, res, src) { var r = na.apply(this, arguments); try { naAfspelen(b, res, src); } catch (e) { /* Tik mag het spelen nooit storen */ } return r; };
-    var rf = Ritme.factor; Ritme.factor = function () { return rf.apply(this, arguments) * tempoFactor(); };
   }
   // ---------- het paneel ----------
   function el(t, x, c) { var e = document.createElement(t); if (x !== undefined) e.textContent = x; if (c) e.className = c; return e; }
@@ -7143,18 +7058,12 @@ var Tikken = (function () {
     function r(t) { w.appendChild(el("p", t)); }
     r("Tik onthoudt hier een paar kleine dingen over jouw oefenen: wat lukte, welke typfouten je maakt en waar je was. Dit blijft alleen op dit toestel en wordt nergens heen gestuurd. Het is alleen om de app te laten werken en je te helpen. Tik bewaart zo weinig mogelijk en ruimt elke dag zelf op. Pas als het geheugen te vol wordt, gaan de oudste en minst nuttige dingen weg, en nooit meer dan nodig. Je kunt het niet per ongeluk wissen. Je browser kan het wel, bij het wissen van websitegegevens.");
     r("Waarom mag dit? AVG artikel 5: zo min mogelijk gegevens (dataminimalisatie) en niet langer bewaren dan nodig (opslagbeperking). Telecommunicatiewet artikel 11.7a lid 3: opslag die strikt nodig is voor wat jij vraagt en weinig gevolgen heeft voor je privacy mag zonder toestemming.");
-    var z = S.tik, v = volgende(), st = el("p", "Even kijken..."); w.appendChild(st);
+    var z = S.tik, st = el("p", "Even kijken..."); w.appendChild(st);
     controleer().then(function (t) {
-      st.textContent = "Waar was ik: " + t + ". Code: " + (z.k || "-") + ". Versnelling " + S.bak.g + " van 9 (" + S.bak.ok + " van 4 goed op rij). Geheugen: " + grootte() + " van " + LIM + " tekens" + (lsOk ? "" : " (alleen dit bezoek)") + ", " + S.pag.length + " pagina's in het virtuele geheugen.";
+      st.textContent = "Waar was ik: " + t + ". Code: " + (z.k || "-") + ". Geheugen: " + grootte() + " van " + LIM + " tekens" + (lsOk ? "" : " (alleen dit bezoek)") + ", " + S.pag.length + " pagina's in het virtuele geheugen.";
     });
-    if (v.id !== null) { var kn = el("button", "Tik raadt ronde " + (v.id + 1) + " aan (" + v.reden + ", moeilijkheid " + schat(v.id) + " van 10)", "knop"); kn.type = "button"; kn.addEventListener("click", function () { try { ga("oefenen"); kiesRonde(v.id); } catch (e) { /* gewoon */ } }); w.appendChild(kn); }
     var ls = Object.keys(S.typo).map(function (k) { return "typfout " + k.split(":")[1] + " wordt " + S.typo[k].n; }).concat(Object.keys(S.frase).filter(function (k) { return S.frase[k].bev >= MAXW; }).map(function (k) { return "zin \"" + k + "\" vast"; }));
     r("Zelf geleerd en direct gebruikt: " + (ls.length ? ls.slice(0, 8).join("; ") : "nog niets") + ".");
-    suggesties().slice(0, 4).forEach(r);
-    var ar = el("details"); ar.appendChild(el("summary", "Artimathesis rekenen")); var inp = {}, uit = el("p", "Vul T tot en met E in (0 tot 10).");
-    LET.forEach(function (l) { var lb = el("label", l + " "), i = el("input"); i.type = "number"; i.min = 0; i.max = 10; i.step = "0.5"; i.style.width = "3.5rem"; inp[l] = i; lb.appendChild(i); ar.appendChild(lb); });
-    var kb = el("button", "Reken", "knop"); kb.type = "button"; kb.addEventListener("click", function () { var c = {}; LET.forEach(function (l) { c[l] = parseFloat(inp[l].value); }); try { var u = artimathesis(c); uit.textContent = "A = " + u.A + (u.gehaald ? " (gehaald). " : " (nog niet 8). ") + u.advies; } catch (e) { uit.textContent = e.message; } });
-    ar.appendChild(kb); ar.appendChild(uit); w.appendChild(ar);
     pagAlle().then(function (p) { if (p && p.length) { var n = p.reduce(function (s, x) { return s + x.ev.length; }, 0); w.appendChild(el("p", "Uit het virtuele geheugen teruggehaald: " + n + " oudere gebeurtenissen in " + p.length + " pagina's.")); } });
   }
   function bouw() {
@@ -7174,9 +7083,9 @@ var Tikken = (function () {
     }).then(function () { opruimen(); bewaar(); });
   }
   start();
-  return {status: function () { return {ls: lsOk, idb: idbOk, grootte: grootte(), lim: LIM, log: S.log.length, pag: S.pag.length, typo: Object.keys(S.typo).length, frase: Object.keys(S.frase).length, cor: Object.keys(S.cor).length, doos: Object.keys(S.doos).length, g: S.bak.g, n: S.tik.n, k: S.tik.k, srt: S.srt}; },
-    oercode: {naar: ocNaar, terug: ocTerug, test: ocTest, aan: function () { return ocOk; }, opslagKop: OCK}, antwoord: antwoord, puls: puls, controleer: controleer, ketenVan: ketenVan, schat: schat, volgende: volgende, suggesties: suggesties, artimathesis: artimathesis, leerTypfout: leerTypfout, opruimen: opruimen, bewaar: bewaar, tempoFactor: tempoFactor,
-    pagina: function () { return pagAlle(); }, klaar: function () { return klaar; }, staat: function () { return S; }, gewichten: function () { return S.gew; }, wacht: function () { return Object.keys(wacht); }, naAfspelen: naAfspelen};
+  return {status: function () { return {ls: lsOk, idb: idbOk, grootte: grootte(), lim: LIM, log: S.log.length, pag: S.pag.length, typo: Object.keys(S.typo).length, frase: Object.keys(S.frase).length, cor: Object.keys(S.cor).length, n: S.tik.n, k: S.tik.k, srt: S.srt}; },
+    oercode: {naar: ocNaar, terug: ocTerug, test: ocTest, aan: function () { return ocOk; }, opslagKop: OCK}, puls: puls, controleer: controleer, ketenVan: ketenVan, leerTypfout: leerTypfout, opruimen: opruimen, bewaar: bewaar,
+    pagina: function () { return pagAlle(); }, klaar: function () { return klaar; }, staat: function () { return S; }, wacht: function () { return Object.keys(wacht); }, naAfspelen: naAfspelen};
 })();
 </script>
 
