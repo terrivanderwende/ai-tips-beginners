@@ -399,7 +399,7 @@
 
 <footer>
   <p>De bronnen hierboven zijn van hun eigen makers.</p>
-  <p>Deze website gebruikt geen cookies en stuurt niets naar internet. Je keuzes blijven alleen op je eigen toestel.</p>
+  <p>Deze website gebruikt geen cookies. Je keuzes blijven alleen op je eigen toestel. Alleen als je op de knop van de leer-app drukt, wordt dat anoniem geteld, zonder naam en zonder IP-adres. <a href="wendetaal/privacy.html">Lees de privacyverklaring</a>.</p>
   <p>Deze site is gemaakt met hulp van een slimme computerassistent (kunstmatige intelligentie).</p>
   <p>Automatische update staat aan: een nieuwe versie wordt rustig klaargezet en gebruikt zodra je de pagina opnieuw opent of terugkomt. De pagina herlaadt nooit zelf terwijl je leest.</p>
   <p>Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
@@ -433,5 +433,9 @@
     });
   })();
   </script>
+<script src="bezoekers.js"></script>
+<script>
+(function () { if (!window.Bezoekers) return; Bezoekers.init({goatcounter: "wendetaal", app: "site", versie: "site", fouten: false, onderdelen: false}); Bezoekers.volgKlik("a.wendetaalknop", "knop-leerapp"); })();
+</script>
 </body>
 </html>

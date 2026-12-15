@@ -747,8 +747,22 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
   <div class="knoprij"><button type="button" class="knop vol" id="mis-bewaar">Bewaren in mijn foutenschrift</button><button type="button" class="knop" id="mis-mail">Stuur naar de maker</button><button type="button" class="knop" id="mis-sluit">Sluit</button></div>
   <p class="melding" id="mis-melding" role="status" aria-live="polite"></p>
 </section>
+<div id="bez-tip-houder" class="bez-houder"></div>
 <footer class="voet"><p>Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p><p><a href="privacy.html">Privacyverklaring en leeftijd</a></p><p class="bron-voorwerpen">Tekeningen van voorwerpen: Lucide (lucide.dev), ISC-licentie, © Lucide Contributors en Cole Bemis (Feather, MIT).</p></footer>
 <script src="kalibratie.js"></script>
+<script src="bezoekers.js"></script>
+<script>
+(function () {
+  if (!window.Bezoekers) return;
+  var st = document.createElement("style");
+  st.textContent = ".bez-houder{max-width:44rem;margin:.8rem auto 0;padding:0 .75rem}.bez-tip{padding:.2rem .8rem}.bez-tip summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700}.bez-tip .bez-knop{margin:.2rem 0 .4rem}.bez-melding{min-height:1.4em;margin:.2rem 0}";
+  document.head.appendChild(st);
+  Bezoekers.init({goatcounter: "wendetaal", app: "leerapp", versie: "45"});
+  Bezoekers.tel("open"); Bezoekers.tel("deel-spelen");
+  Bezoekers.volgOnderdelen();
+  Bezoekers.tipVak(document.getElementById("bez-tip-houder"), {klassen: {vak: "paneel bez-tip", veld: "fs-veld", label: "fs-label", knop: "knop vol bez-knop", uitleg: "uitleg", melding: "melding bez-melding"}});
+})();
+</script>
 <script>
 var TekstControle = (function () {
   var A = [[104,117,115,115,101,108], [114,101,101,112,115,99,97,110,110,101,114]].map(function (c) { return String.fromCharCode.apply(null, c); });
