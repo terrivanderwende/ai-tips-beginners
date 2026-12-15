@@ -7099,7 +7099,7 @@ var Tikken = (function () {
   }
   function bouw() {
     var f = document.querySelector("footer.voet"); if (!f || document.getElementById("tik-paneel")) return;
-    var d = el("details", undefined, "tik-paneel"); d.id = "tik-paneel"; d.appendChild(el("summary", "Tik-geheugen: wat de app onthoudt")); d.appendChild(el("div", undefined, "tik-inhoud"));
+    var d = el("details", undefined, "tik-paneel"); d.id = "tik-paneel"; d.appendChild(el("summary", "Tik-geheugen: wat de app onthoudt")); d.appendChild((function (x) { x.setAttribute("role", "region"); x.setAttribute("aria-label", "Wat de app onthoudt"); return x; })(el("div", undefined, "tik-inhoud")));
     d.addEventListener("toggle", function () { if (d.open) teken(d); });
     var m = el("p", undefined, "tik-melding"); m.id = "tik-melding"; m.setAttribute("role", "status"); m.hidden = true;
     f.parentNode.insertBefore(d, f); f.parentNode.insertBefore(m, f); if (!lsOk) melding("Geheugen staat uit op dit toestel, de app werkt wel.");
