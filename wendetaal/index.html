@@ -748,6 +748,7 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
   <p class="melding" id="mis-melding" role="status" aria-live="polite"></p>
 </section>
 <footer class="voet"><p>Copyright (c) 13 december 2026 Terri Van der Wende — Alle rechten voorbehouden.</p><p><a href="privacy.html">Privacyverklaring en leeftijd</a></p><p class="bron-voorwerpen">Tekeningen van voorwerpen: Lucide (lucide.dev), ISC-licentie, © Lucide Contributors en Cole Bemis (Feather, MIT).</p></footer>
+<script src="kalibratie.js"></script>
 <script>
 var TekstControle = (function () {
   var A = [[104,117,115,115,101,108], [114,101,101,112,115,99,97,110,110,101,114]].map(function (c) { return String.fromCharCode.apply(null, c); });
@@ -2268,10 +2269,17 @@ function wis(b) {
   b.token++; clearTimeout(b.timer); b.acties = []; b.toonT = []; beestjeNul(b);
   b.ul.innerHTML = ""; b.melding.textContent = ""; b.melding.className = "melding"; tekenAlles(b, 0); stapMarkeer(b, 1); b.wortel.dataset.klaar = "nee";
 }
+/* kalibratie: welke vorm staat op deze plek? (laatste vorm telt) */
+var KALIB_VORMEN = [];
+function kalibVormOp(l, x, y) {
+  var v = null;
+  (l || []).forEach(function (a) { if (a.doe === "teken" && ["hart", "ster", "cirkel", "vierkant"].indexOf(a.vorm) >= 0 && !(a.vervorm && a.vervorm.length) && Math.abs(a.x - x) <= 3 && Math.abs(a.y - y) <= 3) v = a; });
+  return v;
+}
 function tekenActie(c, a) {
   if (a.doe === "achtergrond") { c.fillStyle = a.kleur; c.fillRect(0, 0, 600, 400); return; }
   if (a.doe === "schoon") { c.fillStyle = "#ffffff"; c.fillRect(0, 0, 600, 400); return; }
-  if (a.doe === "tekst") { c.fillStyle = a.kleur; c.textAlign = "center"; c.font = "bold " + (a.grootte ? Math.max(12, Math.min(90, Math.round(a.grootte * 0.3))) : 30) + "px system-ui, sans-serif"; c.fillText(a.tekst, a.x, a.y); return; }
+  if (a.doe === "tekst") { c.fillStyle = a.kleur; c.textAlign = "center"; c.font = "bold " + (a.grootte ? Math.max(12, Math.min(90, Math.round(a.grootte * 0.3))) : 30) + "px system-ui, sans-serif"; var kv = window.Kalibratie && kalibVormOp(KALIB_VORMEN, a.x, a.y); if (kv) { var kp = Kalibratie.tekenInVorm(c, a.tekst, {vorm: kv.vorm, x: a.x, y: a.y, grootte: kv.grootte, kleur: a.kleur}); if (!kp) c.fillText(a.tekst, a.x, a.y); return; } c.fillText(a.tekst, a.x, a.y); return; }
   if (a.doe === "tekening") { if (window.Tekening) Tekening.teken(c, Tekening.haal(a.naam), a.x, a.y, Math.max(20, a.grootte * 1.5)); return; }
   if (a.doe !== "teken") return;
   if (window.VOORWERPEN && VOORWERPEN[a.vorm]) { tekenVoorwerp(c, a); return; }
@@ -2312,6 +2320,7 @@ function tekenAlles(b, tot) {
   var c = b.ctx; c.setTransform(2, 0, 0, 2, 0, 0); c.fillStyle = "#ffffff"; c.fillRect(0, 0, 600, 400);
   var l = b.res && b.res.acties ? b.res.acties : [];
   ANIM_NU = performance.now() / 1000; if (!b.toonT) b.toonT = [];
+  KALIB_VORMEN = l;
   var stil = !beweging();
   for (var i = 0; i < tot && i < l.length; i++) {
     var an = l[i];
@@ -2334,6 +2343,13 @@ function tekstOpBord(c, b, l) {
   var boven = 20, onder = tek ? 390 : 380, hoog = onder - boven, px = tek ? 34 : 64, regels = [], i;
   function breek(p) { regels = []; u.forEach(function (t) { var r = "", ws = t.split(/\s+/); ws.forEach(function (w) { var pr = r ? r + " " + w : w; if (r && c.measureText(pr).width > 560) { regels.push(r); r = w; } else r = pr; }); if (r) regels.push(r); }); }
   for (i = 0; i < 30; i++) { c.font = "bold " + px + "px system-ui, sans-serif"; breek(); var breed = Math.max.apply(null, regels.map(function (r) { return c.measureText(r).width; })); if ((regels.length * px * 1.25 <= hoog && breed <= 560) || px <= 12) break; px = Math.max(12, Math.floor(px * 0.88)); }
+  var kvb = window.Kalibratie ? kalibVormOp(l, 300, 200) : null;
+  if (kvb && u.length === 1) {
+    c.save(); c.textBaseline = "alphabetic";
+    var kpl = Kalibratie.tekenInVorm(c, u[0], {vorm: kvb.vorm, x: kvb.x, y: kvb.y, grootte: kvb.grootte, kleur: lum < 140 ? "#ffffff" : "#1d1a18"});
+    c.restore();
+    if (kpl) return;
+  }
   c.save(); c.font = "bold " + px + "px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = lum < 140 ? "#ffffff" : "#1d1a18";
   var y0 = (boven + onder) / 2 - (regels.length - 1) * px * 1.25 / 2;
   regels.forEach(function (r, j) { c.fillText(r, 300, y0 + j * px * 1.25, 560); });
