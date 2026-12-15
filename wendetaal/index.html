@@ -7175,7 +7175,7 @@ window.MisBalk = (function () {
   }
   function bouw() {
     var p = document.getElementById("tik-paneel"); if (!p || document.getElementById("tik-vraag")) return;
-    var v = document.createElement("div"); v.className = "tik-vraag"; v.id = "tik-vraag";
+    var v = document.createElement("div"); v.className = "tik-vraag"; v.id = "tik-vraag"; v.setAttribute("role", "region"); v.setAttribute("aria-label", "Vraag aan Tik");
     var lab = document.createElement("label"); lab.htmlFor = "tik-vraag-in"; lab.textContent = "Vraag aan Tik";
     var rij = document.createElement("div"); rij.className = "tik-vraag-rij";
     var inp = document.createElement("input"); inp.id = "tik-vraag-in"; inp.type = "text"; inp.maxLength = 200; inp.autocomplete = "off";
