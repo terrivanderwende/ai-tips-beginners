@@ -448,6 +448,18 @@ html[data-prikkelarm=aan] .paneel,html[data-prikkelarm=aan] .knop,html[data-prik
 html[data-prikkelarm=aan] .merk h1,html[data-prikkelarm=aan] .scherm>h2.titel,html[data-prikkelarm=aan] .hoofdnav button[aria-current=page]{text-shadow:none}
 html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{filter:none}
 
+
+/* Neon Regen: speelveld en knoppen passen samen in het beeld (16 december 2026) */
+.g-doek{height:var(--g-hoog, auto);width:auto;max-width:100%;aspect-ratio:2/3}
+#g-stage.g-naast:not([hidden]),#ls-nz-game.g-naast:not([hidden]){display:grid;grid-template-columns:auto auto;justify-content:center;align-items:start;column-gap:.8rem;row-gap:.5rem}
+#g-stage.g-naast>.g-status,#ls-nz-game.g-naast>.g-status{grid-column:1/-1;grid-row:1;text-align:center}
+#g-stage.g-naast>.g-doek,#ls-nz-game.g-naast>.g-doek{grid-column:1;grid-row:2/span 3;margin:0;align-self:center}
+#g-stage.g-naast>.g-knoppen,#ls-nz-game.g-naast>.g-knoppen{grid-column:2;grid-row:2;grid-template-columns:1fr;width:9rem;margin:0;align-self:end}
+#g-stage.g-naast>.g-knoppen .g-pijl,#ls-nz-game.g-naast>.g-knoppen .g-pijl{min-height:3.4rem}
+#g-stage.g-naast>.knoprij,#ls-nz-game.g-naast>.knoprij{grid-column:2;grid-row:3;margin:0;justify-content:center}
+#g-stage.g-naast>.g-tip{grid-column:2;grid-row:4;max-width:9rem;margin:0;align-self:start}
+@media(max-height:430px){#g-stage.g-naast>.g-tip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+#g-stage.g-naast{position:relative}
 </style>
 </head>
 <body>
@@ -2182,7 +2194,7 @@ function maakBord(wortel, opt) {
   zetGevoel(b, "blij", "Ik ben er. Typ zelf een regel en druk op Speel af.");
   stapMarkeer(b, 1);
   b.omzetTaal = "js";
-  b.ta.addEventListener("input", function () { stapMarkeer(b, 1); if (opt.opInvoer) opt.opInvoer(b.ta.value); omzetToon(b); });
+  b.ta.addEventListener("input", function () { stapMarkeer(b, 1); if (opt.opInvoer) opt.opInvoer(b.ta.value); omzetToon(b); if (opt.live) livePlan(b); });
   b.ta.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); speel(b); } });
   wortel.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || !wortel.contains(t)) return;
@@ -2496,6 +2508,21 @@ function speel(b) {
   if (!pauze) { while (een()) { /* alles in één keer */ } }
   else (function volg() { if (een()) b.timer = setTimeout(volg, pauze); })();
 }
+
+/* ---------- live meekijken: de tekening en de uitkomst veranderen mee terwijl je typt (16 december 2026) ----------
+   Alleen kijken: geen punten, geen geluid, geen foutmelding tijdens het typen. "Speel af" blijft het echte afspelen. */
+function liveToon(b) {
+  if (!b || !b.canvas || b.ta.readOnly) return;
+  var src = b.ta.value, res;
+  try { res = TAAL.voerUit(src); } catch (e) { return; }
+  if (!res || !res.ok) return;
+  b.token++; clearTimeout(b.timer);
+  b.res = res; b.toonT = [];
+  tekenAlles(b, res.acties.length);
+  b.ul.innerHTML = "";
+  res.uitvoer.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; b.ul.appendChild(li); });
+}
+function livePlan(b) { clearTimeout(b.liveTimer); b.liveTimer = setTimeout(function () { liveToon(b); }, 350); }
 
 /* ---------- schermen ---------- */
 var NAV = [["spelen", "Spelen", "n_spelen"], ["vergelijk", "Vergelijk", "n_vergelijk"], ["oefenen", "Oefenen", "n_oefenen"], ["spel", "Mijn spelletje", "n_spel"], ["uitleg", "Wat is wat?", "n_uitleg"], ["tip", "Tip", "n_tip"], ["fouten", "Foutenschrift", "n_uitleg"]];
@@ -5600,7 +5627,7 @@ var GameSpel = (function () {
       }
     }
     function teken() {
-      if (!S) return; var c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      if (!S) return; var c = ctx; c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0); c.clearRect(0, 0, W, H);
       c.save(); if (S.shake > 0 && !opts.prikkelarm) c.translate((rnd() - 0.5) * S.shake, (rnd() - 0.5) * S.shake);
       tekenWereld(c);
       S.items.forEach(function (it) { tekenItem(c, it); });
@@ -5945,14 +5972,15 @@ function start() {
     else if (t.dataset.doe === "leegboek") { staat.verhalen = []; bewaarStaat(); verhalenboek(); }
     else if (t.dataset.spel) { spelKies(t.dataset.spel); }
   });
-  spelBord = maakBord($("#bord-spelen"), {volg: true, start: staat.programma !== null ? staat.programma : STARTPROGRAMMA, omzet: true, opInvoer: function (v) { staat.programma = v; bewaarStaat(); }});
+  spelBord = maakBord($("#bord-spelen"), {live: true, volg: true, start: staat.programma !== null ? staat.programma : STARTPROGRAMMA, omzet: true, opInvoer: function (v) { staat.programma = v; bewaarStaat(); }});
   rondeBord = maakBord($("#bord-oefenen"), {volg: true, naKlaar: rondeKlaar});
   lesBord = maakBord($("#ls-bord"), {volg: true, naKlaar: lesKlaar});
   nzBord = maakBord($("#ls-nz-bord"), {volg: true});
   voorbeeldBord = maakBord($("#bord-voorbeeld"), {start: spelIdee(voorbeeldKeuze).code, omzet: false});
   alleenLezen(voorbeeldBord);
-  spelBord2 = maakBord($("#bord-spel"), {volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
+  spelBord2 = maakBord($("#bord-spel"), {live: true, volg: true, start: eigenSpelStart(), omzet: true, opInvoer: function (v) { staat.eigenSpel = v; bewaarStaat(); }});
   spelChips();
+  [spelBord, spelBord2].forEach(function (b) { if (b && b.ta.value.trim()) liveToon(b); });
   uitlegBouw(); verhalenboek(); pasToe(); FoutenSchrift.init(); MisMelder.init(); TypHulp.init(); Hulp.init(); Punten.init(); LeerGeheugen.init(); Beestje.init(); GameBouw.init();
   kiesRonde(staat.ronde || 0);
   ga("spelen");
@@ -7200,5 +7228,95 @@ html body .merk h1 small{font-size:.85rem}
 html body .bubbel,html body .kar-label,html body .kiezer-titel,html body .uitleg,html body .bron-voorwerpen,html body li,html body p{font-size:max(1em,1rem)}
 @media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<script id="beeldmaat-game">
+
+/* ---------- Neon Regen en de andere games: automatisch passend op het beeld, knoppen altijd in beeld (16 december 2026) ---------- */
+(function () {
+  var KADER = "#g-stage, #ls-nz-game";
+  var gepland = false, volgBeeld = false;
+  function zichtbaar(e) { return !!(e && e.getClientRects().length); }
+  function buiten(e) { if (!zichtbaar(e)) return 0; var cs = getComputedStyle(e); return e.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); }
+  function pas(kader) {
+    var doek = kader.querySelector(".g-doek"); if (!doek) return;
+    kader.style.removeProperty("--g-hoog");
+    kader.classList.remove("g-naast");
+    var vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight, vt = vv ? vv.offsetTop : 0;
+    var onder = vt + vh, balk = document.querySelector(".misknop-rij");
+    if (balk) { var br = balk.getBoundingClientRect(); if (br.height > 0 && br.top > vt && br.top < onder) onder = br.top; }
+    var ruimteH = onder - vt - 28; /* ruimte voor randen en lucht boven en onder */
+    var cs = getComputedStyle(kader), kaderB = kader.getBoundingClientRect().width - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - (parseFloat(cs.borderLeftWidth) || 0) - (parseFloat(cs.borderRightWidth) || 0);
+    var ouder = kader.parentElement;
+    if (ouder) { var os = getComputedStyle(ouder); kaderB = Math.min(kaderB, ouder.clientWidth - (parseFloat(os.paddingLeft) || 0) - (parseFloat(os.paddingRight) || 0)); }
+    var kinderen = [].slice.call(kader.children), plek = kinderen.indexOf(doek), voor = 0, na = 0, knoppen = kader.querySelector(".g-knoppen");
+    kinderen.forEach(function (c, i) { if (c === doek || c === knoppen) return; if (i < plek) voor += buiten(c); else na += buiten(c); });
+    var knopH = buiten(knoppen);
+    var hoogOnder = ruimteH - voor - knopH - na - 6;
+    var hoogNaast = ruimteH - voor - 4; /* naast: geluid en tip staan in de zijkolom, niet onder het spel */
+    var naast = kaderB >= 480 && (hoogOnder < 330 || hoogOnder < kaderB * 1.5 * 0.8);
+    var h;
+    if (naast) {
+      kader.classList.add("g-naast");
+      h = Math.min(hoogNaast, (kaderB - 150) * 1.5);
+    } else {
+      h = Math.min(hoogOnder, kaderB * 1.5);
+    }
+    h = Math.max(naast ? 120 : 180, Math.floor(h));
+    if (naast && h > hoogNaast) h = Math.max(120, Math.floor(hoogNaast));
+    kader.style.setProperty("--g-hoog", h + "px");
+  }
+  function alles() {
+    gepland = false;
+    [].forEach.call(document.querySelectorAll(KADER), function (k) {
+      if (!zichtbaar(k)) return;
+      var vv = window.visualViewport, vt = vv ? vv.offsetTop : 0, vh = vv ? vv.height : window.innerHeight;
+      var r0 = k.getBoundingClientRect(), inBeeld = r0.bottom > vt && r0.top < vt + vh;
+      pas(k);
+      if (inBeeld && volgBeeld) { var r1 = k.getBoundingClientRect(); if (r1.top < vt - 1 || r1.bottom > vt + vh + 1) { try { k.scrollIntoView({block: "start", behavior: "auto"}); } catch (e) { /* gewoon */ } } }
+    });
+    volgBeeld = false;
+    scherpte();
+  }
+  /* scherp beeld: het doek krijgt evenveel beeldpunten als het scherm echt toont (devicePixelRatio) */
+  function scherpte() {
+    var d = window.devicePixelRatio || 1;
+    [].forEach.call(document.querySelectorAll(".g-doek"), function (c) {
+      if (!zichtbaar(c)) return;
+      var w = c.getBoundingClientRect().width; if (!w) return;
+      var doel = Math.round(360 * Math.min(3, Math.max(1, w * d / 360)));
+      if (Math.abs(c.width - doel) > 2) { c.width = doel; c.height = Math.round(doel * 1.5); }
+    });
+  }
+  function beeldWissel() { volgBeeld = true; plan(); }
+  function plan() { if (!gepland) { gepland = true; requestAnimationFrame(alles); } }
+  function start() {
+    [].forEach.call(document.querySelectorAll(KADER), function (k) {
+      new MutationObserver(plan).observe(k, {attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true});
+      if (k.parentElement) new MutationObserver(plan).observe(k.parentElement, {attributes: true, attributeFilter: ["hidden"]});
+    });
+    window.addEventListener("resize", beeldWissel);
+    window.addEventListener("orientationchange", beeldWissel);
+    if (window.visualViewport) { window.visualViewport.addEventListener("resize", beeldWissel); }
+    document.addEventListener("click", function () { setTimeout(plan, 60); setTimeout(plan, 700); }, true);
+    plan();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+<script id="klad-bewaren">
+/* Getypte tekst in het foutenschrift en bij "Ging er iets mis?" blijft als klad op dit apparaat bewaard (localStorage), niets gaat naar een server. (16 december 2026) */
+(function () {
+  var VELDEN = ["fs-fout", "fs-oplossing", "mis-tekst"], K = "wendetaal-klad-";
+  function laad() { VELDEN.forEach(function (id) { var e = document.getElementById(id); if (!e) return; try { var v = localStorage.getItem(K + id); if (v !== null && !e.value) e.value = v; } catch (x) { /* geen opslag */ } }); }
+  function bewaar(e) { if (VELDEN.indexOf(e.id) < 0) return; try { if (e.value) localStorage.setItem(K + e.id, e.value); else localStorage.removeItem(K + e.id); } catch (x) { /* geen opslag */ } }
+  function start() {
+    laad();
+    document.addEventListener("input", function (ev) { if (ev.target && ev.target.id) bewaar(ev.target); });
+    document.addEventListener("click", function () { setTimeout(function () { VELDEN.forEach(function (id) { var e = document.getElementById(id); if (e && !e.value) { try { localStorage.removeItem(K + id); } catch (x) {} } }); }, 50); });
+    window.addEventListener("pagehide", function () { VELDEN.forEach(function (id) { var e = document.getElementById(id); if (e) bewaar(e); }); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
 </body>
 </html>
