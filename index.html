@@ -16,15 +16,46 @@
 <link rel="stylesheet" href="stijl.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="opbouw.css">
+<style id="upgrade-18dec">
+/* Upgrade 18 december 2026: snelmenu, grotere letters, rustige kaarten. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. */
+html{scroll-padding-top:4.5rem}
+main section, main [id], section[id]{scroll-margin-top:4.5rem}
+.snelmenu{max-width:760px;margin:14px auto 4px;padding:10px 14px;box-sizing:border-box}
+.snelmenu-kop{margin:0 0 6px;font-weight:700;font-size:1rem;text-align:center}
+.snelmenu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.snelmenu li{margin:0}
+.snelmenu a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid currentColor;font-size:1rem;font-weight:700;text-decoration:none;color:inherit;box-sizing:border-box}
+.snelmenu a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+html[data-thema="dag"] .snelmenu a:focus-visible{outline-color:#10243a}
+html body .onderkop,html body table,html body .hulpknop,html body .mlknop,html body button{font-size:max(1rem, 16px)}
+html body .mlrij .kopieer{font-size:1rem}
+html body .voortgang,html body .studio-teller,html body .kopieer,html body .knop{font-size:max(1rem,16px)}
+html body .ernaast,html body main p,html body main li,html body main a,html body footer,html body footer p,html body footer a{font-size:max(1rem,16px)}
+html body main p a,html body footer a{display:inline-flex;align-items:center;min-height:44px}
+html body p a, html body li a{line-height:1.6}
+.snelmenu li{flex:0 1 auto}
+@media (max-width:480px){.snelmenu{margin-left:10px;margin-right:10px}.snelmenu ul{display:grid;grid-template-columns:1fr 1fr}.snelmenu a{width:100%}.snelmenu li:last-child{grid-column:1 / -1}}
+</style>
 </head>
 <body>
 <p class="auteursrecht-boven" role="region" aria-label="Auteursrecht">© 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
+
+<nav class="snelmenu" aria-label="Snel naar een onderdeel">
+  <p class="snelmenu-kop">Waar wil je naartoe?</p>
+  <ul>
+    <li><a href="#tips">De 40 tips</a></li>
+    <li><a href="#wendetaal">Leer-app</a></li>
+    <li><a href="#oercode">Oercode leren</a></li>
+    <li><a href="#leren">Makkelijk Leren</a></li>
+    <li><a href="#voorproefje">Zelf proberen</a></li>
+  </ul>
+</nav>
 
   <section id="wendetaal" class="eerst wendetaalblok" aria-labelledby="kop-leerapp">
     <h2 id="kop-leerapp">Wendetaal Academia Magnifica</h2>
     <p class="wendetaalknoprij"><a class="knop wendetaalknop" href="./wendetaal/">Klik hier om de leer-app te gebruiken</a></p>
     <p>Met de Wendetaal Academia Magnifica leer je Wendetaal, een codetaal in gewoon Nederlands. Bekijk eerst een voorbeeld, schrijf daarna zelf je spelletje. Je leert rustig, stap voor stap, zonder klok en zonder straf. Alles blijft op je eigen toestel.</p>
-    <p>De leer-app is iets anders dan de tips. Met de leer-app leer je makkelijk coderen in Wendetaal, in gewone taal zoals op de lagere school. In de leer-app zit ook een kleine spelvertaler en speler met een scherm: je schrijft je eigen spelletje zelf in Wendetaal, en de app vertaalt het alleen en speelt het af op een scherm in de app.</p>
+    <p>De leer-app is iets anders dan de tips hieronder. Je leert er stap voor stap zelf coderen, in gewone taal. Je schrijft een klein spelletje in Wendetaal, en de app laat het meteen zien op een scherm.</p>
   </section>
   <style>
     .wendetaalknoprij{margin:10px 0 12px}
@@ -131,7 +162,7 @@
     <h2>Goed om te weten</h2>
     <p><strong>Je kunt op deze site gewoon op alle knoppen drukken om het zelf uit te proberen — dit is een voorbeeld van mijn eigen app.</strong></p>
     <p>Er zijn veel verschillende soorten chatbots met kunstmatige intelligentie. Op deze site vind je rustige tips om er slim en veilig mee te beginnen.</p>
-    <p><strong>Nieuw: de Makkelijk Leren app.</strong> Deze app is ontworpen door Terri Van der Wende. Je leert er rustig, stap voor stap, in gewoon Nederlands. Er is een niveau voor kinderen, jongeren en volwassenen. Er is geen klok en geen druk. Je krijgt hints als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je rustig terug op wat je geleerd hebt. Je hebt geen account nodig. De app slaat je voortgang alleen op je eigen toestel op; er gaat niets naar internet.</p>
+    <p><strong>Nieuw: de Makkelijk Leren app.</strong> Die is gemaakt door Terri Van der Wende. Je leert er rustig, stap voor stap, in gewoon Nederlands. Het voorproefje staat hierboven op deze pagina.</p>
     <p><a href="#leren">Probeer hier meteen het gratis voorproefje van de Makkelijk Leren app</a>. De andere voorproefjes zijn ook gratis en werken alleen in je eigen browser.</p>
     <p><strong>Alle andere tips en uitleg op deze site zijn voor gewone chatbots</strong> die iedereen gratis of standaard kan gebruiken.</p>
     <p class="labels"><span class="label label-gewoon">Voor elke gewone chatbot</span></p>

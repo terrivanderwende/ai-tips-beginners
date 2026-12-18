@@ -461,6 +461,48 @@ html[data-prikkelarm=aan] #merk-logo svg,html[data-prikkelarm=aan] .blok .ico{fi
 @media(max-height:430px){#g-stage.g-naast>.g-tip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 #g-stage.g-naast{position:relative}
 </style>
+<style id="upgrade-18dec">
+/* Upgrade 18 december 2026: grotere letters, rustiger menu, hulpknop in de onderste balk. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. */
+html{scroll-padding-bottom:calc(var(--mis-balk, 4.4rem) + 1rem)}
+.merk small{font-size:1rem}
+.merk h1{font-size:max(1.05rem,16px)}
+@media screen and (max-width:30em){.merk h1{font-size:max(1.05rem,16px)}}
+@media screen and (max-width:24em){.merk h1{font-size:1rem}}
+.tik-vraag label,.tik-vraag button,.tik-vraag input,.uitkomst li{font-size:1rem}
+.kleinknop{font-size:1rem}
+.hoofdnav button{font-size:1rem}
+.standen p,.stand{font-size:1rem}
+.paneel .uitleg{font-size:1rem}
+.stappen li{font-size:1rem}
+.stappen li small{font-size:1rem}
+html[data-modus=rustig] .stappen li small{font-size:1rem}
+.blok .kort{font-size:1rem}
+.melding{font-size:1rem}
+.uitkomst:empty::before{font-size:1rem}
+.bubbel{font-size:1rem}
+.kar-label{font-size:1rem}
+.kiezer button{font-size:1rem;width:auto;min-width:4.2rem}
+.kiezer-titel,.teller{font-size:1rem}
+.chip{font-size:1rem}
+pre.code,.woord code,#v-spel.neon pre.code{font-size:1rem}
+.getallen{font-size:1rem}
+.kleur-lijst span,.niv-rij span{font-size:1rem}
+.voet{font-size:1rem}
+.rechten{font-size:1rem}
+.toetskaart span,.optiestaat{font-size:1rem}
+.g-tip,.gh-blok span{font-size:1rem}
+.fs-kaart .fs-kop,.fs-kaart b.fs-l{font-size:1rem}
+.kleurstand{font-size:1rem}
+.regeldelen li span,.plekraster div,.grootterij div{font-size:1rem}
+.misvak .mis-auto{font-size:1rem}
+#hulpwolk{font-size:1rem}
+@media screen and (max-width:30em){pre.omzet-code{font-size:1rem}}
+@media(max-width:420px){.kleinknop{font-size:1rem}}
+#hulpbal{width:44px;height:44px}
+.misknop-rij{padding-left:4.25rem;padding-right:4.25rem}
+.misknop-rij .misknop{max-width:100%}
+@media screen and (max-width:40em){.hoofdnav{grid-template-columns:repeat(2,1fr);gap:2px 6px}.hoofdnav button{flex-direction:row;gap:.5rem;min-height:3rem;border:2px solid rgba(255,255,255,.22);border-radius:12px;margin:2px 0}.hoofdnav button[aria-current=page]{border-color:#f0b24a}}
+</style>
 </head>
 <body>
 <a class="spring" href="#hoofd">Ga naar de inhoud</a>
@@ -6769,7 +6811,7 @@ html[data-prikkelarm=aan] .bs-a-vlieg,html[data-prikkelarm=aan] .bs-a-spring,htm
 <!-- vliegende hulpbal met wolkje (14 december 2026) -->
 <style id="hulpbal-stijl">
 html body #appvraag-knop{display:none!important}
-#hulpbal{position:fixed;left:0;top:0;z-index:2147482000;width:2.3rem;height:2.3rem;min-width:0;padding:0;margin:0;border-radius:50%;border:2px solid #19f0ff;background:radial-gradient(circle at 35% 30%,#2a3a8a,#0c0f27 70%);color:#7df9ff;font:800 1.15rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 0 12px rgba(25,240,255,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease-out;will-change:transform;touch-action:manipulation}
+#hulpbal{position:fixed;left:0;top:0;z-index:2147482000;width:44px;height:44px;min-width:0;padding:0;margin:0;border-radius:50%;border:2px solid #19f0ff;background:radial-gradient(circle at 35% 30%,#2a3a8a,#0c0f27 70%);color:#7df9ff;font:800 1.15rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 0 12px rgba(25,240,255,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .16s ease-out;will-change:transform;touch-action:manipulation}
 #hulpbal span{display:block;animation:hbZweef 2.4s ease-in-out infinite}
 #hulpbal:focus-visible{outline:3px solid #ff7bd5;outline-offset:2px}
 #hulpbal[data-typen="ja"] span{animation:none}
@@ -6823,17 +6865,26 @@ html[data-prikkelarm=aan] #hulpbal span{animation:none}
     return "";
   }
   function zet(el2, x, y) { el2.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)"; }
+  /* Upgrade 18 december 2026: in rust staat de hulpknop rechts in de onderste balk, zodat hij niets bedekt. */
+  function rustPlek(k, bw, bh) {
+    var rij = document.querySelector(".misknop-rij"), rr = rij ? rij.getBoundingClientRect() : null;
+    var y;
+    if (rr && rr.height && window.MisBalk && MisBalk.open()) y = rr.top - bh - 8;
+    else if (rr && rr.height) y = rr.top + (rr.height - bh) / 2;
+    else y = k.y + k.h - bh - 10;
+    zet(bal, k.x + k.w - bw - 10, y);
+  }
   function plaats() {
     gepland = 0;
     var el = document.activeElement, k = kijk(), bw = bal.offsetWidth || 36, bh = bal.offsetHeight || 36;
     bal.style.transition = rustig() ? "none" : ""; wolk.style.transition = rustig() ? "none" : "";
     if (!veldOk(el)) {
       bal.setAttribute("data-typen", "nee"); wolk.hidden = true;
-      zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14 - (window.MisBalk ? MisBalk.hoogte() : 0) + (window.MisBalk && MisBalk.open() ? Math.max(0, (window.MisBalk.hoogte() + bh) / 2 + 6) : 0)); return;
+      rustPlek(k, bw, bh); return;
     }
     laatste = el; bal.setAttribute("data-typen", "ja");
     var c = caret(el), x, y;
-    if (c.y + c.h < k.y || c.y > k.y + k.h) { bal.setAttribute("data-typen", "nee"); wolk.hidden = true; zet(bal, k.x + k.w - bw - 14, k.y + k.h - bh - 14 - (window.MisBalk ? MisBalk.hoogte() : 0) + (window.MisBalk && MisBalk.open() ? Math.max(0, (window.MisBalk.hoogte() + bh) / 2 + 6) : 0)); return; }
+    if (c.y + c.h < k.y || c.y > k.y + k.h) { bal.setAttribute("data-typen", "nee"); wolk.hidden = true; rustPlek(k, bw, bh); return; }
     if (rustig()) { var vl = el.value, pe = el.selectionEnd == null ? vl.length : el.selectionEnd, eind = vl.indexOf("\n", pe); if (eind < 0) eind = vl.length; c = caret(el, eind); }
     x = c.x + 10; y = c.y + c.h / 2 - bh / 2;
     x = Math.max(k.x + 4, Math.min(x, k.x + k.w - bw - 4)); y = Math.max(k.y + 4, Math.min(y, k.y + k.h - bh - 4));
