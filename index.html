@@ -1,478 +1,1550 @@
 <!DOCTYPE html>
-<!-- Copyright (c) 13 december 2026 Terri Van der Wende. Alle rechten voorbehouden. -->
+<!-- Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. Gebouwd met Code taal 58. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slim een chatbot gebruiken: tips voor beginners</title>
-<meta name="description" content="40 korte, praktische tips om een chatbot slim te gebruiken, met kant-en-klare startzinnen en uitleg over hoe slim een chatbot nu is. Voor beginners, in eenvoudig Nederlands.">
-<meta name="theme-color" content="#90D8FC">
+<title>AI-Tips voor Beginners — Zo makkelijk, een kind kan de was doen</title>
+<meta name="description" content="Supermakkelijke AI-tips in gewoon Nederlands. Met 1-klik Vraag-Bouwer, Dagelijkse Gouden Tip en kant-en-klare kopieer-en-plak zinnen. Binnen 10 seconden resultaat.">
+<meta name="theme-color" content="#05070A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="iconen/icoon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AI-tips">
-<link rel="stylesheet" href="stijl.css">
-<link rel="stylesheet" href="studio.css">
-<link rel="stylesheet" href="opbouw.css">
-<style id="upgrade-18dec">
-/* Upgrade 18 december 2026: snelmenu, grotere letters, rustige kaarten. Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. */
-html{scroll-padding-top:4.5rem}
-main section, main [id], section[id]{scroll-margin-top:4.5rem}
-.snelmenu{max-width:760px;margin:14px auto 4px;padding:10px 14px;box-sizing:border-box}
-.snelmenu-kop{margin:0 0 6px;font-weight:700;font-size:1rem;text-align:center}
-.snelmenu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.snelmenu li{margin:0}
-.snelmenu a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid currentColor;font-size:1rem;font-weight:700;text-decoration:none;color:inherit;box-sizing:border-box}
-.snelmenu a:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
-html[data-thema="dag"] .snelmenu a:focus-visible{outline-color:#10243a}
-html body .onderkop,html body table,html body .hulpknop,html body .mlknop,html body button{font-size:max(1rem, 16px)}
-html body .mlrij .kopieer{font-size:1rem}
-html body .voortgang,html body .studio-teller,html body .kopieer,html body .knop{font-size:max(1rem,16px)}
-html body .ernaast,html body main p,html body main li,html body main a,html body footer,html body footer p,html body footer a{font-size:max(1rem,16px)}
-html body main p a,html body footer a{display:inline-flex;align-items:center;min-height:44px}
-html body p a, html body li a{line-height:1.6}
-.snelmenu li{flex:0 1 auto}
-@media (max-width:480px){.snelmenu{margin-left:10px;margin-right:10px}.snelmenu ul{display:grid;grid-template-columns:1fr 1fr}.snelmenu a{width:100%}.snelmenu li:last-child{grid-column:1 / -1}}
+<meta name="apple-mobile-web-app-title" content="AI-Tips">
+<style>
+:root{
+  --bg-0:#05070A;
+  --bg-1:#0B1018;
+  --bg-2:#111722;
+  --glass:rgba(13,19,30,0.74);
+  --glass-strong:rgba(15,22,35,0.88);
+  --border-subtle:rgba(255,255,255,0.09);
+  --border-gold:rgba(245,176,65,0.34);
+  --border-cyan:rgba(56,217,255,0.30);
+  --gold:#F5B041;
+  --gold-bright:#FFD27D;
+  --gold-deep:#B87414;
+  --cyan:#38D9FF;
+  --text:#F3F6FB;
+  --text-soft:#B8C4D6;
+  --text-dim:#7F8FA6;
+  --ok:#34D399;
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow-card:0 24px 60px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-gold:0 10px 30px rgba(245,176,65,0.24), inset 0 1px 0 rgba(255,245,215,0.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:88px;
+  background:var(--bg-0);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 620px at 50% -120px, rgba(245,176,65,0.11), transparent 60%),
+    radial-gradient(900px 520px at 88% 12%, rgba(56,217,255,0.08), transparent 58%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
+  color:var(--text);
+  line-height:1.6;
+  font-size:17px;
+  overflow-x:hidden;
+}
+/* Subtiele geborstelde obsidian-titanium textuur */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.012) 0px,
+    rgba(255,255,255,0.012) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity:0.55;
+}
+a{color:var(--gold-bright);text-decoration:none}
+button,input,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+
+/* Sticky Topbar + Spelenderwijs Leer-Balkje */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  background:rgba(5,7,10,0.82);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.topbar-inner{
+  max-width:1120px;
+  margin:0 auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  letter-spacing:-0.01em;
+  font-size:1.05rem;
+  color:var(--text);
+}
+.brand-mark{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#FFD27D 0%,#F5B041 48%,#8C5508 100%);
+  box-shadow:0 0 22px rgba(245,176,65,0.38), inset 0 1px 1px rgba(255,255,255,0.7);
+  display:grid;
+  place-items:center;
+  color:#090C11;
+  font-weight:900;
+  font-size:0.9rem;
+}
+.nav-links{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  color:var(--text-soft);
+  font-weight:600;
+  font-size:0.92rem;
+  padding:8px 13px;
+  border-radius:999px;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover{
+  background:rgba(255,255,255,0.07);
+  color:var(--gold-bright);
+}
+.progress-pill{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 13px;
+  border-radius:999px;
+  background:rgba(17,23,34,0.9);
+  border:1px solid var(--border-gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.progress-pill.glow{
+  animation:goldPulse .8s ease;
+}
+@keyframes goldPulse{
+  0%{box-shadow:0 0 0 rgba(245,176,65,0)}
+  40%{box-shadow:0 0 28px rgba(245,176,65,0.65)}
+  100%{box-shadow:inset 0 1px 0 rgba(255,255,255,0.07)}
+}
+.progress-rank{
+  font-size:0.82rem;
+  font-weight:800;
+  color:var(--gold-bright);
+  white-space:nowrap;
+}
+.progress-track{
+  width:88px;
+  height:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.09);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-bright));
+  box-shadow:0 0 12px rgba(245,176,65,0.7);
+  transition:width .45s cubic-bezier(.2,.8,.2,1);
+}
+.progress-count{
+  font-size:0.82rem;
+  font-weight:700;
+  color:var(--text-soft);
+  white-space:nowrap;
+}
+
+/* Container */
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 18px 80px;
+}
+
+/* HERO met echte 3D PBR/HDRI Studio WebGL */
+.hero{
+  position:relative;
+  margin-top:20px;
+  border-radius:28px;
+  overflow:hidden;
+  border:1px solid rgba(255,210,125,0.22);
+  background:linear-gradient(145deg,#070A0F 0%,#0E141F 55%,#070A0F 100%);
+  box-shadow:0 32px 90px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.12);
+  min-height:470px;
+  display:grid;
+  grid-template-columns:1.12fr 0.88fr;
+  align-items:center;
+}
+#heroCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, rgba(5,7,10,0.88) 0%, rgba(5,7,10,0.68) 52%, rgba(5,7,10,0.18) 100%);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:46px 40px;
+}
+.badge-ct58{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:0.82rem;
+  font-weight:800;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--gold-bright);
+  background:rgba(245,176,65,0.11);
+  border:1px solid rgba(245,176,65,0.34);
+  margin-bottom:18px;
+}
+.badge-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);
+}
+h1{
+  margin:0 0 14px;
+  font-size:clamp(2.1rem, 4.4vw, 3.35rem);
+  line-height:1.08;
+  letter-spacing:-0.03em;
+  font-weight:900;
+  color:#FFFFFF;
+}
+.gold-text{
+  background:linear-gradient(120deg,#FFF0C4 0%,#FFD27D 38%,#F5B041 72%,#C9811B 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-sub{
+  margin:0 0 26px;
+  font-size:1.13rem;
+  color:var(--text-soft);
+  max-width:520px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.btn-gold{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:52px;
+  padding:13px 24px;
+  border-radius:15px;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:800;
+  color:#0A0D12;
+  background:linear-gradient(180deg,#FFE09E 0%,#F5B041 55%,#D48817 100%);
+  box-shadow:var(--shadow-gold);
+  transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-gold:active{transform:translateY(0)}
+.btn-glass{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:52px;
+  padding:13px 22px;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--text);
+  background:rgba(17,23,34,0.72);
+  border:1px solid rgba(255,255,255,0.16);
+  backdrop-filter:blur(10px);
+  transition:transform .16s ease, border-color .2s, background .2s;
+}
+.btn-glass:hover{transform:translateY(-2px);border-color:var(--border-cyan);background:rgba(24,33,49,0.88)}
+.hero-note{
+  margin-top:18px;
+  font-size:0.9rem;
+  color:var(--text-dim);
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.hero-note b{color:var(--cyan);font-weight:700}
+
+/* Sectiekoppen */
+section{margin-top:54px}
+.sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.sec-kicker{
+  font-size:0.8rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--cyan);
+  margin-bottom:6px;
+}
+h2{
+  margin:0;
+  font-size:clamp(1.6rem, 3vw, 2.25rem);
+  letter-spacing:-0.025em;
+  line-height:1.15;
+  font-weight:900;
+}
+.sec-desc{
+  margin:8px 0 0;
+  color:var(--text-soft);
+  max-width:640px;
+}
+
+/* Saffierglas Kaart */
+.card{
+  background:var(--glass);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow-card);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,210,125,0.45), rgba(56,217,255,0.35), transparent);
+  opacity:0.65;
+}
+
+/* 3 Gouden Regels */
+.rules-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.rule-num{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,210,125,0.22),rgba(245,176,65,0.06));
+  border:1px solid var(--border-gold);
+  color:var(--gold-bright);
+  font-weight:900;
+  font-size:1.15rem;
+  display:grid;
+  place-items:center;
+  margin-bottom:14px;
+}
+.rule-card h3{
+  margin:0 0 8px;
+  font-size:1.22rem;
+  font-weight:800;
+}
+.rule-card p{
+  margin:0;
+  color:var(--text-soft);
+}
+
+/* 1-Klik Vraag-Bouwer */
+.builder-shell{
+  border-color:var(--border-gold);
+  background:linear-gradient(160deg, rgba(16,23,36,0.92) 0%, rgba(9,13,21,0.94) 100%);
+  padding:28px;
+}
+.step-label{
+  font-size:0.86rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--gold-bright);
+  margin:0 0 12px;
+}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin-bottom:22px;
+}
+.cat-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:84px;
+  padding:12px 10px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.10);
+  background:rgba(255,255,255,0.03);
+  color:var(--text-soft);
+  font-weight:700;
+  font-size:0.95rem;
+  cursor:pointer;
+  text-align:center;
+  transition:all .18s ease;
+}
+.cat-btn .ico{font-size:1.55rem;line-height:1}
+.cat-btn:hover{
+  border-color:rgba(255,210,125,0.45);
+  color:#fff;
+  transform:translateY(-2px);
+}
+.cat-btn.active{
+  background:linear-gradient(165deg, rgba(245,176,65,0.22), rgba(245,176,65,0.06));
+  border-color:var(--gold);
+  color:#fff;
+  box-shadow:0 10px 26px rgba(245,176,65,0.18), inset 0 1px 0 rgba(255,240,196,0.35);
+}
+.builder-row{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:16px;
+  margin-bottom:20px;
+}
+.input-box{
+  width:100%;
+  min-height:52px;
+  padding:13px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(5,7,10,0.75);
+  color:#fff;
+  font-size:1rem;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.input-box:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(245,176,65,0.18);
+}
+.tone-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.tone-btn{
+  flex:1 1 auto;
+  min-height:52px;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.03);
+  color:var(--text-soft);
+  font-weight:700;
+  font-size:0.93rem;
+  cursor:pointer;
+  transition:all .16s;
+}
+.tone-btn.active{
+  border-color:var(--cyan);
+  background:rgba(56,217,255,0.13);
+  color:#fff;
+  box-shadow:0 0 18px rgba(56,217,255,0.16);
+}
+.prompt-output-box{
+  background:rgba(4,6,9,0.88);
+  border:1px solid rgba(255,210,125,0.28);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:16px;
+}
+.prompt-tag{
+  font-size:0.78rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--cyan);
+  margin-bottom:8px;
+}
+.prompt-text{
+  margin:0;
+  font-size:1.12rem;
+  line-height:1.58;
+  color:#FFFFFF;
+  font-weight:600;
+}
+.builder-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+.copy-status{
+  font-weight:700;
+  color:var(--ok);
+  font-size:0.96rem;
+  opacity:0;
+  transition:opacity .2s;
+}
+.copy-status.show{opacity:1}
+
+/* Dagelijkse Gouden Tip */
+.daily-card{
+  border-color:var(--border-cyan);
+  background:linear-gradient(135deg, rgba(16,24,38,0.92), rgba(8,12,20,0.92));
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:22px;
+  align-items:center;
+}
+.daily-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:0.8rem;
+  font-weight:800;
+  color:var(--gold-bright);
+  background:rgba(245,176,65,0.12);
+  border:1px solid rgba(245,176,65,0.3);
+  margin-bottom:10px;
+}
+.daily-card h3{margin:0 0 8px;font-size:1.45rem;font-weight:900}
+.daily-card p{margin:0 0 14px;color:var(--text-soft)}
+.daily-quote{
+  background:rgba(4,6,9,0.75);
+  border-left:3px solid var(--gold);
+  padding:12px 15px;
+  border-radius:0 12px 12px 0;
+  color:#fff;
+  font-weight:600;
+  font-size:1rem;
+}
+.daily-btns{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:210px;
+}
+
+/* 12 Gouden Tips Grid */
+.tips-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.tip-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  transition:transform .18s ease, border-color .2s, box-shadow .2s;
+}
+.tip-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,210,125,0.28);
+}
+.tip-card.done{
+  border-color:rgba(245,176,65,0.55);
+  background:linear-gradient(160deg, rgba(245,176,65,0.10) 0%, rgba(13,19,30,0.82) 55%);
+  box-shadow:0 18px 46px rgba(0,0,0,0.55), 0 0 26px rgba(245,176,65,0.11);
+}
+.tip-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.tip-num{
+  font-size:0.8rem;
+  font-weight:800;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--gold-bright);
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(245,176,65,0.11);
+  border:1px solid rgba(245,176,65,0.24);
+}
+.check-btn{
+  min-height:40px;
+  padding:6px 13px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.04);
+  color:var(--text-soft);
+  font-weight:700;
+  font-size:0.88rem;
+  cursor:pointer;
+  transition:all .16s;
+}
+.check-btn:hover{border-color:var(--gold);color:#fff}
+.tip-card.done .check-btn{
+  background:linear-gradient(180deg,#FFE09E,#F5B041);
+  border-color:var(--gold-bright);
+  color:#090C11;
+}
+.tip-card h3{margin:2px 0 4px;font-size:1.22rem;font-weight:800}
+.tip-card p{margin:0;color:var(--text-soft);font-size:0.98rem}
+.tip-example{
+  background:rgba(4,6,9,0.72);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:13px;
+  padding:12px 14px;
+  font-size:0.95rem;
+  color:#EDF2F9;
+}
+.tip-example span{
+  display:block;
+  font-size:0.74rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--cyan);
+  margin-bottom:4px;
+}
+.copy-mini{
+  width:100%;
+  min-height:46px;
+  border-radius:13px;
+  border:1px solid rgba(245,176,65,0.34);
+  background:rgba(245,176,65,0.10);
+  color:var(--gold-bright);
+  font-weight:800;
+  font-size:0.95rem;
+  cursor:pointer;
+  transition:all .16s;
+}
+.copy-mini:hover{
+  background:rgba(245,176,65,0.20);
+  color:#fff;
+}
+.copy-mini.copied{
+  background:rgba(52,211,153,0.18);
+  border-color:var(--ok);
+  color:#A7F3D0;
+}
+
+/* Snel Overzicht */
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.compare-list{
+  list-style:none;
+  margin:14px 0 0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.compare-list li{
+  padding:11px 14px;
+  border-radius:12px;
+  background:rgba(4,6,9,0.6);
+  border:1px solid rgba(255,255,255,0.07);
+  color:var(--text-soft);
+}
+.compare-list li strong{color:#fff}
+
+/* Toast melding */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%) translateY(90px);
+  z-index:100;
+  padding:13px 22px;
+  border-radius:999px;
+  background:rgba(12,18,28,0.96);
+  border:1px solid var(--gold);
+  color:#fff;
+  font-weight:800;
+  font-size:0.96rem;
+  box-shadow:0 18px 46px rgba(0,0,0,0.7), 0 0 24px rgba(245,176,65,0.28);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Footer */
+footer{
+  margin-top:68px;
+  padding-top:26px;
+  border-top:1px solid rgba(255,255,255,0.09);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  color:var(--text-dim);
+  font-size:0.92rem;
+}
+footer strong{color:var(--gold-bright)}
+
+/* Mobiel */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:430px}
+  .hero-scrim{background:linear-gradient(180deg, rgba(5,7,10,0.52) 0%, rgba(5,7,10,0.88) 72%)}
+  .hero-content{padding:32px 22px}
+  .rules-grid,.tips-grid,.compare-grid,.builder-row,.daily-card{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-btn:last-child{grid-column:span 2}
+  .nav-links{display:none}
+}
 </style>
 </head>
 <body>
-<p class="auteursrecht-boven" role="region" aria-label="Auteursrecht">© 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
 
-<nav class="snelmenu" aria-label="Snel naar een onderdeel">
-  <p class="snelmenu-kop">Waar wil je naartoe?</p>
-  <ul>
-    <li><a href="#tips">De 40 tips</a></li>
-    <li><a href="#wendetaal">Leer-app</a></li>
-    <li><a href="#oercode">Oercode leren</a></li>
-    <li><a href="#leren">Makkelijk Leren</a></li>
-    <li><a href="#voorproefje">Zelf proberen</a></li>
-  </ul>
-</nav>
-
-  <section id="wendetaal" class="eerst wendetaalblok" aria-labelledby="kop-leerapp">
-    <h2 id="kop-leerapp">Wendetaal Academia Magnifica</h2>
-    <p class="wendetaalknoprij"><a class="knop wendetaalknop" href="./wendetaal/">Klik hier om de leer-app te gebruiken</a></p>
-    <p>Met de Wendetaal Academia Magnifica leer je Wendetaal, een codetaal in gewoon Nederlands. Bekijk eerst een voorbeeld, schrijf daarna zelf je spelletje. Je leert rustig, stap voor stap, zonder klok en zonder straf. Alles blijft op je eigen toestel.</p>
-    <p>De leer-app is iets anders dan de tips hieronder. Je leert er stap voor stap zelf coderen, in gewone taal. Je schrijft een klein spelletje in Wendetaal, en de app laat het meteen zien op een scherm.</p>
-  </section>
-  <style>
-    .wendetaalknoprij{margin:10px 0 12px}
-    a.wendetaalknop{display:flex;width:100%;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;min-height:56px;padding:14px 26px;font-size:1.2rem;font-weight:800;text-align:center;text-decoration:none;border-radius:14px}
-    a.wendetaalknop:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
-    html[data-thema="dag"] a.wendetaalknop:focus-visible{outline-color:#10243a}
-  </style>
-
-  <section id="oercode" class="eerst oercodeblok" aria-labelledby="kop-oercode">
-    <h2 id="kop-oercode">Oercode leren</h2>
-    <p class="wendetaalknoprij"><a class="knop wendetaalknop" href="./oercode/">Oercode leren</a></p>
-    <p>Hier leer je Oercode, de eigen bitcode van Terri Van der Wende, stap voor stap. De vertaler zet Oercode weer terug in de code die jij kiest.</p>
-  </section>
-
-<header class="kop">
-  <img src="iconen/icoon-192.png" alt="" width="56" height="56" class="koplogo">
-  <div class="kopnaam">
-    <div class="titelrij">
-      <h1>Slim een chatbot gebruiken</h1>
-      <button type="button" class="vraagknop" id="vraagknop" aria-label="Wat is deze site?">?</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">58</span>
+      <span>AI-Tips voor Beginners</span>
+    </a>
+    <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#regels">3 Regels</a>
+      <a href="#bouwer">Vraag-Bouwer</a>
+      <a href="#dagtip">Gouden Tip</a>
+      <a href="#tips">12 Tips</a>
+    </nav>
+    <div class="progress-pill" id="progressPill" aria-live="polite">
+      <span class="progress-rank" id="rankLabel">Startklaar</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-count" id="progressCount">0 / 12</span>
     </div>
-    <p class="onderkop">40 tips voor beginners in gewone taal, met zinnen die je zo kunt typen</p>
-    <p class="tipsknoprij"><a class="knop tipsknop" id="tipsknop" href="#tips">Naar de tips</a></p>
   </div>
 </header>
-  <style>
-    .kop{flex-wrap:wrap}
-    .tipsknoprij{flex:1 0 100%;margin:10px 0 0;text-align:center}
-    a.tipsknop{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;min-height:44px;margin:0;padding:8px 22px;font-size:1.05rem;text-decoration:none}
-    a.tipsknop:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
-    html[data-thema="dag"] a.tipsknop:focus-visible{outline-color:#10243a}
-    #tips h2:focus{outline:none}
-    #tips h2:focus-visible{outline:3px solid #ffffff;outline-offset:3px;border-radius:8px}
-    html[data-thema="dag"] #tips h2:focus-visible{outline-color:#10243a}
-  </style>
 
-<main>
+<main class="wrap" id="top">
 
-  <section id="lerenapp" class="proef">
-    <div class="proefblok" id="leren">
-      <h3 aria-level="2">Makkelijk Leren app</h3>
-      <div class="mlintro" id="mlIntro">
-        <p><strong>Welkom bij de Makkelijk Leren app.</strong> Dit is een gratis voorproefje van mijn eigen app. Je leert hier rustig, stap voor stap, een paar kleine dingen over chatbots, met kaartjes. Je krijgt een hint als je even vastzit, en bij elk kaartje een duidelijk antwoord, een voorbeeld uit het gewone leven en één korte zin om te onthouden. Aan het eind kijk je met een paar rustige vragen terug op wat je geleerd hebt. Er is geen klok, geen cijfer en geen druk.</p>
-        <p>Er zijn drie leeftijdsgroepen: Kind (6–12 jaar), Jongere (13–17 jaar) en Volwassene (18+). Je hebt geen account nodig. Het werkt ook zonder internet, en je voortgang wordt alleen op je eigen toestel opgeslagen; er gaat niets naar internet.</p>
-        <p><strong>Zo begin je:</strong></p>
-        <ol>
-          <li>Stap 1: Kies welke leeftijdsgroep bij je past.</li>
-          <li>Stap 2: Lees de leerkaartjes. Even spieken mag altijd.</li>
-          <li>Stap 3: Doe de Terugblik: een paar rustige vragen om te kijken wat je nog weet.</li>
-        </ol>
+  <!-- REALISTISCHE 3D STUDIO HERO (CODE TAAL 58) -->
+  <section class="hero" aria-label="Welkom">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="badge-ct58"><span class="badge-dot"></span> Code taal 58 • Supermakkelijk Nederlands</div>
+      <h1>Slim omgaan met AI.<br><span class="gold-text">Zo makkelijk, een kind kan de was doen.</span></h1>
+      <p class="hero-sub">Geen moeilijke woorden en geen gedoe. Kies wat je wilt, klik op <strong>Kopieer &amp; Plak</strong> en je hebt binnen 10 seconden een topantwoord uit elke chatbot.</p>
+      <div class="hero-actions">
+        <a href="#bouwer" class="btn-gold">Start de 1-Klik Vraag-Bouwer</a>
+        <a href="#tips" class="btn-glass">Bekijk alle 12 Gouden Tips</a>
       </div>
-      <h4 aria-level="3">Stap 1: Kies je leeftijdsgroep</h4>
-      <p class="klein" id="mlVraag">Wat doe je hier? Tik op de groep die bij jou past. Dan krijg je kaartjes op jouw niveau. Welke leeftijdsgroep kies je?</p>
-      <div class="mlrij" role="group" aria-labelledby="mlVraag">
-        <button type="button" class="kopieer mlgroep" data-groep="kind" aria-pressed="false">Kind (6–12 jaar)</button>
-        <button type="button" class="kopieer mlgroep" data-groep="jongere" aria-pressed="false">Jongere (13–17 jaar)</button>
-        <button type="button" class="kopieer mlgroep" data-groep="volwassene" aria-pressed="false">Volwassene (18+)</button>
-      </div>
-      <p class="klein">Je leeftijdsgroep en je voortgang worden alleen op je eigen toestel opgeslagen; er gaat niets naar internet.</p>
-      <p class="klein" id="mlBewaard" aria-live="polite" hidden></p>
-      <div class="mlrij" id="mlWisRij"><button type="button" class="kopieer" id="mlWis">Wis mijn opgeslagen voortgang</button></div>
-      <div id="mlWisVraag" hidden>
-        <p class="klein">Weet je het zeker? Dan worden je gekozen leeftijdsgroep en je voortgang van dit toestel weggehaald. Je kleur en andere instellingen blijven staan.</p>
-        <div class="mlrij"><button type="button" class="kopieer" id="mlWisJa">Ja, wis mijn voortgang</button><button type="button" class="kopieer" id="mlWisNee">Nee, laten staan</button></div>
-      </div>
-      <p class="klein" id="mlWisKlaar" aria-live="polite"></p>
-      <div id="mlDeel" hidden>
-        <h4 aria-level="3">Stap 2: Leerkaartjes</h4>
-        <p class="klein">Wat doe je hier? Lees de vraag en denk even na. Weet je het niet? Tik op Even spieken (hint). Tik daarna op Draai om voor het antwoord, een voorbeeld en een korte zin om te onthouden.</p>
-        <p class="klein" id="mlTeller"></p>
-        <div class="mlkaart" id="mlKaart" aria-live="polite"></div>
-        <p class="klein" id="mlHintTekst" aria-live="polite"></p>
-        <div class="mlrij"><button type="button" class="kopieer" id="mlHint">Even spieken (hint)</button><button type="button" class="kopieer" id="mlDraai">Draai om</button><button type="button" class="kopieer" id="mlVolgende">Volgende kaartje</button></div>
-        <h4 aria-level="3">Stap 3: Terugblik</h4>
-        <p class="klein">Wat gaat er gebeuren? Je krijgt een paar rustige vragen. Geen klok, geen cijfer, twijfel mag altijd: kies gewoon rustig een antwoord. Kies je een ander antwoord? Dan krijg je een vriendelijke tip en mag je opnieuw kiezen.</p>
-        <p class="klein" id="mlTbTeller"></p>
-        <p class="mlkaart" id="mlTbVraag"></p>
-        <div class="mlrij" id="mlTbOpties"></div>
-        <p class="klein" id="mlTbTip" aria-live="polite"></p>
-        <div class="mlrij"><button type="button" class="kopieer" id="mlTbTwijfel">Ik twijfel</button><button type="button" class="kopieer" id="mlTbVolgende" hidden>Volgende vraag</button></div>
-        <p class="mlfeest" id="mlFeest" hidden></p>
+      <div class="hero-note">
+        <span><b>✓</b> Werkt met elke AI-chat</span>
+        <span><b>✓</b> 100% gratis &amp; zonder account</span>
+        <span><b>✓</b> Vink tips af &amp; groei mee</span>
       </div>
     </div>
-    <style>
-    .mlrij{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-    .mlgroep[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:2px;font-weight:700}
-    .mlkaart{border:1px dashed currentColor;border-radius:14px;padding:14px;min-height:4.5rem;font-size:1.05rem;margin:8px 0}
-    .mlkaart p{margin:0 0 8px}
-    .mlonthoud{font-weight:700}
-    .mlfeest{font-weight:700;font-size:1.1rem;margin-top:10px}
-    #leren h4{margin:14px 0 4px}
-    /* bovenaan de pagina: geen scheidingslijn boven het eerste blok */
-    #lerenapp #leren{border-top:0;margin-top:0;padding-top:0}
-    #leren button,#leren h3,#leren h4,#leren li,#leren p{overflow-wrap:normal;word-break:normal}
-    #leren .mlrij .kopieer{max-width:100%}
-    /* toetsenbordrand: wit op de donkere vlakken, donker op het lichte dagthema */
-    #leren :focus-visible{outline:3px solid #ffffff;outline-offset:3px}
-    html[data-thema="dag"] #leren :focus-visible{outline-color:#10243a}
-    @media screen and (max-width:22.5em){#leren .mlrij .kopieer{font-size:.92rem;padding-left:10px;padding-right:10px}}
-    </style>
   </section>
 
-  <section id="goedomteweten" class="eerst">
-    <h2>Goed om te weten</h2>
-    <p><strong>Je kunt op deze site gewoon op alle knoppen drukken om het zelf uit te proberen — dit is een voorbeeld van mijn eigen app.</strong></p>
-    <p>Er zijn veel verschillende soorten chatbots met kunstmatige intelligentie. Op deze site vind je rustige tips om er slim en veilig mee te beginnen.</p>
-    <p><strong>Nieuw: de Makkelijk Leren app.</strong> Die is gemaakt door Terri Van der Wende. Je leert er rustig, stap voor stap, in gewoon Nederlands. Het voorproefje staat hierboven op deze pagina.</p>
-    <p><a href="#leren">Probeer hier meteen het gratis voorproefje van de Makkelijk Leren app</a>. De andere voorproefjes zijn ook gratis en werken alleen in je eigen browser.</p>
-    <p><strong>Alle andere tips en uitleg op deze site zijn voor gewone chatbots</strong> die iedereen gratis of standaard kan gebruiken.</p>
-    <p class="labels"><span class="label label-gewoon">Voor elke gewone chatbot</span></p>
+  <!-- DE 3 GOUDEN REGELS -->
+  <section id="regels">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Eerst dit in 10 seconden</div>
+        <h2>De 3 Gouden Regels van AI</h2>
+        <p class="sec-desc">Onthoud alleen deze drie zinnen en je bent meteen beter dan de meeste mensen.</p>
+      </div>
+    </div>
+    <div class="rules-grid">
+      <article class="card rule-card">
+        <div class="rule-num">1</div>
+        <h3>Praat gewoon normaal</h3>
+        <p>Je hoeft geen computer-taal te kennen. Typ gewoon alsof je het aan een slimme buurman of vriend vraagt.</p>
+      </article>
+      <article class="card rule-card">
+        <div class="rule-num">2</div>
+        <h3>Zeg wat je wilt en voor wie</h3>
+        <p>Zeg er even bij hoe het moet klinken. Bijvoorbeeld: <em>"Kort en vriendelijk, voor mijn buurvrouw."</em></p>
+      </article>
+      <article class="card rule-card">
+        <div class="rule-num">3</div>
+        <h3>Blijf zelf even meedenken</h3>
+        <p>Een chatbot klinkt altijd heel zeker van zijn zaak, maar controleer belangrijke feiten, data of prijzen altijd zelf.</p>
+      </article>
+    </div>
   </section>
 
-  <nav class="knoppen" aria-label="Knoppen">
-    <button type="button" class="hulpknop" id="knopKleur"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9" r="1.8" fill="currentColor"/><circle cx="14" cy="7.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="12.5" r="1.8" fill="currentColor"/></svg><span>Kleur kiezen</span></button>
-    <button type="button" class="hulpknop" id="knopPrikkel" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 12h4l2-4 3 8 2-4h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prikkelarm</span></button>
-    <button type="button" class="hulpknop" id="knopTip"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Tip</span></button>
-    <button type="button" class="hulpknop" id="knopTerug"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Terugblik</span></button>
-    <button type="button" class="hulpknop" id="knopWat"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Wat is wat?</span></button>
-    <button type="button" class="hulpknop zacht" id="knopWis"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Voorkeuren wissen</span></button>
-  </nav>
-
-  <section id="voorproefje" class="proef">
-    <p class="labels"><span class="label label-gewoon">Gratis voorproefjes, ook van de nieuwe Makkelijk Leren app</span></p>
-    <h2>Probeer het zelf: een klein voorproefje</h2>
-    <p><strong>Tip: je kunt hier gewoon op alle knoppen drukken om het zelf uit te proberen.</strong> Dit zijn gratis voorbeelden van mijn eigen apps (zoals de Makkelijk Leren app). Alles werkt alleen in je eigen browser; er gaat niets naar internet.</p>
-    <div class="tempo">
-      <label for="tempo">Tempo van de uitleg:</label>
-      <select id="tempo">
-        <option value="rustig">Rustig</option>
-        <option value="gewoon">Gewoon</option>
-        <option value="snel">Snel</option>
-        <option value="meteen">Alles meteen</option>
-      </select>
+  <!-- INTERACTIEVE 1-KLIK VRAAG-BOUWER -->
+  <section id="bouwer">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Direct resultaat</div>
+        <h2>1-Klik Vraag-Bouwer</h2>
+        <p class="sec-desc">Klik aan wat je wilt doen. Jouw kant-en-klare vraag verschijnt meteen. Eén klik en je plakt hem zo in je chatbot!</p>
+      </div>
     </div>
 
-    <div class="proefblok" id="taalhulp">
-      <h3>Taalhulp app</h3>
-      <p>Kies of typ een zin met straattaal of moeilijke woorden. Je krijgt meteen uitleg in gewoon Nederlands.</p>
-      <label for="taalVoorbeeld">Kies een voorbeeld:</label>
-      <select id="taalVoorbeeld"></select>
-      <label for="taalZin">Of typ je eigen zin:</label>
-      <textarea id="taalZin" rows="2" maxlength="300"></textarea>
-      <button type="button" class="kopieer" id="taalKnop">Leg uit</button>
-      <div class="uitkomst" id="taalUit" aria-live="polite"></div>
+    <div class="card builder-shell">
+      <p class="step-label">Stap 1 — Kies wat je wilt maken</p>
+      <div class="cat-grid" id="catGrid" role="group" aria-label="Kies een onderwerp">
+        <button type="button" class="cat-btn active" data-cat="brief"><span class="ico">✉️</span><span>Brief schrijven</span></button>
+        <button type="button" class="cat-btn" data-cat="idee"><span class="ico">💡</span><span>Idee bedenken</span></button>
+        <button type="button" class="cat-btn" data-cat="uitleg"><span class="ico">🧠</span><span>Iets uitleggen</span></button>
+        <button type="button" class="cat-btn" data-cat="plaatje"><span class="ico">🎨</span><span>Plaatje maken</span></button>
+        <button type="button" class="cat-btn" data-cat="koken"><span class="ico">🍳</span><span>Koken &amp; plannen</span></button>
+      </div>
+
+      <div class="builder-row">
+        <div>
+          <p class="step-label">Stap 2 — Waar gaat het over? (mag kort)</p>
+          <input id="topicInput" class="input-box" type="text" placeholder="Bijv. verjaardag van oma, lekkere pasta, nieuwe hobby..." autocomplete="off">
+        </div>
+        <div>
+          <p class="step-label">Stap 3 — Kies de sfeer</p>
+          <div class="tone-row" id="toneRow" role="group" aria-label="Kies de sfeer">
+            <button type="button" class="tone-btn active" data-tone="makkelijk">Supermakkelijk</button>
+            <button type="button" class="tone-btn" data-tone="vriendelijk">Vriendelijk</button>
+            <button type="button" class="tone-btn" data-tone="kort">Kort &amp; krachtig</button>
+            <button type="button" class="tone-btn" data-tone="grappig">Grappig</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-output-box">
+        <div class="prompt-tag">Jouw kant-en-klare vraag</div>
+        <p class="prompt-text" id="promptOutput"></p>
+      </div>
+
+      <div class="builder-actions">
+        <button type="button" class="btn-gold" id="copyBuilderBtn">Kopieer &amp; Plak in je chatbot</button>
+        <button type="button" class="btn-glass" id="surpriseBtn">Geef me een leuk voorbeeld</button>
+        <span class="copy-status" id="builderStatus">Gekopieerd! Plak nu in je chatbot ✓</span>
+      </div>
     </div>
+  </section>
 
-    <div class="proefblok" id="verbeteren">
-      <h3>Software Verbeteren app (kleine controle)</h3>
-      <p>Kies of plak een kort stukje tekst. De controle kijkt rustig in 3 stappen: is het veilig, is het rustig en is het duidelijk?</p>
-      <label for="verbVoorbeeld">Kies een voorbeeld:</label>
-      <select id="verbVoorbeeld"></select>
-      <label for="verbTekst">Of plak je eigen tekst:</label>
-      <textarea id="verbTekst" rows="3" maxlength="1500"></textarea>
-      <button type="button" class="kopieer" id="verbKnop">Controleer</button>
-      <div class="uitkomst" id="verbUit" aria-live="polite"></div>
+  <!-- DAGELIJKSE GOUDEN TIP -->
+  <section id="dagtip">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Elke dag een beetje slimmer</div>
+        <h2>Dagelijkse Gouden Tip</h2>
+      </div>
     </div>
-    <p class="klein">Typ hier geen privégegevens. Deze voorproefjes bewaren je tekst niet.</p>
-  </section>
-
-  <p class="labels los"><span class="label label-gewoon">Vanaf hier: voor elke gewone chatbot</span></p>
-
-  <p class="ernaast">Er bestaan al goede gidsen, zoals de <a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a>, een <a href="https://gratiscursusai.nl/">gratis cursus voor beginners</a> en <a href="https://jouwaigids.nl/">Jouw gids voor kunstmatige intelligentie</a>. Deze tips zijn een extra hulp ernaast: kort, praktisch en met kant-en-klare startzinnen.</p>
-
-  <p class="ernaast">Lukt het je chatbot niet om deze site te openen? Zet zoeken op internet aan of probeer het later nog eens. Of open de link gewoon in je browser.</p>
-
-  <section id="waarom">
-    <h2>Waarom zou ik een chatbot gebruiken?</h2>
-    <p>Met een chatbot bespaar je tijd: je typt een vraag en krijgt snel een antwoord, een uitleg of een tekst. Een chatbot legt dingen uit op je eigen niveau, van heel simpel tot uitgebreid. Een chatbot helpt je ook bij schrijven, plannen en leren. Je kunt een chatbot op elk moment gebruiken, dag en nacht. Controleer belangrijke antwoorden wel altijd zelf bij een tweede bron.</p>
-    <p class="let-op-licht"><strong>Deze site stuurt niets door</strong> van wat je typt. Alleen je eigen keuzes, zoals je kleur, blijven op je eigen toestel. Je gebruikt de tips in je eigen chatbot.</p>
-  </section>
-
-  <section class="waarschuwing">
-    <h2>Eerst dit weten</h2>
-    <p>Een chatbot kan fouten maken en klinkt toch zeker. Controleer belangrijke antwoorden bij een tweede bron. Deel geen persoonlijke of geheime gegevens in een chatbot, en ook geen foto's van andere mensen. Een chatbot is geen arts en geen advocaat: bij gezondheid of recht geeft een chatbot uitleg, maar een menselijke deskundige beslist.</p>
-  </section>
-
-  <section id="hoeslim">
-    <h2>Hoe slim is een chatbot vandaag de dag?</h2>
-    <p>Kort gezegd: in sommige dingen is een chatbot heel slim, in andere dingen nog onhandig, en je krijgt nooit een garantie dat het klopt. Hieronder staan cijfers en uitleg uit onderzoek van dit jaar. De stand is 13 december 2026.</p>
-    <h3>Wat zegt een intelligentietest?</h3>
-    <p>Sommige websites laten chatbots dezelfde puzzels maken als mensen. Volgens zo'n vergelijking van 7 december 2026 haalt de beste chatbot 148 punten op de openbare puzzels van Mensa Noorwegen. Een gemiddeld mens haalt 100. Op een test met vragen die nergens op internet staan, haalt geen enkele chatbot meer dan 136. Dat verschil laat zien dat een hoog cijfer niet alles zegt: de chatbot kan de puzzels al eerder gezien hebben. Zie zo'n cijfer dus als een ruwe aanwijzing. Het komt van een vergelijkingssite en is geen officiële meting.</p>
-    <h3>Waar is een chatbot sterk, en waar moet jij scherp blijven?</h3>
-    <div class="tabelwrap">
-    <table>
-      <thead><tr><th>Hier is een chatbot vaak sterk</th><th>Hier moet jij scherp blijven</th></tr></thead>
-      <tbody>
-        <tr><td>Computerprogramma's schrijven</td><td>Voorwerpen op een foto tellen</td></tr>
-        <tr><td>Levensechte plaatjes maken</td><td>Nadenken over ruimte en over hoe dingen in elkaar passen</td></tr>
-        <tr><td>Lastige vragen over wiskunde en natuurwetenschap beantwoorden</td><td>Een fout herstellen bij een lang karwei met veel stappen</td></tr>
-      </tbody>
-    </table>
+    <div class="card daily-card">
+      <div>
+        <div class="daily-pill" id="dailyCounter">Gouden Tip van vandaag</div>
+        <h3 id="dailyTitle"></h3>
+        <p id="dailyBody"></p>
+        <div class="daily-quote" id="dailyQuote"></div>
+      </div>
+      <div class="daily-btns">
+        <button type="button" class="btn-gold" id="copyDailyBtn">Kopieer voorbeeld</button>
+        <button type="button" class="btn-glass" id="nextDailyBtn">Volgende gouden tip →</button>
+      </div>
     </div>
-    <p>Onderzoekers noemen dit een ongelijkmatig beeld: een chatbot kan iets heel moeilijks goed doen en iets heel simpels fout. Dat staat in het internationale rapport over kunstmatige intelligentie van 3 februari 2026.</p>
-    <h3>Mooi klinken is niet hetzelfde als kloppen</h3>
-    <p>Onderzoekers van de Radboud Universiteit lieten mensen chatgesprekken lezen (29 oktober 2026). Een chatbot die mooi praatte maar fouten maakte, werd even slim en even prettig gevonden als een korte chatbot die alles goed had. Vier op de vijf deelnemers zagen de ingebouwde fouten niet, ook al kenden ze het onderwerp. Ook in Nederland zegt 56 procent van de ondervraagde mensen dat een chatbot niet altijd feitelijk juiste antwoorden geeft (Deloitte, 17 november 2026). Vraag dus om bronnen en kijk belangrijke dingen zelf na.</p>
-    <h3>Wat doen mensen er elke dag mee?</h3>
-    <ul>
-      <li>In Nederland gebruikte in 2026 ruim de helft van de mensen vanaf 12 jaar kunstmatige intelligentie in de afgelopen drie maanden: 54 procent. Een jaar eerder was dat 41 procent (Centraal Bureau voor de Statistiek, 3 december 2026).</li>
-      <li>Van de Nederlanders die het gebruiken, doet 58 procent dat minstens elke week en een kwart elke dag (Deloitte, 17 november 2026).</li>
-      <li>Bij één grote chatbot ging driekwart van de gesprekken over praktisch advies, informatie zoeken en schrijven. Ongeveer 70 procent ging over dingen buiten het werk (OpenAI, september 2025).</li>
-      <li>Wie leert, doet er goed aan om zich te laten overhoren. Volgens een overzicht van drie onderzoeken (3 november 2026) maakt een chatbot die alleen antwoorden geeft het huiswerk beter, maar de toets slechter. Een chatbot die vragen stelt en hints geeft, schaadt niet.</li>
-    </ul>
-    <p><strong>Wat betekent dit voor jou?</strong> Laat de chatbot het zware werk doen, zoals ordenen, uitzoeken en oefenen. Jij blijft zelf de baas over wat je gelooft en wat je doet. De tips hieronder helpen daarbij.</p>
-    <p class="tipbron">Bronnen: <a href="https://www.cbs.nl/nl-nl/nieuws/2026/49/meer-mensen-gebruiken-ai-ook-populariteit-slimme-apparaten-gegroeid">Centraal Bureau voor de Statistiek</a>, <a href="https://persportaal.anp.nl/artikel/9e854e2a-3c0e-48e4-8ca5-e5efdfb10126/deloitte-digital-consumer-trends-2026-meer-ai-minder-vertrouwen">Deloitte Digital Consumer Trends 2026</a>, <a href="https://www.ru.nl/onderzoek/onderzoeksnieuws/fraai-taalgebruik-maakt-hallucinerende-chatbot-net-zo-geloofwaardig-als-foutloze-variant">Radboud Universiteit</a>, <a href="https://internationalaisafetyreport.org/publication/2026-report-executive-summary">Internationaal rapport 2026 (in het Engels)</a>, <a href="https://openai.com/index/how-people-are-using-chatgpt/">OpenAI-onderzoek (in het Engels)</a>, <a href="https://www.welingelichtekringen.nl/tech/chatgpt-dommer-denkvermogen-onderzoek">Drie onderzoeken op een rij</a>, <a href="https://binaryverseai.com/ai-iq-test-2025/">Vergelijking van intelligentietests voor chatbots (in het Engels)</a>.</p>
   </section>
 
-  <section id="handig">
-    <h2>Waarom een chatbot handig is</h2>
-    <p>Een chatbot is een programma waar je gewoon tegen typt, in je eigen woorden. Het leest, zoekt, legt uit en schrijft mee. Deze dingen helpen in het dagelijks leven:</p>
-    <ul>
-      <li>Een moeilijke brief of tekst laten uitleggen in gewone taal.</li>
-      <li>Iets nieuws leren, stap voor stap en op je eigen tempo.</li>
-      <li>Ideeën krijgen, bijvoorbeeld voor een cadeau, een uitje of een recept.</li>
-      <li>Een planning maken en laten uitrekenen hoe lang iets duurt.</li>
-      <li>Een tekst laten inkorten, verbeteren of vertalen.</li>
-      <li>Uitzoeken hoe iets werkt, met bronnen erbij om het na te kijken.</li>
-    </ul>
-  </section>
-
+  <!-- 12 GOUDEN TIPS MET AFVINK-BALKEN -->
   <section id="tips">
-    <h2 tabindex="-1">De 13 tips om goed te vragen</h2>
-    <ol class="tiplijst">
-      <li><h3>Laat de chatbot eerst goed uitzoeken</h3><p>Vraag de chatbot om eerst goed na te denken en uit te zoeken. Dan wordt het antwoord beter.</p><div class="zin"><q>Leer, bestudeer en zoek het tot op de bodem uit: hoe werkt een elektrische fiets?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
-      <li><h3>Zeg wat je wilt en voor wie</h3><p>Hoe duidelijker je vraag, hoe beter het antwoord.</p><div class="zin"><q>Leg het uit in eenvoudig Nederlands, voor iemand die er niets van weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Vraag om bronnen</h3><p>Met een link kun je zelf nakijken of het klopt.</p><div class="zin"><q>Geef bij elk punt een link naar een gratis, betrouwbare bron.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.isdatechtzo.nl/">Is dat echt zo?</a></p></li>
-      <li><h3>Vraag om een plan en een tijd</h3><p>Dan weet je vooraf wat er gebeurt en hoe lang het duurt.</p><div class="zin"><q>Maak eerst een kort plan en schat hoe lang het duurt, met een bereik van vroegst tot laatst.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Laat dubbel controleren</h3><p>Vraag de chatbot om zijn eigen antwoord na te kijken.</p><div class="zin"><q>Controleer je antwoord twee keer en zeg wat je niet hebt kunnen controleren.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
-      <li><h3>Eén vraag of wens tegelijk</h3><p>Stel één vraag per keer. Komt er later iets bij? Zeg dat er dan duidelijk bij, en vraag om de tijd opnieuw te schatten.</p><div class="zin"><q>Ik heb nog een extra wens: … Reken de tijd opnieuw uit en zeg wat er verandert.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Vertel hoe je het wilt</h3><p>Zeg hoe lang en in welke vorm je het antwoord wilt. Sommige chatbots kunnen dat ook onthouden voor een volgende keer.</p><div class="zin"><q>Onthoud dat ik korte antwoorden wil, met één duidelijke optie.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Laat melden als iets niet lukt</h3><p>Dan weet je meteen waar je aan toe bent.</p><div class="zin"><q>Als iets niet lukt, zeg dat meteen, met de reden en wat wel kan.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Vraag om eerlijkheid over grenzen</h3><p>Een goede chatbot zegt ook wat hij niet weet.</p><div class="zin"><q>Wees eerlijk: wat weet je zeker, en wat niet?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/kunstmatigeintelligentie/">Voordelen en risico's van kunstmatige intelligentie</a></p></li>
-      <li><h3>Houd het kort</h3><p>Zeg hoeveel zinnen of punten je wilt. Een kort antwoord lees je sneller.</p><div class="zin"><q>Antwoord kort, in een paar zinnen. Alleen als ik erom vraag, meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Vraag om voorbeelden</h3><p>Met een voorbeeld snap je het sneller.</p><div class="zin"><q>Geef een voorbeeld uit het dagelijks leven.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Vraag door</h3><p>Is het antwoord niet goed, zeg dan wat er anders moet. Je hoeft niet opnieuw te beginnen.</p><div class="zin"><q>Dat is te lang. Maak er een lijstje van vijf punten van.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Leer van fouten</h3><p>Ging er iets mis? Vraag wat er misging. Zo weet je hoe je het de volgende keer beter vraagt.</p><div class="zin"><q>Wat ging er mis, en wat is de les voor de volgende keer?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
-    </ol>
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Spelenderwijs leren</div>
+        <h2>12 Gouden Tips (Vink ze af!)</h2>
+        <p class="sec-desc">Klik bij elke tip die je snapt op <strong>"Snap ik! ✓"</strong> en kijk bovenaan hoe jouw gouden balk volloopt.</p>
+      </div>
+      <button type="button" class="btn-glass" id="resetProgressBtn">Begin opnieuw</button>
+    </div>
+    <div class="tips-grid" id="tipsGrid"></div>
   </section>
 
-  <section id="nieuwetips">
-    <h2>9 nieuwe tips: veilig en slim</h2>
-    <p>Deze tips helpen je om betere vragen te stellen, feiten na te kijken en veilig om te gaan met chatbots.</p>
-    <ol class="tiplijst vervolg" start="14">
-      <li><h3>Schrijf een goede vraag: wat, voor wie en hoe</h3><p>Een goede vraag heeft drie dingen: wat je wilt weten, voor wie het is en hoe het antwoord eruit moet zien, bijvoorbeeld een lijstje of een korte uitleg.</p><div class="zin"><q>Ik wil weten: … Het is voor iemand die er niets van weet. Maak er een lijstje van vijf punten van.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Geef de chatbot wat extra informatie</h3><p>Vertel erbij waar het over gaat en wat je al weet. Dan hoeft de chatbot niet te raden en klopt het antwoord beter.</p><div class="zin"><q>Dit is de situatie: … Dit weet ik al: … Mijn vraag is: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Vraag eerst om vragen aan jou</h3><p>Weet je niet goed hoe je moet beginnen? Laat de chatbot jou eerst een paar vragen stellen.</p><div class="zin"><q>Stel mij eerst drie vragen, zodat je precies weet wat ik bedoel. Geef daarna pas je antwoord.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Controleer feiten altijd zelf</h3><p>Een chatbot kan dingen verzinnen die echt lijken, zoals een naam, een datum of een bron die niet bestaat. Kijk belangrijke feiten na op een tweede, betrouwbare website. Open de link zelf en kijk of hij echt bestaat.</p><div class="zin"><q>Geef bij elk feit een bron met een werkende link. Zeg welke punten je niet zeker weet.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/nepnieuws/">Hoe herken je nepnieuws?</a></p></li>
-      <li><h3>Houd je persoonlijke gegevens voor jezelf</h3><p>Deel geen persoonlijke of geheime gegevens in een chatbot, en ook geen foto's van andere mensen. Wat je typt, kan worden bewaard.</p><div class="zin"><q>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://veiliginternetten.nl/privacy/">Privacy: tips van Veiliginternetten</a></p></li>
-      <li><h3>Pas op voor oplichting met kunstmatige intelligentie</h3><p>Oplichters gebruiken kunstmatige intelligentie voor nepberichten zonder taalfouten en voor nagemaakte stemmen aan de telefoon. Vraagt iemand om geld, codes of haast? Stop dan. Bel zelf terug met een nummer dat je al kent, of spreek een codewoord af met je familie.</p><div class="zin"><q>Is dit bericht echt of nep? Waar moet ik op letten? (Plak alleen de tekst, zonder je eigen gegevens.)</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.fraudehelpdesk.nl/">Fraudehelpdesk</a></p></li>
-      <li><h3>Herken een deepfake</h3><p>Een deepfake is een nep-foto, nep-video of nep-stem die echt lijkt. Let op een mond die raar beweegt, wazige randen rond het gezicht of een stem die niet klopt. Geloof niet meteen wat je ziet. Zoek het nieuws op bij een bekende nieuwssite.</p><div class="zin"><q>Hoe kan ik zien of een video of foto echt is of met kunstmatige intelligentie gemaakt?</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.mediawijsheid.nl/deepfake/">Wat moet je weten over deepfakes?</a></p></li>
-      <li><h3>Gebruik een chatbot om te schrijven</h3><p>Laat de chatbot een e-mail, brief of bericht voor je opstellen of verbeteren. Lees het daarna zelf na en pas het aan, zodat het klinkt zoals jij.</p><div class="zin"><q>Schrijf een korte, vriendelijke e-mail over … in eenvoudig Nederlands. Ik lees hem zelf na voordat ik hem verstuur.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a></p></li>
-      <li><h3>Gebruik een chatbot om te leren</h3><p>Laat de chatbot een leraar zijn. Vraag om uitleg op jouw niveau, met een voorbeeld, en daarna om een oefenvraag zodat je kunt kijken of je het snapt.</p><div class="zin"><q>Leg … uit alsof ik het voor het eerst hoor. Geef een voorbeeld en stel mij daarna één oefenvraag.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.elementsofai.nl/">Gratis cursus van de Universiteit van Helsinki</a></p></li>
-    </ol>
-  </section>
-
-  <section id="alledaags">
-    <h2>9 tips voor elke dag</h2>
-    <p>Dit zijn dingen die veel mensen elke week met een chatbot doen. Kopieer de zin en pas hem aan.</p>
-    <ol class="tiplijst vervolg" start="23" style="counter-reset: tip 22">
-      <li><h3>Maak van een lastige taak kleine stapjes</h3><p>Zit je vast omdat alles tegelijk te veel is? Vraag om hele kleine stappen en om er maar één tegelijk te krijgen. Zo houd je rust.</p><div class="zin"><q>Ik moet mijn papieren ordenen en weet niet waar ik moet beginnen. Maak stappen van hooguit tien minuten en geef me alleen de eerste. Ik zeg wanneer ik klaar ben.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Laat een weekmenu en een boodschappenlijst maken</h3><p>Vertel voor hoeveel mensen je kookt, wat het mag kosten en wat jullie niet lusten. Dan krijg je een weekmenu en een lijst die je in de winkel kunt afvinken.</p><div class="zin"><q>Maak een weekmenu voor twee personen met avondeten voor zeven dagen, zonder vis en met een budget van 60 euro. Zet de boodschappen daarna per afdeling in de winkel op een lijst.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
-      <li><h3>Laat een moeilijke brief uitleggen in gewoon Nederlands</h3><p>Plak de tekst van de brief, maar haal eerst je naam, je adres en andere persoonlijke gegevens weg. Vraag wat er staat, wat jij moet doen en voor wanneer. Gaat het over geld of recht? Dan beslist een menselijke deskundige, zoals een loket van de gemeente.</p><div class="zin"><q>Leg deze brief uit in gewoon Nederlands. Wat staat erin, wat moet ik doen en voor welke datum? Zeg ook wat je niet zeker weet. De tekst: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
-      <li><h3>Oefen een taal in kleine stukjes</h3><p>Praat met de chatbot in de taal die je wilt leren, over een onderwerp dat je kent. Vraag om korte zinnen en om uitleg bij je fouten.</p><div class="zin"><q>Praat met mij in eenvoudig Spaans over eten. Gebruik korte zinnen, verbeter mijn fouten na elk antwoord met één regel uitleg en stel dan een nieuwe vraag.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.welingelichtekringen.nl/tech/chatgpt-dommer-denkvermogen-onderzoek">Maakt een chatbot je dommer? Drie onderzoeken op een rij</a></p></li>
-      <li><h3>Maak een plan voor een klus of een uitstapje</h3><p>Vertel waar je naartoe wilt, hoe laat je begint en hoeveel rust je nodig hebt. Vraag om een bereik voor de tijd, dan weet je wat je kunt verwachten.</p><div class="zin"><q>Plan een dagje Maastricht van 10 tot 17 uur met de trein, met een pauze om 13 uur en een rustig tempo. Zet de reistijden erbij, met bij elk onderdeel een bereik.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Laat cadeau-ideeën bedenken die echt passen</h3><p>Vertel wat de ander leuk vindt en wat het mag kosten. Laat de chatbot ook zeggen waarom een idee past.</p><div class="zin"><q>Ik zoek een cadeau van hooguit 30 euro voor iemand die graag wandelt en koffie drinkt. Geef vijf ideeën met bij elk een reden en vraag me eerst wat je nog moet weten.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Laat een lange tekst of e-mail samenvatten</h3><p>Is een tekst te lang? Vraag om een korte samenvatting en om wat jij zelf moet doen. Lees bij belangrijke zaken zelf nog even het origineel.</p><div class="zin"><q>Vat deze tekst samen in vijf punten. Zet bovenaan wat ik zelf moet doen en voor wanneer. De tekst: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
-      <li><h3>Zoek met een foto uit wat er stuk is</h3><p>Maak een foto van wat kapot is, zoals een lekkende sifon of een los scharnier. De chatbot kan meedenken over de oorzaak. Werk nooit aan stroom, gas of een verwarmingsketel op advies van een chatbot. Bel dan een vakman.</p><div class="zin"><q>Dit is een foto van mijn lekkende sifon. Wat zie je, wat kan de oorzaak zijn en welk gereedschap heb ik nodig? Geef stappen van makkelijk naar moeilijk en zeg wanneer ik een vakman moet bellen.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://internationalaisafetyreport.org/publication/2026-report-executive-summary">Internationaal rapport over kunstmatige intelligentie, 2026 (in het Engels)</a></p></li>
-      <li><h3>Laat een bonnetje of kleine letters voorlezen</h3><p>Veel chatbots kunnen een foto bekijken. Handig voor een bon of een verpakking met kleine letters. Maak eerst namen, kaartnummers en adressen onleesbaar en neem geen andere mensen op de foto. Tel bedragen altijd zelf na: foto's lezen en tellen gaat nog niet altijd goed.</p><div class="zin"><q>Lees deze foto van de bon voor en zet de bedragen in een lijstje. Zeg erbij wat je niet goed kon lezen.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://internationalaisafetyreport.org/publication/2026-report-executive-summary">Internationaal rapport over kunstmatige intelligentie, 2026 (in het Engels)</a></p></li>
-    </ol>
-  </section>
-
-  <section id="verrassend">
-    <h2>9 verrassende tips die veel mensen nog niet kennen</h2>
-    <p>Deze tips doen iets anders dan alleen een vraag stellen. Probeer er één per keer.</p>
-    <ol class="tiplijst vervolg" start="32" style="counter-reset: tip 31">
-      <li><h3>Laat een tweede gesprek het eerste nakijken</h3><p>Kopieer een belangrijk antwoord naar een nieuw gesprek, bij voorkeur in een andere chatbot, en vraag om fouten. Zo vang je dingen die een stellig antwoord verbergt.</p><div class="zin"><q>Hieronder staat een antwoord van een andere chatbot. Zoek fouten, verzonnen feiten en dingen die niet kloppen, en zeg hoe zeker je daarvan bent. Antwoord: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.ru.nl/onderzoek/onderzoeksnieuws/fraai-taalgebruik-maakt-hallucinerende-chatbot-net-zo-geloofwaardig-als-foutloze-variant">Onderzoek van de Radboud Universiteit over mooi taalgebruik en fouten</a></p></li>
-      <li><h3>Laat de chatbot tegenspreken</h3><p>Een chatbot praat graag mee met wat jij zegt. Vraag daarom juist om de sterkste argumenten tegen je plan. Dan zie je zwakke plekken voordat het misgaat.</p><div class="zin"><q>Spreek mijn plan tegen: … Geef de drie sterkste argumenten tegen en zeg wat ik daaraan kan doen.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.ru.nl/onderzoek/onderzoeksnieuws/fraai-taalgebruik-maakt-hallucinerende-chatbot-net-zo-geloofwaardig-als-foutloze-variant">Onderzoek van de Radboud Universiteit over mooi taalgebruik en fouten</a></p></li>
-      <li><h3>Maak van een rommelige spraaknotitie een nette checklist</h3><p>Praat of typ alles wat je in je hoofd hebt, in willekeurige volgorde. De chatbot zet het in een lijst die je kunt afvinken.</p><div class="zin"><q>Hieronder staat een rommelige notitie. Maak er een nette checklist van, gesorteerd op dag, en laat niets weg. Zet een vraagteken bij wat onduidelijk is. Notitie: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
-      <li><h3>Laat iets op drie niveaus uitleggen</h3><p>Snap je het niet meteen? Vraag om dezelfde uitleg op drie niveaus en begin bij het niveau dat past. Zo groei je rustig mee.</p><div class="zin"><q>Leg … uit op drie niveaus: voor een kind van tien, voor een volwassene die er niets van weet en diepgaand met de belangrijkste details. Laat mij daarna kiezen.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-      <li><h3>Oefen een lastig gesprek</h3><p>Wil je iets moeilijks zeggen, bijvoorbeeld tegen een buurman of bij een loket? Laat de chatbot de ander spelen en oefen rustig, zo vaak je wilt. Gebruik verzonnen namen en geen echte gegevens.</p><div class="zin"><q>Speel een buurman die vaak laat muziek draait. Ik oefen een rustig gesprek. Reageer zoals hij waarschijnlijk doet en geef me na afloop drie tips.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://openai.com/index/how-people-are-using-chatgpt/">Onderzoek naar wat mensen met een chatbot doen (OpenAI, in het Engels)</a></p></li>
-      <li><h3>Laat jezelf overhoren in plaats van antwoorden te krijgen</h3><p>Onderzoek laat zien dat je meer leert als de chatbot vragen stelt en hints geeft dan als hij alleen antwoorden geeft. Probeer het zelf eerst, dan onthoud je meer.</p><div class="zin"><q>Overhoor mij over …, één vraag tegelijk. Geef het antwoord niet vooraf. Geef alleen een hint als ik erom vraag en zeg na mijn antwoord wat goed en wat fout was.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.welingelichtekringen.nl/tech/chatgpt-dommer-denkvermogen-onderzoek">Maakt een chatbot je dommer? Drie onderzoeken op een rij</a></p></li>
-      <li><h3>Laat fouten zoeken zonder dat de chatbot je tekst herschrijft</h3><p>Schrijf je zelf en wil je het blijven leren? Laat de chatbot alleen aanwijzen wat beter kan. Jij past het zelf aan, dan blijft het jouw tekst.</p><div class="zin"><q>Lees mijn tekst en markeer alleen wat onduidelijk of fout is. Herschrijf niets. Zeg bij elk punt waarom. De tekst: …</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://www.welingelichtekringen.nl/tech/chatgpt-dommer-denkvermogen-onderzoek">Maakt een chatbot je dommer? Drie onderzoeken op een rij</a></p></li>
-      <li><h3>Maak een foto van je koelkast en laat maaltijden bedenken</h3><p>Fotografeer wat je in huis hebt. De chatbot bedenkt wat je daarmee kunt maken, zonder dat je extra boodschappen hoeft te doen. Een chatbot ziet niet alles op een foto, dus zeg wat er nog meer staat.</p><div class="zin"><q>Dit staat er in mijn koelkast (foto). Bedenk drie snelle maaltijden zonder extra boodschappen en zeg welke dingen je niet goed kon zien.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://internationalaisafetyreport.org/publication/2026-report-executive-summary">Internationaal rapport over kunstmatige intelligentie, 2026 (in het Engels)</a></p></li>
-      <li><h3>Leg het uit met iets wat je al kent</h3><p>Vraag om een vergelijking met iets uit jouw leven, zoals koken, voetbal of tuinieren. En vraag erbij waar de vergelijking niet klopt.</p><div class="zin"><q>Leg … uit met een vergelijking uit het koken. Zeg ook waar de vergelijking niet helemaal klopt.</q><button type="button" class="kopieer">Kopieer</button></div><p class="tipbron">Bron: <a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a></p></li>
-    </ol>
-  </section>
-
-  <section id="startzinnen">
-    <h2>Startzinnen om te kopiëren</h2>
-    <p>Kopieer een zin en vul je eigen onderwerp in op de puntjes.</p>
-    <div class="zin"><q>Leer, bestudeer en zoek het tot op de bodem uit: … Geef bronnen met links.</q><button type="button" class="kopieer">Kopieer</button></div>
-    <div class="zin"><q>Leg … uit in eenvoudig Nederlands, kort en met een voorbeeld.</q><button type="button" class="kopieer">Kopieer</button></div>
-    <div class="zin"><q>Maak eerst een kort plan en een tijdschatting met bereik. Begin nog niet.</q><button type="button" class="kopieer">Kopieer</button></div>
-    <div class="zin"><q>Controleer dit twee keer en zeg wat je niet zeker weet.</q><button type="button" class="kopieer">Kopieer</button></div>
-  </section>
-
-  <section id="snelwoorden">
-    <h2>Korte woordjes op de iPhone</h2>
-    <p>Je iPhone heeft een ingebouwde functie: <strong>Tekstvervanging</strong>. Je typt een kort woordje, bijvoorbeeld <code>lltb</code>, en je iPhone maakt er een hele startzin van.</p>
-    <ol>
-      <li>Open <strong>Instellingen</strong>.</li>
-      <li>Tik op <strong>Algemeen</strong> en daarna op <strong>Toetsenbord</strong>.</li>
-      <li>Tik op <strong>Tekstvervanging</strong> en rechtsboven op <strong>+</strong>.</li>
-      <li>Bij <strong>Zin</strong> plak je de startzin. Bij <strong>Snelkoppeling</strong> typ je het korte woordje.</li>
-      <li>Tik op <strong>Bewaar</strong>. Herhaal dit voor elk woordje dat je wilt.</li>
-    </ol>
-    <p>Gebruik: typ het woordje in je chatbot-app en tik op de spatiebalk. Typ daarna je vraag erachter.</p>
-    <div class="tabelwrap">
-    <table>
-      <thead><tr><th>Snelwoord</th><th>Zin die het wordt</th></tr></thead>
-      <tbody>
-        <tr><td><code>lltb</code></td><td>Leer, bestudeer en zoek het tot op de bodem uit:</td></tr>
-        <tr><td><code>bbrn</code></td><td>Geef bij je antwoord de bronnen, met links die ik zelf kan openen. Mijn vraag:</td></tr>
-        <tr><td><code>tdsb</code></td><td>Schat eerst hoe lang dit duurt, geef een bereik (van-tot) en zeg erbij hoe zeker je bent. Mijn klus:</td></tr>
-        <tr><td><code>dbcl</code></td><td>Controleer je antwoord nog een keer op een andere manier en zeg wat je niet zeker weet. Mijn vraag:</td></tr>
-        <tr><td><code>mldk</code></td><td>Als iets niet lukt, meld dat meteen en zeg wat je geprobeerd hebt. Mijn klus:</td></tr>
-        <tr><td><code>gpvg</code></td><td>Ik deel geen privégegevens. Gebruik alleen wat ik hieronder schrijf en vraag niet naar meer. Mijn vraag:</td></tr>
-        <tr><td><code>ntvl</code></td><td>Leg het uit in eenvoudige taal, met korte zinnen, alsof ik het voor het eerst hoor. Mijn vraag:</td></tr>
-        <tr><td><code>stpp</code></td><td>Geef het antwoord stap voor stap, genummerd, en wacht na elke stap op mijn akkoord. Mijn vraag:</td></tr>
-        <tr><td><code>tgnb</code></td><td>Geef ook een argument tegen je eigen antwoord: wat kan er misgaan of fout zijn? Mijn vraag:</td></tr>
-        <tr><td><code>vgsl</code></td><td>Stel mij eerst vragen als iets onduidelijk is, voordat je gaat antwoorden. Mijn vraag:</td></tr>
-        <tr><td><code>smvt</code></td><td>Vat samen in maximaal 5 punten en zet het belangrijkste bovenaan. De tekst:</td></tr>
-        <tr><td><code>vrbt</code></td><td>Lees je eigen antwoord kritisch na, verbeter het en laat zien wat je veranderd hebt. Mijn vraag:</td></tr>
-      </tbody>
-    </table>
+  <!-- SNEL OVERZICHT -->
+  <section id="overzicht">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Eerlijk &amp; duidelijk</div>
+        <h2>Waar is AI sterk in, en waar let jij op?</h2>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--ok)">Hier schittert AI</div>
+        <h3 style="margin:4px 0 0;font-size:1.3rem">Superhandig voor elke dag</h3>
+        <ul class="compare-list">
+          <li><strong>Brieven &amp; appjes:</strong> Netjes, vriendelijk en zonder spelfouten schrijven.</li>
+          <li><strong>Makkelijk uitleggen:</strong> Moeilijke woorden vertalen naar normaal Nederlands.</li>
+          <li><strong>Ideeën bedenken:</strong> Cadeautips, feestjes, recepten en leuke uitjes.</li>
+          <li><strong>Plannen maken:</strong> Boodschappenlijstjes, weekmenu's en stappenplannen.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--gold-bright)">Hier blijf jij de baas</div>
+        <h3 style="margin:4px 0 0;font-size:1.3rem">Even zelf opletten</h3>
+        <ul class="compare-list">
+          <li><strong>Feiten &amp; nieuws:</strong> Check belangrijke cijfers, data en prijzen altijd zelf.</li>
+          <li><strong>Gezondheid &amp; geld:</strong> Gebruik AI voor uitleg, niet als dokter of adviseur.</li>
+          <li><strong>Privé-dingen:</strong> Typ nooit wachtwoorden, pincodes of banknummers in een chat.</li>
+          <li><strong>Mooi klinken ≠ kloppen:</strong> Vraag gerust door als iets te mooi klinkt om waar te zijn.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section id="niet">
-    <h2>Wat je niet moet doen</h2>
-    <ul class="niet">
-      <li>Geen persoonlijke of geheime gegevens in een chatbot zetten, en ook geen foto's van andere mensen.</li>
-      <li>Niet alles geloven zonder na te kijken. Een chatbot kan dingen verzinnen die echt lijken.</li>
-      <li>Een chatbot niet gebruiken als arts of advocaat. Vraag bij gezondheid of recht een deskundige.</li>
-      <li>De chatbot niets laten versturen, kopen of verwijderen zonder dat je het zelf goedkeurt.</li>
-      <li>Niet veel wensen door elkaar typen. Doe er één, of zeg duidelijk dat er iets bij komt.</li>
-      <li>Niet opgeven als het eerste antwoord niet goed is. Vraag door of stel de vraag anders.</li>
-    </ul>
-  </section>
+  <footer>
+    <div>© 2026 <strong>Terri Van der Wende</strong> • Alle rechten voorbehouden</div>
+    <div>Gebouwd met <strong>Code taal 58</strong> • Eenvoudig Nederlands voor iedereen</div>
+  </footer>
 
-  <section id="installeren" class="installeren">
-    <h2>Zet deze tips op je beginscherm</h2>
-    <p>Dan open je de tips met één tik, als een app. Ze werken ook zonder internet.</p>
-    <button type="button" id="instalknop" class="knop" hidden>Installeren</button>
-    <h3>iPhone</h3>
-    <ol>
-      <li>Open deze pagina in Safari.</li>
-      <li>Tik onderin op <strong>Deel</strong> (het vierkantje met de pijl omhoog).</li>
-      <li>Kies <strong>Zet op beginscherm</strong>.</li>
-      <li>Tik op <strong>Voeg toe</strong>.</li>
-    </ol>
-    <h3>Android</h3>
-    <ol>
-      <li>Tik op de knop <strong>Installeren</strong> hierboven, als die er staat.</li>
-      <li>Staat die er niet? Tik rechtsboven op het menu (drie puntjes) en kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</li>
-    </ol>
-    <p id="installstatus" class="status" aria-live="polite"></p>
-  </section>
-
-  <section id="bronnen">
-    <h2>Gratis cursussen en bronnen</h2>
-    <ul class="bronlijst">
-      <li><a href="https://www.elementsofai.nl/">Gratis cursus over kunstmatige intelligentie (in het Nederlands)</a><br>Gratis cursus van de Universiteit van Helsinki, zonder wiskunde of programmeren.</li>
-      <li><a href="https://help.openai.com/nl-nl/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Tips voor goede vragen aan een chatbot</a><br>OpenAI Helpcentrum, in het Nederlands.</li>
-      <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Prompt engineering overview</a><br>Anthropic, in het Engels en wat technischer.</li>
-      <li><a href="https://www.ai-cursus.nl/">Nationale cursus over kunstmatige intelligentie</a><br>Gratis Nederlandse basiscursus in negen korte lessen.</li>
-      <li><a href="https://gratiscursusai.nl/">Gratis cursus voor beginners</a><br>Negen korte lessen voor beginners, in gewone taal, zonder account.</li>
-      <li><a href="https://jouwaigids.nl/">Jouw gids voor kunstmatige intelligentie</a><br>Kunstmatige intelligentie uitgelegd in begrijpelijke taal, voor beginners.</li>
-    </ul>
-    <p>Tip uit deze bronnen: wees zo specifiek mogelijk over wat je wilt, hoe lang het antwoord moet zijn en in welke vorm. Dat past bij tip 2.</p>
-  </section>
 </main>
 
-<footer>
-  <p>De bronnen hierboven zijn van hun eigen makers.</p>
-  <p>Deze website gebruikt geen cookies. Je keuzes blijven alleen op je eigen toestel. Alleen als je op de knop van de leer-app drukt, wordt dat anoniem geteld, zonder naam en zonder IP-adres. <a href="wendetaal/privacy.html">Lees de privacyverklaring</a>.</p>
-  <p>Deze site is gemaakt met hulp van een slimme computerassistent (kunstmatige intelligentie).</p>
-  <p>Automatische update staat aan: een nieuwe versie wordt rustig klaargezet en gebruikt zodra je de pagina opnieuw opent of terugkomt. De pagina herlaadt nooit zelf terwijl je leest.</p>
-  <p>© 2026 Terri Van der Wende. Alle rechten voorbehouden.</p>
-</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Gekopieerd! Plak nu in je chatbot ✓</div>
 
-<div id="kaartScherm" class="kaartscherm" hidden>
-  <div class="kaart" role="dialog" aria-modal="true" aria-labelledby="kaartTitel">
-    <h2 id="kaartTitel"></h2>
-    <div id="kaartInhoud"></div>
-    <button type="button" class="kopieer" id="kaartSluit">Sluiten</button>
-  </div>
-</div>
-
-<script src="tekstcontrole.js" defer></script>
-<script src="app.js" defer></script>
-<script src="studio.js" defer></script>
-<script src="opbouw.js" defer></script>
-  <script>
-  // Knop "Naar de tips": rustig naar de kop van de tips, en de focus gaat mee naar die kop.
-  (function () {
-    var knop = document.getElementById("tipsknop");
-    var kop = document.querySelector("#tips h2");
-    if (!knop || !kop) return;
-    knop.addEventListener("click", function (e) {
-      e.preventDefault();
-      var stil = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var doel = document.getElementById("tips");
-      doel.scrollIntoView({ behavior: stil ? "auto" : "smooth", block: "start" });
-      kop.focus({ preventScroll: true });
-      if (window.history && history.replaceState) history.replaceState(null, "", "#tips");
-    });
-  })();
-  </script>
-<script src="bezoekers.js"></script>
 <script>
-(function () { if (!window.Bezoekers) return; Bezoekers.init({goatcounter: "wendetaal", app: "site", versie: "site", fouten: false, onderdelen: false}); document.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest('a.wendetaalknop[href="./wendetaal/"]'); if (!a) return;
-    /* Opent de link in een nieuw tabblad? Dan blijft deze pagina open en kan de telling hier meteen. */
-    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || (a.target && a.target !== "_self")) { Bezoekers.tel("knop-leerapp"); return; }
-    /* Anders gaat deze pagina weg en zou het verzoek worden afgebroken: de leer-app telt de klik zelf. Alleen een vlaggetje in dit tabblad, geen cookie. */
-    try { sessionStorage.setItem("bezoekers_knop_leerapp", "1"); } catch (e) { /* geen opslag: dan niet geteld */ }
-  }, true); })();
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1. CODE TAAL 58 — ECHTE 3D PBR / HDRI STUDIO HERO (WEBGL)
+        Mathematisch gladde SDF-raymarching (0% low-poly),
+        Schlick-Fresnel, GGX-glans, ACES Filmic, 60 FPS,
+        Mobiel- en desktop-veilig (60 FPS, DPR max 1.75).
+     ========================================================= */
+  var canvas = document.getElementById("heroCanvas");
+  var ptrX = 0.0, ptrY = 0.0, tgtX = 0.0, tgtY = 0.0;
+
+  window.addEventListener("pointermove", function(e){
+    tgtX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2.0;
+    tgtY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2.0;
+  }, { passive: true });
+
+  function initHero3D(){
+    if (!canvas) return;
+    var gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" });
+    if (!gl) { initHero2DFallback(); return; }
+
+    var vsSrc = [
+      "attribute vec2 p;",
+      "varying vec2 vUv;",
+      "void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }"
+    ].join("\n");
+
+    var fsSrc = [
+      "precision highp float;",
+      "varying vec2 vUv;",
+      "uniform vec2 uRes;",
+      "uniform float uTime;",
+      "uniform vec2 uPtr;",
+      "",
+      "mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }",
+      "",
+      "float sdTorus(vec3 p, vec2 t){ vec2 q = vec2(length(p.xz)-t.x, p.y); return length(q)-t.y; }",
+      "",
+      "vec2 mapScene(vec3 p){",
+      "  // Verschuif object iets naar rechts op desktop",
+      "  float shiftX = (uRes.x > uRes.y) ? -1.05 : 0.0;",
+      "  p.x += shiftX;",
+      "  p.yz *= rot(uPtr.y * 0.25);",
+      "  p.xz *= rot(uPtr.x * 0.35);",
+      "",
+      "  // 1. Centrale spiegelende 24k Goud + Obsidian kernbol",
+      "  float breathe = 0.025 * sin(uTime * 1.4);",
+      "  float dSphere = length(p) - (0.78 + breathe);",
+      "  vec2 res = vec2(dSphere, 1.0);",
+      "",
+      "  // 2. Binnenste geborstelde chroom-titanium ring",
+      "  vec3 p1 = p;",
+      "  p1.xy *= rot(uTime * 0.42 + 0.55);",
+      "  p1.yz *= rot(0.95 + sin(uTime * 0.3)*0.12);",
+      "  float dRing1 = sdTorus(p1, vec2(1.18, 0.052));",
+      "  if (dRing1 < res.x) res = vec2(dRing1, 2.0);",
+      "",
+      "  // 3. Buitenste 24k gouden precisierring",
+      "  vec3 p2 = p;",
+      "  p2.xz *= rot(-uTime * 0.31);",
+      "  p2.xy *= rot(1.18);",
+      "  float dRing2 = sdTorus(p2, vec2(1.48, 0.036));",
+      "  if (dRing2 < res.x) res = vec2(dRing2, 3.0);",
+      "",
+      "  // 4. Zwevende cyaan-saffier energie-orb",
+      "  vec3 orbPos = vec3(cos(uTime*0.85)*1.48, sin(uTime*0.65)*0.55, sin(uTime*0.85)*1.48);",
+      "  float dOrb = length(p - orbPos) - 0.11;",
+      "  if (dOrb < res.x) res = vec2(dOrb, 4.0);",
+      "",
+      "  return res;",
+      "}",
+      "",
+      "vec3 calcNormal(vec3 p){",
+      "  vec2 e = vec2(0.0022, -0.0022);",
+      "  return normalize(",
+      "    e.xyy * mapScene(p + e.xyy).x +",
+      "    e.yyx * mapScene(p + e.yyx).x +",
+      "    e.yxy * mapScene(p + e.yxy).x +",
+      "    e.xxx * mapScene(p + e.xxx).x",
+      "  );",
+      "}",
+      "",
+      "vec3 studioHDRI(vec3 d){",
+      "  vec3 base = mix(vec3(0.018, 0.025, 0.040), vec3(0.06, 0.085, 0.13), clamp(d.y*0.5+0.5, 0.0, 1.0));",
+      "  // Warme 24k gouden softbox linksboven",
+      "  float key = pow(max(dot(d, normalize(vec3(0.55, 0.72, 0.42))), 0.0), 18.0);",
+      "  // Elektrisch cyaan randlicht rechts",
+      "  float rim = pow(max(dot(d, normalize(vec3(-0.75, 0.25, -0.60))), 0.0), 14.0);",
+      "  // Witte studio-strip reflectie",
+      "  float strip = smoothstep(0.92, 0.995, abs(d.y * 0.7 + d.x * 0.7));",
+      "  return base + vec3(1.55, 1.12, 0.55) * key * 1.45 + vec3(0.22, 0.85, 1.15) * rim * 1.1 + vec3(0.9, 0.95, 1.0) * strip * 0.65;",
+      "}",
+      "",
+      "vec3 acesFilmic(vec3 x){",
+      "  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);",
+      "}",
+      "",
+      "void main(){",
+      "  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;",
+      "  vec3 ro = vec3(0.0, 0.0, 3.65);",
+      "  vec3 rd = normalize(vec3(uv, -1.48));",
+      "",
+      "  float t = 0.0;",
+      "  float matId = -1.0;",
+      "  for (int i = 0; i < 48; i++){",
+      "    vec3 p = ro + rd * t;",
+      "    vec2 h = mapScene(p);",
+      "    if (h.x < 0.002){ matId = h.y; break; }",
+      "    t += h.x;",
+      "    if (t > 9.0) break;",
+      "  }",
+      "",
+      "  vec3 col = studioHDRI(rd) * 0.42;",
+      "  // Subtiele achtergrond-gloed",
+      "  col += vec3(0.95, 0.65, 0.22) * exp(-length(uv - vec2(0.28, 0.04)) * 2.6) * 0.18;",
+      "  col += vec3(0.18, 0.78, 1.0) * exp(-length(uv - vec2(-0.15, -0.22)) * 3.1) * 0.10;",
+      "",
+      "  if (matId > 0.0){",
+      "    vec3 p = ro + rd * t;",
+      "    vec3 n = calcNormal(p);",
+      "    vec3 v = -rd;",
+      "    vec3 r = reflect(rd, n);",
+      "    float ndotv = max(dot(n, v), 0.0);",
+      "    // Schlick-Fresnel",
+      "    float fres = 0.04 + 0.96 * pow(1.0 - ndotv, 5.0);",
+      "    vec3 env = studioHDRI(r);",
+      "",
+      "    if (matId < 1.5){",
+      "      // Obsidian-titanium met gouden aders & saffierglans",
+      "      float band = smoothstep(0.62, 0.96, sin(p.y * 8.0 + uTime * 1.1) * 0.5 + 0.5);",
+      "      vec3 albedo = mix(vec3(0.05, 0.07, 0.11), vec3(0.85, 0.58, 0.18), band * 0.42);",
+      "      col = albedo * 0.35 + env * mix(vec3(0.75, 0.84, 0.96), vec3(1.0, 0.82, 0.46), 0.55) * (0.55 + 0.75 * fres);",
+      "    } else if (matId < 2.5){",
+      "      // Spiegelend geborsteld chroomstaal",
+      "      col = vec3(0.08, 0.10, 0.14) + env * vec3(0.92, 0.96, 1.0) * (0.7 + 0.5 * fres);",
+      "    } else if (matId < 3.5){",
+      "      // 24-karaats gepolijst goud",
+      "      col = vec3(0.18, 0.11, 0.02) + env * vec3(1.15, 0.82, 0.36) * (0.75 + 0.55 * fres);",
+      "    } else {",
+      "      // Elektrisch cyaan saffier-orb",
+      "      col = vec3(0.25, 0.92, 1.15) * (1.2 + fres) + env * 0.4;",
+      "    }",
+      "  }",
+      "",
+      "  col = acesFilmic(col);",
+      "  col = pow(col, vec3(1.0 / 2.2));",
+      "  gl_FragColor = vec4(col, 1.0);",
+      "}"
+    ].join("\n");
+
+    function compile(type, src){
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+      return s;
+    }
+
+    var vs = compile(gl.VERTEX_SHADER, vsSrc);
+    var fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) { initHero2DFallback(); return; }
+
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { initHero2DFallback(); return; }
+    gl.useProgram(prog);
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var locP = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(locP);
+    gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+
+    var uRes = gl.getUniformLocation(prog, "uRes");
+    var uTime = gl.getUniformLocation(prog, "uTime");
+    var uPtr = gl.getUniformLocation(prog, "uPtr");
+
+    function resize(){
+      var rect = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.max(2, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(2, Math.floor(rect.height * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    var start = performance.now();
+    function frame(now){
+      ptrX += (tgtX - ptrX) * 0.05;
+      ptrY += (tgtY - ptrY) * 0.05;
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, (now - start) * 0.001);
+      gl.uniform2f(uPtr, ptrX, ptrY);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function initHero2DFallback(){
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    function draw(now){
+      var rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(2, rect.width);
+      canvas.height = Math.max(2, rect.height);
+      var w = canvas.width, h = canvas.height, t = now * 0.001;
+      var cx = w * 0.74, cy = h * 0.5, r = Math.min(w, h) * 0.28;
+      ctx.fillStyle = "#06090F";
+      ctx.fillRect(0, 0, w, h);
+      var g = ctx.createRadialGradient(cx - r*0.3, cy - r*0.3, r*0.08, cx, cy, r);
+      g.addColorStop(0, "#FFF1C9");
+      g.addColorStop(0.35, "#F5B041");
+      g.addColorStop(0.75, "#172030");
+      g.addColorStop(1, "#05070A");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy + Math.sin(t)*6, r, 0, Math.PI*2);
+      ctx.fill();
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+  initHero3D();
+
+  /* =========================================================
+     2. KOPIEER-HULP + TOAST
+     ========================================================= */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg || "Gekopieerd! Plak nu in je chatbot ✓";
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function copyText(text, onDone){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        showToast("Gekopieerd! Plak nu in je chatbot ✓");
+        if (onDone) onDone();
+      }).catch(function(){ fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+  function fallbackCopy(text, onDone){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+    showToast("Gekopieerd! Plak nu in je chatbot ✓");
+    if (onDone) onDone();
+  }
+
+  /* =========================================================
+     3. 1-KLIK VRAAG-BOUWER
+     ========================================================= */
+  var currentCat = "brief";
+  var currentTone = "makkelijk";
+  var topicInput = document.getElementById("topicInput");
+  var promptOutput = document.getElementById("promptOutput");
+  var builderStatus = document.getElementById("builderStatus");
+
+  var defaultTopics = {
+    brief: "een vriendelijk bedankje voor mijn buren",
+    idee: "een leuk en betaalbaar cadeau voor een verjaardag",
+    uitleg: "hoe zonnepanelen werken",
+    plaatje: "een stoere sportwagen in de regen bij nacht met gouden licht",
+    koken: "een makkelijk avondeten voor 4 personen in 20 minuten"
+  };
+
+  var surprises = [
+    { cat: "brief", topic: "een aardig berichtje om iemand beterschap te wensen" },
+    { cat: "idee", topic: "5 leuke uitjes voor een regenachtige zondag" },
+    { cat: "uitleg", topic: "hoe een smartwatch je hartslag meet" },
+    { cat: "plaatje", topic: "een gezellige boomhut in het bos bij zonsondergang, fotorealistisch" },
+    { cat: "koken", topic: "een lekkere pasta met kip en groente zonder pakjes" }
+  ];
+  var surpriseIdx = 0;
+
+  var toneMap = {
+    makkelijk: "Schrijf in heel makkelijk Nederlands, met korte zinnen die iedereen meteen snapt.",
+    vriendelijk: "Schrijf warm, vrolijk en vriendelijk.",
+    kort: "Houd het superkort en overzichtelijk met duidelijke puntjes.",
+    grappig: "Maak het gezellig met een leuke, luchtige grap erin."
+  };
+
+  function buildPrompt(){
+    var topic = (topicInput.value || "").trim() || defaultTopics[currentCat];
+    var tone = toneMap[currentTone] || toneMap.makkelijk;
+    var text = "";
+    if (currentCat === "brief") {
+      text = "Schrijf een duidelijke tekst of brief over: " + topic + ". " + tone + " Geef me meteen 2 versies waaruit ik kan kiezen.";
+    } else if (currentCat === "idee") {
+      text = "Bedenk 5 originele en makkelijke ideeën voor: " + topic + ". " + tone + " Zet er bij elk idee in 1 zin bij waarom het leuk is.";
+    } else if (currentCat === "uitleg") {
+      text = "Leg stap voor stap uit: " + topic + ". " + tone + " Gebruik geen moeilijke vakwoorden en geef 1 herkenbaar voorbeeld uit het dagelijks leven.";
+    } else if (currentCat === "plaatje") {
+      text = "Maak een haarscherpe, fotorealistische beschrijving voor een plaatje van: " + topic + ". Zorg voor echt licht, mooie reflecties en geen speelgoed-stijl. " + tone;
+    } else {
+      text = "Maak een supermakkelijk plan of recept voor: " + topic + ". " + tone + " Geef eerst een kort boodschappenlijstje en daarna makkelijke stapjes van 1 tot 5.";
+    }
+    promptOutput.textContent = text;
+    return text;
+  }
+
+  document.getElementById("catGrid").addEventListener("click", function(e){
+    var btn = e.target.closest(".cat-btn");
+    if (!btn) return;
+    currentCat = btn.getAttribute("data-cat");
+    var all = document.querySelectorAll(".cat-btn");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+    buildPrompt();
+  });
+
+  document.getElementById("toneRow").addEventListener("click", function(e){
+    var btn = e.target.closest(".tone-btn");
+    if (!btn) return;
+    currentTone = btn.getAttribute("data-tone");
+    var all = document.querySelectorAll(".tone-btn");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+    buildPrompt();
+  });
+
+  topicInput.addEventListener("input", buildPrompt);
+
+  document.getElementById("copyBuilderBtn").addEventListener("click", function(){
+    copyText(buildPrompt(), function(){
+      builderStatus.classList.add("show");
+      setTimeout(function(){ builderStatus.classList.remove("show"); }, 2400);
+    });
+  });
+
+  document.getElementById("surpriseBtn").addEventListener("click", function(){
+    var s = surprises[surpriseIdx % surprises.length];
+    surpriseIdx++;
+    currentCat = s.cat;
+    topicInput.value = s.topic;
+    var all = document.querySelectorAll(".cat-btn");
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.toggle("active", all[i].getAttribute("data-cat") === currentCat);
+    }
+    buildPrompt();
+  });
+
+  buildPrompt();
+
+  /* =========================================================
+     4. DAGELIJKSE GOUDEN TIP
+     ========================================================= */
+  var dailyTips = [
+    {
+      title: "Laat de chatbot eerst 3 vragen aan jou stellen",
+      body: "Weet je niet precies hoe je moet beginnen? Laat de AI jou helpen! Dan krijg je daarna in één keer het perfecte antwoord.",
+      quote: "Ik wil hulp bij [jouw onderwerp]. Stel mij eerst 3 korte vragen voordat je antwoord geeft."
+    },
+    {
+      title: "Vraag altijd om 'korte zinnen, geen moeilijke woorden'",
+      body: "Soms praat een chatbot een beetje te chique. Met één extra zinnetje leest het antwoord ineens heerlijk makkelijk weg.",
+      quote: "Leg dit opnieuw uit in heel makkelijk Nederlands, alsof je het aan een kind van 10 vertelt."
+    },
+    {
+      title: "Vraag om 3 verschillende keuzes",
+      body: "Eén antwoord is leuk, maar uit drie keuzes kun je meteen de allerbeste pikken. Dat bespaart veel tijd!",
+      quote: "Geef mij 3 verschillende versies: één kort, één warm en vriendelijk, en één extra stoer."
+    },
+    {
+      title: "Laat je eigen tekst even oppoetsen",
+      body: "Heb je zelf al iets getypt maar twijfel je over de spelling of toon? Plak het erin en laat AI het netjes maken.",
+      quote: "Kijk mijn tekst hieronder na op spelfouten en maak hem iets vlotter, maar houd het wel echt van mij:"
+    },
+    {
+      title: "Zeg gewoon: 'Maak het korter!'",
+      body: "Krijg je een lap tekst terug waar je geen zin in hebt? Zeg gewoon dat het in 5 korte puntjes moet.",
+      quote: "Dit is te lang. Vat het samen in maximaal 5 korte puntjes van één zin."
+    }
+  ];
+
+  var dayIndex = Math.floor(Date.now() / 86400000) % dailyTips.length;
+  function renderDaily(){
+    var item = dailyTips[dayIndex];
+    document.getElementById("dailyCounter").textContent = "Gouden Tip " + (dayIndex + 1) + " van " + dailyTips.length;
+    document.getElementById("dailyTitle").textContent = item.title;
+    document.getElementById("dailyBody").textContent = item.body;
+    document.getElementById("dailyQuote").textContent = "“" + item.quote + "”";
+  }
+  document.getElementById("nextDailyBtn").addEventListener("click", function(){
+    dayIndex = (dayIndex + 1) % dailyTips.length;
+    renderDaily();
+  });
+  document.getElementById("copyDailyBtn").addEventListener("click", function(){
+    copyText(dailyTips[dayIndex].quote);
+  });
+  renderDaily();
+
+  /* =========================================================
+     5. 12 GOUDEN TIPS + SPELENDERWIJS LEER-BALKJE
+     ========================================================= */
+  var tipsData = [
+    {
+      id: "t1",
+      title: "Zeg wat je wilt en voor wie",
+      body: "Vertel kort wie het gaat lezen. Dan kiest de chatbot meteen de juiste toon.",
+      example: "Schrijf een kort en vrolijk appje voor mijn buurvrouw om haar te bedanken voor de taart."
+    },
+    {
+      id: "t2",
+      title: "Houd het kort en simpel",
+      body: "Vraag gerust om korte zinnen. Zo krijg je geen saai boekwerk maar een helder antwoord.",
+      example: "Geef antwoord in maximaal 5 korte puntjes zonder moeilijke woorden."
+    },
+    {
+      id: "t3",
+      title: "Laat eerst vragen aan jou stellen",
+      body: "Twijfel je wat je allemaal moet vertellen? Laat de chatbot jou even interviewen.",
+      example: "Ik wil een feestje plannen. Stel mij eerst 3 makkelijke vragen zodat je mij goed kunt helpen."
+    },
+    {
+      id: "t4",
+      title: "Vraag om 3 voorbeelden",
+      body: "Met voorbeelden zie je meteen wat er kan en kies je zo jouw favoriet.",
+      example: "Geef mij 3 makkelijke voorbeelden van een leuke tekst op een verjaardagskaart."
+    },
+    {
+      id: "t5",
+      title: "Geef een beetje extra uitleg mee",
+      body: "Hoe meer de chatbot weet (bijv. tijd, budget of smaak), hoe beter het resultaat.",
+      example: "Bedenk een makkelijk recept voor 2 personen, zonder vis, klaar binnen 20 minuten."
+    },
+    {
+      id: "t6",
+      title: "Eén vraag tegelijk werkt het best",
+      body: "Stel niet vijf grote vragen door elkaar. Stap voor stap krijg je veel betere antwoorden.",
+      example: "We doen het stap voor stap. Help mij eerst alleen met een goed idee voor de titel."
+    },
+    {
+      id: "t7",
+      title: "Vraag gewoon door!",
+      body: "Is het eerste antwoord nog niet helemaal top? Zeg eerlijk wat er anders mag.",
+      example: "Bijna goed! Maak het iets warmer en haal de laatste zin weg."
+    },
+    {
+      id: "t8",
+      title: "Vraag om een stappenplan",
+      body: "Moet je iets nieuws doen? Een lijstje van stap 1 tot 5 maakt alles direct overzichtelijk.",
+      example: "Maak een makkelijk stappenplan van 5 stappen om mijn schuur snel op te ruimen."
+    },
+    {
+      id: "t9",
+      title: "Laat je eigen tekst nakijken",
+      body: "Handig voor een belangrijke e-mail of brief. Je eigen verhaal blijft staan, maar zonder foutjes.",
+      example: "Verbeter alleen de spelfouten in mijn tekst hieronder en houd mijn eigen stijl:"
+    },
+    {
+      id: "t10",
+      title: "Vraag om eerlijkheid (niet gokken)",
+      body: "Een chatbot wil je graag helpen en gokt soms. Zeg erbij dat hij eerlijk moet zijn.",
+      example: "Als je iets niet zeker weet, zeg dat dan eerlijk en verzin niets erbij."
+    },
+    {
+      id: "t11",
+      title: "Controleer belangrijke feiten zelf",
+      body: "Check openingstijden, prijzen, regels of medisch nieuws altijd even op een echte website.",
+      example: "Geef mij een korte uitleg en vertel erbij waar ik dit zelf even kan controleren."
+    },
+    {
+      id: "t12",
+      title: "Houd je privégegevens voor jezelf",
+      body: "Typ nooit wachtwoorden, pincodes, bankrekeningen of burgerservicenummers in een chatbot.",
+      example: "Schrijf een voorbeeldbrief met [NAAM] en [ADRES], dan vul ik die zelf later in."
+    }
+  ];
+
+  var STORAGE_KEY = "ct58_ai_tips_done_v1";
+  var doneMap = {};
+  try {
+    doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+  } catch(e){ doneMap = {}; }
+
+  function saveDone(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch(e){}
+  }
+
+  function updateProgress(pulse){
+    var count = 0;
+    for (var i = 0; i < tipsData.length; i++) {
+      if (doneMap[tipsData[i].id]) count++;
+    }
+    var pct = Math.round((count / tipsData.length) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressCount").textContent = count + " / " + tipsData.length;
+
+    var rank = "Startklaar";
+    if (count >= 12) rank = "Gouden Meester ★";
+    else if (count >= 8) rank = "AI-Kenner";
+    else if (count >= 4) rank = "Slimme Starter";
+    else if (count >= 1) rank = "Lekker bezig!";
+    document.getElementById("rankLabel").textContent = rank;
+
+    if (pulse) {
+      var pill = document.getElementById("progressPill");
+      pill.classList.remove("glow");
+      void pill.offsetWidth;
+      pill.classList.add("glow");
+    }
+  }
+
+  var tipsGrid = document.getElementById("tipsGrid");
+  function renderTips(){
+    tipsGrid.innerHTML = "";
+    for (var i = 0; i < tipsData.length; i++) {
+      (function(tip, idx){
+        var isDone = !!doneMap[tip.id];
+        var card = document.createElement("article");
+        card.className = "card tip-card" + (isDone ? " done" : "");
+
+        var top = document.createElement("div");
+        top.className = "tip-top";
+
+        var num = document.createElement("span");
+        num.className = "tip-num";
+        num.textContent = "Tip " + (idx + 1);
+
+        var chk = document.createElement("button");
+        chk.type = "button";
+        chk.className = "check-btn";
+        chk.textContent = isDone ? "Snap ik! ✓" : "Vink af";
+        chk.addEventListener("click", function(){
+          doneMap[tip.id] = !doneMap[tip.id];
+          saveDone();
+          card.classList.toggle("done", !!doneMap[tip.id]);
+          chk.textContent = doneMap[tip.id] ? "Snap ik! ✓" : "Vink af";
+          updateProgress(true);
+          if (doneMap[tip.id]) showToast("Lekker bezig! Tip " + (idx + 1) + " afgevinkt ★");
+        });
+
+        top.appendChild(num);
+        top.appendChild(chk);
+
+        var h3 = document.createElement("h3");
+        h3.textContent = tip.title;
+
+        var p = document.createElement("p");
+        p.textContent = tip.body;
+
+        var ex = document.createElement("div");
+        ex.className = "tip-example";
+        var exTag = document.createElement("span");
+        exTag.textContent = "Kopieer-en-plak voorbeeld";
+        ex.appendChild(exTag);
+        ex.appendChild(document.createTextNode("“" + tip.example + "”"));
+
+        var cbtn = document.createElement("button");
+        cbtn.type = "button";
+        cbtn.className = "copy-mini";
+        cbtn.textContent = "Kopieer & Plak";
+        cbtn.addEventListener("click", function(){
+          copyText(tip.example, function(){
+            cbtn.classList.add("copied");
+            cbtn.textContent = "Gekopieerd! ✓";
+            setTimeout(function(){
+              cbtn.classList.remove("copied");
+              cbtn.textContent = "Kopieer & Plak";
+            }, 1800);
+          });
+        });
+
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(p);
+        card.appendChild(ex);
+        card.appendChild(cbtn);
+        tipsGrid.appendChild(card);
+      })(tipsData[i], i);
+    }
+    updateProgress(false);
+  }
+
+  document.getElementById("resetProgressBtn").addEventListener("click", function(){
+    doneMap = {};
+    saveDone();
+    renderTips();
+    showToast("Voortgang gereset — klaar voor een nieuwe ronde!");
+  });
+
+  renderTips();
+
+  /* =========================================================
+     6. SERVICE WORKER (SCHOON CACHE-BEHEER)
+     ========================================================= */
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
 </script>
 </body>
 </html>
