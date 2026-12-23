@@ -1,5 +1,5 @@
 /* Code taal 58 — Network-first Service Worker (ruimt oude caches op) */
-const CACHE_NAME = "codetaal58-ai-tips-v1";
+const CACHE_NAME = "codetaal58-ai-tips-v2-20261223";
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
@@ -13,7 +13,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((res) => {
         if (res && res.status === 200 && res.type === "basic") {
           const copy = res.clone();

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Potdicht -->
 <!-- Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. Gebouwd met Code taal 58. -->
 <html lang="nl">
 <head>
@@ -779,6 +780,7 @@ footer strong{color:var(--gold-bright)}
         <span><b>✓</b> Werkt met elke AI-chat</span>
         <span><b>✓</b> 100% gratis &amp; zonder account</span>
         <span><b>✓</b> Vink tips af &amp; groei mee</span>
+        <span><b>✓</b> Versie 2.0 • 23 dec 2026</span>
       </div>
     </div>
   </section>
@@ -824,11 +826,11 @@ footer strong{color:var(--gold-bright)}
     <div class="card builder-shell">
       <p class="step-label">Stap 1 — Kies wat je wilt maken</p>
       <div class="cat-grid" id="catGrid" role="group" aria-label="Kies een onderwerp">
-        <button type="button" class="cat-btn active" data-cat="brief"><span class="ico">✉️</span><span>Brief schrijven</span></button>
-        <button type="button" class="cat-btn" data-cat="idee"><span class="ico">💡</span><span>Idee bedenken</span></button>
-        <button type="button" class="cat-btn" data-cat="uitleg"><span class="ico">🧠</span><span>Iets uitleggen</span></button>
-        <button type="button" class="cat-btn" data-cat="plaatje"><span class="ico">🎨</span><span>Plaatje maken</span></button>
-        <button type="button" class="cat-btn" data-cat="koken"><span class="ico">🍳</span><span>Koken &amp; plannen</span></button>
+        <button type="button" class="cat-btn active" data-cat="brief" aria-pressed="true"><span class="ico">✉️</span><span>Brief schrijven</span></button>
+        <button type="button" class="cat-btn" data-cat="idee" aria-pressed="false"><span class="ico">💡</span><span>Idee bedenken</span></button>
+        <button type="button" class="cat-btn" data-cat="uitleg" aria-pressed="false"><span class="ico">🧠</span><span>Iets uitleggen</span></button>
+        <button type="button" class="cat-btn" data-cat="plaatje" aria-pressed="false"><span class="ico">🎨</span><span>Plaatje maken</span></button>
+        <button type="button" class="cat-btn" data-cat="koken" aria-pressed="false"><span class="ico">🍳</span><span>Koken &amp; plannen</span></button>
       </div>
 
       <div class="builder-row">
@@ -839,10 +841,10 @@ footer strong{color:var(--gold-bright)}
         <div>
           <p class="step-label">Stap 3 — Kies de sfeer</p>
           <div class="tone-row" id="toneRow" role="group" aria-label="Kies de sfeer">
-            <button type="button" class="tone-btn active" data-tone="makkelijk">Supermakkelijk</button>
-            <button type="button" class="tone-btn" data-tone="vriendelijk">Vriendelijk</button>
-            <button type="button" class="tone-btn" data-tone="kort">Kort &amp; krachtig</button>
-            <button type="button" class="tone-btn" data-tone="grappig">Grappig</button>
+            <button type="button" class="tone-btn active" data-tone="makkelijk" aria-pressed="true">Supermakkelijk</button>
+            <button type="button" class="tone-btn" data-tone="vriendelijk" aria-pressed="false">Vriendelijk</button>
+            <button type="button" class="tone-btn" data-tone="kort" aria-pressed="false">Kort &amp; krachtig</button>
+            <button type="button" class="tone-btn" data-tone="grappig" aria-pressed="false">Grappig</button>
           </div>
         </div>
       </div>
@@ -929,7 +931,8 @@ footer strong{color:var(--gold-bright)}
 
   <footer>
     <div>© 2026 <strong>Terri Van der Wende</strong> • Alle rechten voorbehouden</div>
-    <div>Gebouwd met <strong>Code taal 58</strong> • Eenvoudig Nederlands voor iedereen</div>
+    <div>Gebouwd met <strong>Code taal 58</strong> • Versie 2.0 • Bijgewerkt 23 december 2026</div>
+    <div style="margin-top:8px;opacity:.85;"><a href="oercode/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;">Oercode</a> • <a href="wendetaal/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;">Wendetaal</a></div>
   </footer>
 
 </main>
@@ -1193,14 +1196,25 @@ footer strong{color:var(--gold-bright)}
   function fallbackCopy(text, onDone){
     var ta = document.createElement("textarea");
     ta.value = text;
+    ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    ta.style.fontSize = "16px";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
-    try { document.execCommand("copy"); } catch(e){}
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
     document.body.removeChild(ta);
-    showToast("Gekopieerd! Plak nu in je chatbot ✓");
-    if (onDone) onDone();
+    if (ok) {
+      showToast("Gekopieerd! Plak nu in je chatbot ✓");
+      if (onDone) onDone();
+    } else {
+      showToast("Selecteer de tekst even handmatig om te kopiëren");
+    }
   }
 
   /* =========================================================
@@ -1211,6 +1225,8 @@ footer strong{color:var(--gold-bright)}
   var topicInput = document.getElementById("topicInput");
   var promptOutput = document.getElementById("promptOutput");
   var builderStatus = document.getElementById("builderStatus");
+  var builderStatusTimer = null;
+  var dailyBtnTimer = null;
 
   var defaultTopics = {
     brief: "een vriendelijk bedankje voor mijn buren",
@@ -1225,7 +1241,10 @@ footer strong{color:var(--gold-bright)}
     { cat: "idee", topic: "5 leuke uitjes voor een regenachtige zondag" },
     { cat: "uitleg", topic: "hoe een smartwatch je hartslag meet" },
     { cat: "plaatje", topic: "een gezellige boomhut in het bos bij zonsondergang, fotorealistisch" },
-    { cat: "koken", topic: "een lekkere pasta met kip en groente zonder pakjes" }
+    { cat: "koken", topic: "een lekkere pasta met kip en groente zonder pakjes" },
+    { cat: "brief", topic: "een kort en warm verjaardagsbericht voor een goede vriend" },
+    { cat: "uitleg", topic: "hoe je veilig een sterk wachtwoord kiest dat je makkelijk onthoudt" },
+    { cat: "koken", topic: "een simpel weekmenu met 5 snelle maaltijden en één boodschappenlijst" }
   ];
   var surpriseIdx = 0;
 
@@ -1237,7 +1256,7 @@ footer strong{color:var(--gold-bright)}
   };
 
   function buildPrompt(){
-    var topic = (topicInput.value || "").trim() || defaultTopics[currentCat];
+    var topic = (topicInput.value || "").replace(/\s+/g, " ").trim() || defaultTopics[currentCat];
     var tone = toneMap[currentTone] || toneMap.makkelijk;
     var text = "";
     if (currentCat === "brief") {
@@ -1260,8 +1279,9 @@ footer strong{color:var(--gold-bright)}
     if (!btn) return;
     currentCat = btn.getAttribute("data-cat");
     var all = document.querySelectorAll(".cat-btn");
-    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove("active"); all[i].setAttribute("aria-pressed", "false"); }
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     buildPrompt();
   });
 
@@ -1270,8 +1290,9 @@ footer strong{color:var(--gold-bright)}
     if (!btn) return;
     currentTone = btn.getAttribute("data-tone");
     var all = document.querySelectorAll(".tone-btn");
-    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove("active"); all[i].setAttribute("aria-pressed", "false"); }
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     buildPrompt();
   });
 
@@ -1280,7 +1301,8 @@ footer strong{color:var(--gold-bright)}
   document.getElementById("copyBuilderBtn").addEventListener("click", function(){
     copyText(buildPrompt(), function(){
       builderStatus.classList.add("show");
-      setTimeout(function(){ builderStatus.classList.remove("show"); }, 2400);
+      clearTimeout(builderStatusTimer);
+      builderStatusTimer = setTimeout(function(){ builderStatus.classList.remove("show"); }, 2400);
     });
   });
 
@@ -1291,7 +1313,9 @@ footer strong{color:var(--gold-bright)}
     topicInput.value = s.topic;
     var all = document.querySelectorAll(".cat-btn");
     for (var i = 0; i < all.length; i++) {
-      all[i].classList.toggle("active", all[i].getAttribute("data-cat") === currentCat);
+      var isMatch = all[i].getAttribute("data-cat") === currentCat;
+      all[i].classList.toggle("active", isMatch);
+      all[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
     }
     buildPrompt();
   });
@@ -1326,6 +1350,16 @@ footer strong{color:var(--gold-bright)}
       title: "Zeg gewoon: 'Maak het korter!'",
       body: "Krijg je een lap tekst terug waar je geen zin in hebt? Zeg gewoon dat het in 5 korte puntjes moet.",
       quote: "Dit is te lang. Vat het samen in maximaal 5 korte puntjes van één zin."
+    },
+    {
+      title: "Maak van een lange mail in 5 seconden een lijstje",
+      body: "Heb je een lange e-mail of brief gekregen? Laat AI eerst de kern eruit halen, zodat je meteen weet wat je moet doen.",
+      quote: "Vat deze tekst samen in 3 korte regels: wat is het nieuws, wat moet ik doen, en voor welke datum?"
+    },
+    {
+      title: "Vraag om een voorbeeld uit het echte leven",
+      body: "Snap je een uitleg nog niet helemaal? Eén alledaags voorbeeld maakt bijna alles in één klap duidelijk.",
+      quote: "Geef hier een simpel voorbeeld van uit het gewone leven, zonder moeilijke woorden."
     }
   ];
 
@@ -1342,7 +1376,12 @@ footer strong{color:var(--gold-bright)}
     renderDaily();
   });
   document.getElementById("copyDailyBtn").addEventListener("click", function(){
-    copyText(dailyTips[dayIndex].quote);
+    var btn = this;
+    copyText(dailyTips[dayIndex].quote, function(){
+      btn.textContent = "Gekopieerd! ✓";
+      clearTimeout(dailyBtnTimer);
+      dailyBtnTimer = setTimeout(function(){ btn.textContent = "Kopieer voorbeeld"; }, 1800);
+    });
   });
   renderDaily();
 
@@ -1548,3 +1587,4 @@ footer strong{color:var(--gold-bright)}
 </script>
 </body>
 </html>
+<!-- Potdicht -->
