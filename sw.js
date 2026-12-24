@@ -1,5 +1,5 @@
-/* Code taal 58 — Network-first Service Worker (ruimt oude caches op) */
-const CACHE_NAME = "codetaal58-ai-tips-v2-20261223";
+/* Bijwerken op de achtergrond: eerst het netwerk, oude versies worden opgeruimd */
+const CACHE_NAME = "ai-tips-v3-20261224";
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });

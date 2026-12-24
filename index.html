@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <!-- Potdicht -->
-<!-- Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. Gebouwd met Code taal 58. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI-Tips voor Beginners — Zo makkelijk, een kind kan de was doen</title>
-<meta name="description" content="Supermakkelijke AI-tips in gewoon Nederlands. Met 1-klik Vraag-Bouwer, Dagelijkse Gouden Tip en kant-en-klare kopieer-en-plak zinnen. Binnen 10 seconden resultaat.">
+<title>Simpele AI-uitleg</title>
+<meta name="description" content="Simpele uitleg in gewoon Nederlands: hoe je een goede vraag aan een AI stelt, met één voorbeeld om te kopiëren.">
 <meta name="theme-color" content="#05070A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-32.png" sizes="32x32" type="image/png">
@@ -16,1001 +15,429 @@
 <meta name="apple-mobile-web-app-title" content="AI-Tips">
 <style>
 :root{
-  --bg-0:#05070A;
-  --bg-1:#0B1018;
-  --bg-2:#111722;
-  --glass:rgba(13,19,30,0.74);
-  --glass-strong:rgba(15,22,35,0.88);
-  --border-subtle:rgba(255,255,255,0.09);
-  --border-gold:rgba(245,176,65,0.34);
-  --border-cyan:rgba(56,217,255,0.30);
+  --bg:#05070A;
   --gold:#F5B041;
   --gold-bright:#FFD27D;
-  --gold-deep:#B87414;
   --cyan:#38D9FF;
   --text:#F3F6FB;
-  --text-soft:#B8C4D6;
-  --text-dim:#7F8FA6;
-  --ok:#34D399;
-  --radius:22px;
-  --radius-sm:14px;
-  --shadow-card:0 24px 60px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.08);
-  --shadow-gold:0 10px 30px rgba(245,176,65,0.24), inset 0 1px 0 rgba(255,245,215,0.55);
+  --text-soft:#C9D3E2;
+  --text-dim:#93A1B6;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{
-  scroll-behavior:smooth;
-  scroll-padding-top:88px;
-  background:var(--bg-0);
+  background:var(--bg);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
 }
 body{
   margin:0;
   min-height:100vh;
-  background:
-    radial-gradient(1200px 620px at 50% -120px, rgba(245,176,65,0.11), transparent 60%),
-    radial-gradient(900px 520px at 88% 12%, rgba(56,217,255,0.08), transparent 58%),
-    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
   color:var(--text);
   line-height:1.6;
-  font-size:17px;
+  font-size:18px;
   overflow-x:hidden;
-}
-/* Subtiele geborstelde obsidian-titanium textuur */
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  background:repeating-linear-gradient(
-    90deg,
-    rgba(255,255,255,0.012) 0px,
-    rgba(255,255,255,0.012) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-  opacity:0.55;
-}
-a{color:var(--gold-bright);text-decoration:none}
-button,input,select{font-family:inherit}
-:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
-
-/* Sticky Topbar + Spelenderwijs Leer-Balkje */
-.topbar{
-  position:sticky;
-  top:0;
-  z-index:50;
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
-  background:rgba(5,7,10,0.82);
-  border-bottom:1px solid rgba(255,255,255,0.08);
-}
-.topbar-inner{
-  max-width:1120px;
-  margin:0 auto;
-  padding:12px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-weight:800;
-  letter-spacing:-0.01em;
-  font-size:1.05rem;
-  color:var(--text);
-}
-.brand-mark{
-  width:34px;
-  height:34px;
-  border-radius:11px;
-  background:linear-gradient(145deg,#FFD27D 0%,#F5B041 48%,#8C5508 100%);
-  box-shadow:0 0 22px rgba(245,176,65,0.38), inset 0 1px 1px rgba(255,255,255,0.7);
-  display:grid;
-  place-items:center;
-  color:#090C11;
-  font-weight:900;
-  font-size:0.9rem;
-}
-.nav-links{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-}
-.nav-links a{
-  color:var(--text-soft);
-  font-weight:600;
-  font-size:0.92rem;
-  padding:8px 13px;
-  border-radius:999px;
-  transition:background .2s,color .2s;
-}
-.nav-links a:hover{
-  background:rgba(255,255,255,0.07);
-  color:var(--gold-bright);
-}
-.progress-pill{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:7px 13px;
-  border-radius:999px;
-  background:rgba(17,23,34,0.9);
-  border:1px solid var(--border-gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
-}
-.progress-pill.glow{
-  animation:goldPulse .8s ease;
-}
-@keyframes goldPulse{
-  0%{box-shadow:0 0 0 rgba(245,176,65,0)}
-  40%{box-shadow:0 0 28px rgba(245,176,65,0.65)}
-  100%{box-shadow:inset 0 1px 0 rgba(255,255,255,0.07)}
-}
-.progress-rank{
-  font-size:0.82rem;
-  font-weight:800;
-  color:var(--gold-bright);
-  white-space:nowrap;
-}
-.progress-track{
-  width:88px;
-  height:8px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.09);
-  overflow:hidden;
-}
-.progress-fill{
-  height:100%;
-  width:0%;
-  border-radius:999px;
-  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-bright));
-  box-shadow:0 0 12px rgba(245,176,65,0.7);
-  transition:width .45s cubic-bezier(.2,.8,.2,1);
-}
-.progress-count{
-  font-size:0.82rem;
-  font-weight:700;
-  color:var(--text-soft);
-  white-space:nowrap;
-}
-
-/* Container */
-.wrap{
-  position:relative;
-  z-index:1;
-  max-width:1120px;
-  margin:0 auto;
-  padding:0 18px 80px;
-}
-
-/* HERO met echte 3D PBR/HDRI Studio WebGL */
-.hero{
-  position:relative;
-  margin-top:20px;
-  border-radius:28px;
-  overflow:hidden;
-  border:1px solid rgba(255,210,125,0.22);
-  background:linear-gradient(145deg,#070A0F 0%,#0E141F 55%,#070A0F 100%);
-  box-shadow:0 32px 90px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.12);
-  min-height:470px;
-  display:grid;
-  grid-template-columns:1.12fr 0.88fr;
-  align-items:center;
+  /* Rustige terugval als 3D niet kan: diep obsidian met zachte gouden en cyaan gloed */
+  background:
+    radial-gradient(70vmax 50vmax at 50% 38%, rgba(245,176,65,0.16), transparent 62%),
+    radial-gradient(60vmax 45vmax at 78% 72%, rgba(56,217,255,0.10), transparent 60%),
+    radial-gradient(50vmax 40vmax at 18% 80%, rgba(150,170,200,0.07), transparent 60%),
+    linear-gradient(180deg, #05070A 0%, #0A0F17 55%, #05070A 100%);
+  background-attachment:fixed;
 }
 #heroCanvas{
-  position:absolute;
+  position:fixed;
   inset:0;
-  width:100%;
-  height:100%;
+  width:100vw;
+  height:100vh;
   display:block;
+  z-index:0;
   pointer-events:none;
 }
-.hero-scrim{
-  position:absolute;
+/* Zachte donkere sluier over de hele achtergrond voor scherpe letters */
+.sluier{
+  position:fixed;
   inset:0;
-  background:linear-gradient(90deg, rgba(5,7,10,0.88) 0%, rgba(5,7,10,0.68) 52%, rgba(5,7,10,0.18) 100%);
+  z-index:1;
   pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(5,7,10,0.30) 0%, rgba(5,7,10,0.52) 70%, rgba(5,7,10,0.66) 100%);
 }
-.hero-content{
+main{
   position:relative;
   z-index:2;
-  padding:46px 40px;
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:0 20px;
 }
-.badge-ct58{
-  display:inline-flex;
+.deel{
+  display:flex;
+  flex-direction:column;
   align-items:center;
-  gap:8px;
-  padding:7px 14px;
-  border-radius:999px;
-  font-size:0.82rem;
-  font-weight:800;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  color:var(--gold-bright);
-  background:rgba(245,176,65,0.11);
-  border:1px solid rgba(245,176,65,0.34);
-  margin-bottom:18px;
+  justify-content:center;
+  text-align:center;
 }
-.badge-dot{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--cyan);
-  box-shadow:0 0 10px var(--cyan);
+.glas{
+  width:100%;
+  background:rgba(7,10,16,0.74);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:26px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Deel 1: bovenaan */
+.boven{
+  min-height:100vh;
+  min-height:100svh;
+  padding:48px 0 40px;
+}
+.boven .glas{
+  max-width:640px;
+  padding:38px 30px 34px;
 }
 h1{
-  margin:0 0 14px;
-  font-size:clamp(2.1rem, 4.4vw, 3.35rem);
-  line-height:1.08;
-  letter-spacing:-0.03em;
-  font-weight:900;
-  color:#FFFFFF;
-}
-.gold-text{
-  background:linear-gradient(120deg,#FFF0C4 0%,#FFD27D 38%,#F5B041 72%,#C9811B 100%);
+  margin:0 0 22px;
+  font-size:clamp(2rem, 6.4vw, 3.1rem);
+  line-height:1.15;
+  letter-spacing:-0.02em;
+  font-weight:800;
+  background:linear-gradient(180deg,#FFF4DC 0%,#FFD27D 45%,#F5B041 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
-.hero-sub{
-  margin:0 0 26px;
-  font-size:1.13rem;
-  color:var(--text-soft);
-  max-width:520px;
-}
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.btn-gold{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  min-height:52px;
-  padding:13px 24px;
-  border-radius:15px;
-  border:none;
-  cursor:pointer;
-  font-size:1rem;
-  font-weight:800;
-  color:#0A0D12;
-  background:linear-gradient(180deg,#FFE09E 0%,#F5B041 55%,#D48817 100%);
-  box-shadow:var(--shadow-gold);
-  transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
-}
-.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.btn-gold:active{transform:translateY(0)}
-.btn-glass{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  min-height:52px;
-  padding:13px 22px;
-  border-radius:15px;
-  cursor:pointer;
-  font-size:1rem;
-  font-weight:700;
+.uitleg{
+  margin:0;
+  font-size:clamp(1.15rem, 3.6vw, 1.4rem);
+  line-height:1.65;
   color:var(--text);
-  background:rgba(17,23,34,0.72);
-  border:1px solid rgba(255,255,255,0.16);
-  backdrop-filter:blur(10px);
-  transition:transform .16s ease, border-color .2s, background .2s;
 }
-.btn-glass:hover{transform:translateY(-2px);border-color:var(--border-cyan);background:rgba(24,33,49,0.88)}
-.hero-note{
-  margin-top:18px;
-  font-size:0.9rem;
-  color:var(--text-dim);
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-}
-.hero-note span{display:inline-flex;align-items:center;gap:6px}
-.hero-note b{color:var(--cyan);font-weight:700}
-
-/* Sectiekoppen */
-section{margin-top:54px}
-.sec-head{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-}
-.sec-kicker{
-  font-size:0.8rem;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:0.1em;
-  color:var(--cyan);
-  margin-bottom:6px;
-}
-h2{
-  margin:0;
-  font-size:clamp(1.6rem, 3vw, 2.25rem);
-  letter-spacing:-0.025em;
-  line-height:1.15;
-  font-weight:900;
-}
-.sec-desc{
-  margin:8px 0 0;
+.uitleg span{display:block;margin:0 0 10px}
+.uitleg span:last-child{margin-bottom:0}
+.scrollhint{
+  margin-top:34px;
+  font-size:0.98rem;
   color:var(--text-soft);
-  max-width:640px;
+  letter-spacing:0.01em;
+  animation:zweef 3.2s ease-in-out infinite;
 }
+@keyframes zweef{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(6px);opacity:1}}
 
-/* Saffierglas Kaart */
-.card{
-  background:var(--glass);
-  border:1px solid var(--border-subtle);
-  border-radius:var(--radius);
-  padding:24px;
-  box-shadow:var(--shadow-card);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  position:relative;
-  overflow:hidden;
+/* Deel 2: halverwege */
+.midden{
+  min-height:92vh;
+  min-height:92svh;
+  padding:40px 0;
 }
-.card::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:1px;
-  background:linear-gradient(90deg, transparent, rgba(255,210,125,0.45), rgba(56,217,255,0.35), transparent);
-  opacity:0.65;
+.kaart{
+  max-width:600px;
+  padding:30px 24px 24px;
+  text-align:left;
 }
-
-/* 3 Gouden Regels */
-.rules-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+.kaart h2{
+  margin:0 0 6px;
+  font-size:1.45rem;
+  text-align:center;
+  letter-spacing:-0.01em;
 }
-.rule-num{
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  background:linear-gradient(145deg,rgba(255,210,125,0.22),rgba(245,176,65,0.06));
-  border:1px solid var(--border-gold);
-  color:var(--gold-bright);
-  font-weight:900;
-  font-size:1.15rem;
-  display:grid;
-  place-items:center;
-  margin-bottom:14px;
-}
-.rule-card h3{
-  margin:0 0 8px;
-  font-size:1.22rem;
-  font-weight:800;
-}
-.rule-card p{
-  margin:0;
+.kaart .hulp{
+  margin:0 0 18px;
+  text-align:center;
   color:var(--text-soft);
+  font-size:1rem;
 }
-
-/* 1-Klik Vraag-Bouwer */
-.builder-shell{
-  border-color:var(--border-gold);
-  background:linear-gradient(160deg, rgba(16,23,36,0.92) 0%, rgba(9,13,21,0.94) 100%);
-  padding:28px;
+textarea{
+  display:block;
+  width:100%;
+  min-height:150px;
+  resize:vertical;
+  padding:16px 16px;
+  font-family:inherit;
+  font-size:17px;
+  line-height:1.55;
+  color:var(--text);
+  background:rgba(3,5,9,0.72);
+  border:1px solid rgba(245,176,65,0.32);
+  border-radius:16px;
+  outline:none;
 }
-.step-label{
-  font-size:0.86rem;
+textarea:focus{
+  border-color:var(--gold-bright);
+  box-shadow:0 0 0 3px rgba(245,176,65,0.22);
+}
+.kopieer{
+  display:block;
+  width:100%;
+  min-height:56px;
+  margin-top:16px;
+  padding:12px 20px;
+  border:0;
+  border-radius:16px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:1.2rem;
   font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:0.08em;
-  color:var(--gold-bright);
-  margin:0 0 12px;
+  color:#0A0C10;
+  background:linear-gradient(180deg,#FFE2A6 0%,#F5B041 55%,#C9811A 100%);
+  box-shadow:0 10px 30px rgba(245,176,65,0.28), inset 0 1px 0 rgba(255,245,215,0.7);
+  transition:transform .12s ease, filter .2s ease;
 }
-.cat-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:10px;
-  margin-bottom:22px;
+.kopieer:active{transform:scale(0.985)}
+.kopieer.gelukt{
+  background:linear-gradient(180deg,#8FF0C8 0%,#34D399 60%,#1E9E72 100%);
 }
-.cat-btn{
+.onder-knop{
+  min-height:48px;
+  margin-top:10px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  min-height:84px;
-  padding:12px 10px;
-  border-radius:16px;
-  border:1px solid rgba(255,255,255,0.10);
-  background:rgba(255,255,255,0.03);
-  color:var(--text-soft);
-  font-weight:700;
-  font-size:0.95rem;
-  cursor:pointer;
-  text-align:center;
-  transition:all .18s ease;
+  gap:4px;
 }
-.cat-btn .ico{font-size:1.55rem;line-height:1}
-.cat-btn:hover{
-  border-color:rgba(255,210,125,0.45);
-  color:#fff;
-  transform:translateY(-2px);
-}
-.cat-btn.active{
-  background:linear-gradient(165deg, rgba(245,176,65,0.22), rgba(245,176,65,0.06));
-  border-color:var(--gold);
-  color:#fff;
-  box-shadow:0 10px 26px rgba(245,176,65,0.18), inset 0 1px 0 rgba(255,240,196,0.35);
-}
-.builder-row{
-  display:grid;
-  grid-template-columns:1.35fr 1fr;
-  gap:16px;
-  margin-bottom:20px;
-}
-.input-box{
-  width:100%;
-  min-height:52px;
-  padding:13px 16px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,0.14);
-  background:rgba(5,7,10,0.75);
-  color:#fff;
+.status{
+  min-height:1.4em;
   font-size:1rem;
-  outline:none;
-  transition:border-color .2s, box-shadow .2s;
+  color:#8FF0C8;
 }
-.input-box:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(245,176,65,0.18);
-}
-.tone-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-.tone-btn{
-  flex:1 1 auto;
-  min-height:52px;
-  padding:10px 14px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,0.12);
-  background:rgba(255,255,255,0.03);
-  color:var(--text-soft);
-  font-weight:700;
-  font-size:0.93rem;
-  cursor:pointer;
-  transition:all .16s;
-}
-.tone-btn.active{
-  border-color:var(--cyan);
-  background:rgba(56,217,255,0.13);
-  color:#fff;
-  box-shadow:0 0 18px rgba(56,217,255,0.16);
-}
-.prompt-output-box{
-  background:rgba(4,6,9,0.88);
-  border:1px solid rgba(255,210,125,0.28);
-  border-radius:18px;
-  padding:20px;
-  margin-bottom:16px;
-}
-.prompt-tag{
-  font-size:0.78rem;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:0.08em;
-  color:var(--cyan);
-  margin-bottom:8px;
-}
-.prompt-text{
-  margin:0;
-  font-size:1.12rem;
-  line-height:1.58;
-  color:#FFFFFF;
-  font-weight:600;
-}
-.builder-actions{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:12px;
-}
-.copy-status{
-  font-weight:700;
-  color:var(--ok);
-  font-size:0.96rem;
-  opacity:0;
-  transition:opacity .2s;
-}
-.copy-status.show{opacity:1}
-
-/* Dagelijkse Gouden Tip */
-.daily-card{
-  border-color:var(--border-cyan);
-  background:linear-gradient(135deg, rgba(16,24,38,0.92), rgba(8,12,20,0.92));
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:22px;
-  align-items:center;
-}
-.daily-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 12px;
-  border-radius:999px;
-  font-size:0.8rem;
-  font-weight:800;
-  color:var(--gold-bright);
-  background:rgba(245,176,65,0.12);
-  border:1px solid rgba(245,176,65,0.3);
-  margin-bottom:10px;
-}
-.daily-card h3{margin:0 0 8px;font-size:1.45rem;font-weight:900}
-.daily-card p{margin:0 0 14px;color:var(--text-soft)}
-.daily-quote{
-  background:rgba(4,6,9,0.75);
-  border-left:3px solid var(--gold);
-  padding:12px 15px;
-  border-radius:0 12px 12px 0;
-  color:#fff;
-  font-weight:600;
-  font-size:1rem;
-}
-.daily-btns{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  min-width:210px;
-}
-
-/* 12 Gouden Tips Grid */
-.tips-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-.tip-card{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:14px;
-  transition:transform .18s ease, border-color .2s, box-shadow .2s;
-}
-.tip-card:hover{
-  transform:translateY(-2px);
-  border-color:rgba(255,210,125,0.28);
-}
-.tip-card.done{
-  border-color:rgba(245,176,65,0.55);
-  background:linear-gradient(160deg, rgba(245,176,65,0.10) 0%, rgba(13,19,30,0.82) 55%);
-  box-shadow:0 18px 46px rgba(0,0,0,0.55), 0 0 26px rgba(245,176,65,0.11);
-}
-.tip-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.tip-num{
-  font-size:0.8rem;
-  font-weight:800;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  color:var(--gold-bright);
-  padding:5px 11px;
-  border-radius:999px;
-  background:rgba(245,176,65,0.11);
-  border:1px solid rgba(245,176,65,0.24);
-}
-.check-btn{
+.ander{
+  background:none;
+  border:0;
+  padding:8px 10px;
   min-height:40px;
-  padding:6px 13px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,0.16);
-  background:rgba(255,255,255,0.04);
-  color:var(--text-soft);
-  font-weight:700;
-  font-size:0.88rem;
-  cursor:pointer;
-  transition:all .16s;
-}
-.check-btn:hover{border-color:var(--gold);color:#fff}
-.tip-card.done .check-btn{
-  background:linear-gradient(180deg,#FFE09E,#F5B041);
-  border-color:var(--gold-bright);
-  color:#090C11;
-}
-.tip-card h3{margin:2px 0 4px;font-size:1.22rem;font-weight:800}
-.tip-card p{margin:0;color:var(--text-soft);font-size:0.98rem}
-.tip-example{
-  background:rgba(4,6,9,0.72);
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:13px;
-  padding:12px 14px;
+  font-family:inherit;
   font-size:0.95rem;
-  color:#EDF2F9;
-}
-.tip-example span{
-  display:block;
-  font-size:0.74rem;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:0.08em;
-  color:var(--cyan);
-  margin-bottom:4px;
-}
-.copy-mini{
-  width:100%;
-  min-height:46px;
-  border-radius:13px;
-  border:1px solid rgba(245,176,65,0.34);
-  background:rgba(245,176,65,0.10);
-  color:var(--gold-bright);
-  font-weight:800;
-  font-size:0.95rem;
-  cursor:pointer;
-  transition:all .16s;
-}
-.copy-mini:hover{
-  background:rgba(245,176,65,0.20);
-  color:#fff;
-}
-.copy-mini.copied{
-  background:rgba(52,211,153,0.18);
-  border-color:var(--ok);
-  color:#A7F3D0;
-}
-
-/* Snel Overzicht */
-.compare-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-.compare-list{
-  list-style:none;
-  margin:14px 0 0;
-  padding:0;
-  display:grid;
-  gap:10px;
-}
-.compare-list li{
-  padding:11px 14px;
-  border-radius:12px;
-  background:rgba(4,6,9,0.6);
-  border:1px solid rgba(255,255,255,0.07);
-  color:var(--text-soft);
-}
-.compare-list li strong{color:#fff}
-
-/* Toast melding */
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:24px;
-  transform:translateX(-50%) translateY(90px);
-  z-index:100;
-  padding:13px 22px;
-  border-radius:999px;
-  background:rgba(12,18,28,0.96);
-  border:1px solid var(--gold);
-  color:#fff;
-  font-weight:800;
-  font-size:0.96rem;
-  box-shadow:0 18px 46px rgba(0,0,0,0.7), 0 0 24px rgba(245,176,65,0.28);
-  transition:transform .28s cubic-bezier(.2,.8,.2,1);
-  pointer-events:none;
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-/* Footer */
-footer{
-  margin-top:68px;
-  padding-top:26px;
-  border-top:1px solid rgba(255,255,255,0.09);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-  flex-wrap:wrap;
   color:var(--text-dim);
-  font-size:0.92rem;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
 }
-footer strong{color:var(--gold-bright)}
+.ander:hover{color:var(--text-soft)}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
 
-/* Mobiel */
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:430px}
-  .hero-scrim{background:linear-gradient(180deg, rgba(5,7,10,0.52) 0%, rgba(5,7,10,0.88) 72%)}
-  .hero-content{padding:32px 22px}
-  .rules-grid,.tips-grid,.compare-grid,.builder-row,.daily-card{grid-template-columns:1fr}
-  .cat-grid{grid-template-columns:repeat(2,1fr)}
-  .cat-btn:last-child{grid-column:span 2}
-  .nav-links{display:none}
+/* Deel 3: onderaan */
+.onder{
+  min-height:70vh;
+  min-height:70svh;
+  justify-content:flex-end;
+  padding:40px 0 calc(28px + env(safe-area-inset-bottom));
 }
+footer{
+  width:100%;
+  max-width:600px;
+  padding:18px 18px;
+  text-align:center;
+  font-size:0.92rem;
+  color:var(--text-soft);
+  border-radius:20px;
+}
+footer .versie{margin-top:4px;font-size:0.84rem;color:var(--text-dim)}
+footer .links{margin-top:8px;font-size:0.86rem}
+footer .links a{
+  color:var(--text-dim);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  margin:0 10px;
+  padding:6px 2px;
+}
+footer .links a:hover{color:var(--gold-bright)}
+
+@media (max-width:400px){
+  body{font-size:17px}
+  .boven .glas{padding:30px 20px 28px}
+  .kaart{padding:24px 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scrollhint{animation:none}
+  .kopieer{transition:none}
+}
+
+/* Klein, rustig taalkeuze-menu rechtsboven (wisselt van kant bij Arabisch/Hebreeuws) */
+.taalmenu{
+  position:fixed;
+  top:calc(10px + env(safe-area-inset-top));
+  inset-inline-end:10px;
+  z-index:5;
+}
+.taalmenu select{
+  -webkit-appearance:none;
+  appearance:none;
+  min-height:40px;
+  max-width:46vw;
+  padding:6px 30px 6px 14px;
+  font-family:inherit;
+  font-size:16px;
+  color:#F3F6FB;
+  background-color:rgba(7,10,16,0.78);
+  background-image:linear-gradient(45deg, transparent 50%, #FFD27D 50%), linear-gradient(135deg, #FFD27D 50%, transparent 50%);
+  background-position:calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size:5px 5px, 5px 5px;
+  background-repeat:no-repeat;
+  border:1px solid rgba(245,176,65,0.42);
+  border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  cursor:pointer;
+}
+[dir="rtl"] .taalmenu select{
+  padding:6px 14px 6px 30px;
+  background-position:17px 50%, 12px 50%;
+}
+.taalmenu select option{background:#0B1018;color:#F3F6FB}
+.taalmenu select:focus-visible{outline:2px solid #38D9FF;outline-offset:2px}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a href="#top" class="brand">
-      <span class="brand-mark">58</span>
-      <span>AI-Tips voor Beginners</span>
-    </a>
-    <nav class="nav-links" aria-label="Hoofdmenu">
-      <a href="#regels">3 Regels</a>
-      <a href="#bouwer">Vraag-Bouwer</a>
-      <a href="#dagtip">Gouden Tip</a>
-      <a href="#tips">12 Tips</a>
-    </nav>
-    <div class="progress-pill" id="progressPill" aria-live="polite">
-      <span class="progress-rank" id="rankLabel">Startklaar</span>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <span class="progress-count" id="progressCount">0 / 12</span>
+<canvas id="heroCanvas" aria-hidden="true"></canvas>
+<div class="sluier" aria-hidden="true"></div>
+
+<div class="taalmenu">
+  <label for="taalKeuze" hidden>Taal</label>
+  <select id="taalKeuze" aria-label="Taal">
+    <option value="nl" lang="nl">Nederlands</option>
+    <option value="en" lang="en">English</option>
+    <option value="de" lang="de">Deutsch</option>
+    <option value="fr" lang="fr">Français</option>
+    <option value="es" lang="es">Español</option>
+    <option value="it" lang="it">Italiano</option>
+    <option value="pt" lang="pt">Português</option>
+    <option value="pl" lang="pl">Polski</option>
+    <option value="tr" lang="tr">Türkçe</option>
+    <option value="uk" lang="uk">Українська</option>
+    <option value="ru" lang="ru">Русский</option>
+    <option value="ar" lang="ar">العربية</option>
+    <option value="he" lang="he">עברית</option>
+    <option value="hi" lang="hi">हिन्दी</option>
+    <option value="bn" lang="bn">বাংলা</option>
+    <option value="id" lang="id">Bahasa Indonesia</option>
+    <option value="vi" lang="vi">Tiếng Việt</option>
+    <option value="zh" lang="zh">中文</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option>
+  </select>
+</div>
+
+<main>
+
+  <section class="deel boven" id="deelBoven" aria-label="Uitleg">
+    <div class="glas">
+      <h1 id="kop">Simpele AI-uitleg</h1>
+      <p class="uitleg">
+        <span id="zin1">Vertel in gewone woorden wat je wilt weten of laten doen.</span>
+        <span id="zin2">Zeg erbij voor wie het is en hoe kort of lang het moet zijn.</span>
+        <span id="zin3">Lees het antwoord daarna altijd zelf even na.</span>
+      </p>
     </div>
-  </div>
-</header>
+    <div class="scrollhint" id="scrollhint">Scroll rustig naar beneden ↓</div>
+  </section>
 
-<main class="wrap" id="top">
-
-  <!-- REALISTISCHE 3D STUDIO HERO (CODE TAAL 58) -->
-  <section class="hero" aria-label="Welkom">
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-scrim"></div>
-    <div class="hero-content">
-      <div class="badge-ct58"><span class="badge-dot"></span> Code taal 58 • Supermakkelijk Nederlands</div>
-      <h1>Slim omgaan met AI.<br><span class="gold-text">Zo makkelijk, een kind kan de was doen.</span></h1>
-      <p class="hero-sub">Geen moeilijke woorden en geen gedoe. Kies wat je wilt, klik op <strong>Kopieer &amp; Plak</strong> en je hebt binnen 10 seconden een topantwoord uit elke chatbot.</p>
-      <div class="hero-actions">
-        <a href="#bouwer" class="btn-gold">Start de 1-Klik Vraag-Bouwer</a>
-        <a href="#tips" class="btn-glass">Bekijk alle 12 Gouden Tips</a>
-      </div>
-      <div class="hero-note">
-        <span><b>✓</b> Werkt met elke AI-chat</span>
-        <span><b>✓</b> 100% gratis &amp; zonder account</span>
-        <span><b>✓</b> Vink tips af &amp; groei mee</span>
-        <span><b>✓</b> Versie 2.0 • 23 dec 2026</span>
+  <section class="deel midden" id="deelMidden" aria-label="Voorbeeld om te kopiëren">
+    <div class="glas kaart">
+      <h2 id="kaartKop">Probeer dit voorbeeld</h2>
+      <p class="hulp" id="hulp">Pas de tekst gerust aan en tik daarna op Kopieer.</p>
+      <label for="vraag" id="vraagLabel" hidden>Jouw vraag</label>
+      <textarea id="vraag" aria-labelledby="vraagLabel" rows="5" spellcheck="true">Schrijf een korte, vriendelijke brief aan mijn buren om ze te bedanken voor hun hulp.</textarea>
+      <button type="button" class="kopieer" id="kopieerKnop">Kopieer</button>
+      <div class="onder-knop">
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <button type="button" class="ander" id="anderVoorbeeld">Ander voorbeeld</button>
       </div>
     </div>
   </section>
 
-  <!-- DE 3 GOUDEN REGELS -->
-  <section id="regels">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Eerst dit in 10 seconden</div>
-        <h2>De 3 Gouden Regels van AI</h2>
-        <p class="sec-desc">Onthoud alleen deze drie zinnen en je bent meteen beter dan de meeste mensen.</p>
-      </div>
-    </div>
-    <div class="rules-grid">
-      <article class="card rule-card">
-        <div class="rule-num">1</div>
-        <h3>Praat gewoon normaal</h3>
-        <p>Je hoeft geen computer-taal te kennen. Typ gewoon alsof je het aan een slimme buurman of vriend vraagt.</p>
-      </article>
-      <article class="card rule-card">
-        <div class="rule-num">2</div>
-        <h3>Zeg wat je wilt en voor wie</h3>
-        <p>Zeg er even bij hoe het moet klinken. Bijvoorbeeld: <em>"Kort en vriendelijk, voor mijn buurvrouw."</em></p>
-      </article>
-      <article class="card rule-card">
-        <div class="rule-num">3</div>
-        <h3>Blijf zelf even meedenken</h3>
-        <p>Een chatbot klinkt altijd heel zeker van zijn zaak, maar controleer belangrijke feiten, data of prijzen altijd zelf.</p>
-      </article>
-    </div>
+  <section class="deel onder" id="deelOnder" aria-label="Onderaan">
+    <footer class="glas">
+      <div>© 2026 <span translate="no">Terri Van der Wende</span> • Alle rechten voorbehouden</div>
+      <div class="versie" id="versie">Versie 3.0 • 24 dec 2026</div>
+      <div class="links"><a href="oercode/">Oercode</a><a href="wendetaal/">Wendetaal</a></div>
+    </footer>
   </section>
-
-  <!-- INTERACTIEVE 1-KLIK VRAAG-BOUWER -->
-  <section id="bouwer">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Direct resultaat</div>
-        <h2>1-Klik Vraag-Bouwer</h2>
-        <p class="sec-desc">Klik aan wat je wilt doen. Jouw kant-en-klare vraag verschijnt meteen. Eén klik en je plakt hem zo in je chatbot!</p>
-      </div>
-    </div>
-
-    <div class="card builder-shell">
-      <p class="step-label">Stap 1 — Kies wat je wilt maken</p>
-      <div class="cat-grid" id="catGrid" role="group" aria-label="Kies een onderwerp">
-        <button type="button" class="cat-btn active" data-cat="brief" aria-pressed="true"><span class="ico">✉️</span><span>Brief schrijven</span></button>
-        <button type="button" class="cat-btn" data-cat="idee" aria-pressed="false"><span class="ico">💡</span><span>Idee bedenken</span></button>
-        <button type="button" class="cat-btn" data-cat="uitleg" aria-pressed="false"><span class="ico">🧠</span><span>Iets uitleggen</span></button>
-        <button type="button" class="cat-btn" data-cat="plaatje" aria-pressed="false"><span class="ico">🎨</span><span>Plaatje maken</span></button>
-        <button type="button" class="cat-btn" data-cat="koken" aria-pressed="false"><span class="ico">🍳</span><span>Koken &amp; plannen</span></button>
-      </div>
-
-      <div class="builder-row">
-        <div>
-          <p class="step-label">Stap 2 — Waar gaat het over? (mag kort)</p>
-          <input id="topicInput" class="input-box" type="text" placeholder="Bijv. verjaardag van oma, lekkere pasta, nieuwe hobby..." autocomplete="off">
-        </div>
-        <div>
-          <p class="step-label">Stap 3 — Kies de sfeer</p>
-          <div class="tone-row" id="toneRow" role="group" aria-label="Kies de sfeer">
-            <button type="button" class="tone-btn active" data-tone="makkelijk" aria-pressed="true">Supermakkelijk</button>
-            <button type="button" class="tone-btn" data-tone="vriendelijk" aria-pressed="false">Vriendelijk</button>
-            <button type="button" class="tone-btn" data-tone="kort" aria-pressed="false">Kort &amp; krachtig</button>
-            <button type="button" class="tone-btn" data-tone="grappig" aria-pressed="false">Grappig</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="prompt-output-box">
-        <div class="prompt-tag">Jouw kant-en-klare vraag</div>
-        <p class="prompt-text" id="promptOutput"></p>
-      </div>
-
-      <div class="builder-actions">
-        <button type="button" class="btn-gold" id="copyBuilderBtn">Kopieer &amp; Plak in je chatbot</button>
-        <button type="button" class="btn-glass" id="surpriseBtn">Geef me een leuk voorbeeld</button>
-        <span class="copy-status" id="builderStatus">Gekopieerd! Plak nu in je chatbot ✓</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- DAGELIJKSE GOUDEN TIP -->
-  <section id="dagtip">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Elke dag een beetje slimmer</div>
-        <h2>Dagelijkse Gouden Tip</h2>
-      </div>
-    </div>
-    <div class="card daily-card">
-      <div>
-        <div class="daily-pill" id="dailyCounter">Gouden Tip van vandaag</div>
-        <h3 id="dailyTitle"></h3>
-        <p id="dailyBody"></p>
-        <div class="daily-quote" id="dailyQuote"></div>
-      </div>
-      <div class="daily-btns">
-        <button type="button" class="btn-gold" id="copyDailyBtn">Kopieer voorbeeld</button>
-        <button type="button" class="btn-glass" id="nextDailyBtn">Volgende gouden tip →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12 GOUDEN TIPS MET AFVINK-BALKEN -->
-  <section id="tips">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Spelenderwijs leren</div>
-        <h2>12 Gouden Tips (Vink ze af!)</h2>
-        <p class="sec-desc">Klik bij elke tip die je snapt op <strong>"Snap ik! ✓"</strong> en kijk bovenaan hoe jouw gouden balk volloopt.</p>
-      </div>
-      <button type="button" class="btn-glass" id="resetProgressBtn">Begin opnieuw</button>
-    </div>
-    <div class="tips-grid" id="tipsGrid"></div>
-  </section>
-
-  <!-- SNEL OVERZICHT -->
-  <section id="overzicht">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Eerlijk &amp; duidelijk</div>
-        <h2>Waar is AI sterk in, en waar let jij op?</h2>
-      </div>
-    </div>
-    <div class="compare-grid">
-      <div class="card">
-        <div class="sec-kicker" style="color:var(--ok)">Hier schittert AI</div>
-        <h3 style="margin:4px 0 0;font-size:1.3rem">Superhandig voor elke dag</h3>
-        <ul class="compare-list">
-          <li><strong>Brieven &amp; appjes:</strong> Netjes, vriendelijk en zonder spelfouten schrijven.</li>
-          <li><strong>Makkelijk uitleggen:</strong> Moeilijke woorden vertalen naar normaal Nederlands.</li>
-          <li><strong>Ideeën bedenken:</strong> Cadeautips, feestjes, recepten en leuke uitjes.</li>
-          <li><strong>Plannen maken:</strong> Boodschappenlijstjes, weekmenu's en stappenplannen.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="sec-kicker" style="color:var(--gold-bright)">Hier blijf jij de baas</div>
-        <h3 style="margin:4px 0 0;font-size:1.3rem">Even zelf opletten</h3>
-        <ul class="compare-list">
-          <li><strong>Feiten &amp; nieuws:</strong> Check belangrijke cijfers, data en prijzen altijd zelf.</li>
-          <li><strong>Gezondheid &amp; geld:</strong> Gebruik AI voor uitleg, niet als dokter of adviseur.</li>
-          <li><strong>Privé-dingen:</strong> Typ nooit wachtwoorden, pincodes of banknummers in een chat.</li>
-          <li><strong>Mooi klinken ≠ kloppen:</strong> Vraag gerust door als iets te mooi klinkt om waar te zijn.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div>© 2026 <strong>Terri Van der Wende</strong> • Alle rechten voorbehouden</div>
-    <div>Gebouwd met <strong>Code taal 58</strong> • Versie 2.0 • Bijgewerkt 23 december 2026</div>
-    <div style="margin-top:8px;opacity:.85;"><a href="oercode/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;">Oercode</a> • <a href="wendetaal/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;">Wendetaal</a></div>
-  </footer>
 
 </main>
-
-<div class="toast" id="toast" role="status" aria-live="polite">Gekopieerd! Plak nu in je chatbot ✓</div>
 
 <script>
 (function(){
   "use strict";
 
-  /* =========================================================
-     1. CODE TAAL 58 — ECHTE 3D PBR / HDRI STUDIO HERO (WEBGL)
-        Mathematisch gladde SDF-raymarching (0% low-poly),
-        Schlick-Fresnel, GGX-glans, ACES Filmic, 60 FPS,
-        Mobiel- en desktop-veilig (60 FPS, DPR max 1.75).
-     ========================================================= */
+  var minderBeweging = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1. 3D-achtergrond: bal met ringen, vast over het hele scherm ---------- */
   var canvas = document.getElementById("heroCanvas");
-  var ptrX = 0.0, ptrY = 0.0, tgtX = 0.0, tgtY = 0.0;
+  var scrollDoel = 0, scrollVloeiend = 0;
 
-  window.addEventListener("pointermove", function(e){
-    tgtX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2.0;
-    tgtY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2.0;
-  }, { passive: true });
+  function leesScroll(){
+    var doc = document.documentElement;
+    var max = Math.max(1, Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+    var y = window.scrollY || window.pageYOffset || 0;
+    scrollDoel = Math.min(1, Math.max(0, y / max));
+  }
+  window.addEventListener("scroll", leesScroll, { passive: true });
+  window.addEventListener("resize", leesScroll, { passive: true });
+  leesScroll();
 
-  function initHero3D(){
+  function initAchtergrond(){
     if (!canvas) return;
-    var gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" });
-    if (!gl) { initHero2DFallback(); return; }
+    var gl = null;
+    try { gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" }); } catch(e){ gl = null; }
+    if (!gl) { initTerugval(); return; }
 
     var vsSrc = [
       "attribute vec2 p;",
-      "varying vec2 vUv;",
-      "void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }"
+      "void main(){ gl_Position = vec4(p, 0.0, 1.0); }"
     ].join("\n");
 
     var fsSrc = [
       "precision highp float;",
-      "varying vec2 vUv;",
       "uniform vec2 uRes;",
       "uniform float uTime;",
-      "uniform vec2 uPtr;",
+      "uniform float uScroll;",
       "",
       "mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }",
-      "",
       "float sdTorus(vec3 p, vec2 t){ vec2 q = vec2(length(p.xz)-t.x, p.y); return length(q)-t.y; }",
       "",
       "vec2 mapScene(vec3 p){",
-      "  // Verschuif object iets naar rechts op desktop",
-      "  float shiftX = (uRes.x > uRes.y) ? -1.05 : 0.0;",
-      "  p.x += shiftX;",
-      "  p.yz *= rot(uPtr.y * 0.25);",
-      "  p.xz *= rot(uPtr.x * 0.35);",
+      "  float s = uScroll;",
+      "  // Rustige drift op tijd, plus meebewegen met scrollen",
+      "  p.y += (s - 0.5) * 0.55;",
+      "  p.yz *= rot(sin(uTime * 0.11) * 0.08 + (s - 0.5) * 0.70);",
+      "  p.xz *= rot(sin(uTime * 0.07) * 0.25 + s * 1.10);",
+      "  p.xy *= rot(sin(uTime * 0.05) * 0.05);",
+      "  // Op een smal telefoonscherm alles iets kleiner, zodat de ringen in beeld blijven",
+      "  float pas = max(1.0, 0.92 / (uRes.x / uRes.y));",
+      "  p *= pas;",
       "",
-      "  // 1. Centrale spiegelende 24k Goud + Obsidian kernbol",
+      "  // 1. Centrale spiegelende kernbol (ademt)",
       "  float breathe = 0.025 * sin(uTime * 1.4);",
       "  float dSphere = length(p) - (0.78 + breathe);",
       "  vec2 res = vec2(dSphere, 1.0);",
       "",
       "  // 2. Binnenste geborstelde chroom-titanium ring",
       "  vec3 p1 = p;",
-      "  p1.xy *= rot(uTime * 0.42 + 0.55);",
-      "  p1.yz *= rot(0.95 + sin(uTime * 0.3)*0.12);",
+      "  p1.xy *= rot(uTime * 0.42 + 0.55 + s * 0.9);",
+      "  p1.yz *= rot(0.95 + sin(uTime * 0.3) * 0.12 + s * 0.85);",
       "  float dRing1 = sdTorus(p1, vec2(1.18, 0.052));",
       "  if (dRing1 < res.x) res = vec2(dRing1, 2.0);",
       "",
-      "  // 3. Buitenste 24k gouden precisierring",
+      "  // 3. Buitenste gouden ring",
       "  vec3 p2 = p;",
-      "  p2.xz *= rot(-uTime * 0.31);",
-      "  p2.xy *= rot(1.18);",
+      "  p2.xz *= rot(-uTime * 0.31 - s * 0.7);",
+      "  p2.xy *= rot(1.18 - s * 1.05);",
+      "  p2.yz *= rot(s * 0.45);",
       "  float dRing2 = sdTorus(p2, vec2(1.48, 0.036));",
       "  if (dRing2 < res.x) res = vec2(dRing2, 3.0);",
       "",
-      "  // 4. Zwevende cyaan-saffier energie-orb",
-      "  vec3 orbPos = vec3(cos(uTime*0.85)*1.48, sin(uTime*0.65)*0.55, sin(uTime*0.85)*1.48);",
+      "  // 4. Klein zwevend cyaan lichtbolletje",
+      "  vec3 orbPos = vec3(cos(uTime*0.85 + s*2.0)*1.48, sin(uTime*0.65 + s)*0.55, sin(uTime*0.85 + s*2.0)*1.48);",
       "  float dOrb = length(p - orbPos) - 0.11;",
       "  if (dOrb < res.x) res = vec2(dOrb, 4.0);",
       "",
-      "  return res;",
+      "  return vec2(res.x / pas, res.y);",
       "}",
       "",
       "vec3 calcNormal(vec3 p){",
@@ -1025,11 +452,8 @@ footer strong{color:var(--gold-bright)}
       "",
       "vec3 studioHDRI(vec3 d){",
       "  vec3 base = mix(vec3(0.018, 0.025, 0.040), vec3(0.06, 0.085, 0.13), clamp(d.y*0.5+0.5, 0.0, 1.0));",
-      "  // Warme 24k gouden softbox linksboven",
       "  float key = pow(max(dot(d, normalize(vec3(0.55, 0.72, 0.42))), 0.0), 18.0);",
-      "  // Elektrisch cyaan randlicht rechts",
       "  float rim = pow(max(dot(d, normalize(vec3(-0.75, 0.25, -0.60))), 0.0), 14.0);",
-      "  // Witte studio-strip reflectie",
       "  float strip = smoothstep(0.92, 0.995, abs(d.y * 0.7 + d.x * 0.7));",
       "  return base + vec3(1.55, 1.12, 0.55) * key * 1.45 + vec3(0.22, 0.85, 1.15) * rim * 1.1 + vec3(0.9, 0.95, 1.0) * strip * 0.65;",
       "}",
@@ -1040,8 +464,11 @@ footer strong{color:var(--gold-bright)}
       "",
       "void main(){",
       "  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;",
-      "  vec3 ro = vec3(0.0, 0.0, 3.65);",
-      "  vec3 rd = normalize(vec3(uv, -1.48));",
+      "  // Subtiele schaal en diepte tijdens het scrollen",
+      "  float zoom = 1.0 + 0.10 * sin(uScroll * 3.14159) - 0.04 * uScroll;",
+      "  vec3 ro = vec3(0.0, 0.0, 3.65 / zoom + 0.25);",
+      "  vec3 rd = normalize(vec3(uv / zoom, -1.48));",
+      "  rd.yz *= rot((uScroll - 0.5) * 0.18);",
       "",
       "  float t = 0.0;",
       "  float matId = -1.0;",
@@ -1054,7 +481,6 @@ footer strong{color:var(--gold-bright)}
       "  }",
       "",
       "  vec3 col = studioHDRI(rd) * 0.42;",
-      "  // Subtiele achtergrond-gloed",
       "  col += vec3(0.95, 0.65, 0.22) * exp(-length(uv - vec2(0.28, 0.04)) * 2.6) * 0.18;",
       "  col += vec3(0.18, 0.78, 1.0) * exp(-length(uv - vec2(-0.15, -0.22)) * 3.1) * 0.10;",
       "",
@@ -1064,23 +490,17 @@ footer strong{color:var(--gold-bright)}
       "    vec3 v = -rd;",
       "    vec3 r = reflect(rd, n);",
       "    float ndotv = max(dot(n, v), 0.0);",
-      "    // Schlick-Fresnel",
       "    float fres = 0.04 + 0.96 * pow(1.0 - ndotv, 5.0);",
       "    vec3 env = studioHDRI(r);",
-      "",
       "    if (matId < 1.5){",
-      "      // Obsidian-titanium met gouden aders & saffierglans",
       "      float band = smoothstep(0.62, 0.96, sin(p.y * 8.0 + uTime * 1.1) * 0.5 + 0.5);",
       "      vec3 albedo = mix(vec3(0.05, 0.07, 0.11), vec3(0.85, 0.58, 0.18), band * 0.42);",
       "      col = albedo * 0.35 + env * mix(vec3(0.75, 0.84, 0.96), vec3(1.0, 0.82, 0.46), 0.55) * (0.55 + 0.75 * fres);",
       "    } else if (matId < 2.5){",
-      "      // Spiegelend geborsteld chroomstaal",
       "      col = vec3(0.08, 0.10, 0.14) + env * vec3(0.92, 0.96, 1.0) * (0.7 + 0.5 * fres);",
       "    } else if (matId < 3.5){",
-      "      // 24-karaats gepolijst goud",
       "      col = vec3(0.18, 0.11, 0.02) + env * vec3(1.15, 0.82, 0.36) * (0.75 + 0.55 * fres);",
       "    } else {",
-      "      // Elektrisch cyaan saffier-orb",
       "      col = vec3(0.25, 0.92, 1.15) * (1.2 + fres) + env * 0.4;",
       "    }",
       "  }",
@@ -1092,22 +512,20 @@ footer strong{color:var(--gold-bright)}
     ].join("\n");
 
     function compile(type, src){
-      var s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-      return s;
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+      return sh;
     }
-
     var vs = compile(gl.VERTEX_SHADER, vsSrc);
     var fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-    if (!vs || !fs) { initHero2DFallback(); return; }
-
+    if (!vs || !fs) { initTerugval(); return; }
     var prog = gl.createProgram();
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { initHero2DFallback(); return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { initTerugval(); return; }
     gl.useProgram(prog);
 
     var buf = gl.createBuffer();
@@ -1119,470 +537,187 @@ footer strong{color:var(--gold-bright)}
 
     var uRes = gl.getUniformLocation(prog, "uRes");
     var uTime = gl.getUniformLocation(prog, "uTime");
-    var uPtr = gl.getUniformLocation(prog, "uPtr");
+    var uScroll = gl.getUniformLocation(prog, "uScroll");
 
     function resize(){
-      var rect = canvas.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      canvas.width = Math.max(2, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(2, Math.floor(rect.height * dpr));
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = window.innerWidth, hh = window.innerHeight;
+      canvas.width = Math.max(2, Math.floor(w * dpr));
+      canvas.height = Math.max(2, Math.floor(hh * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
+      if (minderBeweging) teken(performance.now());
+    }
+
+    var start = performance.now();
+    function teken(now){
+      scrollVloeiend += (scrollDoel - scrollVloeiend) * 0.06;
+      if (Math.abs(scrollDoel - scrollVloeiend) < 0.0005) scrollVloeiend = scrollDoel;
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, minderBeweging ? 0.0 : (now - start) * 0.001);
+      gl.uniform1f(uScroll, scrollVloeiend);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function frame(now){
+      teken(now);
+      requestAnimationFrame(frame);
     }
     resize();
     window.addEventListener("resize", resize, { passive: true });
-
-    var start = performance.now();
-    function frame(now){
-      ptrX += (tgtX - ptrX) * 0.05;
-      ptrY += (tgtY - ptrY) * 0.05;
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, (now - start) * 0.001);
-      gl.uniform2f(uPtr, ptrX, ptrY);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (minderBeweging) {
+      // Rustig beeld: alleen opnieuw tekenen als er gescrold wordt
+      var bezig = false;
+      function rustig(){
+        scrollVloeiend += (scrollDoel - scrollVloeiend) * 0.12;
+        teken(performance.now());
+        if (Math.abs(scrollDoel - scrollVloeiend) > 0.0005) { requestAnimationFrame(rustig); }
+        else { scrollVloeiend = scrollDoel; teken(performance.now()); bezig = false; }
+      }
+      window.addEventListener("scroll", function(){ if (!bezig) { bezig = true; requestAnimationFrame(rustig); } }, { passive: true });
+      teken(performance.now());
+    } else {
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
   }
 
-  function initHero2DFallback(){
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    function draw(now){
-      var rect = canvas.getBoundingClientRect();
-      canvas.width = Math.max(2, rect.width);
-      canvas.height = Math.max(2, rect.height);
-      var w = canvas.width, h = canvas.height, t = now * 0.001;
-      var cx = w * 0.74, cy = h * 0.5, r = Math.min(w, h) * 0.28;
-      ctx.fillStyle = "#06090F";
-      ctx.fillRect(0, 0, w, h);
-      var g = ctx.createRadialGradient(cx - r*0.3, cy - r*0.3, r*0.08, cx, cy, r);
-      g.addColorStop(0, "#FFF1C9");
-      g.addColorStop(0.35, "#F5B041");
-      g.addColorStop(0.75, "#172030");
-      g.addColorStop(1, "#05070A");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(cx, cy + Math.sin(t)*6, r, 0, Math.PI*2);
-      ctx.fill();
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
+  function initTerugval(){
+    // Geen 3D mogelijk: de CSS-achtergrond (obsidian met gouden en cyaan gloed) blijft staan
+    if (canvas) canvas.style.display = "none";
   }
-  initHero3D();
+  initAchtergrond();
 
-  /* =========================================================
-     2. KOPIEER-HULP + TOAST
-     ========================================================= */
-  var toastEl = document.getElementById("toast");
-  var toastTimer = null;
-  function showToast(msg){
-    if (!toastEl) return;
-    toastEl.textContent = msg || "Gekopieerd! Plak nu in je chatbot ✓";
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  /* ---------- 2. Kopieer-knop ---------- */
+  var veld = document.getElementById("vraag");
+  var knop = document.getElementById("kopieerKnop");
+  var status = document.getElementById("status");
+  var knopTimer = null;
+
+  function meld(tekst, gelukt){
+    clearTimeout(knopTimer);
+    knop.textContent = gelukt ? TALEN[taalNu].gekopieerd : TALEN[taalNu].kopieer;
+    knop.classList.toggle("gelukt", !!gelukt);
+    status.textContent = tekst;
+    knopTimer = setTimeout(function(){
+      knop.textContent = TALEN[taalNu].kopieer;
+      knop.classList.remove("gelukt");
+      status.textContent = "";
+    }, 2200);
   }
 
-  function copyText(text, onDone){
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){
-        showToast("Gekopieerd! Plak nu in je chatbot ✓");
-        if (onDone) onDone();
-      }).catch(function(){ fallbackCopy(text, onDone); });
-    } else {
-      fallbackCopy(text, onDone);
-    }
-  }
-  function fallbackCopy(text, onDone){
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    ta.style.left = "-1000px";
-    ta.style.fontSize = "16px";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try { ta.setSelectionRange(0, text.length); } catch(e){}
+  function oudKopieren(tekst){
     var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
-    document.body.removeChild(ta);
-    if (ok) {
-      showToast("Gekopieerd! Plak nu in je chatbot ✓");
-      if (onDone) onDone();
+    try {
+      veld.focus();
+      veld.select();
+      veld.setSelectionRange(0, tekst.length);
+      ok = document.execCommand("copy");
+    } catch(e){ ok = false; }
+    if (!ok) {
+      var ta = document.createElement("textarea");
+      ta.value = tekst;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.fontSize = "16px";
+      document.body.appendChild(ta);
+      try {
+        ta.select();
+        ta.setSelectionRange(0, tekst.length);
+        ok = document.execCommand("copy");
+      } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+    }
+    if (ok) meld(TALEN[taalNu].gelukt, true);
+    else meld(TALEN[taalNu].mislukt, false);
+  }
+
+  knop.addEventListener("click", function(){
+    var tekst = veld.value;
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(tekst).then(function(){
+        meld(TALEN[taalNu].gelukt, true);
+      }).catch(function(){ oudKopieren(tekst); });
     } else {
-      showToast("Selecteer de tekst even handmatig om te kopiëren");
+      oudKopieren(tekst);
     }
-  }
-
-  /* =========================================================
-     3. 1-KLIK VRAAG-BOUWER
-     ========================================================= */
-  var currentCat = "brief";
-  var currentTone = "makkelijk";
-  var topicInput = document.getElementById("topicInput");
-  var promptOutput = document.getElementById("promptOutput");
-  var builderStatus = document.getElementById("builderStatus");
-  var builderStatusTimer = null;
-  var dailyBtnTimer = null;
-
-  var defaultTopics = {
-    brief: "een vriendelijk bedankje voor mijn buren",
-    idee: "een leuk en betaalbaar cadeau voor een verjaardag",
-    uitleg: "hoe zonnepanelen werken",
-    plaatje: "een stoere sportwagen in de regen bij nacht met gouden licht",
-    koken: "een makkelijk avondeten voor 4 personen in 20 minuten"
-  };
-
-  var surprises = [
-    { cat: "brief", topic: "een aardig berichtje om iemand beterschap te wensen" },
-    { cat: "idee", topic: "5 leuke uitjes voor een regenachtige zondag" },
-    { cat: "uitleg", topic: "hoe een smartwatch je hartslag meet" },
-    { cat: "plaatje", topic: "een gezellige boomhut in het bos bij zonsondergang, fotorealistisch" },
-    { cat: "koken", topic: "een lekkere pasta met kip en groente zonder pakjes" },
-    { cat: "brief", topic: "een kort en warm verjaardagsbericht voor een goede vriend" },
-    { cat: "uitleg", topic: "hoe je veilig een sterk wachtwoord kiest dat je makkelijk onthoudt" },
-    { cat: "koken", topic: "een simpel weekmenu met 5 snelle maaltijden en één boodschappenlijst" }
-  ];
-  var surpriseIdx = 0;
-
-  var toneMap = {
-    makkelijk: "Schrijf in heel makkelijk Nederlands, met korte zinnen die iedereen meteen snapt.",
-    vriendelijk: "Schrijf warm, vrolijk en vriendelijk.",
-    kort: "Houd het superkort en overzichtelijk met duidelijke puntjes.",
-    grappig: "Maak het gezellig met een leuke, luchtige grap erin."
-  };
-
-  function buildPrompt(){
-    var topic = (topicInput.value || "").replace(/\s+/g, " ").trim() || defaultTopics[currentCat];
-    var tone = toneMap[currentTone] || toneMap.makkelijk;
-    var text = "";
-    if (currentCat === "brief") {
-      text = "Schrijf een duidelijke tekst of brief over: " + topic + ". " + tone + " Geef me meteen 2 versies waaruit ik kan kiezen.";
-    } else if (currentCat === "idee") {
-      text = "Bedenk 5 originele en makkelijke ideeën voor: " + topic + ". " + tone + " Zet er bij elk idee in 1 zin bij waarom het leuk is.";
-    } else if (currentCat === "uitleg") {
-      text = "Leg stap voor stap uit: " + topic + ". " + tone + " Gebruik geen moeilijke vakwoorden en geef 1 herkenbaar voorbeeld uit het dagelijks leven.";
-    } else if (currentCat === "plaatje") {
-      text = "Maak een haarscherpe, fotorealistische beschrijving voor een plaatje van: " + topic + ". Zorg voor echt licht, mooie reflecties en geen speelgoed-stijl. " + tone;
-    } else {
-      text = "Maak een supermakkelijk plan of recept voor: " + topic + ". " + tone + " Geef eerst een kort boodschappenlijstje en daarna makkelijke stapjes van 1 tot 5.";
-    }
-    promptOutput.textContent = text;
-    return text;
-  }
-
-  document.getElementById("catGrid").addEventListener("click", function(e){
-    var btn = e.target.closest(".cat-btn");
-    if (!btn) return;
-    currentCat = btn.getAttribute("data-cat");
-    var all = document.querySelectorAll(".cat-btn");
-    for (var i = 0; i < all.length; i++) { all[i].classList.remove("active"); all[i].setAttribute("aria-pressed", "false"); }
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-    buildPrompt();
   });
 
-  document.getElementById("toneRow").addEventListener("click", function(e){
-    var btn = e.target.closest(".tone-btn");
-    if (!btn) return;
-    currentTone = btn.getAttribute("data-tone");
-    var all = document.querySelectorAll(".tone-btn");
-    for (var i = 0; i < all.length; i++) { all[i].classList.remove("active"); all[i].setAttribute("aria-pressed", "false"); }
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-    buildPrompt();
+  /* ---------- 3. Ander voorbeeld ---------- */
+  document.getElementById("anderVoorbeeld").addEventListener("click", function(){
+    voorbeeldNr = (voorbeeldNr + 1) % TALEN[taalNu].voorbeelden.length;
+    veld.value = TALEN[taalNu].voorbeelden[voorbeeldNr];
+    veldAangepast = false;
+    clearTimeout(knopTimer);
+    knop.textContent = TALEN[taalNu].kopieer;
+    knop.classList.remove("gelukt");
+    status.textContent = "";
   });
 
-  topicInput.addEventListener("input", buildPrompt);
-
-  document.getElementById("copyBuilderBtn").addEventListener("click", function(){
-    copyText(buildPrompt(), function(){
-      builderStatus.classList.add("show");
-      clearTimeout(builderStatusTimer);
-      builderStatusTimer = setTimeout(function(){ builderStatus.classList.remove("show"); }, 2400);
-    });
-  });
-
-  document.getElementById("surpriseBtn").addEventListener("click", function(){
-    var s = surprises[surpriseIdx % surprises.length];
-    surpriseIdx++;
-    currentCat = s.cat;
-    topicInput.value = s.topic;
-    var all = document.querySelectorAll(".cat-btn");
-    for (var i = 0; i < all.length; i++) {
-      var isMatch = all[i].getAttribute("data-cat") === currentCat;
-      all[i].classList.toggle("active", isMatch);
-      all[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
-    }
-    buildPrompt();
-  });
-
-  buildPrompt();
-
-  /* =========================================================
-     4. DAGELIJKSE GOUDEN TIP
-     ========================================================= */
-  var dailyTips = [
-    {
-      title: "Laat de chatbot eerst 3 vragen aan jou stellen",
-      body: "Weet je niet precies hoe je moet beginnen? Laat de AI jou helpen! Dan krijg je daarna in één keer het perfecte antwoord.",
-      quote: "Ik wil hulp bij [jouw onderwerp]. Stel mij eerst 3 korte vragen voordat je antwoord geeft."
-    },
-    {
-      title: "Vraag altijd om 'korte zinnen, geen moeilijke woorden'",
-      body: "Soms praat een chatbot een beetje te chique. Met één extra zinnetje leest het antwoord ineens heerlijk makkelijk weg.",
-      quote: "Leg dit opnieuw uit in heel makkelijk Nederlands, alsof je het aan een kind van 10 vertelt."
-    },
-    {
-      title: "Vraag om 3 verschillende keuzes",
-      body: "Eén antwoord is leuk, maar uit drie keuzes kun je meteen de allerbeste pikken. Dat bespaart veel tijd!",
-      quote: "Geef mij 3 verschillende versies: één kort, één warm en vriendelijk, en één extra stoer."
-    },
-    {
-      title: "Laat je eigen tekst even oppoetsen",
-      body: "Heb je zelf al iets getypt maar twijfel je over de spelling of toon? Plak het erin en laat AI het netjes maken.",
-      quote: "Kijk mijn tekst hieronder na op spelfouten en maak hem iets vlotter, maar houd het wel echt van mij:"
-    },
-    {
-      title: "Zeg gewoon: 'Maak het korter!'",
-      body: "Krijg je een lap tekst terug waar je geen zin in hebt? Zeg gewoon dat het in 5 korte puntjes moet.",
-      quote: "Dit is te lang. Vat het samen in maximaal 5 korte puntjes van één zin."
-    },
-    {
-      title: "Maak van een lange mail in 5 seconden een lijstje",
-      body: "Heb je een lange e-mail of brief gekregen? Laat AI eerst de kern eruit halen, zodat je meteen weet wat je moet doen.",
-      quote: "Vat deze tekst samen in 3 korte regels: wat is het nieuws, wat moet ik doen, en voor welke datum?"
-    },
-    {
-      title: "Vraag om een voorbeeld uit het echte leven",
-      body: "Snap je een uitleg nog niet helemaal? Eén alledaags voorbeeld maakt bijna alles in één klap duidelijk.",
-      quote: "Geef hier een simpel voorbeeld van uit het gewone leven, zonder moeilijke woorden."
-    }
-  ];
-
-  var dayIndex = Math.floor(Date.now() / 86400000) % dailyTips.length;
-  function renderDaily(){
-    var item = dailyTips[dayIndex];
-    document.getElementById("dailyCounter").textContent = "Gouden Tip " + (dayIndex + 1) + " van " + dailyTips.length;
-    document.getElementById("dailyTitle").textContent = item.title;
-    document.getElementById("dailyBody").textContent = item.body;
-    document.getElementById("dailyQuote").textContent = "“" + item.quote + "”";
-  }
-  document.getElementById("nextDailyBtn").addEventListener("click", function(){
-    dayIndex = (dayIndex + 1) % dailyTips.length;
-    renderDaily();
-  });
-  document.getElementById("copyDailyBtn").addEventListener("click", function(){
-    var btn = this;
-    copyText(dailyTips[dayIndex].quote, function(){
-      btn.textContent = "Gekopieerd! ✓";
-      clearTimeout(dailyBtnTimer);
-      dailyBtnTimer = setTimeout(function(){ btn.textContent = "Kopieer voorbeeld"; }, 1800);
-    });
-  });
-  renderDaily();
-
-  /* =========================================================
-     5. 12 GOUDEN TIPS + SPELENDERWIJS LEER-BALKJE
-     ========================================================= */
-  var tipsData = [
-    {
-      id: "t1",
-      title: "Zeg wat je wilt en voor wie",
-      body: "Vertel kort wie het gaat lezen. Dan kiest de chatbot meteen de juiste toon.",
-      example: "Schrijf een kort en vrolijk appje voor mijn buurvrouw om haar te bedanken voor de taart."
-    },
-    {
-      id: "t2",
-      title: "Houd het kort en simpel",
-      body: "Vraag gerust om korte zinnen. Zo krijg je geen saai boekwerk maar een helder antwoord.",
-      example: "Geef antwoord in maximaal 5 korte puntjes zonder moeilijke woorden."
-    },
-    {
-      id: "t3",
-      title: "Laat eerst vragen aan jou stellen",
-      body: "Twijfel je wat je allemaal moet vertellen? Laat de chatbot jou even interviewen.",
-      example: "Ik wil een feestje plannen. Stel mij eerst 3 makkelijke vragen zodat je mij goed kunt helpen."
-    },
-    {
-      id: "t4",
-      title: "Vraag om 3 voorbeelden",
-      body: "Met voorbeelden zie je meteen wat er kan en kies je zo jouw favoriet.",
-      example: "Geef mij 3 makkelijke voorbeelden van een leuke tekst op een verjaardagskaart."
-    },
-    {
-      id: "t5",
-      title: "Geef een beetje extra uitleg mee",
-      body: "Hoe meer de chatbot weet (bijv. tijd, budget of smaak), hoe beter het resultaat.",
-      example: "Bedenk een makkelijk recept voor 2 personen, zonder vis, klaar binnen 20 minuten."
-    },
-    {
-      id: "t6",
-      title: "Eén vraag tegelijk werkt het best",
-      body: "Stel niet vijf grote vragen door elkaar. Stap voor stap krijg je veel betere antwoorden.",
-      example: "We doen het stap voor stap. Help mij eerst alleen met een goed idee voor de titel."
-    },
-    {
-      id: "t7",
-      title: "Vraag gewoon door!",
-      body: "Is het eerste antwoord nog niet helemaal top? Zeg eerlijk wat er anders mag.",
-      example: "Bijna goed! Maak het iets warmer en haal de laatste zin weg."
-    },
-    {
-      id: "t8",
-      title: "Vraag om een stappenplan",
-      body: "Moet je iets nieuws doen? Een lijstje van stap 1 tot 5 maakt alles direct overzichtelijk.",
-      example: "Maak een makkelijk stappenplan van 5 stappen om mijn schuur snel op te ruimen."
-    },
-    {
-      id: "t9",
-      title: "Laat je eigen tekst nakijken",
-      body: "Handig voor een belangrijke e-mail of brief. Je eigen verhaal blijft staan, maar zonder foutjes.",
-      example: "Verbeter alleen de spelfouten in mijn tekst hieronder en houd mijn eigen stijl:"
-    },
-    {
-      id: "t10",
-      title: "Vraag om eerlijkheid (niet gokken)",
-      body: "Een chatbot wil je graag helpen en gokt soms. Zeg erbij dat hij eerlijk moet zijn.",
-      example: "Als je iets niet zeker weet, zeg dat dan eerlijk en verzin niets erbij."
-    },
-    {
-      id: "t11",
-      title: "Controleer belangrijke feiten zelf",
-      body: "Check openingstijden, prijzen, regels of medisch nieuws altijd even op een echte website.",
-      example: "Geef mij een korte uitleg en vertel erbij waar ik dit zelf even kan controleren."
-    },
-    {
-      id: "t12",
-      title: "Houd je privégegevens voor jezelf",
-      body: "Typ nooit wachtwoorden, pincodes, bankrekeningen of burgerservicenummers in een chatbot.",
-      example: "Schrijf een voorbeeldbrief met [NAAM] en [ADRES], dan vul ik die zelf later in."
-    }
-  ];
-
-  var STORAGE_KEY = "ct58_ai_tips_done_v1";
-  var doneMap = {};
-  try {
-    doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
-  } catch(e){ doneMap = {}; }
-
-  function saveDone(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch(e){}
-  }
-
-  function updateProgress(pulse){
-    var count = 0;
-    for (var i = 0; i < tipsData.length; i++) {
-      if (doneMap[tipsData[i].id]) count++;
-    }
-    var pct = Math.round((count / tipsData.length) * 100);
-    document.getElementById("progressFill").style.width = pct + "%";
-    document.getElementById("progressCount").textContent = count + " / " + tipsData.length;
-
-    var rank = "Startklaar";
-    if (count >= 12) rank = "Gouden Meester ★";
-    else if (count >= 8) rank = "AI-Kenner";
-    else if (count >= 4) rank = "Slimme Starter";
-    else if (count >= 1) rank = "Lekker bezig!";
-    document.getElementById("rankLabel").textContent = rank;
-
-    if (pulse) {
-      var pill = document.getElementById("progressPill");
-      pill.classList.remove("glow");
-      void pill.offsetWidth;
-      pill.classList.add("glow");
-    }
-  }
-
-  var tipsGrid = document.getElementById("tipsGrid");
-  function renderTips(){
-    tipsGrid.innerHTML = "";
-    for (var i = 0; i < tipsData.length; i++) {
-      (function(tip, idx){
-        var isDone = !!doneMap[tip.id];
-        var card = document.createElement("article");
-        card.className = "card tip-card" + (isDone ? " done" : "");
-
-        var top = document.createElement("div");
-        top.className = "tip-top";
-
-        var num = document.createElement("span");
-        num.className = "tip-num";
-        num.textContent = "Tip " + (idx + 1);
-
-        var chk = document.createElement("button");
-        chk.type = "button";
-        chk.className = "check-btn";
-        chk.textContent = isDone ? "Snap ik! ✓" : "Vink af";
-        chk.addEventListener("click", function(){
-          doneMap[tip.id] = !doneMap[tip.id];
-          saveDone();
-          card.classList.toggle("done", !!doneMap[tip.id]);
-          chk.textContent = doneMap[tip.id] ? "Snap ik! ✓" : "Vink af";
-          updateProgress(true);
-          if (doneMap[tip.id]) showToast("Lekker bezig! Tip " + (idx + 1) + " afgevinkt ★");
-        });
-
-        top.appendChild(num);
-        top.appendChild(chk);
-
-        var h3 = document.createElement("h3");
-        h3.textContent = tip.title;
-
-        var p = document.createElement("p");
-        p.textContent = tip.body;
-
-        var ex = document.createElement("div");
-        ex.className = "tip-example";
-        var exTag = document.createElement("span");
-        exTag.textContent = "Kopieer-en-plak voorbeeld";
-        ex.appendChild(exTag);
-        ex.appendChild(document.createTextNode("“" + tip.example + "”"));
-
-        var cbtn = document.createElement("button");
-        cbtn.type = "button";
-        cbtn.className = "copy-mini";
-        cbtn.textContent = "Kopieer & Plak";
-        cbtn.addEventListener("click", function(){
-          copyText(tip.example, function(){
-            cbtn.classList.add("copied");
-            cbtn.textContent = "Gekopieerd! ✓";
-            setTimeout(function(){
-              cbtn.classList.remove("copied");
-              cbtn.textContent = "Kopieer & Plak";
-            }, 1800);
-          });
-        });
-
-        card.appendChild(top);
-        card.appendChild(h3);
-        card.appendChild(p);
-        card.appendChild(ex);
-        card.appendChild(cbtn);
-        tipsGrid.appendChild(card);
-      })(tipsData[i], i);
-    }
-    updateProgress(false);
-  }
-
-  document.getElementById("resetProgressBtn").addEventListener("click", function(){
-    doneMap = {};
-    saveDone();
-    renderTips();
-    showToast("Voortgang gereset — klaar voor een nieuwe ronde!");
-  });
-
-  renderTips();
-
-  /* =========================================================
-     6. SERVICE WORKER (SCHOON CACHE-BEHEER)
-     ========================================================= */
+  /* ---------- 4. Bijwerken op de achtergrond ---------- */
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
   }
+
+  /* ---------- 5. Taalkeuze (20 talen, volledig offline) ---------- */
+  var TALEN = {"nl": {"naam": "Nederlands", "titel": "Simpele AI-uitleg", "kop": "Simpele AI-uitleg", "zinnen": ["Vertel in gewone woorden wat je wilt weten of laten doen.", "Zeg erbij voor wie het is en hoe kort of lang het moet zijn.", "Lees het antwoord daarna altijd zelf even na."], "scroll": "Scroll rustig naar beneden ↓", "kaartKop": "Probeer dit voorbeeld", "hulp": "Pas de tekst gerust aan en tik daarna op Kopieer.", "label": "Jouw vraag", "kopieer": "Kopieer", "gekopieerd": "Gekopieerd!", "gelukt": "Gekopieerd! Plak het nu in je chat.", "mislukt": "Het kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.", "ander": "Ander voorbeeld", "versie": "Versie 3.0 • 24 dec 2026", "taalLabel": "Taal", "voorbeelden": ["Schrijf een korte, vriendelijke brief aan mijn buren om ze te bedanken voor hun hulp.", "Leg in makkelijke woorden uit hoe ik een lekke fietsband plak.", "Bedenk een simpel en lekker avondeten voor twee personen.", "Maak een kort boodschappenlijstje voor een gezellig ontbijt."]}, "en": {"naam": "English", "titel": "Simple AI guide", "kop": "Simple AI guide", "zinnen": ["Say in plain words what you want to know or have done.", "Add who it is for and how short or long it should be.", "Always read the answer yourself afterwards."], "scroll": "Scroll down slowly ↓", "kaartKop": "Try this example", "hulp": "Feel free to change the text, then tap Copy.", "label": "Your question", "kopieer": "Copy", "gekopieerd": "Copied!", "gelukt": "Copied! Now paste it into your chat.", "mislukt": "Copying did not work. Select the text and copy it yourself.", "ander": "Another example", "versie": "Version 3.0 • 24 Dec 2026", "taalLabel": "Language", "voorbeelden": ["Write a short, friendly letter to my neighbours to thank them for their help.", "Explain in simple words how I can fix a flat bicycle tyre.", "Think of a simple and tasty dinner for two people.", "Make a short shopping list for a nice breakfast."]}, "de": {"naam": "Deutsch", "titel": "Einfache KI-Erklärung", "kop": "Einfache KI-Erklärung", "zinnen": ["Sag in einfachen Worten, was du wissen oder erledigen lassen möchtest.", "Sag dazu, für wen es ist und wie kurz oder lang es sein soll.", "Lies die Antwort danach immer selbst noch einmal durch."], "scroll": "Scrolle ruhig nach unten ↓", "kaartKop": "Probiere dieses Beispiel", "hulp": "Ändere den Text gern und tippe dann auf Kopieren.", "label": "Deine Frage", "kopieer": "Kopieren", "gekopieerd": "Kopiert!", "gelukt": "Kopiert! Füge es jetzt in deinen Chat ein.", "mislukt": "Das Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn selbst.", "ander": "Anderes Beispiel", "versie": "Version 3.0 • 24. Dez. 2026", "taalLabel": "Sprache", "voorbeelden": ["Schreibe einen kurzen, freundlichen Brief an meine Nachbarn, um ihnen für ihre Hilfe zu danken.", "Erkläre in einfachen Worten, wie ich einen platten Fahrradreifen flicke.", "Denk dir ein einfaches und leckeres Abendessen für zwei Personen aus.", "Mach eine kurze Einkaufsliste für ein gemütliches Frühstück."]}, "fr": {"naam": "Français", "titel": "Explication simple de l’IA", "kop": "Explication simple de l’IA", "zinnen": ["Dis avec des mots simples ce que tu veux savoir ou faire faire.", "Précise pour qui c’est et si cela doit être court ou long.", "Relis toujours toi-même la réponse ensuite."], "scroll": "Fais défiler doucement vers le bas ↓", "kaartKop": "Essaie cet exemple", "hulp": "Modifie le texte si tu veux, puis appuie sur Copier.", "label": "Ta question", "kopieer": "Copier", "gekopieerd": "Copié !", "gelukt": "Copié ! Colle-le maintenant dans ta conversation.", "mislukt": "La copie n’a pas marché. Sélectionne le texte et copie-le toi-même.", "ander": "Autre exemple", "versie": "Version 3.0 • 24 déc. 2026", "taalLabel": "Langue", "voorbeelden": ["Écris une courte lettre aimable à mes voisins pour les remercier de leur aide.", "Explique avec des mots simples comment réparer un pneu de vélo crevé.", "Propose un dîner simple et bon pour deux personnes.", "Fais une courte liste de courses pour un bon petit-déjeuner."]}, "es": {"naam": "Español", "titel": "Explicación sencilla de la IA", "kop": "Explicación sencilla de la IA", "zinnen": ["Di con palabras sencillas lo que quieres saber o que hagan por ti.", "Añade para quién es y si debe ser corto o largo.", "Después, lee siempre tú mismo la respuesta."], "scroll": "Desplázate despacio hacia abajo ↓", "kaartKop": "Prueba este ejemplo", "hulp": "Puedes cambiar el texto y luego tocar Copiar.", "label": "Tu pregunta", "kopieer": "Copiar", "gekopieerd": "¡Copiado!", "gelukt": "¡Copiado! Ahora pégalo en tu chat.", "mislukt": "No se pudo copiar. Selecciona el texto y cópialo tú mismo.", "ander": "Otro ejemplo", "versie": "Versión 3.0 • 24 dic 2026", "taalLabel": "Idioma", "voorbeelden": ["Escribe una carta corta y amable a mis vecinos para darles las gracias por su ayuda.", "Explica con palabras sencillas cómo reparar una rueda pinchada de bicicleta.", "Piensa en una cena sencilla y rica para dos personas.", "Haz una lista de la compra corta para un desayuno agradable."]}, "it": {"naam": "Italiano", "titel": "Spiegazione semplice dell’IA", "kop": "Spiegazione semplice dell’IA", "zinnen": ["Di’ con parole semplici cosa vuoi sapere o far fare.", "Aggiungi per chi è e se deve essere breve o lungo.", "Poi rileggi sempre tu la risposta."], "scroll": "Scorri piano verso il basso ↓", "kaartKop": "Prova questo esempio", "hulp": "Modifica pure il testo e poi tocca Copia.", "label": "La tua domanda", "kopieer": "Copia", "gekopieerd": "Copiato!", "gelukt": "Copiato! Ora incollalo nella tua chat.", "mislukt": "Non è stato possibile copiare. Seleziona il testo e copialo tu.", "ander": "Altro esempio", "versie": "Versione 3.0 • 24 dic 2026", "taalLabel": "Lingua", "voorbeelden": ["Scrivi una breve lettera gentile ai miei vicini per ringraziarli del loro aiuto.", "Spiega con parole semplici come riparare una gomma bucata della bicicletta.", "Pensa a una cena semplice e buona per due persone.", "Fai una breve lista della spesa per una bella colazione."]}, "pt": {"naam": "Português", "titel": "Explicação simples sobre IA", "kop": "Explicação simples sobre IA", "zinnen": ["Diz com palavras simples o que queres saber ou pedir.", "Acrescenta para quem é e se deve ser curto ou longo.", "Depois, lê sempre tu mesmo a resposta."], "scroll": "Desliza devagar para baixo ↓", "kaartKop": "Experimenta este exemplo", "hulp": "Podes mudar o texto e depois tocar em Copiar.", "label": "A tua pergunta", "kopieer": "Copiar", "gekopieerd": "Copiado!", "gelukt": "Copiado! Agora cola-o na tua conversa.", "mislukt": "Não foi possível copiar. Seleciona o texto e copia-o tu mesmo.", "ander": "Outro exemplo", "versie": "Versão 3.0 • 24 dez 2026", "taalLabel": "Idioma", "voorbeelden": ["Escreve uma carta curta e simpática aos meus vizinhos para lhes agradecer a ajuda.", "Explica com palavras simples como reparar um pneu furado de bicicleta.", "Sugere um jantar simples e saboroso para duas pessoas.", "Faz uma lista de compras curta para um pequeno-almoço agradável."]}, "pl": {"naam": "Polski", "titel": "Proste wyjaśnienie AI", "kop": "Proste wyjaśnienie AI", "zinnen": ["Powiedz prostymi słowami, co chcesz wiedzieć lub co ma zostać zrobione.", "Dopisz, dla kogo to jest i czy ma być krótkie, czy długie.", "Potem zawsze sam przeczytaj odpowiedź."], "scroll": "Przewiń spokojnie w dół ↓", "kaartKop": "Wypróbuj ten przykład", "hulp": "Możesz zmienić tekst, a potem dotknij Kopiuj.", "label": "Twoje pytanie", "kopieer": "Kopiuj", "gekopieerd": "Skopiowano!", "gelukt": "Skopiowano! Teraz wklej to w swoim czacie.", "mislukt": "Nie udało się skopiować. Zaznacz tekst i skopiuj go samodzielnie.", "ander": "Inny przykład", "versie": "Wersja 3.0 • 24 gru 2026", "taalLabel": "Język", "voorbeelden": ["Napisz krótki, miły list do moich sąsiadów z podziękowaniem za ich pomoc.", "Wyjaśnij prostymi słowami, jak zakleić dziurawą dętkę rowerową.", "Zaproponuj prostą i smaczną kolację dla dwóch osób.", "Zrób krótką listę zakupów na przyjemne śniadanie."]}, "tr": {"naam": "Türkçe", "titel": "Basit yapay zekâ açıklaması", "kop": "Basit yapay zekâ açıklaması", "zinnen": ["Ne öğrenmek ya da yaptırmak istediğini sade kelimelerle söyle.", "Kimin için olduğunu ve kısa mı uzun mu olması gerektiğini de ekle.", "Sonra cevabı her zaman kendin bir kez daha oku."], "scroll": "Sakince aşağı kaydır ↓", "kaartKop": "Bu örneği dene", "hulp": "Metni istediğin gibi değiştir, sonra Kopyala’ya dokun.", "label": "Sorun", "kopieer": "Kopyala", "gekopieerd": "Kopyalandı!", "gelukt": "Kopyalandı! Şimdi sohbetine yapıştır.", "mislukt": "Kopyalama olmadı. Metni seç ve kendin kopyala.", "ander": "Başka örnek", "versie": "Sürüm 3.0 • 24 Ara 2026", "taalLabel": "Dil", "voorbeelden": ["Komşularıma yardımları için teşekkür eden kısa ve kibar bir mektup yaz.", "Patlak bir bisiklet lastiğini nasıl tamir edeceğimi basit kelimelerle anlat.", "İki kişilik basit ve lezzetli bir akşam yemeği öner.", "Güzel bir kahvaltı için kısa bir alışveriş listesi yap."]}, "uk": {"naam": "Українська", "titel": "Просте пояснення про ШІ", "kop": "Просте пояснення про ШІ", "zinnen": ["Скажи простими словами, що ти хочеш дізнатися або зробити.", "Додай, для кого це і чи має бути коротко, чи довго.", "Потім завжди сам перечитай відповідь."], "scroll": "Спокійно гортай униз ↓", "kaartKop": "Спробуй цей приклад", "hulp": "Можеш змінити текст, а потім натисни Копіювати.", "label": "Твоє запитання", "kopieer": "Копіювати", "gekopieerd": "Скопійовано!", "gelukt": "Скопійовано! Тепер встав це у свій чат.", "mislukt": "Не вдалося скопіювати. Виділи текст і скопіюй його сам.", "ander": "Інший приклад", "versie": "Версія 3.0 • 24 гру 2026", "taalLabel": "Мова", "voorbeelden": ["Напиши короткий приязний лист моїм сусідам, щоб подякувати їм за допомогу.", "Поясни простими словами, як заклеїти проколоту велосипедну шину.", "Запропонуй просту й смачну вечерю на двох.", "Склади короткий список покупок для смачного сніданку."]}, "ru": {"naam": "Русский", "titel": "Простое объяснение про ИИ", "kop": "Простое объяснение про ИИ", "zinnen": ["Скажи простыми словами, что ты хочешь узнать или сделать.", "Добавь, для кого это и должно ли быть коротко или длинно.", "Потом всегда сам перечитай ответ."], "scroll": "Спокойно листай вниз ↓", "kaartKop": "Попробуй этот пример", "hulp": "Можешь изменить текст, а потом нажми Копировать.", "label": "Твой вопрос", "kopieer": "Копировать", "gekopieerd": "Скопировано!", "gelukt": "Скопировано! Теперь вставь это в свой чат.", "mislukt": "Не удалось скопировать. Выдели текст и скопируй его сам.", "ander": "Другой пример", "versie": "Версия 3.0 • 24 дек 2026", "taalLabel": "Язык", "voorbeelden": ["Напиши короткое доброе письмо моим соседям, чтобы поблагодарить их за помощь.", "Объясни простыми словами, как заклеить проколотую велосипедную шину.", "Предложи простой и вкусный ужин на двоих.", "Составь короткий список покупок для хорошего завтрака."]}, "ar": {"naam": "العربية", "rtl": true, "titel": "شرح بسيط للذكاء الاصطناعي", "kop": "شرح بسيط للذكاء الاصطناعي", "zinnen": ["قل بكلمات بسيطة ما تريد معرفته أو القيام به.", "أضف لمن هذا وهل تريده قصيرًا أم طويلًا.", "بعد ذلك اقرأ الإجابة دائمًا بنفسك."], "scroll": "مرّر بهدوء إلى الأسفل ↓", "kaartKop": "جرّب هذا المثال", "hulp": "يمكنك تعديل النص ثم اضغط على نسخ.", "label": "سؤالك", "kopieer": "نسخ", "gekopieerd": "تم النسخ!", "gelukt": "تم النسخ! الصقه الآن في المحادثة.", "mislukt": "لم ينجح النسخ. حدّد النص وانسخه بنفسك.", "ander": "مثال آخر", "versie": "الإصدار 3.0 • 24 ديسمبر 2026", "taalLabel": "اللغة", "voorbeelden": ["اكتب رسالة قصيرة ولطيفة إلى جيراني لأشكرهم على مساعدتهم.", "اشرح بكلمات بسيطة كيف أصلح إطار دراجة مثقوبًا.", "اقترح عشاءً بسيطًا ولذيذًا لشخصين.", "اكتب قائمة مشتريات قصيرة لإفطار جميل."]}, "he": {"naam": "עברית", "rtl": true, "titel": "הסבר פשוט על בינה מלאכותית", "kop": "הסבר פשוט על בינה מלאכותית", "zinnen": ["אמור במילים פשוטות מה אתה רוצה לדעת או לעשות.", "הוסף למי זה מיועד ואם זה צריך להיות קצר או ארוך.", "אחר כך תמיד קרא בעצמך את התשובה."], "scroll": "גלול לאט למטה ↓", "kaartKop": "נסה את הדוגמה הזו", "hulp": "אפשר לשנות את הטקסט ואז ללחוץ על העתק.", "label": "השאלה שלך", "kopieer": "העתק", "gekopieerd": "הועתק!", "gelukt": "הועתק! עכשיו הדבק את זה בצ׳אט שלך.", "mislukt": "ההעתקה לא הצליחה. סמן את הטקסט והעתק אותו בעצמך.", "ander": "דוגמה אחרת", "versie": "גרסה 3.0 • 24 בדצמבר 2026", "taalLabel": "שפה", "voorbeelden": ["כתוב מכתב קצר ונחמד לשכנים שלי כדי להודות להם על העזרה.", "הסבר במילים פשוטות איך לתקן פנצ׳ר באופניים.", "הצע ארוחת ערב פשוטה וטעימה לשני אנשים.", "הכן רשימת קניות קצרה לארוחת בוקר נעימה."]}, "hi": {"naam": "हिन्दी", "titel": "AI की सरल जानकारी", "kop": "AI की सरल जानकारी", "zinnen": ["सरल शब्दों में बताइए कि आप क्या जानना या करवाना चाहते हैं।", "यह भी बताइए कि यह किसके लिए है और छोटा होना चाहिए या लंबा।", "इसके बाद जवाब को हमेशा खुद एक बार पढ़ लीजिए।"], "scroll": "आराम से नीचे स्क्रॉल करें ↓", "kaartKop": "यह उदाहरण आज़माएँ", "hulp": "चाहें तो टेक्स्ट बदलें और फिर कॉपी करें पर टैप करें।", "label": "आपका सवाल", "kopieer": "कॉपी करें", "gekopieerd": "कॉपी हो गया!", "gelukt": "कॉपी हो गया! अब इसे अपनी चैट में पेस्ट करें।", "mislukt": "कॉपी नहीं हो सका। टेक्स्ट चुनें और खुद कॉपी करें।", "ander": "दूसरा उदाहरण", "versie": "संस्करण 3.0 • 24 दिसं 2026", "taalLabel": "भाषा", "voorbeelden": ["मेरे पड़ोसियों को उनकी मदद के लिए धन्यवाद देने के लिए एक छोटा और विनम्र पत्र लिखें।", "सरल शब्दों में बताएं कि मैं साइकिल का पंचर टायर कैसे ठीक करूँ।", "दो लोगों के लिए सरल और स्वादिष्ट रात के खाने का सुझाव दें।", "एक अच्छी नाश्ते के लिए छोटी खरीदारी सूची बनाएं।"]}, "bn": {"naam": "বাংলা", "titel": "AI-এর সহজ ব্যাখ্যা", "kop": "AI-এর সহজ ব্যাখ্যা", "zinnen": ["সহজ কথায় বলুন আপনি কী জানতে বা করাতে চান।", "এটাও বলুন এটা কার জন্য এবং ছোট না লম্বা হতে হবে।", "এরপর উত্তরটা সবসময় নিজে একবার পড়ে নিন।"], "scroll": "ধীরে নিচে স্ক্রল করুন ↓", "kaartKop": "এই উদাহরণটি চেষ্টা করুন", "hulp": "ইচ্ছে হলে লেখা বদলান, তারপর কপি করুন-এ চাপ দিন।", "label": "আপনার প্রশ্ন", "kopieer": "কপি করুন", "gekopieerd": "কপি হয়েছে!", "gelukt": "কপি হয়েছে! এখন এটি আপনার চ্যাটে পেস্ট করুন।", "mislukt": "কপি করা যায়নি। লেখাটি নির্বাচন করে নিজে কপি করুন।", "ander": "অন্য উদাহরণ", "versie": "সংস্করণ 3.0 • ২৪ ডিসে ২০২৬", "taalLabel": "ভাষা", "voorbeelden": ["আমার প্রতিবেশীদের সাহায্যের জন্য ধন্যবাদ জানিয়ে একটি ছোট ও ভদ্র চিঠি লিখুন।", "সহজ কথায় বুঝিয়ে দিন কীভাবে সাইকেলের চুপসানো টায়ার সারাব।", "দুজনের জন্য সহজ ও সুস্বাদু রাতের খাবারের পরামর্শ দিন।", "একটি সুন্দর সকালের নাশতার জন্য ছোট বাজারের তালিকা বানান।"]}, "id": {"naam": "Bahasa Indonesia", "titel": "Penjelasan AI yang sederhana", "kop": "Penjelasan AI yang sederhana", "zinnen": ["Katakan dengan kata-kata sederhana apa yang ingin kamu ketahui atau kerjakan.", "Tambahkan untuk siapa itu dan apakah harus pendek atau panjang.", "Setelah itu, selalu baca sendiri jawabannya."], "scroll": "Gulir pelan ke bawah ↓", "kaartKop": "Coba contoh ini", "hulp": "Silakan ubah teksnya, lalu ketuk Salin.", "label": "Pertanyaanmu", "kopieer": "Salin", "gekopieerd": "Tersalin!", "gelukt": "Tersalin! Sekarang tempel di obrolanmu.", "mislukt": "Menyalin tidak berhasil. Pilih teksnya dan salin sendiri.", "ander": "Contoh lain", "versie": "Versi 3.0 • 24 Des 2026", "taalLabel": "Bahasa", "voorbeelden": ["Tulis surat singkat dan ramah kepada tetanggaku untuk berterima kasih atas bantuan mereka.", "Jelaskan dengan kata-kata sederhana cara menambal ban sepeda yang bocor.", "Sarankan makan malam yang sederhana dan enak untuk dua orang.", "Buat daftar belanja singkat untuk sarapan yang menyenangkan."]}, "vi": {"naam": "Tiếng Việt", "titel": "Giải thích AI đơn giản", "kop": "Giải thích AI đơn giản", "zinnen": ["Hãy nói bằng lời đơn giản điều bạn muốn biết hoặc muốn làm.", "Nói thêm điều đó dành cho ai và nên ngắn hay dài.", "Sau đó, luôn tự đọc lại câu trả lời."], "scroll": "Cuộn nhẹ xuống dưới ↓", "kaartKop": "Thử ví dụ này", "hulp": "Bạn có thể sửa nội dung, rồi chạm vào Sao chép.", "label": "Câu hỏi của bạn", "kopieer": "Sao chép", "gekopieerd": "Đã sao chép!", "gelukt": "Đã sao chép! Giờ hãy dán vào cuộc trò chuyện của bạn.", "mislukt": "Không sao chép được. Hãy chọn văn bản và tự sao chép.", "ander": "Ví dụ khác", "versie": "Phiên bản 3.0 • 24 thg 12 2026", "taalLabel": "Ngôn ngữ", "voorbeelden": ["Viết một lá thư ngắn và thân thiện gửi hàng xóm để cảm ơn họ đã giúp đỡ.", "Giải thích bằng lời đơn giản cách vá lốp xe đạp bị thủng.", "Gợi ý một bữa tối đơn giản và ngon cho hai người.", "Lập một danh sách mua sắm ngắn cho một bữa sáng ngon lành."]}, "zh": {"naam": "中文", "titel": "简单的 AI 说明", "kop": "简单的 AI 说明", "zinnen": ["用简单的话说明你想知道什么或想让它做什么。", "再说明是给谁用的，以及要短一些还是长一些。", "之后一定要自己再看一遍回答。"], "scroll": "慢慢向下滚动 ↓", "kaartKop": "试试这个例子", "hulp": "你可以修改文字，然后点“复制”。", "label": "你的问题", "kopieer": "复制", "gekopieerd": "已复制！", "gelukt": "已复制！现在把它粘贴到你的聊天里。", "mislukt": "复制没有成功。请选中文字，自己复制。", "ander": "换一个例子", "versie": "版本 3.0 • 2026年12月24日", "taalLabel": "语言", "voorbeelden": ["给我的邻居写一封简短友好的信，感谢他们的帮助。", "用简单的话解释怎样修补漏气的自行车轮胎。", "想一个适合两个人的简单又好吃的晚餐。", "为一顿愉快的早餐列一个简短的购物清单。"]}, "ja": {"naam": "日本語", "titel": "かんたんな AI の説明", "kop": "かんたんな AI の説明", "zinnen": ["知りたいことやしてほしいことを、やさしい言葉で伝えましょう。", "だれのためか、短くするか長くするかも書きましょう。", "そのあと、答えは必ず自分でも読みましょう。"], "scroll": "ゆっくり下にスクロール ↓", "kaartKop": "この例を試してみましょう", "hulp": "文章は自由に変えて、それから「コピー」を押してください。", "label": "あなたの質問", "kopieer": "コピー", "gekopieerd": "コピーしました！", "gelukt": "コピーしました！チャットに貼り付けてください。", "mislukt": "コピーできませんでした。文章を選んで自分でコピーしてください。", "ander": "別の例", "versie": "バージョン 3.0 • 2026年12月24日", "taalLabel": "言語", "voorbeelden": ["手伝ってくれた近所の人にお礼を伝える、短くてていねいな手紙を書いてください。", "自転車のパンクを直す方法を、やさしい言葉で説明してください。", "2人分の簡単でおいしい夕食を考えてください。", "楽しい朝ごはんのための短い買い物リストを作ってください。"]}, "ko": {"naam": "한국어", "titel": "쉬운 AI 설명", "kop": "쉬운 AI 설명", "zinnen": ["알고 싶은 것이나 부탁하고 싶은 것을 쉬운 말로 말하세요.", "누구를 위한 것인지, 짧게 할지 길게 할지도 알려 주세요.", "그런 다음 답변은 항상 직접 한 번 읽어 보세요."], "scroll": "천천히 아래로 스크롤하세요 ↓", "kaartKop": "이 예시를 써 보세요", "hulp": "글을 바꿔도 괜찮아요. 그런 다음 복사를 누르세요.", "label": "나의 질문", "kopieer": "복사", "gekopieerd": "복사했어요!", "gelukt": "복사했어요! 이제 채팅에 붙여 넣으세요.", "mislukt": "복사하지 못했어요. 글을 선택해서 직접 복사하세요.", "ander": "다른 예시", "versie": "버전 3.0 • 2026년 12월 24일", "taalLabel": "언어", "voorbeelden": ["도와준 이웃에게 고맙다는 짧고 친절한 편지를 써 주세요.", "자전거 펑크 타이어를 고치는 방법을 쉬운 말로 설명해 주세요.", "두 사람이 먹을 간단하고 맛있는 저녁 메뉴를 추천해 주세요.", "즐거운 아침 식사를 위한 짧은 장보기 목록을 만들어 주세요."]}};
+  var TAAL_VOLGORDE = ["nl","en","de","fr","es","it","pt","pl","tr","uk","ru","ar","he","hi","bn","id","vi","zh","ja","ko"];
+  var OPSLAG = "ai-tips-taal";
+  var taalNu = "nl";
+  var voorbeeldNr = 0;
+  var veldAangepast = false;
+  var keuze = document.getElementById("taalKeuze");
+
+  function zetTekst(id, tekst){ var el = document.getElementById(id); if (el) el.textContent = tekst; }
+
+  function pasTaalToe(code){
+    if (!TALEN[code]) code = "nl";
+    var vorige = TALEN[taalNu] || TALEN.nl;
+    var t = TALEN[code];
+    var html = document.documentElement;
+    html.setAttribute("lang", code);
+    html.setAttribute("dir", t.rtl ? "rtl" : "ltr");
+    document.title = t.titel;
+    zetTekst("kop", t.kop);
+    zetTekst("zin1", t.zinnen[0]);
+    zetTekst("zin2", t.zinnen[1]);
+    zetTekst("zin3", t.zinnen[2]);
+    zetTekst("scrollhint", t.scroll);
+    zetTekst("kaartKop", t.kaartKop);
+    zetTekst("hulp", t.hulp);
+    zetTekst("vraagLabel", t.label);
+    zetTekst("anderVoorbeeld", t.ander);
+    zetTekst("versie", t.versie);
+    var boven = document.getElementById("deelBoven"); if (boven) boven.setAttribute("aria-label", t.kop);
+    var midden = document.getElementById("deelMidden"); if (midden) midden.setAttribute("aria-label", t.kaartKop);
+    var lbl = document.querySelector('label[for="taalKeuze"]'); if (lbl) lbl.textContent = t.taalLabel;
+    if (keuze) { keuze.setAttribute("aria-label", t.taalLabel); keuze.value = code; }
+    clearTimeout(knopTimer);
+    knop.textContent = t.kopieer;
+    knop.classList.remove("gelukt");
+    status.textContent = "";
+    // Voorbeeldtekst: alleen mee-vertalen als de bezoeker zelf niets heeft aangepast
+    if (!veldAangepast || veld.value === vorige.voorbeelden[voorbeeldNr]) {
+      veld.value = t.voorbeelden[voorbeeldNr];
+      veldAangepast = false;
+    }
+    taalNu = code;
+  }
+
+  veld.addEventListener("input", function(){ veldAangepast = true; });
+
+  if (keuze) {
+    keuze.addEventListener("change", function(){
+      var code = keuze.value;
+      pasTaalToe(code);
+      try { localStorage.setItem(OPSLAG, taalNu); } catch(e){}
+    });
+  }
+
+  var bewaard = "nl";
+  try { bewaard = localStorage.getItem(OPSLAG) || "nl"; } catch(e){ bewaard = "nl"; }
+  pasTaalToe(TAAL_VOLGORDE.indexOf(bewaard) >= 0 ? bewaard : "nl");
 })();
 </script>
 </body>
