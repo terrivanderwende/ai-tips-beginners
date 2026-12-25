@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <!-- Potdicht -->
-<html lang="nl">
+<!-- Copyright (c) 2026 Terri Van der Wende. Alle rechten voorbehouden. Gebouwd met Code taal 58. -->
+<html lang="nl" translate="yes">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simpele AI-uitleg</title>
-<meta name="description" content="Simpele uitleg in gewoon Nederlands: hoe je een goede vraag aan een AI stelt, met één voorbeeld om te kopiëren.">
+<title>AI-Tips voor Beginners — Makkelijk uitgelegd</title>
+<meta name="description" content="Makkelijke AI-tips in gewoon Nederlands. Met 1-klik Vraag-Bouwer, Dagelijkse Gouden Tip en zinnen die je zo kunt kopiëren.">
 <meta name="theme-color" content="#05070A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconen/icoon-32.png" sizes="32x32" type="image/png">
@@ -15,17 +16,32 @@
 <meta name="apple-mobile-web-app-title" content="AI-Tips">
 <style>
 :root{
-  --bg:#05070A;
+  --bg-0:#05070A;
+  --bg-1:#0B1018;
+  --bg-2:#111722;
+  --glass:rgba(10,15,24,0.88);
+  --glass-strong:rgba(12,18,30,0.94);
+  --border-subtle:rgba(255,255,255,0.10);
+  --border-gold:rgba(245,176,65,0.34);
+  --border-cyan:rgba(56,217,255,0.30);
   --gold:#F5B041;
   --gold-bright:#FFD27D;
+  --gold-deep:#B87414;
   --cyan:#38D9FF;
   --text:#F3F6FB;
-  --text-soft:#C9D3E2;
+  --text-soft:#C5D0E0;
   --text-dim:#93A1B6;
+  --ok:#34D399;
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow-card:0 24px 60px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-gold:0 10px 30px rgba(245,176,65,0.24), inset 0 1px 0 rgba(255,245,215,0.55);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{
-  background:var(--bg);
+  scroll-behavior:smooth;
+  scroll-padding-top:96px;
+  background:var(--bg-0);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
@@ -34,19 +50,16 @@ html{
 body{
   margin:0;
   min-height:100vh;
+  background:
+    radial-gradient(1200px 620px at 50% -120px, rgba(245,176,65,0.11), transparent 60%),
+    radial-gradient(900px 520px at 88% 12%, rgba(56,217,255,0.08), transparent 58%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
   color:var(--text);
   line-height:1.6;
-  font-size:18px;
+  font-size:17px;
   overflow-x:hidden;
-  /* Rustige terugval als 3D niet kan: diep obsidian met zachte gouden en cyaan gloed */
-  background:
-    radial-gradient(70vmax 50vmax at 50% 38%, rgba(245,176,65,0.16), transparent 62%),
-    radial-gradient(60vmax 45vmax at 78% 72%, rgba(56,217,255,0.10), transparent 60%),
-    radial-gradient(50vmax 40vmax at 18% 80%, rgba(150,170,200,0.07), transparent 60%),
-    linear-gradient(180deg, #05070A 0%, #0A0F17 55%, #05070A 100%);
-  background-attachment:fixed;
 }
-#heroCanvas{
+#bgCanvas{
   position:fixed;
   inset:0;
   width:100vw;
@@ -55,320 +68,916 @@ body{
   z-index:0;
   pointer-events:none;
 }
-/* Zachte donkere sluier over de hele achtergrond voor scherpe letters */
 .sluier{
   position:fixed;
   inset:0;
   z-index:1;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(5,7,10,0.30) 0%, rgba(5,7,10,0.52) 70%, rgba(5,7,10,0.66) 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(5,7,10,0.28) 0%, rgba(5,7,10,0.52) 68%, rgba(5,7,10,0.70) 100%);
 }
-main{
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:760px;
+a{color:var(--gold-bright);text-decoration:none}
+button,input,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  background:rgba(5,7,10,0.88);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.topbar-inner{
+  max-width:1120px;
   margin:0 auto;
-  padding:0 20px;
-}
-.deel{
+  padding:12px 18px;
   display:flex;
-  flex-direction:column;
   align-items:center;
-  justify-content:center;
-  text-align:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.glas{
-  width:100%;
-  background:rgba(7,10,16,0.74);
-  -webkit-backdrop-filter:blur(18px) saturate(130%);
-  backdrop-filter:blur(18px) saturate(130%);
-  border:1px solid rgba(255,255,255,0.10);
-  border-radius:26px;
-  box-shadow:0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  letter-spacing:-0.01em;
+  font-size:1.05rem;
+  color:var(--text);
+  min-height:44px;
+}
+.brand-mark{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#FFD27D 0%,#F5B041 48%,#8C5508 100%);
+  box-shadow:0 0 22px rgba(245,176,65,0.38), inset 0 1px 1px rgba(255,255,255,0.7);
+  display:grid;
+  place-items:center;
+  color:#090C11;
+  font-weight:900;
+  font-size:0.9rem;
+}
+.nav-links{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  color:var(--text-soft);
+  font-weight:600;
+  font-size:0.92rem;
+  padding:8px 13px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover{
+  background:rgba(255,255,255,0.07);
+  color:var(--gold-bright);
+}
+.top-tools{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.taalmenu select{
+  min-height:44px;
+  max-width:46vw;
+  padding:8px 12px;
+  font-size:16px;
+  color:#F3F6FB;
+  background-color:rgba(7,10,16,0.88);
+  border:1px solid rgba(245,176,65,0.42);
+  border-radius:999px;
+  cursor:pointer;
+}
+.taalmenu select option{background:#0B1018;color:#F3F6FB}
+.progress-pill{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 13px;
+  min-height:44px;
+  border-radius:999px;
+  background:rgba(17,23,34,0.94);
+  border:1px solid var(--border-gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.progress-pill.glow{animation:goldPulse .8s ease}
+@keyframes goldPulse{
+  0%{box-shadow:0 0 0 rgba(245,176,65,0)}
+  40%{box-shadow:0 0 28px rgba(245,176,65,0.65)}
+  100%{box-shadow:inset 0 1px 0 rgba(255,255,255,0.07)}
+}
+.progress-rank{
+  font-size:0.82rem;
+  font-weight:800;
+  color:var(--gold-bright);
+  white-space:nowrap;
+}
+.progress-track{
+  width:88px;
+  height:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.09);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-bright));
+  box-shadow:0 0 12px rgba(245,176,65,0.7);
+  transition:width .45s cubic-bezier(.2,.8,.2,1);
+}
+.progress-count{
+  font-size:0.82rem;
+  font-weight:700;
+  color:var(--text-soft);
+  white-space:nowrap;
 }
 
-/* Deel 1: bovenaan */
-.boven{
-  min-height:100vh;
-  min-height:100svh;
-  padding:48px 0 40px;
+.wrap{
+  position:relative;
+  z-index:2;
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 18px 80px;
 }
-.boven .glas{
-  max-width:640px;
-  padding:38px 30px 34px;
+
+.hero{
+  position:relative;
+  margin-top:20px;
+  border-radius:28px;
+  overflow:hidden;
+  border:1px solid rgba(255,210,125,0.22);
+  background:linear-gradient(145deg,rgba(7,10,15,0.78) 0%,rgba(14,20,31,0.72) 55%,rgba(7,10,15,0.80) 100%);
+  box-shadow:0 32px 90px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.12);
+  min-height:420px;
+  display:grid;
+  grid-template-columns:1.12fr 0.88fr;
+  align-items:center;
+}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, rgba(5,7,10,0.82) 0%, rgba(5,7,10,0.58) 52%, rgba(5,7,10,0.22) 100%);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:46px 40px;
+}
+.badge-ct58{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:0.82rem;
+  font-weight:800;
+  letter-spacing:0.04em;
+  color:var(--gold-bright);
+  background:rgba(245,176,65,0.11);
+  border:1px solid rgba(245,176,65,0.34);
+  margin-bottom:18px;
+}
+.badge-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);
 }
 h1{
-  margin:0 0 22px;
-  font-size:clamp(2rem, 6.4vw, 3.1rem);
-  line-height:1.15;
-  letter-spacing:-0.02em;
-  font-weight:800;
-  background:linear-gradient(180deg,#FFF4DC 0%,#FFD27D 45%,#F5B041 100%);
+  margin:0 0 14px;
+  font-size:clamp(2rem, 4.4vw, 3.2rem);
+  line-height:1.12;
+  letter-spacing:-0.03em;
+  font-weight:900;
+  color:#FFFFFF;
+}
+.gold-text{
+  background:linear-gradient(120deg,#FFF0C4 0%,#FFD27D 38%,#F5B041 72%,#C9811B 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
-.uitleg{
-  margin:0;
-  font-size:clamp(1.15rem, 3.6vw, 1.4rem);
-  line-height:1.65;
-  color:var(--text);
-}
-.uitleg span{display:block;margin:0 0 10px}
-.uitleg span:last-child{margin-bottom:0}
-.scrollhint{
-  margin-top:34px;
-  font-size:0.98rem;
+.hero-sub{
+  margin:0 0 26px;
+  font-size:1.13rem;
   color:var(--text-soft);
-  letter-spacing:0.01em;
-  animation:zweef 3.2s ease-in-out infinite;
+  max-width:540px;
 }
-@keyframes zweef{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(6px);opacity:1}}
-
-/* Deel 2: halverwege */
-.midden{
-  min-height:92vh;
-  min-height:92svh;
-  padding:40px 0;
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
 }
-.kaart{
-  max-width:600px;
-  padding:30px 24px 24px;
-  text-align:left;
-}
-.kaart h2{
-  margin:0 0 6px;
-  font-size:1.45rem;
-  text-align:center;
-  letter-spacing:-0.01em;
-}
-.kaart .hulp{
-  margin:0 0 18px;
-  text-align:center;
-  color:var(--text-soft);
-  font-size:1rem;
-}
-textarea{
-  display:block;
-  width:100%;
-  min-height:150px;
-  resize:vertical;
-  padding:16px 16px;
-  font-family:inherit;
-  font-size:17px;
-  line-height:1.55;
-  color:var(--text);
-  background:rgba(3,5,9,0.72);
-  border:1px solid rgba(245,176,65,0.32);
-  border-radius:16px;
-  outline:none;
-}
-textarea:focus{
-  border-color:var(--gold-bright);
-  box-shadow:0 0 0 3px rgba(245,176,65,0.22);
-}
-.kopieer{
-  display:block;
-  width:100%;
-  min-height:56px;
-  margin-top:16px;
-  padding:12px 20px;
-  border:0;
-  border-radius:16px;
+.btn-gold{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:52px;
+  padding:13px 24px;
+  border-radius:15px;
+  border:none;
   cursor:pointer;
-  font-family:inherit;
-  font-size:1.2rem;
+  font-size:1rem;
   font-weight:800;
-  color:#0A0C10;
-  background:linear-gradient(180deg,#FFE2A6 0%,#F5B041 55%,#C9811A 100%);
-  box-shadow:0 10px 30px rgba(245,176,65,0.28), inset 0 1px 0 rgba(255,245,215,0.7);
-  transition:transform .12s ease, filter .2s ease;
+  color:#0A0D12;
+  background:linear-gradient(180deg,#FFE09E 0%,#F5B041 55%,#D48817 100%);
+  box-shadow:var(--shadow-gold);
+  transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
 }
-.kopieer:active{transform:scale(0.985)}
-.kopieer.gelukt{
-  background:linear-gradient(180deg,#8FF0C8 0%,#34D399 60%,#1E9E72 100%);
+.btn-gold:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-gold:active{transform:translateY(0)}
+.btn-glass{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:52px;
+  padding:13px 22px;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--text);
+  background:rgba(17,23,34,0.86);
+  border:1px solid rgba(255,255,255,0.16);
+  backdrop-filter:blur(10px);
+  transition:transform .16s ease, border-color .2s, background .2s;
 }
-.onder-knop{
-  min-height:48px;
-  margin-top:10px;
+.btn-glass:hover{transform:translateY(-2px);border-color:var(--border-cyan);background:rgba(24,33,49,0.92)}
+.hero-note{
+  margin-top:18px;
+  font-size:0.92rem;
+  color:var(--text-dim);
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.hero-note b{color:var(--cyan);font-weight:700}
+
+section{margin-top:54px}
+.sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.sec-kicker{
+  font-size:0.8rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--cyan);
+  margin-bottom:6px;
+}
+h2{
+  margin:0;
+  font-size:clamp(1.55rem, 3vw, 2.2rem);
+  letter-spacing:-0.025em;
+  line-height:1.15;
+  font-weight:900;
+}
+.sec-desc{
+  margin:8px 0 0;
+  color:var(--text-soft);
+  max-width:640px;
+}
+
+.card{
+  background:var(--glass);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow-card);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,210,125,0.45), rgba(56,217,255,0.35), transparent);
+  opacity:0.65;
+}
+
+.rules-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.rule-num{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,210,125,0.22),rgba(245,176,65,0.06));
+  border:1px solid var(--border-gold);
+  color:var(--gold-bright);
+  font-weight:900;
+  font-size:1.15rem;
+  display:grid;
+  place-items:center;
+  margin-bottom:14px;
+}
+.rule-card h3{
+  margin:0 0 8px;
+  font-size:1.22rem;
+  font-weight:800;
+}
+.rule-card p{
+  margin:0;
+  color:var(--text-soft);
+}
+
+.builder-shell{
+  border-color:var(--border-gold);
+  background:linear-gradient(160deg, rgba(16,23,36,0.94) 0%, rgba(9,13,21,0.96) 100%);
+  padding:28px;
+}
+.step-label{
+  font-size:0.86rem;
+  font-weight:800;
+  letter-spacing:0.04em;
+  color:var(--gold-bright);
+  margin:0 0 12px;
+}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin-bottom:22px;
+}
+.cat-btn{
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:4px;
-}
-.status{
-  min-height:1.4em;
-  font-size:1rem;
-  color:#8FF0C8;
-}
-.ander{
-  background:none;
-  border:0;
-  padding:8px 10px;
-  min-height:40px;
-  font-family:inherit;
-  font-size:0.95rem;
-  color:var(--text-dim);
-  text-decoration:underline;
-  text-underline-offset:3px;
-  cursor:pointer;
-}
-.ander:hover{color:var(--text-soft)}
-:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
-
-/* Deel 3: onderaan */
-.onder{
-  min-height:70vh;
-  min-height:70svh;
-  justify-content:flex-end;
-  padding:40px 0 calc(28px + env(safe-area-inset-bottom));
-}
-footer{
-  width:100%;
-  max-width:600px;
-  padding:18px 18px;
-  text-align:center;
-  font-size:0.92rem;
+  gap:6px;
+  min-height:84px;
+  padding:12px 10px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.10);
+  background:rgba(255,255,255,0.03);
   color:var(--text-soft);
-  border-radius:20px;
+  font-weight:700;
+  font-size:0.95rem;
+  cursor:pointer;
+  text-align:center;
+  transition:all .18s ease;
 }
-footer .versie{margin-top:4px;font-size:0.84rem;color:var(--text-dim)}
-footer .links{margin-top:8px;font-size:0.86rem}
-footer .links a{
-  color:var(--text-dim);
-  text-decoration:underline;
-  text-underline-offset:3px;
-  margin:0 10px;
-  padding:6px 2px;
+.cat-btn .ico{font-size:1.55rem;line-height:1}
+.cat-btn:hover{
+  border-color:rgba(255,210,125,0.45);
+  color:#fff;
+  transform:translateY(-2px);
 }
-footer .links a:hover{color:var(--gold-bright)}
+.cat-btn.active{
+  background:linear-gradient(165deg, rgba(245,176,65,0.22), rgba(245,176,65,0.06));
+  border-color:var(--gold);
+  color:#fff;
+  box-shadow:0 10px 26px rgba(245,176,65,0.18), inset 0 1px 0 rgba(255,240,196,0.35);
+}
+.builder-row{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:16px;
+  margin-bottom:20px;
+}
+.input-box{
+  width:100%;
+  min-height:52px;
+  padding:13px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(5,7,10,0.82);
+  color:#fff;
+  font-size:1rem;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.input-box:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(245,176,65,0.18);
+}
+.tone-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.tone-btn{
+  flex:1 1 auto;
+  min-height:52px;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.03);
+  color:var(--text-soft);
+  font-weight:700;
+  font-size:0.93rem;
+  cursor:pointer;
+  transition:all .16s;
+}
+.tone-btn.active{
+  border-color:var(--cyan);
+  background:rgba(56,217,255,0.13);
+  color:#fff;
+  box-shadow:0 0 18px rgba(56,217,255,0.16);
+}
+.prompt-output-box{
+  background:rgba(4,6,9,0.92);
+  border:1px solid rgba(255,210,125,0.28);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:16px;
+}
+.prompt-tag{
+  font-size:0.78rem;
+  font-weight:800;
+  letter-spacing:0.06em;
+  color:var(--cyan);
+  margin-bottom:8px;
+}
+.prompt-text{
+  margin:0;
+  font-size:1.12rem;
+  line-height:1.58;
+  color:#FFFFFF;
+  font-weight:600;
+}
+.builder-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+}
+.copy-status{
+  font-weight:700;
+  color:var(--ok);
+  font-size:0.96rem;
+  opacity:0;
+  transition:opacity .2s;
+}
+.copy-status.show{opacity:1}
 
-@media (max-width:400px){
-  body{font-size:17px}
-  .boven .glas{padding:30px 20px 28px}
-  .kaart{padding:24px 18px 18px}
+.daily-card{
+  border-color:var(--border-cyan);
+  background:linear-gradient(135deg, rgba(16,24,38,0.94), rgba(8,12,20,0.94));
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:22px;
+  align-items:center;
+}
+.daily-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:0.8rem;
+  font-weight:800;
+  color:var(--gold-bright);
+  background:rgba(245,176,65,0.12);
+  border:1px solid rgba(245,176,65,0.3);
+  margin-bottom:10px;
+}
+.daily-card h3{margin:0 0 8px;font-size:1.45rem;font-weight:900}
+.daily-card p{margin:0 0 14px;color:var(--text-soft)}
+.daily-quote{
+  background:rgba(4,6,9,0.82);
+  border-inline-start:3px solid var(--gold);
+  padding:12px 15px;
+  border-radius:0 12px 12px 0;
+  color:#fff;
+  font-weight:600;
+  font-size:1rem;
+}
+[dir="rtl"] .daily-quote{border-radius:12px 0 0 12px}
+.daily-btns{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:210px;
+}
+
+.tips-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.tip-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  transition:transform .18s ease, border-color .2s, box-shadow .2s;
+}
+.tip-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,210,125,0.28);
+}
+.tip-card.done{
+  border-color:rgba(245,176,65,0.55);
+  background:linear-gradient(160deg, rgba(245,176,65,0.10) 0%, rgba(13,19,30,0.90) 55%);
+  box-shadow:0 18px 46px rgba(0,0,0,0.55), 0 0 26px rgba(245,176,65,0.11);
+}
+.tip-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.tip-num{
+  font-size:0.8rem;
+  font-weight:800;
+  letter-spacing:0.04em;
+  color:var(--gold-bright);
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(245,176,65,0.11);
+  border:1px solid rgba(245,176,65,0.24);
+}
+.check-btn{
+  min-height:44px;
+  padding:6px 13px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.04);
+  color:var(--text-soft);
+  font-weight:700;
+  font-size:0.88rem;
+  cursor:pointer;
+  transition:all .16s;
+}
+.check-btn:hover{border-color:var(--gold);color:#fff}
+.tip-card.done .check-btn{
+  background:linear-gradient(180deg,#FFE09E,#F5B041);
+  border-color:var(--gold-bright);
+  color:#090C11;
+}
+.tip-card h3{margin:2px 0 4px;font-size:1.22rem;font-weight:800}
+.tip-card p{margin:0;color:var(--text-soft);font-size:0.98rem}
+.tip-example{
+  background:rgba(4,6,9,0.82);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:13px;
+  padding:12px 14px;
+  font-size:0.95rem;
+  color:#EDF2F9;
+}
+.tip-example span{
+  display:block;
+  font-size:0.74rem;
+  font-weight:800;
+  letter-spacing:0.06em;
+  color:var(--cyan);
+  margin-bottom:4px;
+}
+.copy-mini{
+  width:100%;
+  min-height:46px;
+  border-radius:13px;
+  border:1px solid rgba(245,176,65,0.34);
+  background:rgba(245,176,65,0.10);
+  color:var(--gold-bright);
+  font-weight:800;
+  font-size:0.95rem;
+  cursor:pointer;
+  transition:all .16s;
+}
+.copy-mini:hover{
+  background:rgba(245,176,65,0.20);
+  color:#fff;
+}
+.copy-mini.copied{
+  background:rgba(52,211,153,0.18);
+  border-color:var(--ok);
+  color:#A7F3D0;
+}
+
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.compare-list{
+  list-style:none;
+  margin:14px 0 0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.compare-list li{
+  padding:11px 14px;
+  border-radius:12px;
+  background:rgba(4,6,9,0.72);
+  border:1px solid rgba(255,255,255,0.07);
+  color:var(--text-soft);
+}
+.compare-list li strong{color:#fff}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%) translateY(calc(100% + 48px));
+  z-index:100;
+  padding:13px 22px;
+  border-radius:999px;
+  background:rgba(12,18,28,0.96);
+  border:1px solid var(--gold);
+  color:#fff;
+  font-weight:800;
+  font-size:0.96rem;
+  box-shadow:0 18px 46px rgba(0,0,0,0.7), 0 0 24px rgba(245,176,65,0.28);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s, visibility .2s;
+  pointer-events:none;
+  max-width:min(92vw, 520px);
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+}
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+  visibility:visible;
+}
+
+footer{
+  margin-top:68px;
+  padding-top:26px;
+  border-top:1px solid rgba(255,255,255,0.09);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  color:var(--text-dim);
+  font-size:0.92rem;
+}
+footer strong{color:var(--gold-bright)}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:380px}
+  .hero-scrim{background:linear-gradient(180deg, rgba(5,7,10,0.50) 0%, rgba(5,7,10,0.88) 72%)}
+  .hero-content{padding:32px 22px}
+  .rules-grid,.tips-grid,.compare-grid,.builder-row,.daily-card{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-btn:last-child{grid-column:span 2}
+  .nav-links{display:none}
+  .progress-track{width:64px}
+  .top-tools{width:100%;justify-content:space-between}
+}
+@media (max-width:420px){
+  body{font-size:16px}
+  .wrap{padding:0 14px 72px}
+  .topbar-inner{padding:10px 12px}
+  .brand span:last-child{font-size:0.95rem}
+  h1{font-size:1.85rem}
+  .hero-sub{font-size:1.02rem}
+  .card,.builder-shell{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){
-  .scrollhint{animation:none}
-  .kopieer{transition:none}
+  html{scroll-behavior:auto}
+  .btn-gold,.btn-glass,.cat-btn,.tip-card,.progress-fill,.toast{transition:none}
+  .progress-pill.glow{animation:none}
 }
-
-/* Klein, rustig taalkeuze-menu rechtsboven (wisselt van kant bij Arabisch/Hebreeuws) */
-.taalmenu{
-  position:fixed;
-  top:calc(10px + env(safe-area-inset-top));
-  inset-inline-end:10px;
-  z-index:5;
-}
-.taalmenu select{
-  -webkit-appearance:none;
-  appearance:none;
-  min-height:40px;
-  max-width:46vw;
-  padding:6px 30px 6px 14px;
-  font-family:inherit;
-  font-size:16px;
-  color:#F3F6FB;
-  background-color:rgba(7,10,16,0.78);
-  background-image:linear-gradient(45deg, transparent 50%, #FFD27D 50%), linear-gradient(135deg, #FFD27D 50%, transparent 50%);
-  background-position:calc(100% - 17px) 50%, calc(100% - 12px) 50%;
-  background-size:5px 5px, 5px 5px;
-  background-repeat:no-repeat;
-  border:1px solid rgba(245,176,65,0.42);
-  border-radius:999px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  cursor:pointer;
-}
-[dir="rtl"] .taalmenu select{
-  padding:6px 14px 6px 30px;
-  background-position:17px 50%, 12px 50%;
-}
-.taalmenu select option{background:#0B1018;color:#F3F6FB}
-.taalmenu select:focus-visible{outline:2px solid #38D9FF;outline-offset:2px}
 </style>
 </head>
 <body>
 
-<canvas id="heroCanvas" aria-hidden="true"></canvas>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
 <div class="sluier" aria-hidden="true"></div>
 
-<div class="taalmenu">
-  <label for="taalKeuze" hidden>Taal</label>
-  <select id="taalKeuze" aria-label="Taal">
-    <option value="nl" lang="nl">Nederlands</option>
-    <option value="en" lang="en">English</option>
-    <option value="de" lang="de">Deutsch</option>
-    <option value="fr" lang="fr">Français</option>
-    <option value="es" lang="es">Español</option>
-    <option value="it" lang="it">Italiano</option>
-    <option value="pt" lang="pt">Português</option>
-    <option value="pl" lang="pl">Polski</option>
-    <option value="tr" lang="tr">Türkçe</option>
-    <option value="uk" lang="uk">Українська</option>
-    <option value="ru" lang="ru">Русский</option>
-    <option value="ar" lang="ar">العربية</option>
-    <option value="he" lang="he">עברית</option>
-    <option value="hi" lang="hi">हिन्दी</option>
-    <option value="bn" lang="bn">বাংলা</option>
-    <option value="id" lang="id">Bahasa Indonesia</option>
-    <option value="vi" lang="vi">Tiếng Việt</option>
-    <option value="zh" lang="zh">中文</option>
-    <option value="ja" lang="ja">日本語</option>
-    <option value="ko" lang="ko">한국어</option>
-  </select>
-</div>
-
-<main>
-
-  <section class="deel boven" id="deelBoven" aria-label="Uitleg">
-    <div class="glas">
-      <h1 id="kop">Simpele AI-uitleg</h1>
-      <p class="uitleg">
-        <span id="zin1">Vertel in gewone woorden wat je wilt weten of laten doen.</span>
-        <span id="zin2">Zeg erbij voor wie het is en hoe kort of lang het moet zijn.</span>
-        <span id="zin3">Lees het antwoord daarna altijd zelf even na.</span>
-      </p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">58</span>
+      <span data-i18n="brand">AI-Tips voor Beginners</span>
+    </a>
+    <nav class="nav-links" aria-label="Hoofdmenu" data-i18n-aria="navLabel">
+      <a href="#regels" data-i18n="navRegels">3 Regels</a>
+      <a href="#bouwer" data-i18n="navBouwer">Vraag-Bouwer</a>
+      <a href="#dagtip" data-i18n="navDagtip">Gouden Tip</a>
+      <a href="#tips" data-i18n="navTips">12 Tips</a>
+    </nav>
+    <div class="top-tools">
+      <div class="taalmenu">
+        <label for="taalKeuze" class="visually-hidden" hidden data-i18n="taalLabel">Taal</label>
+        <select id="taalKeuze" aria-label="Taal">
+          <option value="nl" lang="nl">Nederlands</option>
+          <option value="en" lang="en">English</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+          <option value="tr" lang="tr">Türkçe</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+      </div>
+      <div class="progress-pill" id="progressPill" aria-live="polite">
+        <span class="progress-rank" id="rankLabel">Klaar om te starten</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-count" id="progressCount">0 / 12</span>
+      </div>
     </div>
-    <div class="scrollhint" id="scrollhint">Scroll rustig naar beneden ↓</div>
-  </section>
+  </div>
+</header>
 
-  <section class="deel midden" id="deelMidden" aria-label="Voorbeeld om te kopiëren">
-    <div class="glas kaart">
-      <h2 id="kaartKop">Probeer dit voorbeeld</h2>
-      <p class="hulp" id="hulp">Pas de tekst gerust aan en tik daarna op Kopieer.</p>
-      <label for="vraag" id="vraagLabel" hidden>Jouw vraag</label>
-      <textarea id="vraag" aria-labelledby="vraagLabel" rows="5" spellcheck="true">Schrijf een korte, vriendelijke brief aan mijn buren om ze te bedanken voor hun hulp.</textarea>
-      <button type="button" class="kopieer" id="kopieerKnop">Kopieer</button>
-      <div class="onder-knop">
-        <div class="status" id="status" role="status" aria-live="polite"></div>
-        <button type="button" class="ander" id="anderVoorbeeld">Ander voorbeeld</button>
+<main class="wrap" id="top">
+
+  <section class="hero" aria-label="Welkom" data-i18n-aria="heroLabel">
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="badge-ct58"><span class="badge-dot"></span> <span data-i18n="badge">Makkelijk Nederlands</span></div>
+      <h1><span data-i18n="heroTitle">Slim omgaan met AI.</span><br><span class="gold-text" data-i18n="heroGold">Zo makkelijk, een kind kan de was doen.</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">Geen moeilijke woorden. Kies wat je wilt, tik op Kopieer en plak het in je chatbot. Binnen 10 seconden heb je een duidelijk antwoord.</p>
+      <div class="hero-actions">
+        <a href="#bouwer" class="btn-gold" data-i18n="heroCta1">Start de 1-Klik Vraag-Bouwer</a>
+        <a href="#tips" class="btn-glass" data-i18n="heroCta2">Bekijk alle 12 Gouden Tips</a>
+      </div>
+      <div class="hero-note">
+        <span><b>✓</b> <span data-i18n="note1">Werkt met elke AI-chat</span></span>
+        <span><b>✓</b> <span data-i18n="note2">Gratis en zonder account</span></span>
+        <span><b>✓</b> <span data-i18n="note3">Vink tips af en groei mee</span></span>
+        <span><b>✓</b> <span data-i18n="note4">Versie 2.1 • 25 dec 2026</span></span>
       </div>
     </div>
   </section>
 
-  <section class="deel onder" id="deelOnder" aria-label="Onderaan">
-    <footer class="glas">
-      <div>© 2026 <span translate="no">Terri Van der Wende</span> • Alle rechten voorbehouden</div>
-      <div class="versie" id="versie">Versie 3.0 • 24 dec 2026</div>
-      <div class="links"><a href="oercode/">Oercode</a><a href="wendetaal/">Wendetaal</a></div>
-    </footer>
+  <section id="regels">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker" data-i18n="regelsKicker">Eerst dit, in 10 seconden</div>
+        <h2 data-i18n="regelsTitle">De 3 Gouden Regels van AI</h2>
+        <p class="sec-desc" data-i18n="regelsDesc">Onthoud deze drie zinnen. Dan vraag je al beter dan de meeste mensen.</p>
+      </div>
+    </div>
+    <div class="rules-grid">
+      <article class="card rule-card">
+        <div class="rule-num">1</div>
+        <h3 data-i18n="regel1t">Praat gewoon normaal</h3>
+        <p data-i18n="regel1p">Je hoeft geen computertaal te kennen. Typ zoals je het aan een vriend of buurman vraagt.</p>
+      </article>
+      <article class="card rule-card">
+        <div class="rule-num">2</div>
+        <h3 data-i18n="regel2t">Zeg wat je wilt en voor wie</h3>
+        <p data-i18n="regel2p">Zeg erbij hoe het moet klinken. Bijvoorbeeld: “Kort en vriendelijk, voor mijn buurvrouw.”</p>
+      </article>
+      <article class="card rule-card">
+        <div class="rule-num">3</div>
+        <h3 data-i18n="regel3t">Blijf zelf even opletten</h3>
+        <p data-i18n="regel3p">Een chatbot klinkt vaak heel zeker. Check belangrijke feiten, data of prijzen altijd zelf even na.</p>
+      </article>
+    </div>
   </section>
 
+  <section id="bouwer">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker" data-i18n="bouwerKicker">Meteen resultaat</div>
+        <h2 data-i18n="bouwerTitle">1-Klik Vraag-Bouwer</h2>
+        <p class="sec-desc" data-i18n="bouwerDesc">Tik aan wat je wilt. Jouw kant-en-klare vraag verschijnt meteen. Eén tik, en je plakt hem in je chatbot.</p>
+      </div>
+    </div>
+
+    <div class="card builder-shell">
+      <p class="step-label" data-i18n="stap1">Stap 1 — Kies wat je wilt maken</p>
+      <div class="cat-grid" id="catGrid" role="group" aria-label="Kies een onderwerp" data-i18n-aria="catLabel">
+        <button type="button" class="cat-btn active" data-cat="brief" aria-pressed="true"><span class="ico">✉️</span><span data-i18n="catBrief">Brief schrijven</span></button>
+        <button type="button" class="cat-btn" data-cat="idee" aria-pressed="false"><span class="ico">💡</span><span data-i18n="catIdee">Idee bedenken</span></button>
+        <button type="button" class="cat-btn" data-cat="uitleg" aria-pressed="false"><span class="ico">🧠</span><span data-i18n="catUitleg">Iets uitleggen</span></button>
+        <button type="button" class="cat-btn" data-cat="plaatje" aria-pressed="false"><span class="ico">🎨</span><span data-i18n="catPlaatje">Plaatje maken</span></button>
+        <button type="button" class="cat-btn" data-cat="koken" aria-pressed="false"><span class="ico">🍳</span><span data-i18n="catKoken">Koken en plannen</span></button>
+      </div>
+
+      <div class="builder-row">
+        <div>
+          <p class="step-label" data-i18n="stap2">Stap 2 — Waar gaat het over? Kort mag.</p>
+          <input id="topicInput" class="input-box" type="text" placeholder="Bijv. verjaardag van oma, lekkere pasta, nieuwe hobby..." autocomplete="off" data-i18n-placeholder="topicPlaceholder">
+        </div>
+        <div>
+          <p class="step-label" data-i18n="stap3">Stap 3 — Kies de sfeer</p>
+          <div class="tone-row" id="toneRow" role="group" aria-label="Kies de sfeer" data-i18n-aria="toneLabel">
+            <button type="button" class="tone-btn active" data-tone="makkelijk" aria-pressed="true" data-i18n="toneMakkelijk">Heel makkelijk</button>
+            <button type="button" class="tone-btn" data-tone="vriendelijk" aria-pressed="false" data-i18n="toneVriendelijk">Vriendelijk</button>
+            <button type="button" class="tone-btn" data-tone="kort" aria-pressed="false" data-i18n="toneKort">Kort en duidelijk</button>
+            <button type="button" class="tone-btn" data-tone="grappig" aria-pressed="false" data-i18n="toneGrappig">Grappig</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-output-box">
+        <div class="prompt-tag" data-i18n="promptTag">Jouw kant-en-klare vraag</div>
+        <p class="prompt-text" id="promptOutput"></p>
+      </div>
+
+      <div class="builder-actions">
+        <button type="button" class="btn-gold" id="copyBuilderBtn" data-i18n="copyBuilder">Kopieer en plak in je chatbot</button>
+        <button type="button" class="btn-glass" id="surpriseBtn" data-i18n="surpriseBtn">Geef me een leuk voorbeeld</button>
+        <span class="copy-status" id="builderStatus" data-i18n="copiedChat">Gekopieerd! Plak het nu in je chatbot.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="dagtip">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker" data-i18n="dagKicker">Elke dag een beetje slimmer</div>
+        <h2 data-i18n="dagTitle">Dagelijkse Gouden Tip</h2>
+      </div>
+    </div>
+    <div class="card daily-card">
+      <div>
+        <div class="daily-pill" id="dailyCounter">Gouden Tip van vandaag</div>
+        <h3 id="dailyTitle"></h3>
+        <p id="dailyBody"></p>
+        <div class="daily-quote" id="dailyQuote"></div>
+      </div>
+      <div class="daily-btns">
+        <button type="button" class="btn-gold" id="copyDailyBtn" data-i18n="copyDaily">Kopieer voorbeeld</button>
+        <button type="button" class="btn-glass" id="nextDailyBtn" data-i18n="nextDaily">Volgende gouden tip →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker" data-i18n="tipsKicker">Spelenderwijs leren</div>
+        <h2 data-i18n="tipsTitle">12 Gouden Tips (vink ze af!)</h2>
+        <p class="sec-desc" data-i18n="tipsDesc">Tik bij elke tip die je snapt op “Snap ik!” en kijk bovenaan hoe jouw gouden balk volloopt.</p>
+      </div>
+      <button type="button" class="btn-glass" id="resetProgressBtn" data-i18n="resetBtn">Begin opnieuw</button>
+    </div>
+    <div class="tips-grid" id="tipsGrid"></div>
+  </section>
+
+  <section id="overzicht">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker" data-i18n="overKicker">Eerlijk en duidelijk</div>
+        <h2 data-i18n="overTitle">Waar is AI sterk in, en waar let jij op?</h2>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--ok)" data-i18n="sterkKicker">Hier is AI sterk in</div>
+        <h3 style="margin:4px 0 0;font-size:1.3rem" data-i18n="sterkTitle">Handig voor elke dag</h3>
+        <ul class="compare-list">
+          <li data-i18n-html="sterk1"><strong>Brieven en appjes:</strong> Netjes, vriendelijk en zonder spelfouten schrijven.</li>
+          <li data-i18n-html="sterk2"><strong>Makkelijk uitleggen:</strong> Moeilijke woorden omzetten naar gewoon Nederlands.</li>
+          <li data-i18n-html="sterk3"><strong>Ideeën bedenken:</strong> Cadeaus, feestjes, recepten en leuke uitjes.</li>
+          <li data-i18n-html="sterk4"><strong>Plannen maken:</strong> Boodschappenlijstjes, weekmenu’s en stappenplannen.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--gold-bright)" data-i18n="baasKicker">Hier blijf jij de baas</div>
+        <h3 style="margin:4px 0 0;font-size:1.3rem" data-i18n="baasTitle">Even zelf opletten</h3>
+        <ul class="compare-list">
+          <li data-i18n-html="baas1"><strong>Feiten en nieuws:</strong> Check belangrijke cijfers, data en prijzen altijd zelf.</li>
+          <li data-i18n-html="baas2"><strong>Gezondheid en geld:</strong> Gebruik AI voor uitleg, niet als dokter of adviseur.</li>
+          <li data-i18n-html="baas3"><strong>Privé-dingen:</strong> Typ nooit wachtwoorden, pincodes of banknummers in een chat.</li>
+          <li data-i18n-html="baas4"><strong>Mooi klinken is niet hetzelfde als kloppen:</strong> Vraag gerust door als iets te mooi klinkt.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 <strong translate="no">Terri Van der Wende</strong> • <span data-i18n="rechten">Alle rechten voorbehouden</span></div>
+    <div data-i18n="voetVersie">Versie 2.1 • Bijgewerkt 25 december 2026</div>
+    <div style="margin-top:8px;opacity:.9;"><a href="oercode/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;">Oercode</a> • <a href="wendetaal/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 8px;">Wendetaal</a></div>
+  </footer>
+
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Gekopieerd! Plak het nu in je chatbot.</div>
 
 <script>
 (function(){
   "use strict";
 
   var minderBeweging = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- 1. 3D-achtergrond: bal met ringen, vast over het hele scherm ---------- */
-  var canvas = document.getElementById("heroCanvas");
+  var canvas = document.getElementById("bgCanvas");
   var scrollDoel = 0, scrollVloeiend = 0;
 
   function leesScroll(){
@@ -397,49 +1006,33 @@ footer .links a:hover{color:var(--gold-bright)}
       "uniform vec2 uRes;",
       "uniform float uTime;",
       "uniform float uScroll;",
-      "",
       "mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }",
       "float sdTorus(vec3 p, vec2 t){ vec2 q = vec2(length(p.xz)-t.x, p.y); return length(q)-t.y; }",
-      "",
       "vec2 mapScene(vec3 p){",
       "  float s = uScroll;",
-      "  // Rustige drift op tijd, plus meebewegen met scrollen",
-      "  p.y += (s - 0.5) * 0.55;",
-      "  p.yz *= rot(sin(uTime * 0.11) * 0.08 + (s - 0.5) * 0.70);",
-      "  p.xz *= rot(sin(uTime * 0.07) * 0.25 + s * 1.10);",
-      "  p.xy *= rot(sin(uTime * 0.05) * 0.05);",
-      "  // Op een smal telefoonscherm alles iets kleiner, zodat de ringen in beeld blijven",
-      "  float pas = max(1.0, 0.92 / (uRes.x / uRes.y));",
+      "  p.y += (s - 0.5) * 0.42;",
+      "  p.yz *= rot(sin(uTime * 0.09) * 0.06 + (s - 0.5) * 0.55);",
+      "  p.xz *= rot(sin(uTime * 0.06) * 0.18 + s * 0.85);",
+      "  float pas = max(1.0, 0.92 / (uRes.x / max(uRes.y, 1.0)));",
       "  p *= pas;",
-      "",
-      "  // 1. Centrale spiegelende kernbol (ademt)",
-      "  float breathe = 0.025 * sin(uTime * 1.4);",
-      "  float dSphere = length(p) - (0.78 + breathe);",
+      "  float breathe = 0.018 * sin(uTime * 1.1);",
+      "  float dSphere = length(p) - (0.74 + breathe);",
       "  vec2 res = vec2(dSphere, 1.0);",
-      "",
-      "  // 2. Binnenste geborstelde chroom-titanium ring",
       "  vec3 p1 = p;",
-      "  p1.xy *= rot(uTime * 0.42 + 0.55 + s * 0.9);",
-      "  p1.yz *= rot(0.95 + sin(uTime * 0.3) * 0.12 + s * 0.85);",
-      "  float dRing1 = sdTorus(p1, vec2(1.18, 0.052));",
+      "  p1.xy *= rot(uTime * 0.28 + 0.55 + s * 0.7);",
+      "  p1.yz *= rot(0.95 + sin(uTime * 0.22) * 0.08 + s * 0.65);",
+      "  float dRing1 = sdTorus(p1, vec2(1.16, 0.046));",
       "  if (dRing1 < res.x) res = vec2(dRing1, 2.0);",
-      "",
-      "  // 3. Buitenste gouden ring",
       "  vec3 p2 = p;",
-      "  p2.xz *= rot(-uTime * 0.31 - s * 0.7);",
-      "  p2.xy *= rot(1.18 - s * 1.05);",
-      "  p2.yz *= rot(s * 0.45);",
-      "  float dRing2 = sdTorus(p2, vec2(1.48, 0.036));",
+      "  p2.xz *= rot(-uTime * 0.22 - s * 0.55);",
+      "  p2.xy *= rot(1.18 - s * 0.8);",
+      "  float dRing2 = sdTorus(p2, vec2(1.44, 0.032));",
       "  if (dRing2 < res.x) res = vec2(dRing2, 3.0);",
-      "",
-      "  // 4. Klein zwevend cyaan lichtbolletje",
-      "  vec3 orbPos = vec3(cos(uTime*0.85 + s*2.0)*1.48, sin(uTime*0.65 + s)*0.55, sin(uTime*0.85 + s*2.0)*1.48);",
-      "  float dOrb = length(p - orbPos) - 0.11;",
+      "  vec3 orbPos = vec3(cos(uTime*0.55 + s*1.4)*1.44, sin(uTime*0.42 + s)*0.48, sin(uTime*0.55 + s*1.4)*1.44);",
+      "  float dOrb = length(p - orbPos) - 0.09;",
       "  if (dOrb < res.x) res = vec2(dOrb, 4.0);",
-      "",
       "  return vec2(res.x / pas, res.y);",
       "}",
-      "",
       "vec3 calcNormal(vec3 p){",
       "  vec2 e = vec2(0.0022, -0.0022);",
       "  return normalize(",
@@ -449,27 +1042,21 @@ footer .links a:hover{color:var(--gold-bright)}
       "    e.xxx * mapScene(p + e.xxx).x",
       "  );",
       "}",
-      "",
       "vec3 studioHDRI(vec3 d){",
-      "  vec3 base = mix(vec3(0.018, 0.025, 0.040), vec3(0.06, 0.085, 0.13), clamp(d.y*0.5+0.5, 0.0, 1.0));",
+      "  vec3 base = mix(vec3(0.016, 0.022, 0.036), vec3(0.05, 0.07, 0.11), clamp(d.y*0.5+0.5, 0.0, 1.0));",
       "  float key = pow(max(dot(d, normalize(vec3(0.55, 0.72, 0.42))), 0.0), 18.0);",
       "  float rim = pow(max(dot(d, normalize(vec3(-0.75, 0.25, -0.60))), 0.0), 14.0);",
-      "  float strip = smoothstep(0.92, 0.995, abs(d.y * 0.7 + d.x * 0.7));",
-      "  return base + vec3(1.55, 1.12, 0.55) * key * 1.45 + vec3(0.22, 0.85, 1.15) * rim * 1.1 + vec3(0.9, 0.95, 1.0) * strip * 0.65;",
+      "  return base + vec3(1.25, 0.92, 0.42) * key * 1.05 + vec3(0.18, 0.62, 0.88) * rim * 0.75;",
       "}",
-      "",
       "vec3 acesFilmic(vec3 x){",
       "  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);",
       "}",
-      "",
       "void main(){",
       "  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;",
-      "  // Subtiele schaal en diepte tijdens het scrollen",
-      "  float zoom = 1.0 + 0.10 * sin(uScroll * 3.14159) - 0.04 * uScroll;",
-      "  vec3 ro = vec3(0.0, 0.0, 3.65 / zoom + 0.25);",
+      "  float zoom = 1.0 + 0.07 * sin(uScroll * 3.14159) - 0.03 * uScroll;",
+      "  vec3 ro = vec3(0.0, 0.0, 3.85 / zoom + 0.28);",
       "  vec3 rd = normalize(vec3(uv / zoom, -1.48));",
-      "  rd.yz *= rot((uScroll - 0.5) * 0.18);",
-      "",
+      "  rd.yz *= rot((uScroll - 0.5) * 0.12);",
       "  float t = 0.0;",
       "  float matId = -1.0;",
       "  for (int i = 0; i < 48; i++){",
@@ -479,11 +1066,9 @@ footer .links a:hover{color:var(--gold-bright)}
       "    t += h.x;",
       "    if (t > 9.0) break;",
       "  }",
-      "",
-      "  vec3 col = studioHDRI(rd) * 0.42;",
-      "  col += vec3(0.95, 0.65, 0.22) * exp(-length(uv - vec2(0.28, 0.04)) * 2.6) * 0.18;",
-      "  col += vec3(0.18, 0.78, 1.0) * exp(-length(uv - vec2(-0.15, -0.22)) * 3.1) * 0.10;",
-      "",
+      "  vec3 col = studioHDRI(rd) * 0.34;",
+      "  col += vec3(0.85, 0.55, 0.18) * exp(-length(uv - vec2(0.28, 0.04)) * 2.6) * 0.10;",
+      "  col += vec3(0.14, 0.58, 0.82) * exp(-length(uv - vec2(-0.15, -0.22)) * 3.1) * 0.06;",
       "  if (matId > 0.0){",
       "    vec3 p = ro + rd * t;",
       "    vec3 n = calcNormal(p);",
@@ -493,18 +1078,18 @@ footer .links a:hover{color:var(--gold-bright)}
       "    float fres = 0.04 + 0.96 * pow(1.0 - ndotv, 5.0);",
       "    vec3 env = studioHDRI(r);",
       "    if (matId < 1.5){",
-      "      float band = smoothstep(0.62, 0.96, sin(p.y * 8.0 + uTime * 1.1) * 0.5 + 0.5);",
-      "      vec3 albedo = mix(vec3(0.05, 0.07, 0.11), vec3(0.85, 0.58, 0.18), band * 0.42);",
-      "      col = albedo * 0.35 + env * mix(vec3(0.75, 0.84, 0.96), vec3(1.0, 0.82, 0.46), 0.55) * (0.55 + 0.75 * fres);",
+      "      float band = smoothstep(0.62, 0.96, sin(p.y * 8.0 + uTime * 0.8) * 0.5 + 0.5);",
+      "      vec3 albedo = mix(vec3(0.05, 0.07, 0.11), vec3(0.72, 0.48, 0.16), band * 0.32);",
+      "      col = albedo * 0.32 + env * mix(vec3(0.70, 0.78, 0.90), vec3(0.92, 0.74, 0.40), 0.5) * (0.42 + 0.55 * fres);",
       "    } else if (matId < 2.5){",
-      "      col = vec3(0.08, 0.10, 0.14) + env * vec3(0.92, 0.96, 1.0) * (0.7 + 0.5 * fres);",
+      "      col = vec3(0.07, 0.09, 0.13) + env * vec3(0.82, 0.86, 0.92) * (0.52 + 0.38 * fres);",
       "    } else if (matId < 3.5){",
-      "      col = vec3(0.18, 0.11, 0.02) + env * vec3(1.15, 0.82, 0.36) * (0.75 + 0.55 * fres);",
+      "      col = vec3(0.14, 0.09, 0.02) + env * vec3(0.95, 0.70, 0.30) * (0.55 + 0.40 * fres);",
       "    } else {",
-      "      col = vec3(0.25, 0.92, 1.15) * (1.2 + fres) + env * 0.4;",
+      "      col = vec3(0.18, 0.70, 0.92) * (0.85 + fres * 0.6) + env * 0.28;",
       "    }",
       "  }",
-      "",
+      "  col *= 0.78;",
       "  col = acesFilmic(col);",
       "  col = pow(col, vec3(1.0 / 2.2));",
       "  gl_FragColor = vec4(col, 1.0);",
@@ -564,7 +1149,6 @@ footer .links a:hover{color:var(--gold-bright)}
     resize();
     window.addEventListener("resize", resize, { passive: true });
     if (minderBeweging) {
-      // Rustig beeld: alleen opnieuw tekenen als er gescrold wordt
       var bezig = false;
       function rustig(){
         scrollVloeiend += (scrollDoel - scrollVloeiend) * 0.12;
@@ -580,144 +1164,1286 @@ footer .links a:hover{color:var(--gold-bright)}
   }
 
   function initTerugval(){
-    // Geen 3D mogelijk: de CSS-achtergrond (obsidian met gouden en cyaan gloed) blijft staan
-    if (canvas) canvas.style.display = "none";
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) { canvas.style.display = "none"; return; }
+    function teken2d(now){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = window.innerWidth, h = window.innerHeight;
+      canvas.width = Math.max(2, Math.floor(w * dpr));
+      canvas.height = Math.max(2, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var t = minderBeweging ? 0 : now * 0.001;
+      var s = scrollVloeiend;
+      ctx.fillStyle = "#06090F";
+      ctx.fillRect(0, 0, w, h);
+      var cx = w * 0.5;
+      var cy = h * (0.42 + (s - 0.5) * 0.08);
+      var r = Math.min(w, h) * (w < 420 ? 0.28 : 0.24);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((s - 0.5) * 0.35 + Math.sin(t * 0.2) * 0.04);
+      ctx.strokeStyle = "rgba(180,200,220,0.28)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.55, r * 0.42, 0.7, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(245,176,65,0.32)";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.85, r * 0.50, -0.9, 0, Math.PI * 2);
+      ctx.stroke();
+      var g = ctx.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.08, 0, 0, r);
+      g.addColorStop(0, "rgba(255,241,201,0.55)");
+      g.addColorStop(0.35, "rgba(245,176,65,0.38)");
+      g.addColorStop(0.75, "rgba(23,32,48,0.55)");
+      g.addColorStop(1, "rgba(5,7,10,0.15)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, Math.sin(t) * 4, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    function frame2d(now){
+      scrollVloeiend += (scrollDoel - scrollVloeiend) * 0.06;
+      teken2d(now);
+      if (!minderBeweging) requestAnimationFrame(frame2d);
+    }
+    window.addEventListener("resize", function(){ teken2d(performance.now()); }, { passive: true });
+    if (minderBeweging) {
+      window.addEventListener("scroll", function(){
+        scrollVloeiend += (scrollDoel - scrollVloeiend) * 0.2;
+        teken2d(performance.now());
+      }, { passive: true });
+      teken2d(performance.now());
+    } else {
+      requestAnimationFrame(frame2d);
+    }
   }
   initAchtergrond();
 
-  /* ---------- 2. Kopieer-knop ---------- */
-  var veld = document.getElementById("vraag");
-  var knop = document.getElementById("kopieerKnop");
-  var status = document.getElementById("status");
-  var knopTimer = null;
+  var TALEN = {
+    nl: {
+      rtl: false,
+      titel: "AI-Tips voor Beginners — Makkelijk uitgelegd",
+      taalLabel: "Taal",
+      brand: "AI-Tips voor Beginners",
+      navLabel: "Hoofdmenu",
+      navRegels: "3 Regels", navBouwer: "Vraag-Bouwer", navDagtip: "Gouden Tip", navTips: "12 Tips",
+      heroLabel: "Welkom",
+      badge: "Makkelijk Nederlands",
+      heroTitle: "Slim omgaan met AI.",
+      heroGold: "Zo makkelijk, een kind kan de was doen.",
+      heroSub: "Geen moeilijke woorden. Kies wat je wilt, tik op Kopieer en plak het in je chatbot. Binnen 10 seconden heb je een duidelijk antwoord.",
+      heroCta1: "Start de 1-Klik Vraag-Bouwer",
+      heroCta2: "Bekijk alle 12 Gouden Tips",
+      note1: "Werkt met elke AI-chat", note2: "Gratis en zonder account", note3: "Vink tips af en groei mee", note4: "Versie 2.1 • 25 dec 2026",
+      regelsKicker: "Eerst dit, in 10 seconden",
+      regelsTitle: "De 3 Gouden Regels van AI",
+      regelsDesc: "Onthoud deze drie zinnen. Dan vraag je al beter dan de meeste mensen.",
+      regel1t: "Praat gewoon normaal",
+      regel1p: "Je hoeft geen computertaal te kennen. Typ zoals je het aan een vriend of buurman vraagt.",
+      regel2t: "Zeg wat je wilt en voor wie",
+      regel2p: "Zeg erbij hoe het moet klinken. Bijvoorbeeld: “Kort en vriendelijk, voor mijn buurvrouw.”",
+      regel3t: "Blijf zelf even opletten",
+      regel3p: "Een chatbot klinkt vaak heel zeker. Check belangrijke feiten, data of prijzen altijd zelf even na.",
+      bouwerKicker: "Meteen resultaat",
+      bouwerTitle: "1-Klik Vraag-Bouwer",
+      bouwerDesc: "Tik aan wat je wilt. Jouw kant-en-klare vraag verschijnt meteen. Eén tik, en je plakt hem in je chatbot.",
+      stap1: "Stap 1 — Kies wat je wilt maken",
+      stap2: "Stap 2 — Waar gaat het over? Kort mag.",
+      stap3: "Stap 3 — Kies de sfeer",
+      catLabel: "Kies een onderwerp", toneLabel: "Kies de sfeer",
+      catBrief: "Brief schrijven", catIdee: "Idee bedenken", catUitleg: "Iets uitleggen", catPlaatje: "Plaatje maken", catKoken: "Koken en plannen",
+      topicPlaceholder: "Bijv. verjaardag van oma, lekkere pasta, nieuwe hobby...",
+      toneMakkelijk: "Heel makkelijk", toneVriendelijk: "Vriendelijk", toneKort: "Kort en duidelijk", toneGrappig: "Grappig",
+      promptTag: "Jouw kant-en-klare vraag",
+      copyBuilder: "Kopieer en plak in je chatbot",
+      surpriseBtn: "Geef me een leuk voorbeeld",
+      copiedChat: "Gekopieerd! Plak het nu in je chatbot.",
+      copyFail: "Selecteer de tekst even zelf om te kopiëren.",
+      dagKicker: "Elke dag een beetje slimmer",
+      dagTitle: "Dagelijkse Gouden Tip",
+      dagVan: "Gouden Tip van vandaag",
+      dagTeller: "Gouden Tip {n} van {totaal}",
+      copyDaily: "Kopieer voorbeeld",
+      nextDaily: "Volgende gouden tip →",
+      copiedShort: "Gekopieerd!",
+      tipsKicker: "Spelenderwijs leren",
+      tipsTitle: "12 Gouden Tips (vink ze af!)",
+      tipsDesc: "Tik bij elke tip die je snapt op “Snap ik!” en kijk bovenaan hoe jouw gouden balk volloopt.",
+      resetBtn: "Begin opnieuw",
+      tipNum: "Tip {n}",
+      checkNee: "Vink af",
+      checkJa: "Snap ik!",
+      voorbeeldTag: "Kopieer-en-plak voorbeeld",
+      copyMini: "Kopieer en plak",
+      toastAf: "Mooi! Tip {n} is afgevinkt.",
+      toastReset: "De voortgang is gewist. Je kunt opnieuw beginnen.",
+      rank0: "Klaar om te starten", rank1: "Lekker bezig!", rank4: "Slimme starter", rank8: "AI-kenner", rank12: "Gouden meester",
+      overKicker: "Eerlijk en duidelijk",
+      overTitle: "Waar is AI sterk in, en waar let jij op?",
+      sterkKicker: "Hier is AI sterk in", sterkTitle: "Handig voor elke dag",
+      sterk1: "<strong>Brieven en appjes:</strong> Netjes, vriendelijk en zonder spelfouten schrijven.",
+      sterk2: "<strong>Makkelijk uitleggen:</strong> Moeilijke woorden omzetten naar gewoon Nederlands.",
+      sterk3: "<strong>Ideeën bedenken:</strong> Cadeaus, feestjes, recepten en leuke uitjes.",
+      sterk4: "<strong>Plannen maken:</strong> Boodschappenlijstjes, weekmenu’s en stappenplannen.",
+      baasKicker: "Hier blijf jij de baas", baasTitle: "Even zelf opletten",
+      baas1: "<strong>Feiten en nieuws:</strong> Check belangrijke cijfers, data en prijzen altijd zelf.",
+      baas2: "<strong>Gezondheid en geld:</strong> Gebruik AI voor uitleg, niet als dokter of adviseur.",
+      baas3: "<strong>Privé-dingen:</strong> Typ nooit wachtwoorden, pincodes of banknummers in een chat.",
+      baas4: "<strong>Mooi klinken is niet hetzelfde als kloppen:</strong> Vraag gerust door als iets te mooi klinkt.",
+      rechten: "Alle rechten voorbehouden",
+      voetVersie: "Versie 2.1 • Bijgewerkt 25 december 2026",
+      defaultTopics: {
+        brief: "een vriendelijk bedankje voor mijn buren",
+        idee: "een leuk en betaalbaar cadeau voor een verjaardag",
+        uitleg: "hoe zonnepanelen werken",
+        plaatje: "een stoere sportwagen in de regen bij nacht met gouden licht",
+        koken: "een makkelijk avondeten voor 4 personen in 20 minuten"
+      },
+      surprises: [
+        { cat: "brief", topic: "een aardig berichtje om iemand beterschap te wensen" },
+        { cat: "idee", topic: "5 leuke uitjes voor een regenachtige zondag" },
+        { cat: "uitleg", topic: "hoe een smartwatch je hartslag meet" },
+        { cat: "plaatje", topic: "een gezellige boomhut in het bos bij zonsondergang, zo echt als een foto" },
+        { cat: "koken", topic: "een lekkere pasta met kip en groente zonder pakjes" },
+        { cat: "brief", topic: "een kort en warm verjaardagsbericht voor een goede vriend" },
+        { cat: "uitleg", topic: "hoe je veilig een sterk wachtwoord kiest dat je makkelijk onthoudt" },
+        { cat: "koken", topic: "een simpel weekmenu met 5 snelle maaltijden en één boodschappenlijst" }
+      ],
+      toneMap: {
+        makkelijk: "Schrijf in heel makkelijk Nederlands, met korte zinnen die iedereen meteen snapt.",
+        vriendelijk: "Schrijf warm, vrolijk en vriendelijk.",
+        kort: "Houd het superkort en overzichtelijk met duidelijke puntjes.",
+        grappig: "Maak het gezellig met een leuke, luchtige grap erin."
+      },
+      prompts: {
+        brief: "Schrijf een duidelijke tekst of brief over: {topic}. {tone} Geef me meteen 2 versies waaruit ik kan kiezen.",
+        idee: "Bedenk 5 originele en makkelijke ideeën voor: {topic}. {tone} Zet er bij elk idee in 1 zin bij waarom het leuk is.",
+        uitleg: "Leg stap voor stap uit: {topic}. {tone} Gebruik geen moeilijke vakwoorden en geef 1 herkenbaar voorbeeld uit het dagelijks leven.",
+        plaatje: "Maak een haarscherpe beschrijving voor een plaatje van: {topic}. Zorg voor echt licht, mooie reflecties en geen speelgoed-stijl. {tone}",
+        koken: "Maak een heel makkelijk plan of recept voor: {topic}. {tone} Geef eerst een kort boodschappenlijstje en daarna makkelijke stapjes van 1 tot 5."
+      },
+      dailyTips: [
+        { title: "Laat de chatbot eerst 3 vragen aan jou stellen", body: "Weet je niet hoe je moet beginnen? Laat de AI jou helpen. Daarna krijg je vaak in één keer een beter antwoord.", quote: "Ik wil hulp bij [jouw onderwerp]. Stel mij eerst 3 korte vragen voordat je antwoord geeft." },
+        { title: "Vraag om korte zinnen, zonder moeilijke woorden", body: "Soms praat een chatbot te deftig. Met één extra zin leest het antwoord ineens veel makkelijker.", quote: "Leg dit opnieuw uit in heel makkelijk Nederlands, alsof je het aan een kind van 10 vertelt." },
+        { title: "Vraag om 3 verschillende keuzes", body: "Eén antwoord is leuk, maar uit drie keuzes pik je sneller de beste. Dat bespaart tijd.", quote: "Geef mij 3 verschillende versies: één kort, één warm en vriendelijk, en één extra stoer." },
+        { title: "Laat je eigen tekst even nakijken", body: "Heb je zelf al iets getypt, maar twijfel je over spelling of toon? Plak het erin en laat het netjes maken.", quote: "Kijk mijn tekst hieronder na op spelfouten en maak hem iets vlotter, maar houd het wel echt van mij:" },
+        { title: "Zeg gewoon: maak het korter", body: "Krijg je een lange tekst terug? Zeg dat het in 5 korte puntjes moet.", quote: "Dit is te lang. Vat het samen in maximaal 5 korte puntjes van één zin." },
+        { title: "Maak van een lange mail een kort lijstje", body: "Kreeg je een lange e-mail of brief? Laat eerst de kern eruit halen, zodat je weet wat je moet doen.", quote: "Vat deze tekst samen in 3 korte regels: wat is het nieuws, wat moet ik doen, en voor welke datum?" },
+        { title: "Vraag om een voorbeeld uit het echte leven", body: "Snap je een uitleg nog niet? Eén gewoon voorbeeld maakt bijna alles in één keer duidelijk.", quote: "Geef hier een simpel voorbeeld van uit het gewone leven, zonder moeilijke woorden." }
+      ],
+      tips: [
+        { id: "t1", title: "Zeg wat je wilt en voor wie", body: "Vertel kort wie het gaat lezen. Dan kiest de chatbot meteen de juiste toon.", example: "Schrijf een kort en vrolijk appje voor mijn buurvrouw om haar te bedanken voor de taart." },
+        { id: "t2", title: "Houd het kort en simpel", body: "Vraag gerust om korte zinnen. Zo krijg je geen lang verhaal, maar een helder antwoord.", example: "Geef antwoord in maximaal 5 korte puntjes zonder moeilijke woorden." },
+        { id: "t3", title: "Laat eerst vragen aan jou stellen", body: "Twijfel je wat je moet vertellen? Laat de chatbot jou even een paar vragen stellen.", example: "Ik wil een feestje plannen. Stel mij eerst 3 makkelijke vragen zodat je mij goed kunt helpen." },
+        { id: "t4", title: "Vraag om 3 voorbeelden", body: "Met voorbeelden zie je meteen wat er kan. Daarna kies je jouw favoriet.", example: "Geef mij 3 makkelijke voorbeelden van een leuke tekst op een verjaardagskaart." },
+        { id: "t5", title: "Geef een beetje extra uitleg mee", body: "Hoe meer de chatbot weet, zoals tijd, budget of smaak, hoe beter het resultaat.", example: "Bedenk een makkelijk recept voor 2 personen, zonder vis, klaar binnen 20 minuten." },
+        { id: "t6", title: "Eén vraag tegelijk werkt het best", body: "Stel niet vijf grote vragen door elkaar. Stap voor stap krijg je betere antwoorden.", example: "We doen het stap voor stap. Help mij eerst alleen met een goed idee voor de titel." },
+        { id: "t7", title: "Vraag gewoon door", body: "Is het eerste antwoord nog niet helemaal goed? Zeg eerlijk wat er anders mag.", example: "Bijna goed! Maak het iets warmer en haal de laatste zin weg." },
+        { id: "t8", title: "Vraag om een stappenplan", body: "Moet je iets nieuws doen? Een lijstje van stap 1 tot 5 maakt alles overzichtelijk.", example: "Maak een makkelijk stappenplan van 5 stappen om mijn schuur snel op te ruimen." },
+        { id: "t9", title: "Laat je eigen tekst nakijken", body: "Handig voor een belangrijke e-mail of brief. Jouw verhaal blijft staan, zonder foutjes.", example: "Verbeter alleen de spelfouten in mijn tekst hieronder en houd mijn eigen stijl:" },
+        { id: "t10", title: "Vraag om eerlijkheid", body: "Een chatbot wil graag helpen en gokt soms. Zeg erbij dat hij eerlijk moet zijn.", example: "Als je iets niet zeker weet, zeg dat dan eerlijk en verzin niets erbij." },
+        { id: "t11", title: "Controleer belangrijke feiten zelf", body: "Check openingstijden, prijzen, regels of medisch nieuws altijd even op een echte website.", example: "Geef mij een korte uitleg en vertel erbij waar ik dit zelf even kan controleren." },
+        { id: "t12", title: "Houd je privégegevens voor jezelf", body: "Typ nooit wachtwoorden, pincodes, bankrekeningen of burgerservicenummers in een chatbot.", example: "Schrijf een voorbeeldbrief met [NAAM] en [ADRES], dan vul ik die zelf later in." }
+      ]
+    }
+  };
 
-  function meld(tekst, gelukt){
-    clearTimeout(knopTimer);
-    knop.textContent = gelukt ? TALEN[taalNu].gekopieerd : TALEN[taalNu].kopieer;
-    knop.classList.toggle("gelukt", !!gelukt);
-    status.textContent = tekst;
-    knopTimer = setTimeout(function(){
-      knop.textContent = TALEN[taalNu].kopieer;
-      knop.classList.remove("gelukt");
-      status.textContent = "";
-    }, 2200);
+  function kopieTaal(basis, extra){
+    var uit = {};
+    var k;
+    for (k in basis) uit[k] = basis[k];
+    for (k in extra) uit[k] = extra[k];
+    return uit;
   }
 
-  function oudKopieren(tekst){
-    var ok = false;
-    try {
-      veld.focus();
-      veld.select();
-      veld.setSelectionRange(0, tekst.length);
-      ok = document.execCommand("copy");
-    } catch(e){ ok = false; }
-    if (!ok) {
-      var ta = document.createElement("textarea");
-      ta.value = tekst;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.left = "-9999px";
-      ta.style.fontSize = "16px";
-      document.body.appendChild(ta);
-      try {
-        ta.select();
-        ta.setSelectionRange(0, tekst.length);
-        ok = document.execCommand("copy");
-      } catch(e){ ok = false; }
-      document.body.removeChild(ta);
-    }
-    if (ok) meld(TALEN[taalNu].gelukt, true);
-    else meld(TALEN[taalNu].mislukt, false);
-  }
-
-  knop.addEventListener("click", function(){
-    var tekst = veld.value;
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      navigator.clipboard.writeText(tekst).then(function(){
-        meld(TALEN[taalNu].gelukt, true);
-      }).catch(function(){ oudKopieren(tekst); });
-    } else {
-      oudKopieren(tekst);
-    }
+  TALEN.en = kopieTaal(TALEN.nl, {
+    titel: "AI Tips for Beginners — Simply explained",
+    taalLabel: "Language",
+    brand: "AI Tips for Beginners",
+    navLabel: "Main menu",
+    navRegels: "3 Rules", navBouwer: "Question Builder", navDagtip: "Golden Tip", navTips: "12 Tips",
+    heroLabel: "Welcome",
+    badge: "Plain and simple",
+    heroTitle: "Use AI with confidence.",
+    heroGold: "So easy, anyone can start today.",
+    heroSub: "No difficult words. Choose what you want, tap Copy, and paste it into your chatbot. In 10 seconds you get a clear answer.",
+    heroCta1: "Start the 1-click Question Builder",
+    heroCta2: "See all 12 Golden Tips",
+    note1: "Works with any AI chat", note2: "Free, no account needed", note3: "Tick tips and grow along", note4: "Version 2.1 • 25 Dec 2026",
+    regelsKicker: "First this, in 10 seconds",
+    regelsTitle: "The 3 Golden Rules of AI",
+    regelsDesc: "Remember these three sentences. You will already ask better than most people.",
+    regel1t: "Talk like a normal person",
+    regel1p: "You do not need computer language. Type the way you would ask a friend or neighbour.",
+    regel2t: "Say what you want and for whom",
+    regel2p: "Add how it should sound. For example: “Short and friendly, for my neighbour.”",
+    regel3t: "Keep checking for yourself",
+    regel3p: "A chatbot often sounds very sure. Always check important facts, dates or prices yourself.",
+    bouwerKicker: "Results right away",
+    bouwerTitle: "1-click Question Builder",
+    bouwerDesc: "Tap what you want. Your ready-made question appears at once. One tap, then paste it into your chatbot.",
+    stap1: "Step 1 — Choose what you want to make",
+    stap2: "Step 2 — What is it about? Short is fine.",
+    stap3: "Step 3 — Choose the tone",
+    catLabel: "Choose a topic", toneLabel: "Choose the tone",
+    catBrief: "Write a letter", catIdee: "Think of an idea", catUitleg: "Explain something", catPlaatje: "Make a picture", catKoken: "Cook and plan",
+    topicPlaceholder: "E.g. grandma’s birthday, tasty pasta, a new hobby...",
+    toneMakkelijk: "Very easy", toneVriendelijk: "Friendly", toneKort: "Short and clear", toneGrappig: "Funny",
+    promptTag: "Your ready-made question",
+    copyBuilder: "Copy and paste into your chatbot",
+    surpriseBtn: "Give me a nice example",
+    copiedChat: "Copied! Now paste it into your chatbot.",
+    copyFail: "Please select the text and copy it yourself.",
+    dagKicker: "A little smarter every day",
+    dagTitle: "Daily Golden Tip",
+    dagVan: "Today’s Golden Tip",
+    dagTeller: "Golden Tip {n} of {totaal}",
+    copyDaily: "Copy example",
+    nextDaily: "Next golden tip →",
+    copiedShort: "Copied!",
+    tipsKicker: "Learn as you play",
+    tipsTitle: "12 Golden Tips (tick them off!)",
+    tipsDesc: "Tap “Got it!” on each tip you understand, and watch the gold bar at the top fill up.",
+    resetBtn: "Start again",
+    tipNum: "Tip {n}",
+    checkNee: "Tick off",
+    checkJa: "Got it!",
+    voorbeeldTag: "Copy-and-paste example",
+    copyMini: "Copy and paste",
+    toastAf: "Nice! Tip {n} is ticked off.",
+    toastReset: "Progress cleared. You can start again.",
+    rank0: "Ready to start", rank1: "Nice work!", rank4: "Smart starter", rank8: "AI helper", rank12: "Golden master",
+    overKicker: "Honest and clear",
+    overTitle: "Where is AI strong, and where should you watch?",
+    sterkKicker: "AI is strong here", sterkTitle: "Handy every day",
+    sterk1: "<strong>Letters and messages:</strong> Write neatly, kindly and without spelling mistakes.",
+    sterk2: "<strong>Simple explanations:</strong> Turn difficult words into plain language.",
+    sterk3: "<strong>Ideas:</strong> Gifts, parties, recipes and nice outings.",
+    sterk4: "<strong>Plans:</strong> Shopping lists, weekly menus and step-by-step plans.",
+    baasKicker: "You stay in charge here", baasTitle: "Check for yourself",
+    baas1: "<strong>Facts and news:</strong> Always check important numbers, dates and prices yourself.",
+    baas2: "<strong>Health and money:</strong> Use AI for explanation, not as a doctor or adviser.",
+    baas3: "<strong>Private things:</strong> Never type passwords, PIN codes or bank numbers into a chat.",
+    baas4: "<strong>Sounding nice is not the same as being true:</strong> Ask again if something sounds too good.",
+    rechten: "All rights reserved",
+    voetVersie: "Version 2.1 • Updated 25 December 2026",
+    defaultTopics: {
+      brief: "a friendly thank-you for my neighbours",
+      idee: "a nice and affordable birthday gift",
+      uitleg: "how solar panels work",
+      plaatje: "a cool sports car in the rain at night with golden light",
+      koken: "an easy dinner for 4 people in 20 minutes"
+    },
+    surprises: [
+      { cat: "brief", topic: "a kind get-well message" },
+      { cat: "idee", topic: "5 fun outings for a rainy Sunday" },
+      { cat: "uitleg", topic: "how a smartwatch measures your heart rate" },
+      { cat: "plaatje", topic: "a cosy treehouse in the forest at sunset, looking like a real photo" },
+      { cat: "koken", topic: "a tasty pasta with chicken and vegetables, without ready-made sauce" },
+      { cat: "brief", topic: "a short warm birthday message for a good friend" },
+      { cat: "uitleg", topic: "how to choose a strong password that is easy to remember" },
+      { cat: "koken", topic: "a simple weekly menu with 5 quick meals and one shopping list" }
+    ],
+    toneMap: {
+      makkelijk: "Write in very easy English, with short sentences that everyone understands at once.",
+      vriendelijk: "Write in a warm, cheerful and friendly way.",
+      kort: "Keep it very short and clear, with simple bullet points.",
+      grappig: "Make it pleasant with a light, friendly joke."
+    },
+    prompts: {
+      brief: "Write a clear text or letter about: {topic}. {tone} Give me 2 versions to choose from.",
+      idee: "Think of 5 original and easy ideas for: {topic}. {tone} Add one sentence to each idea saying why it is nice.",
+      uitleg: "Explain step by step: {topic}. {tone} Use no difficult jargon and give 1 familiar example from daily life.",
+      plaatje: "Make a sharp description for a picture of: {topic}. Use real light, nice reflections and no toy-like style. {tone}",
+      koken: "Make a very easy plan or recipe for: {topic}. {tone} First give a short shopping list, then easy steps from 1 to 5."
+    },
+    dailyTips: [
+      { title: "Let the chatbot ask you 3 questions first", body: "Not sure how to start? Let the AI help you. After that you often get a better answer in one go.", quote: "I want help with [your topic]. Ask me 3 short questions before you answer." },
+      { title: "Ask for short sentences and no difficult words", body: "Sometimes a chatbot sounds too formal. One extra sentence makes the answer much easier to read.", quote: "Explain this again in very easy language, as if you were talking to a child of 10." },
+      { title: "Ask for 3 different choices", body: "One answer is nice, but with three choices you can pick the best one faster.", quote: "Give me 3 different versions: one short, one warm and friendly, and one extra bold." },
+      { title: "Let your own text be checked", body: "Already typed something, but unsure about spelling or tone? Paste it in and have it tidied up.", quote: "Check my text below for spelling mistakes and make it a bit smoother, but keep it sounding like me:" },
+      { title: "Just say: make it shorter", body: "Got a long text back? Ask for 5 short bullet points.", quote: "This is too long. Summarise it in at most 5 short points of one sentence." },
+      { title: "Turn a long email into a short list", body: "Got a long email or letter? First pull out the main point, so you know what to do.", quote: "Summarise this text in 3 short lines: what is the news, what should I do, and by which date?" },
+      { title: "Ask for an example from real life", body: "Still not sure about an explanation? One everyday example often makes it clear at once.", quote: "Give a simple example from everyday life, without difficult words." }
+    ],
+    tips: [
+      { id: "t1", title: "Say what you want and for whom", body: "Say briefly who will read it. Then the chatbot picks the right tone at once.", example: "Write a short cheerful message to my neighbour to thank her for the cake." },
+      { id: "t2", title: "Keep it short and simple", body: "Feel free to ask for short sentences. You get a clear answer, not a long story.", example: "Answer in at most 5 short points, without difficult words." },
+      { id: "t3", title: "Let it ask you questions first", body: "Not sure what to tell? Let the chatbot ask you a few questions.", example: "I want to plan a party. Ask me 3 easy questions first so you can help me well." },
+      { id: "t4", title: "Ask for 3 examples", body: "Examples show you what is possible. Then you pick your favourite.", example: "Give me 3 easy examples of a nice text for a birthday card." },
+      { id: "t5", title: "Add a little extra detail", body: "The more the chatbot knows, such as time, budget or taste, the better the result.", example: "Think of an easy recipe for 2 people, without fish, ready in 20 minutes." },
+      { id: "t6", title: "One question at a time works best", body: "Do not mix five big questions. Step by step you get better answers.", example: "Let’s do this step by step. First help me only with a good idea for the title." },
+      { id: "t7", title: "Just ask again", body: "If the first answer is not quite right, say honestly what should change.", example: "Almost good! Make it a bit warmer and remove the last sentence." },
+      { id: "t8", title: "Ask for a step-by-step plan", body: "Need to do something new? A list from step 1 to 5 makes everything clear.", example: "Make an easy 5-step plan to tidy my shed quickly." },
+      { id: "t9", title: "Have your own text checked", body: "Handy for an important email or letter. Your story stays, without mistakes.", example: "Only correct the spelling mistakes in my text below and keep my own style:" },
+      { id: "t10", title: "Ask for honesty", body: "A chatbot wants to help and sometimes guesses. Tell it to be honest.", example: "If you are not sure about something, say so honestly and do not invent anything." },
+      { id: "t11", title: "Check important facts yourself", body: "Always check opening hours, prices, rules or medical news on a real website.", example: "Give me a short explanation and tell me where I can check this myself." },
+      { id: "t12", title: "Keep private details to yourself", body: "Never type passwords, PIN codes, bank accounts or ID numbers into a chatbot.", example: "Write a sample letter with [NAME] and [ADDRESS], then I will fill those in myself later." }
+    ]
   });
 
-  /* ---------- 3. Ander voorbeeld ---------- */
-  document.getElementById("anderVoorbeeld").addEventListener("click", function(){
-    voorbeeldNr = (voorbeeldNr + 1) % TALEN[taalNu].voorbeelden.length;
-    veld.value = TALEN[taalNu].voorbeelden[voorbeeldNr];
-    veldAangepast = false;
-    clearTimeout(knopTimer);
-    knop.textContent = TALEN[taalNu].kopieer;
-    knop.classList.remove("gelukt");
-    status.textContent = "";
+  TALEN.de = kopieTaal(TALEN.en, {
+    titel: "KI-Tipps für Anfänger — Einfach erklärt",
+    taalLabel: "Sprache",
+    brand: "KI-Tipps für Anfänger",
+    navLabel: "Hauptmenü",
+    navRegels: "3 Regeln", navBouwer: "Fragen-Bauer", navDagtip: "Gold-Tipp", navTips: "12 Tipps",
+    heroLabel: "Willkommen",
+    badge: "Einfach und klar",
+    heroTitle: "Sicher mit KI umgehen.",
+    heroGold: "So leicht, dass jeder heute starten kann.",
+    heroSub: "Keine schweren Wörter. Wähle, was du willst, tippe auf Kopieren und füge es in deinen Chatbot ein. In 10 Sekunden hast du eine klare Antwort.",
+    heroCta1: "Starte den 1-Klick Fragen-Bauer",
+    heroCta2: "Alle 12 Gold-Tipps ansehen",
+    note1: "Funktioniert mit jedem KI-Chat", note2: "Kostenlos und ohne Konto", note3: "Hake Tipps ab und lerne mit", note4: "Version 2.1 • 25. Dez. 2026",
+    regelsKicker: "Zuerst das, in 10 Sekunden",
+    regelsTitle: "Die 3 goldenen Regeln der KI",
+    regelsDesc: "Merke dir diese drei Sätze. Dann fragst du schon besser als die meisten.",
+    regel1t: "Sprich ganz normal",
+    regel1p: "Du brauchst keine Computersprache. Tippe so, wie du einen Freund oder Nachbarn fragen würdest.",
+    regel2t: "Sag, was du willst und für wen",
+    regel2p: "Sag dazu, wie es klingen soll. Zum Beispiel: „Kurz und freundlich, für meine Nachbarin.“",
+    regel3t: "Prüfe selbst noch einmal",
+    regel3p: "Ein Chatbot klingt oft sehr sicher. Prüfe wichtige Fakten, Daten oder Preise immer selbst.",
+    bouwerKicker: "Sofort ein Ergebnis",
+    bouwerTitle: "1-Klick Fragen-Bauer",
+    bouwerDesc: "Tippe an, was du willst. Deine fertige Frage erscheint sofort. Ein Tipp, dann fügst du sie in den Chatbot ein.",
+    stap1: "Schritt 1 — Wähle, was du machen willst",
+    stap2: "Schritt 2 — Worum geht es? Kurz reicht.",
+    stap3: "Schritt 3 — Wähle die Stimmung",
+    catLabel: "Wähle ein Thema", toneLabel: "Wähle die Stimmung",
+    catBrief: "Brief schreiben", catIdee: "Idee finden", catUitleg: "Etwas erklären", catPlaatje: "Bild machen", catKoken: "Kochen und planen",
+    topicPlaceholder: "Z. B. Omas Geburtstag, leckere Pasta, neues Hobby...",
+    toneMakkelijk: "Sehr einfach", toneVriendelijk: "Freundlich", toneKort: "Kurz und klar", toneGrappig: "Lustig",
+    promptTag: "Deine fertige Frage",
+    copyBuilder: "Kopieren und in den Chatbot einfügen",
+    surpriseBtn: "Gib mir ein schönes Beispiel",
+    copiedChat: "Kopiert! Füge es jetzt in deinen Chatbot ein.",
+    copyFail: "Bitte markiere den Text und kopiere ihn selbst.",
+    dagKicker: "Jeden Tag ein bisschen klüger",
+    dagTitle: "Täglicher Gold-Tipp",
+    dagVan: "Gold-Tipp von heute",
+    dagTeller: "Gold-Tipp {n} von {totaal}",
+    copyDaily: "Beispiel kopieren",
+    nextDaily: "Nächster Gold-Tipp →",
+    copiedShort: "Kopiert!",
+    tipsKicker: "Spielerisch lernen",
+    tipsTitle: "12 Gold-Tipps (hake sie ab!)",
+    tipsDesc: "Tippe bei jedem Tipp, den du verstehst, auf „Verstanden!“ und sieh oben, wie der goldene Balken voll wird.",
+    resetBtn: "Neu beginnen",
+    tipNum: "Tipp {n}",
+    checkNee: "Abhaken",
+    checkJa: "Verstanden!",
+    voorbeeldTag: "Beispiel zum Kopieren",
+    copyMini: "Kopieren und einfügen",
+    toastAf: "Schön! Tipp {n} ist abgehakt.",
+    toastReset: "Der Fortschritt ist gelöscht. Du kannst neu beginnen.",
+    rank0: "Bereit zum Start", rank1: "Gut gemacht!", rank4: "Kluger Start", rank8: "KI-Kenner", rank12: "Gold-Meister",
+    overKicker: "Ehrlich und klar",
+    overTitle: "Worin ist KI stark, und worauf achtest du?",
+    sterkKicker: "Hier ist KI stark", sterkTitle: "Praktisch für jeden Tag",
+    sterk1: "<strong>Briefe und Nachrichten:</strong> Sauber, freundlich und ohne Rechtschreibfehler schreiben.",
+    sterk2: "<strong>Einfach erklären:</strong> Schwere Wörter in normale Sprache übersetzen.",
+    sterk3: "<strong>Ideen finden:</strong> Geschenke, Feste, Rezepte und schöne Ausflüge.",
+    sterk4: "<strong>Pläne machen:</strong> Einkaufslisten, Wochenmenüs und Schritt-für-Schritt-Pläne.",
+    baasKicker: "Hier bleibst du der Chef", baasTitle: "Selbst kurz prüfen",
+    baas1: "<strong>Fakten und News:</strong> Prüfe wichtige Zahlen, Daten und Preise immer selbst.",
+    baas2: "<strong>Gesundheit und Geld:</strong> Nutze KI zum Erklären, nicht als Arzt oder Berater.",
+    baas3: "<strong>Private Dinge:</strong> Tippe nie Passwörter, PIN-Codes oder Kontonummern in einen Chat.",
+    baas4: "<strong>Schön klingen heißt nicht stimmen:</strong> Frag nach, wenn etwas zu schön klingt.",
+    rechten: "Alle Rechte vorbehalten",
+    voetVersie: "Version 2.1 • Aktualisiert am 25. Dezember 2026",
+    defaultTopics: {
+      brief: "ein freundliches Dankeschön an meine Nachbarn",
+      idee: "ein schönes und günstiges Geburtstagsgeschenk",
+      uitleg: "wie Solarzellen funktionieren",
+      plaatje: "ein cooler Sportwagen im Regen bei Nacht mit goldenem Licht",
+      koken: "ein einfaches Abendessen für 4 Personen in 20 Minuten"
+    },
+    surprises: [
+      { cat: "brief", topic: "eine nette Nachricht zur Genesung" },
+      { cat: "idee", topic: "5 schöne Ausflüge für einen regnerischen Sonntag" },
+      { cat: "uitleg", topic: "wie eine Smartwatch den Puls misst" },
+      { cat: "plaatje", topic: "ein gemütliches Baumhaus im Wald bei Sonnenuntergang, wie ein echtes Foto" },
+      { cat: "koken", topic: "eine leckere Pasta mit Huhn und Gemüse ohne Fertigsoße" },
+      { cat: "brief", topic: "eine kurze warme Geburtstagsnachricht für einen guten Freund" },
+      { cat: "uitleg", topic: "wie man ein starkes Passwort wählt, das man sich leicht merkt" },
+      { cat: "koken", topic: "ein einfaches Wochenmenü mit 5 schnellen Gerichten und einer Einkaufsliste" }
+    ],
+    toneMap: {
+      makkelijk: "Schreibe in sehr einfachem Deutsch, mit kurzen Sätzen, die jeder sofort versteht.",
+      vriendelijk: "Schreibe warm, fröhlich und freundlich.",
+      kort: "Halte es sehr kurz und klar, mit einfachen Punkten.",
+      grappig: "Mach es nett mit einem leichten, freundlichen Witz."
+    },
+    prompts: {
+      brief: "Schreibe einen klaren Text oder Brief über: {topic}. {tone} Gib mir gleich 2 Versionen zur Auswahl.",
+      idee: "Finde 5 originelle und einfache Ideen für: {topic}. {tone} Schreibe zu jeder Idee in 1 Satz, warum sie schön ist.",
+      uitleg: "Erkläre Schritt für Schritt: {topic}. {tone} Nutze keine schweren Fachwörter und gib 1 bekanntes Beispiel aus dem Alltag.",
+      plaatje: "Mach eine gestochen scharfe Beschreibung für ein Bild von: {topic}. Achte auf echtes Licht, schöne Spiegelungen und keinen Spielzeug-Stil. {tone}",
+      koken: "Mach einen sehr einfachen Plan oder ein Rezept für: {topic}. {tone} Gib zuerst eine kurze Einkaufsliste und dann einfache Schritte von 1 bis 5."
+    },
+    dailyTips: [
+      { title: "Lass den Chatbot dir zuerst 3 Fragen stellen", body: "Weißt du nicht, wie du anfangen sollst? Lass die KI dir helfen. Danach kommt oft gleich eine bessere Antwort.", quote: "Ich brauche Hilfe bei [dein Thema]. Stell mir zuerst 3 kurze Fragen, bevor du antwortest." },
+      { title: "Bitte um kurze Sätze ohne schwere Wörter", body: "Manchmal klingt ein Chatbot zu steif. Mit einem Extra-Satz liest sich die Antwort viel leichter.", quote: "Erklär das noch einmal in sehr einfachem Deutsch, als würdest du es einem Kind von 10 erzählen." },
+      { title: "Bitte um 3 verschiedene Varianten", body: "Eine Antwort ist nett, aber aus drei Varianten findest du schneller die beste.", quote: "Gib mir 3 verschiedene Versionen: eine kurze, eine warme und freundliche, und eine besonders mutige." },
+      { title: "Lass deinen eigenen Text prüfen", body: "Hast du schon etwas getippt, bist aber unsicher bei Rechtschreibung oder Ton? Füge ihn ein und lass ihn verbessern.", quote: "Prüfe meinen Text unten auf Rechtschreibfehler und mach ihn etwas flüssiger, aber lass ihn nach mir klingen:" },
+      { title: "Sag einfach: mach es kürzer", body: "Bekommst du einen langen Text zurück? Bitte um 5 kurze Punkte.", quote: "Das ist zu lang. Fasse es in höchstens 5 kurzen Punkten mit je einem Satz zusammen." },
+      { title: "Mach aus einer langen Mail eine kurze Liste", body: "Hast du eine lange E-Mail oder einen Brief bekommen? Lass zuerst den Kern herausziehen.", quote: "Fasse diesen Text in 3 kurzen Zeilen zusammen: Was ist die Nachricht, was soll ich tun, und bis wann?" },
+      { title: "Bitte um ein Beispiel aus dem echten Leben", body: "Verstehst du eine Erklärung noch nicht? Ein Alltagsbeispiel macht fast alles sofort klar.", quote: "Gib dazu ein einfaches Beispiel aus dem Alltag, ohne schwere Wörter." }
+    ],
+    tips: [
+      { id: "t1", title: "Sag, was du willst und für wen", body: "Sag kurz, wer es lesen wird. Dann wählt der Chatbot gleich den richtigen Ton.", example: "Schreibe eine kurze fröhliche Nachricht an meine Nachbarin, um ihr für den Kuchen zu danken." },
+      { id: "t2", title: "Halte es kurz und einfach", body: "Bitte ruhig um kurze Sätze. So bekommst du eine klare Antwort, keine lange Geschichte.", example: "Antworte in höchstens 5 kurzen Punkten ohne schwere Wörter." },
+      { id: "t3", title: "Lass zuerst Fragen an dich stellen", body: "Unsicher, was du sagen sollst? Lass den Chatbot dir ein paar Fragen stellen.", example: "Ich möchte eine Feier planen. Stell mir zuerst 3 einfache Fragen, damit du mir gut helfen kannst." },
+      { id: "t4", title: "Bitte um 3 Beispiele", body: "Mit Beispielen siehst du sofort, was möglich ist. Danach wählst du deinen Favoriten.", example: "Gib mir 3 einfache Beispiele für einen schönen Text auf einer Geburtstagskarte." },
+      { id: "t5", title: "Gib ein wenig Extra-Info mit", body: "Je mehr der Chatbot weiß, etwa Zeit, Budget oder Geschmack, desto besser das Ergebnis.", example: "Finde ein einfaches Rezept für 2 Personen, ohne Fisch, fertig in 20 Minuten." },
+      { id: "t6", title: "Eine Frage nach der anderen klappt am besten", body: "Stell nicht fünf große Fragen durcheinander. Schritt für Schritt kommen bessere Antworten.", example: "Wir machen das Schritt für Schritt. Hilf mir zuerst nur mit einer guten Idee für den Titel." },
+      { id: "t7", title: "Frag einfach nach", body: "Ist die erste Antwort noch nicht ganz gut? Sag ehrlich, was anders sein soll.", example: "Fast gut! Mach es etwas wärmer und nimm den letzten Satz weg." },
+      { id: "t8", title: "Bitte um einen Schritt-für-Schritt-Plan", body: "Musst du etwas Neues tun? Eine Liste von Schritt 1 bis 5 macht alles klar.", example: "Mach einen einfachen Plan mit 5 Schritten, um meinen Schuppen schnell aufzuräumen." },
+      { id: "t9", title: "Lass deinen eigenen Text prüfen", body: "Praktisch für eine wichtige E-Mail oder einen Brief. Deine Geschichte bleibt, ohne Fehler.", example: "Verbessere nur die Rechtschreibfehler in meinem Text unten und behalte meinen eigenen Stil:" },
+      { id: "t10", title: "Bitte um Ehrlichkeit", body: "Ein Chatbot will helfen und rät manchmal. Sag dazu, dass er ehrlich sein soll.", example: "Wenn du etwas nicht sicher weißt, sag das ehrlich und erfinde nichts dazu." },
+      { id: "t11", title: "Prüfe wichtige Fakten selbst", body: "Prüfe Öffnungszeiten, Preise, Regeln oder Gesundheitsnews immer auf einer echten Website.", example: "Gib mir eine kurze Erklärung und sag dazu, wo ich das selbst prüfen kann." },
+      { id: "t12", title: "Behalte private Daten für dich", body: "Tippe nie Passwörter, PIN-Codes, Kontonummern oder Ausweisnummern in einen Chatbot.", example: "Schreibe einen Musterbrief mit [NAME] und [ADRESSE], die fülle ich später selbst aus." }
+    ]
   });
 
-  /* ---------- 4. Bijwerken op de achtergrond ---------- */
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){});
-    });
-  }
+  TALEN.fr = kopieTaal(TALEN.en, {
+    titel: "Astuces IA pour débutants — Expliqué simplement",
+    taalLabel: "Langue",
+    brand: "Astuces IA pour débutants",
+    navLabel: "Menu principal",
+    navRegels: "3 règles", navBouwer: "Créateur de question", navDagtip: "Astuce d’or", navTips: "12 astuces",
+    heroLabel: "Bienvenue",
+    badge: "Simple et clair",
+    heroTitle: "Utiliser l’IA en toute confiance.",
+    heroGold: "Si simple que tout le monde peut commencer aujourd’hui.",
+    heroSub: "Pas de mots difficiles. Choisis ce que tu veux, appuie sur Copier et colle-le dans ton chatbot. En 10 secondes, tu as une réponse claire.",
+    heroCta1: "Lancer le créateur de question en 1 clic",
+    heroCta2: "Voir les 12 astuces d’or",
+    note1: "Marche avec tout chat IA", note2: "Gratuit et sans compte", note3: "Coche les astuces et progresse", note4: "Version 2.1 • 25 déc. 2026",
+    regelsKicker: "D’abord ceci, en 10 secondes",
+    regelsTitle: "Les 3 règles d’or de l’IA",
+    regelsDesc: "Retiens ces trois phrases. Tu poseras déjà de meilleures questions que la plupart des gens.",
+    regel1t: "Parle normalement",
+    regel1p: "Tu n’as pas besoin du langage informatique. Écris comme tu demanderais à un ami ou un voisin.",
+    regel2t: "Dis ce que tu veux et pour qui",
+    regel2p: "Ajoute le ton souhaité. Par exemple : « Court et aimable, pour ma voisine. »",
+    regel3t: "Vérifie toi-même",
+    regel3p: "Un chatbot a souvent l’air très sûr. Vérifie toujours toi-même les faits, dates ou prix importants.",
+    bouwerKicker: "Un résultat tout de suite",
+    bouwerTitle: "Créateur de question en 1 clic",
+    bouwerDesc: "Touche ce que tu veux. Ta question toute prête apparaît aussitôt. Un geste, puis tu la colles dans ton chatbot.",
+    stap1: "Étape 1 — Choisis ce que tu veux faire",
+    stap2: "Étape 2 — De quoi s’agit-il ? Un mot suffit.",
+    stap3: "Étape 3 — Choisis le ton",
+    catLabel: "Choisis un sujet", toneLabel: "Choisis le ton",
+    catBrief: "Écrire une lettre", catIdee: "Trouver une idée", catUitleg: "Expliquer quelque chose", catPlaatje: "Faire une image", catKoken: "Cuisiner et planifier",
+    topicPlaceholder: "Ex. anniversaire de mamie, bonnes pâtes, nouveau loisir...",
+    toneMakkelijk: "Très simple", toneVriendelijk: "Aimable", toneKort: "Court et clair", toneGrappig: "Drôle",
+    promptTag: "Ta question toute prête",
+    copyBuilder: "Copier et coller dans ton chatbot",
+    surpriseBtn: "Donne-moi un bel exemple",
+    copiedChat: "Copié ! Colle-le maintenant dans ton chatbot.",
+    copyFail: "Sélectionne le texte et copie-le toi-même.",
+    dagKicker: "Un peu plus malin chaque jour",
+    dagTitle: "Astuce d’or du jour",
+    dagVan: "Astuce d’or d’aujourd’hui",
+    dagTeller: "Astuce d’or {n} sur {totaal}",
+    copyDaily: "Copier l’exemple",
+    nextDaily: "Astuce d’or suivante →",
+    copiedShort: "Copié !",
+    tipsKicker: "Apprendre en jouant",
+    tipsTitle: "12 astuces d’or (coche-les !)",
+    tipsDesc: "Touche « Compris ! » pour chaque astuce que tu comprends, et regarde la barre dorée se remplir en haut.",
+    resetBtn: "Recommencer",
+    tipNum: "Astuce {n}",
+    checkNee: "Cocher",
+    checkJa: "Compris !",
+    voorbeeldTag: "Exemple à copier-coller",
+    copyMini: "Copier et coller",
+    toastAf: "Bravo ! L’astuce {n} est cochée.",
+    toastReset: "La progression est effacée. Tu peux recommencer.",
+    rank0: "Prêt à commencer", rank1: "Bien joué !", rank4: "Bon départ", rank8: "Habitué de l’IA", rank12: "Maître d’or",
+    overKicker: "Honnête et clair",
+    overTitle: "Où l’IA est forte, et où dois-tu faire attention ?",
+    sterkKicker: "Ici l’IA est forte", sterkTitle: "Pratique au quotidien",
+    sterk1: "<strong>Lettres et messages :</strong> Écrire proprement, avec gentillesse et sans fautes.",
+    sterk2: "<strong>Expliquer simplement :</strong> Transformer les mots difficiles en langage courant.",
+    sterk3: "<strong>Trouver des idées :</strong> Cadeaux, fêtes, recettes et jolies sorties.",
+    sterk4: "<strong>Faire des plans :</strong> Listes de courses, menus de la semaine et plans par étapes.",
+    baasKicker: "Ici c’est toi le chef", baasTitle: "Vérifie toi-même",
+    baas1: "<strong>Faits et actualités :</strong> Vérifie toujours toi-même les chiffres, dates et prix importants.",
+    baas2: "<strong>Santé et argent :</strong> Utilise l’IA pour comprendre, pas comme médecin ou conseiller.",
+    baas3: "<strong>Choses privées :</strong> Ne tape jamais de mots de passe, codes PIN ou numéros de banque dans un chat.",
+    baas4: "<strong>Bien sonner n’est pas être vrai :</strong> Redemande si quelque chose semble trop beau.",
+    rechten: "Tous droits réservés",
+    voetVersie: "Version 2.1 • Mise à jour le 25 décembre 2026",
+    defaultTopics: {
+      brief: "un merci chaleureux pour mes voisins",
+      idee: "un joli cadeau d’anniversaire pas trop cher",
+      uitleg: "comment fonctionnent les panneaux solaires",
+      plaatje: "une voiture de sport sous la pluie la nuit avec une lumière dorée",
+      koken: "un dîner facile pour 4 personnes en 20 minutes"
+    },
+    surprises: [
+      { cat: "brief", topic: "un gentil message pour souhaiter un bon rétablissement" },
+      { cat: "idee", topic: "5 sorties agréables pour un dimanche pluvieux" },
+      { cat: "uitleg", topic: "comment une montre connectée mesure le pouls" },
+      { cat: "plaatje", topic: "une cabane confortable dans la forêt au coucher du soleil, comme une vraie photo" },
+      { cat: "koken", topic: "de bonnes pâtes au poulet et aux légumes, sans sauce toute prête" },
+      { cat: "brief", topic: "un court message d’anniversaire chaleureux pour un bon ami" },
+      { cat: "uitleg", topic: "comment choisir un mot de passe solide et facile à retenir" },
+      { cat: "koken", topic: "un menu simple de la semaine avec 5 repas rapides et une liste de courses" }
+    ],
+    toneMap: {
+      makkelijk: "Écris dans un français très simple, avec des phrases courtes que tout le monde comprend tout de suite.",
+      vriendelijk: "Écris de façon chaleureuse, joyeuse et aimable.",
+      kort: "Reste très court et clair, avec des puces simples.",
+      grappig: "Rends le texte agréable avec une petite blague légère."
+    },
+    prompts: {
+      brief: "Écris un texte ou une lettre claire sur : {topic}. {tone} Donne-moi tout de suite 2 versions au choix.",
+      idee: "Trouve 5 idées originales et simples pour : {topic}. {tone} Ajoute à chaque idée 1 phrase qui dit pourquoi c’est chouette.",
+      uitleg: "Explique pas à pas : {topic}. {tone} N’utilise pas de mots techniques difficiles et donne 1 exemple connu de la vie de tous les jours.",
+      plaatje: "Fais une description très nette pour une image de : {topic}. Utilise une vraie lumière, de beaux reflets et pas de style jouet. {tone}",
+      koken: "Fais un plan ou une recette très simple pour : {topic}. {tone} Donne d’abord une courte liste de courses, puis des étapes faciles de 1 à 5."
+    },
+    dailyTips: [
+      { title: "Laisse le chatbot te poser d’abord 3 questions", body: "Tu ne sais pas comment commencer ? Laisse l’IA t’aider. Ensuite, tu as souvent une meilleure réponse d’un coup.", quote: "J’ai besoin d’aide pour [ton sujet]. Pose-moi d’abord 3 questions courtes avant de répondre." },
+      { title: "Demande des phrases courtes, sans mots difficiles", body: "Parfois un chatbot parle trop chic. Une phrase en plus rend la réponse bien plus facile à lire.", quote: "Explique cela encore une fois en français très simple, comme si tu parlais à un enfant de 10 ans." },
+      { title: "Demande 3 choix différents", body: "Une réponse, c’est bien, mais avec trois choix tu prends plus vite la meilleure.", quote: "Donne-moi 3 versions différentes : une courte, une chaleureuse et aimable, et une plus audacieuse." },
+      { title: "Fais relire ton propre texte", body: "Tu as déjà écrit quelque chose, mais tu doutes de l’orthographe ou du ton ? Colle-le et fais-le améliorer.", quote: "Relis mon texte ci-dessous, corrige les fautes et rends-le un peu plus fluide, mais garde mon style :" },
+      { title: "Dis simplement : fais plus court", body: "Tu reçois un long texte ? Demande 5 puces courtes.", quote: "C’est trop long. Résume en 5 puces courtes d’une phrase maximum." },
+      { title: "Transforme un long mail en petite liste", body: "Tu as reçu un long e-mail ou une lettre ? Fais d’abord sortir l’essentiel.", quote: "Résume ce texte en 3 lignes courtes : quelle est la nouvelle, que dois-je faire, et pour quelle date ?" },
+      { title: "Demande un exemple de la vraie vie", body: "Tu ne comprends pas encore une explication ? Un exemple du quotidien rend presque tout clair d’un coup.", quote: "Donne un exemple simple de la vie de tous les jours, sans mots difficiles." }
+    ],
+    tips: [
+      { id: "t1", title: "Dis ce que tu veux et pour qui", body: "Dis en peu de mots qui va le lire. Le chatbot choisit alors tout de suite le bon ton.", example: "Écris un court message joyeux à ma voisine pour la remercier du gâteau." },
+      { id: "t2", title: "Reste court et simple", body: "Demande sans gêne des phrases courtes. Tu reçois une réponse claire, pas une longue histoire.", example: "Réponds en 5 puces courtes maximum, sans mots difficiles." },
+      { id: "t3", title: "Laisse-le d’abord te poser des questions", body: "Tu ne sais pas quoi raconter ? Laisse le chatbot te poser quelques questions.", example: "Je veux organiser une fête. Pose-moi d’abord 3 questions simples pour bien m’aider." },
+      { id: "t4", title: "Demande 3 exemples", body: "Avec des exemples, tu vois tout de suite ce qui est possible. Ensuite tu choisis ton préféré.", example: "Donne-moi 3 exemples simples d’un joli texte pour une carte d’anniversaire." },
+      { id: "t5", title: "Ajoute un peu plus de détails", body: "Plus le chatbot en sait, comme le temps, le budget ou le goût, meilleur est le résultat.", example: "Trouve une recette facile pour 2 personnes, sans poisson, prête en 20 minutes." },
+      { id: "t6", title: "Une question à la fois marche le mieux", body: "Ne mélange pas cinq grandes questions. Pas à pas, tu as de meilleures réponses.", example: "On fait cela pas à pas. Aide-moi d’abord seulement avec une bonne idée de titre." },
+      { id: "t7", title: "Redemande simplement", body: "La première réponse n’est pas encore parfaite ? Dis honnêtement ce qui doit changer.", example: "Presque bon ! Rends-le un peu plus chaleureux et enlève la dernière phrase." },
+      { id: "t8", title: "Demande un plan par étapes", body: "Tu dois faire quelque chose de nouveau ? Une liste de l’étape 1 à 5 rend tout clair.", example: "Fais un plan facile en 5 étapes pour ranger vite mon abri de jardin." },
+      { id: "t9", title: "Fais relire ton propre texte", body: "Pratique pour un e-mail ou une lettre importante. Ton histoire reste, sans fautes.", example: "Corrige seulement les fautes d’orthographe dans mon texte ci-dessous et garde mon style :" },
+      { id: "t10", title: "Demande de l’honnêteté", body: "Un chatbot veut aider et devine parfois. Dis-lui d’être honnête.", example: "Si tu n’es pas sûr de quelque chose, dis-le honnêtement et n’invente rien." },
+      { id: "t11", title: "Vérifie toi-même les faits importants", body: "Vérifie toujours les horaires, prix, règles ou infos santé sur un vrai site.", example: "Donne-moi une courte explication et dis-moi où je peux vérifier cela moi-même." },
+      { id: "t12", title: "Garde tes infos privées pour toi", body: "Ne tape jamais de mots de passe, codes PIN, comptes bancaires ou numéros d’identité dans un chatbot.", example: "Écris une lettre modèle avec [NOM] et [ADRESSE], je les remplirai moi-même plus tard." }
+    ]
+  });
 
-  /* ---------- 5. Taalkeuze (20 talen, volledig offline) ---------- */
-  var TALEN = {"nl": {"naam": "Nederlands", "titel": "Simpele AI-uitleg", "kop": "Simpele AI-uitleg", "zinnen": ["Vertel in gewone woorden wat je wilt weten of laten doen.", "Zeg erbij voor wie het is en hoe kort of lang het moet zijn.", "Lees het antwoord daarna altijd zelf even na."], "scroll": "Scroll rustig naar beneden ↓", "kaartKop": "Probeer dit voorbeeld", "hulp": "Pas de tekst gerust aan en tik daarna op Kopieer.", "label": "Jouw vraag", "kopieer": "Kopieer", "gekopieerd": "Gekopieerd!", "gelukt": "Gekopieerd! Plak het nu in je chat.", "mislukt": "Het kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.", "ander": "Ander voorbeeld", "versie": "Versie 3.0 • 24 dec 2026", "taalLabel": "Taal", "voorbeelden": ["Schrijf een korte, vriendelijke brief aan mijn buren om ze te bedanken voor hun hulp.", "Leg in makkelijke woorden uit hoe ik een lekke fietsband plak.", "Bedenk een simpel en lekker avondeten voor twee personen.", "Maak een kort boodschappenlijstje voor een gezellig ontbijt."]}, "en": {"naam": "English", "titel": "Simple AI guide", "kop": "Simple AI guide", "zinnen": ["Say in plain words what you want to know or have done.", "Add who it is for and how short or long it should be.", "Always read the answer yourself afterwards."], "scroll": "Scroll down slowly ↓", "kaartKop": "Try this example", "hulp": "Feel free to change the text, then tap Copy.", "label": "Your question", "kopieer": "Copy", "gekopieerd": "Copied!", "gelukt": "Copied! Now paste it into your chat.", "mislukt": "Copying did not work. Select the text and copy it yourself.", "ander": "Another example", "versie": "Version 3.0 • 24 Dec 2026", "taalLabel": "Language", "voorbeelden": ["Write a short, friendly letter to my neighbours to thank them for their help.", "Explain in simple words how I can fix a flat bicycle tyre.", "Think of a simple and tasty dinner for two people.", "Make a short shopping list for a nice breakfast."]}, "de": {"naam": "Deutsch", "titel": "Einfache KI-Erklärung", "kop": "Einfache KI-Erklärung", "zinnen": ["Sag in einfachen Worten, was du wissen oder erledigen lassen möchtest.", "Sag dazu, für wen es ist und wie kurz oder lang es sein soll.", "Lies die Antwort danach immer selbst noch einmal durch."], "scroll": "Scrolle ruhig nach unten ↓", "kaartKop": "Probiere dieses Beispiel", "hulp": "Ändere den Text gern und tippe dann auf Kopieren.", "label": "Deine Frage", "kopieer": "Kopieren", "gekopieerd": "Kopiert!", "gelukt": "Kopiert! Füge es jetzt in deinen Chat ein.", "mislukt": "Das Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn selbst.", "ander": "Anderes Beispiel", "versie": "Version 3.0 • 24. Dez. 2026", "taalLabel": "Sprache", "voorbeelden": ["Schreibe einen kurzen, freundlichen Brief an meine Nachbarn, um ihnen für ihre Hilfe zu danken.", "Erkläre in einfachen Worten, wie ich einen platten Fahrradreifen flicke.", "Denk dir ein einfaches und leckeres Abendessen für zwei Personen aus.", "Mach eine kurze Einkaufsliste für ein gemütliches Frühstück."]}, "fr": {"naam": "Français", "titel": "Explication simple de l’IA", "kop": "Explication simple de l’IA", "zinnen": ["Dis avec des mots simples ce que tu veux savoir ou faire faire.", "Précise pour qui c’est et si cela doit être court ou long.", "Relis toujours toi-même la réponse ensuite."], "scroll": "Fais défiler doucement vers le bas ↓", "kaartKop": "Essaie cet exemple", "hulp": "Modifie le texte si tu veux, puis appuie sur Copier.", "label": "Ta question", "kopieer": "Copier", "gekopieerd": "Copié !", "gelukt": "Copié ! Colle-le maintenant dans ta conversation.", "mislukt": "La copie n’a pas marché. Sélectionne le texte et copie-le toi-même.", "ander": "Autre exemple", "versie": "Version 3.0 • 24 déc. 2026", "taalLabel": "Langue", "voorbeelden": ["Écris une courte lettre aimable à mes voisins pour les remercier de leur aide.", "Explique avec des mots simples comment réparer un pneu de vélo crevé.", "Propose un dîner simple et bon pour deux personnes.", "Fais une courte liste de courses pour un bon petit-déjeuner."]}, "es": {"naam": "Español", "titel": "Explicación sencilla de la IA", "kop": "Explicación sencilla de la IA", "zinnen": ["Di con palabras sencillas lo que quieres saber o que hagan por ti.", "Añade para quién es y si debe ser corto o largo.", "Después, lee siempre tú mismo la respuesta."], "scroll": "Desplázate despacio hacia abajo ↓", "kaartKop": "Prueba este ejemplo", "hulp": "Puedes cambiar el texto y luego tocar Copiar.", "label": "Tu pregunta", "kopieer": "Copiar", "gekopieerd": "¡Copiado!", "gelukt": "¡Copiado! Ahora pégalo en tu chat.", "mislukt": "No se pudo copiar. Selecciona el texto y cópialo tú mismo.", "ander": "Otro ejemplo", "versie": "Versión 3.0 • 24 dic 2026", "taalLabel": "Idioma", "voorbeelden": ["Escribe una carta corta y amable a mis vecinos para darles las gracias por su ayuda.", "Explica con palabras sencillas cómo reparar una rueda pinchada de bicicleta.", "Piensa en una cena sencilla y rica para dos personas.", "Haz una lista de la compra corta para un desayuno agradable."]}, "it": {"naam": "Italiano", "titel": "Spiegazione semplice dell’IA", "kop": "Spiegazione semplice dell’IA", "zinnen": ["Di’ con parole semplici cosa vuoi sapere o far fare.", "Aggiungi per chi è e se deve essere breve o lungo.", "Poi rileggi sempre tu la risposta."], "scroll": "Scorri piano verso il basso ↓", "kaartKop": "Prova questo esempio", "hulp": "Modifica pure il testo e poi tocca Copia.", "label": "La tua domanda", "kopieer": "Copia", "gekopieerd": "Copiato!", "gelukt": "Copiato! Ora incollalo nella tua chat.", "mislukt": "Non è stato possibile copiare. Seleziona il testo e copialo tu.", "ander": "Altro esempio", "versie": "Versione 3.0 • 24 dic 2026", "taalLabel": "Lingua", "voorbeelden": ["Scrivi una breve lettera gentile ai miei vicini per ringraziarli del loro aiuto.", "Spiega con parole semplici come riparare una gomma bucata della bicicletta.", "Pensa a una cena semplice e buona per due persone.", "Fai una breve lista della spesa per una bella colazione."]}, "pt": {"naam": "Português", "titel": "Explicação simples sobre IA", "kop": "Explicação simples sobre IA", "zinnen": ["Diz com palavras simples o que queres saber ou pedir.", "Acrescenta para quem é e se deve ser curto ou longo.", "Depois, lê sempre tu mesmo a resposta."], "scroll": "Desliza devagar para baixo ↓", "kaartKop": "Experimenta este exemplo", "hulp": "Podes mudar o texto e depois tocar em Copiar.", "label": "A tua pergunta", "kopieer": "Copiar", "gekopieerd": "Copiado!", "gelukt": "Copiado! Agora cola-o na tua conversa.", "mislukt": "Não foi possível copiar. Seleciona o texto e copia-o tu mesmo.", "ander": "Outro exemplo", "versie": "Versão 3.0 • 24 dez 2026", "taalLabel": "Idioma", "voorbeelden": ["Escreve uma carta curta e simpática aos meus vizinhos para lhes agradecer a ajuda.", "Explica com palavras simples como reparar um pneu furado de bicicleta.", "Sugere um jantar simples e saboroso para duas pessoas.", "Faz uma lista de compras curta para um pequeno-almoço agradável."]}, "pl": {"naam": "Polski", "titel": "Proste wyjaśnienie AI", "kop": "Proste wyjaśnienie AI", "zinnen": ["Powiedz prostymi słowami, co chcesz wiedzieć lub co ma zostać zrobione.", "Dopisz, dla kogo to jest i czy ma być krótkie, czy długie.", "Potem zawsze sam przeczytaj odpowiedź."], "scroll": "Przewiń spokojnie w dół ↓", "kaartKop": "Wypróbuj ten przykład", "hulp": "Możesz zmienić tekst, a potem dotknij Kopiuj.", "label": "Twoje pytanie", "kopieer": "Kopiuj", "gekopieerd": "Skopiowano!", "gelukt": "Skopiowano! Teraz wklej to w swoim czacie.", "mislukt": "Nie udało się skopiować. Zaznacz tekst i skopiuj go samodzielnie.", "ander": "Inny przykład", "versie": "Wersja 3.0 • 24 gru 2026", "taalLabel": "Język", "voorbeelden": ["Napisz krótki, miły list do moich sąsiadów z podziękowaniem za ich pomoc.", "Wyjaśnij prostymi słowami, jak zakleić dziurawą dętkę rowerową.", "Zaproponuj prostą i smaczną kolację dla dwóch osób.", "Zrób krótką listę zakupów na przyjemne śniadanie."]}, "tr": {"naam": "Türkçe", "titel": "Basit yapay zekâ açıklaması", "kop": "Basit yapay zekâ açıklaması", "zinnen": ["Ne öğrenmek ya da yaptırmak istediğini sade kelimelerle söyle.", "Kimin için olduğunu ve kısa mı uzun mu olması gerektiğini de ekle.", "Sonra cevabı her zaman kendin bir kez daha oku."], "scroll": "Sakince aşağı kaydır ↓", "kaartKop": "Bu örneği dene", "hulp": "Metni istediğin gibi değiştir, sonra Kopyala’ya dokun.", "label": "Sorun", "kopieer": "Kopyala", "gekopieerd": "Kopyalandı!", "gelukt": "Kopyalandı! Şimdi sohbetine yapıştır.", "mislukt": "Kopyalama olmadı. Metni seç ve kendin kopyala.", "ander": "Başka örnek", "versie": "Sürüm 3.0 • 24 Ara 2026", "taalLabel": "Dil", "voorbeelden": ["Komşularıma yardımları için teşekkür eden kısa ve kibar bir mektup yaz.", "Patlak bir bisiklet lastiğini nasıl tamir edeceğimi basit kelimelerle anlat.", "İki kişilik basit ve lezzetli bir akşam yemeği öner.", "Güzel bir kahvaltı için kısa bir alışveriş listesi yap."]}, "uk": {"naam": "Українська", "titel": "Просте пояснення про ШІ", "kop": "Просте пояснення про ШІ", "zinnen": ["Скажи простими словами, що ти хочеш дізнатися або зробити.", "Додай, для кого це і чи має бути коротко, чи довго.", "Потім завжди сам перечитай відповідь."], "scroll": "Спокійно гортай униз ↓", "kaartKop": "Спробуй цей приклад", "hulp": "Можеш змінити текст, а потім натисни Копіювати.", "label": "Твоє запитання", "kopieer": "Копіювати", "gekopieerd": "Скопійовано!", "gelukt": "Скопійовано! Тепер встав це у свій чат.", "mislukt": "Не вдалося скопіювати. Виділи текст і скопіюй його сам.", "ander": "Інший приклад", "versie": "Версія 3.0 • 24 гру 2026", "taalLabel": "Мова", "voorbeelden": ["Напиши короткий приязний лист моїм сусідам, щоб подякувати їм за допомогу.", "Поясни простими словами, як заклеїти проколоту велосипедну шину.", "Запропонуй просту й смачну вечерю на двох.", "Склади короткий список покупок для смачного сніданку."]}, "ru": {"naam": "Русский", "titel": "Простое объяснение про ИИ", "kop": "Простое объяснение про ИИ", "zinnen": ["Скажи простыми словами, что ты хочешь узнать или сделать.", "Добавь, для кого это и должно ли быть коротко или длинно.", "Потом всегда сам перечитай ответ."], "scroll": "Спокойно листай вниз ↓", "kaartKop": "Попробуй этот пример", "hulp": "Можешь изменить текст, а потом нажми Копировать.", "label": "Твой вопрос", "kopieer": "Копировать", "gekopieerd": "Скопировано!", "gelukt": "Скопировано! Теперь вставь это в свой чат.", "mislukt": "Не удалось скопировать. Выдели текст и скопируй его сам.", "ander": "Другой пример", "versie": "Версия 3.0 • 24 дек 2026", "taalLabel": "Язык", "voorbeelden": ["Напиши короткое доброе письмо моим соседям, чтобы поблагодарить их за помощь.", "Объясни простыми словами, как заклеить проколотую велосипедную шину.", "Предложи простой и вкусный ужин на двоих.", "Составь короткий список покупок для хорошего завтрака."]}, "ar": {"naam": "العربية", "rtl": true, "titel": "شرح بسيط للذكاء الاصطناعي", "kop": "شرح بسيط للذكاء الاصطناعي", "zinnen": ["قل بكلمات بسيطة ما تريد معرفته أو القيام به.", "أضف لمن هذا وهل تريده قصيرًا أم طويلًا.", "بعد ذلك اقرأ الإجابة دائمًا بنفسك."], "scroll": "مرّر بهدوء إلى الأسفل ↓", "kaartKop": "جرّب هذا المثال", "hulp": "يمكنك تعديل النص ثم اضغط على نسخ.", "label": "سؤالك", "kopieer": "نسخ", "gekopieerd": "تم النسخ!", "gelukt": "تم النسخ! الصقه الآن في المحادثة.", "mislukt": "لم ينجح النسخ. حدّد النص وانسخه بنفسك.", "ander": "مثال آخر", "versie": "الإصدار 3.0 • 24 ديسمبر 2026", "taalLabel": "اللغة", "voorbeelden": ["اكتب رسالة قصيرة ولطيفة إلى جيراني لأشكرهم على مساعدتهم.", "اشرح بكلمات بسيطة كيف أصلح إطار دراجة مثقوبًا.", "اقترح عشاءً بسيطًا ولذيذًا لشخصين.", "اكتب قائمة مشتريات قصيرة لإفطار جميل."]}, "he": {"naam": "עברית", "rtl": true, "titel": "הסבר פשוט על בינה מלאכותית", "kop": "הסבר פשוט על בינה מלאכותית", "zinnen": ["אמור במילים פשוטות מה אתה רוצה לדעת או לעשות.", "הוסף למי זה מיועד ואם זה צריך להיות קצר או ארוך.", "אחר כך תמיד קרא בעצמך את התשובה."], "scroll": "גלול לאט למטה ↓", "kaartKop": "נסה את הדוגמה הזו", "hulp": "אפשר לשנות את הטקסט ואז ללחוץ על העתק.", "label": "השאלה שלך", "kopieer": "העתק", "gekopieerd": "הועתק!", "gelukt": "הועתק! עכשיו הדבק את זה בצ׳אט שלך.", "mislukt": "ההעתקה לא הצליחה. סמן את הטקסט והעתק אותו בעצמך.", "ander": "דוגמה אחרת", "versie": "גרסה 3.0 • 24 בדצמבר 2026", "taalLabel": "שפה", "voorbeelden": ["כתוב מכתב קצר ונחמד לשכנים שלי כדי להודות להם על העזרה.", "הסבר במילים פשוטות איך לתקן פנצ׳ר באופניים.", "הצע ארוחת ערב פשוטה וטעימה לשני אנשים.", "הכן רשימת קניות קצרה לארוחת בוקר נעימה."]}, "hi": {"naam": "हिन्दी", "titel": "AI की सरल जानकारी", "kop": "AI की सरल जानकारी", "zinnen": ["सरल शब्दों में बताइए कि आप क्या जानना या करवाना चाहते हैं।", "यह भी बताइए कि यह किसके लिए है और छोटा होना चाहिए या लंबा।", "इसके बाद जवाब को हमेशा खुद एक बार पढ़ लीजिए।"], "scroll": "आराम से नीचे स्क्रॉल करें ↓", "kaartKop": "यह उदाहरण आज़माएँ", "hulp": "चाहें तो टेक्स्ट बदलें और फिर कॉपी करें पर टैप करें।", "label": "आपका सवाल", "kopieer": "कॉपी करें", "gekopieerd": "कॉपी हो गया!", "gelukt": "कॉपी हो गया! अब इसे अपनी चैट में पेस्ट करें।", "mislukt": "कॉपी नहीं हो सका। टेक्स्ट चुनें और खुद कॉपी करें।", "ander": "दूसरा उदाहरण", "versie": "संस्करण 3.0 • 24 दिसं 2026", "taalLabel": "भाषा", "voorbeelden": ["मेरे पड़ोसियों को उनकी मदद के लिए धन्यवाद देने के लिए एक छोटा और विनम्र पत्र लिखें।", "सरल शब्दों में बताएं कि मैं साइकिल का पंचर टायर कैसे ठीक करूँ।", "दो लोगों के लिए सरल और स्वादिष्ट रात के खाने का सुझाव दें।", "एक अच्छी नाश्ते के लिए छोटी खरीदारी सूची बनाएं।"]}, "bn": {"naam": "বাংলা", "titel": "AI-এর সহজ ব্যাখ্যা", "kop": "AI-এর সহজ ব্যাখ্যা", "zinnen": ["সহজ কথায় বলুন আপনি কী জানতে বা করাতে চান।", "এটাও বলুন এটা কার জন্য এবং ছোট না লম্বা হতে হবে।", "এরপর উত্তরটা সবসময় নিজে একবার পড়ে নিন।"], "scroll": "ধীরে নিচে স্ক্রল করুন ↓", "kaartKop": "এই উদাহরণটি চেষ্টা করুন", "hulp": "ইচ্ছে হলে লেখা বদলান, তারপর কপি করুন-এ চাপ দিন।", "label": "আপনার প্রশ্ন", "kopieer": "কপি করুন", "gekopieerd": "কপি হয়েছে!", "gelukt": "কপি হয়েছে! এখন এটি আপনার চ্যাটে পেস্ট করুন।", "mislukt": "কপি করা যায়নি। লেখাটি নির্বাচন করে নিজে কপি করুন।", "ander": "অন্য উদাহরণ", "versie": "সংস্করণ 3.0 • ২৪ ডিসে ২০২৬", "taalLabel": "ভাষা", "voorbeelden": ["আমার প্রতিবেশীদের সাহায্যের জন্য ধন্যবাদ জানিয়ে একটি ছোট ও ভদ্র চিঠি লিখুন।", "সহজ কথায় বুঝিয়ে দিন কীভাবে সাইকেলের চুপসানো টায়ার সারাব।", "দুজনের জন্য সহজ ও সুস্বাদু রাতের খাবারের পরামর্শ দিন।", "একটি সুন্দর সকালের নাশতার জন্য ছোট বাজারের তালিকা বানান।"]}, "id": {"naam": "Bahasa Indonesia", "titel": "Penjelasan AI yang sederhana", "kop": "Penjelasan AI yang sederhana", "zinnen": ["Katakan dengan kata-kata sederhana apa yang ingin kamu ketahui atau kerjakan.", "Tambahkan untuk siapa itu dan apakah harus pendek atau panjang.", "Setelah itu, selalu baca sendiri jawabannya."], "scroll": "Gulir pelan ke bawah ↓", "kaartKop": "Coba contoh ini", "hulp": "Silakan ubah teksnya, lalu ketuk Salin.", "label": "Pertanyaanmu", "kopieer": "Salin", "gekopieerd": "Tersalin!", "gelukt": "Tersalin! Sekarang tempel di obrolanmu.", "mislukt": "Menyalin tidak berhasil. Pilih teksnya dan salin sendiri.", "ander": "Contoh lain", "versie": "Versi 3.0 • 24 Des 2026", "taalLabel": "Bahasa", "voorbeelden": ["Tulis surat singkat dan ramah kepada tetanggaku untuk berterima kasih atas bantuan mereka.", "Jelaskan dengan kata-kata sederhana cara menambal ban sepeda yang bocor.", "Sarankan makan malam yang sederhana dan enak untuk dua orang.", "Buat daftar belanja singkat untuk sarapan yang menyenangkan."]}, "vi": {"naam": "Tiếng Việt", "titel": "Giải thích AI đơn giản", "kop": "Giải thích AI đơn giản", "zinnen": ["Hãy nói bằng lời đơn giản điều bạn muốn biết hoặc muốn làm.", "Nói thêm điều đó dành cho ai và nên ngắn hay dài.", "Sau đó, luôn tự đọc lại câu trả lời."], "scroll": "Cuộn nhẹ xuống dưới ↓", "kaartKop": "Thử ví dụ này", "hulp": "Bạn có thể sửa nội dung, rồi chạm vào Sao chép.", "label": "Câu hỏi của bạn", "kopieer": "Sao chép", "gekopieerd": "Đã sao chép!", "gelukt": "Đã sao chép! Giờ hãy dán vào cuộc trò chuyện của bạn.", "mislukt": "Không sao chép được. Hãy chọn văn bản và tự sao chép.", "ander": "Ví dụ khác", "versie": "Phiên bản 3.0 • 24 thg 12 2026", "taalLabel": "Ngôn ngữ", "voorbeelden": ["Viết một lá thư ngắn và thân thiện gửi hàng xóm để cảm ơn họ đã giúp đỡ.", "Giải thích bằng lời đơn giản cách vá lốp xe đạp bị thủng.", "Gợi ý một bữa tối đơn giản và ngon cho hai người.", "Lập một danh sách mua sắm ngắn cho một bữa sáng ngon lành."]}, "zh": {"naam": "中文", "titel": "简单的 AI 说明", "kop": "简单的 AI 说明", "zinnen": ["用简单的话说明你想知道什么或想让它做什么。", "再说明是给谁用的，以及要短一些还是长一些。", "之后一定要自己再看一遍回答。"], "scroll": "慢慢向下滚动 ↓", "kaartKop": "试试这个例子", "hulp": "你可以修改文字，然后点“复制”。", "label": "你的问题", "kopieer": "复制", "gekopieerd": "已复制！", "gelukt": "已复制！现在把它粘贴到你的聊天里。", "mislukt": "复制没有成功。请选中文字，自己复制。", "ander": "换一个例子", "versie": "版本 3.0 • 2026年12月24日", "taalLabel": "语言", "voorbeelden": ["给我的邻居写一封简短友好的信，感谢他们的帮助。", "用简单的话解释怎样修补漏气的自行车轮胎。", "想一个适合两个人的简单又好吃的晚餐。", "为一顿愉快的早餐列一个简短的购物清单。"]}, "ja": {"naam": "日本語", "titel": "かんたんな AI の説明", "kop": "かんたんな AI の説明", "zinnen": ["知りたいことやしてほしいことを、やさしい言葉で伝えましょう。", "だれのためか、短くするか長くするかも書きましょう。", "そのあと、答えは必ず自分でも読みましょう。"], "scroll": "ゆっくり下にスクロール ↓", "kaartKop": "この例を試してみましょう", "hulp": "文章は自由に変えて、それから「コピー」を押してください。", "label": "あなたの質問", "kopieer": "コピー", "gekopieerd": "コピーしました！", "gelukt": "コピーしました！チャットに貼り付けてください。", "mislukt": "コピーできませんでした。文章を選んで自分でコピーしてください。", "ander": "別の例", "versie": "バージョン 3.0 • 2026年12月24日", "taalLabel": "言語", "voorbeelden": ["手伝ってくれた近所の人にお礼を伝える、短くてていねいな手紙を書いてください。", "自転車のパンクを直す方法を、やさしい言葉で説明してください。", "2人分の簡単でおいしい夕食を考えてください。", "楽しい朝ごはんのための短い買い物リストを作ってください。"]}, "ko": {"naam": "한국어", "titel": "쉬운 AI 설명", "kop": "쉬운 AI 설명", "zinnen": ["알고 싶은 것이나 부탁하고 싶은 것을 쉬운 말로 말하세요.", "누구를 위한 것인지, 짧게 할지 길게 할지도 알려 주세요.", "그런 다음 답변은 항상 직접 한 번 읽어 보세요."], "scroll": "천천히 아래로 스크롤하세요 ↓", "kaartKop": "이 예시를 써 보세요", "hulp": "글을 바꿔도 괜찮아요. 그런 다음 복사를 누르세요.", "label": "나의 질문", "kopieer": "복사", "gekopieerd": "복사했어요!", "gelukt": "복사했어요! 이제 채팅에 붙여 넣으세요.", "mislukt": "복사하지 못했어요. 글을 선택해서 직접 복사하세요.", "ander": "다른 예시", "versie": "버전 3.0 • 2026년 12월 24일", "taalLabel": "언어", "voorbeelden": ["도와준 이웃에게 고맙다는 짧고 친절한 편지를 써 주세요.", "자전거 펑크 타이어를 고치는 방법을 쉬운 말로 설명해 주세요.", "두 사람이 먹을 간단하고 맛있는 저녁 메뉴를 추천해 주세요.", "즐거운 아침 식사를 위한 짧은 장보기 목록을 만들어 주세요."]}};
-  var TAAL_VOLGORDE = ["nl","en","de","fr","es","it","pt","pl","tr","uk","ru","ar","he","hi","bn","id","vi","zh","ja","ko"];
-  var OPSLAG = "ai-tips-taal";
+  TALEN.es = kopieTaal(TALEN.en, {
+    titel: "Consejos de IA para principiantes — Explicado fácil",
+    taalLabel: "Idioma",
+    brand: "Consejos de IA para principiantes",
+    navLabel: "Menú principal",
+    navRegels: "3 reglas", navBouwer: "Creador de preguntas", navDagtip: "Consejo de oro", navTips: "12 consejos",
+    heroLabel: "Bienvenida",
+    badge: "Claro y sencillo",
+    heroTitle: "Usar la IA con confianza.",
+    heroGold: "Tan fácil que cualquiera puede empezar hoy.",
+    heroSub: "Sin palabras difíciles. Elige lo que quieres, toca Copiar y pégalo en tu chatbot. En 10 segundos tienes una respuesta clara.",
+    heroCta1: "Empieza el creador de preguntas en 1 clic",
+    heroCta2: "Ver los 12 consejos de oro",
+    note1: "Funciona con cualquier chat de IA", note2: "Gratis y sin cuenta", note3: "Marca consejos y avanza", note4: "Versión 2.1 • 25 dic 2026",
+    regelsKicker: "Primero esto, en 10 segundos",
+    regelsTitle: "Las 3 reglas de oro de la IA",
+    regelsDesc: "Recuerda estas tres frases. Ya preguntarás mejor que la mayoría.",
+    regel1t: "Habla con naturalidad",
+    regel1p: "No necesitas lenguaje de ordenador. Escribe como se lo pedirías a un amigo o vecino.",
+    regel2t: "Di qué quieres y para quién",
+    regel2p: "Añade cómo debe sonar. Por ejemplo: «Corto y amable, para mi vecina.»",
+    regel3t: "Comprueba tú mismo",
+    regel3p: "Un chatbot suele sonar muy seguro. Revisa siempre tú los datos, fechas o precios importantes.",
+    bouwerKicker: "Resultado al momento",
+    bouwerTitle: "Creador de preguntas en 1 clic",
+    bouwerDesc: "Toca lo que quieres. Tu pregunta lista aparece enseguida. Un toque, y la pegas en tu chatbot.",
+    stap1: "Paso 1 — Elige qué quieres hacer",
+    stap2: "Paso 2 — ¿De qué se trata? Con poco basta.",
+    stap3: "Paso 3 — Elige el tono",
+    catLabel: "Elige un tema", toneLabel: "Elige el tono",
+    catBrief: "Escribir una carta", catIdee: "Pensar una idea", catUitleg: "Explicar algo", catPlaatje: "Hacer una imagen", catKoken: "Cocinar y planear",
+    topicPlaceholder: "Ej. cumpleaños de la abuela, pasta rica, nuevo hobby...",
+    toneMakkelijk: "Muy fácil", toneVriendelijk: "Amable", toneKort: "Corto y claro", toneGrappig: "Divertido",
+    promptTag: "Tu pregunta lista",
+    copyBuilder: "Copiar y pegar en tu chatbot",
+    surpriseBtn: "Dame un ejemplo bonito",
+    copiedChat: "¡Copiado! Pégalo ahora en tu chatbot.",
+    copyFail: "Selecciona el texto y cópialo tú mismo.",
+    dagKicker: "Un poco más listo cada día",
+    dagTitle: "Consejo de oro del día",
+    dagVan: "Consejo de oro de hoy",
+    dagTeller: "Consejo de oro {n} de {totaal}",
+    copyDaily: "Copiar ejemplo",
+    nextDaily: "Siguiente consejo de oro →",
+    copiedShort: "¡Copiado!",
+    tipsKicker: "Aprender jugando",
+    tipsTitle: "12 consejos de oro (¡márcalos!)",
+    tipsDesc: "Toca «¡Lo pillo!» en cada consejo que entiendas y mira cómo se llena la barra dorada de arriba.",
+    resetBtn: "Empezar de nuevo",
+    tipNum: "Consejo {n}",
+    checkNee: "Marcar",
+    checkJa: "¡Lo pillo!",
+    voorbeeldTag: "Ejemplo para copiar y pegar",
+    copyMini: "Copiar y pegar",
+    toastAf: "¡Bien! El consejo {n} está marcado.",
+    toastReset: "El progreso se ha borrado. Puedes empezar de nuevo.",
+    rank0: "Listo para empezar", rank1: "¡Buen trabajo!", rank4: "Buen comienzo", rank8: "Conocedor de IA", rank12: "Maestro de oro",
+    overKicker: "Honesto y claro",
+    overTitle: "¿En qué es fuerte la IA, y en qué debes fijarte tú?",
+    sterkKicker: "Aquí la IA es fuerte", sterkTitle: "Útil cada día",
+    sterk1: "<strong>Cartas y mensajes:</strong> Escribir limpio, amable y sin faltas.",
+    sterk2: "<strong>Explicar fácil:</strong> Pasar palabras difíciles a un lenguaje normal.",
+    sterk3: "<strong>Pensar ideas:</strong> Regalos, fiestas, recetas y planes bonitos.",
+    sterk4: "<strong>Hacer planes:</strong> Listas de la compra, menús semanales y planes paso a paso.",
+    baasKicker: "Aquí mandas tú", baasTitle: "Revisa tú mismo",
+    baas1: "<strong>Hechos y noticias:</strong> Comprueba siempre tú las cifras, fechas y precios importantes.",
+    baas2: "<strong>Salud y dinero:</strong> Usa la IA para entender, no como médico o asesor.",
+    baas3: "<strong>Cosas privadas:</strong> Nunca escribas contraseñas, PIN o números de banco en un chat.",
+    baas4: "<strong>Sonar bien no es lo mismo que ser verdad:</strong> Pregunta otra vez si algo suena demasiado bonito.",
+    rechten: "Todos los derechos reservados",
+    voetVersie: "Versión 2.1 • Actualizado el 25 de diciembre de 2026",
+    defaultTopics: {
+      brief: "un agradecimiento amable para mis vecinos",
+      idee: "un regalo de cumpleaños bonito y barato",
+      uitleg: "cómo funcionan los paneles solares",
+      plaatje: "un coche deportivo bajo la lluvia de noche con luz dorada",
+      koken: "una cena fácil para 4 personas en 20 minutos"
+    },
+    surprises: [
+      { cat: "brief", topic: "un mensaje amable para desear que alguien se mejore" },
+      { cat: "idee", topic: "5 planes divertidos para un domingo de lluvia" },
+      { cat: "uitleg", topic: "cómo un reloj inteligente mide el pulso" },
+      { cat: "plaatje", topic: "una cabaña acogedora en el bosque al atardecer, como una foto real" },
+      { cat: "koken", topic: "una pasta rica con pollo y verduras, sin salsa preparada" },
+      { cat: "brief", topic: "un mensaje corto y cálido de cumpleaños para un buen amigo" },
+      { cat: "uitleg", topic: "cómo elegir una contraseña fuerte y fácil de recordar" },
+      { cat: "koken", topic: "un menú semanal sencillo con 5 comidas rápidas y una lista de la compra" }
+    ],
+    toneMap: {
+      makkelijk: "Escribe en un español muy fácil, con frases cortas que todo el mundo entiende al momento.",
+      vriendelijk: "Escribe de forma cálida, alegre y amable.",
+      kort: "Hazlo muy corto y claro, con puntos sencillos.",
+      grappig: "Hazlo agradable con un chiste ligero y amable."
+    },
+    prompts: {
+      brief: "Escribe un texto o una carta clara sobre: {topic}. {tone} Dame enseguida 2 versiones para elegir.",
+      idee: "Piensa 5 ideas originales y fáciles para: {topic}. {tone} Añade a cada idea 1 frase que diga por qué es buena.",
+      uitleg: "Explica paso a paso: {topic}. {tone} No uses palabras técnicas difíciles y da 1 ejemplo conocido de la vida diaria.",
+      plaatje: "Haz una descripción muy nítida para una imagen de: {topic}. Usa luz real, buenos reflejos y nada de estilo de juguete. {tone}",
+      koken: "Haz un plan o una receta muy fácil para: {topic}. {tone} Da primero una lista corta de la compra y luego pasos fáciles del 1 al 5."
+    },
+    dailyTips: [
+      { title: "Deja que el chatbot te haga primero 3 preguntas", body: "¿No sabes cómo empezar? Deja que la IA te ayude. Después suele llegar una mejor respuesta de una vez.", quote: "Quiero ayuda con [tu tema]. Hazme primero 3 preguntas cortas antes de responder." },
+      { title: "Pide frases cortas, sin palabras difíciles", body: "A veces un chatbot habla demasiado fino. Con una frase extra, la respuesta se lee mucho más fácil.", quote: "Explica esto otra vez en un español muy fácil, como si se lo contaras a un niño de 10 años." },
+      { title: "Pide 3 opciones distintas", body: "Una respuesta está bien, pero con tres opciones eliges antes la mejor.", quote: "Dame 3 versiones distintas: una corta, una cálida y amable, y una más atrevida." },
+      { title: "Deja que revisen tu propio texto", body: "¿Ya escribiste algo, pero dudas de la ortografía o el tono? Pégalo y pide que lo dejen claro.", quote: "Revisa mi texto de abajo, corrige las faltas y hazlo un poco más fluido, pero que siga sonando a mí:" },
+      { title: "Di simplemente: hazlo más corto", body: "¿Te llega un texto largo? Pide 5 puntos cortos.", quote: "Esto es demasiado largo. Resúmelo en un máximo de 5 puntos cortos de una frase." },
+      { title: "Convierte un correo largo en una lista corta", body: "¿Recibiste un correo o una carta larga? Primero saca lo esencial.", quote: "Resume este texto en 3 líneas cortas: cuál es la noticia, qué debo hacer y para qué fecha." },
+      { title: "Pide un ejemplo de la vida real", body: "¿Aún no entiendes una explicación? Un ejemplo cotidiano lo deja claro casi siempre.", quote: "Dame un ejemplo sencillo de la vida diaria, sin palabras difíciles." }
+    ],
+    tips: [
+      { id: "t1", title: "Di qué quieres y para quién", body: "Di en pocas palabras quién lo va a leer. Así el chatbot elige enseguida el tono correcto.", example: "Escribe un mensaje corto y alegre a mi vecina para darle las gracias por el pastel." },
+      { id: "t2", title: "Hazlo corto y sencillo", body: "Pide sin problema frases cortas. Así recibes una respuesta clara, no una historia larga.", example: "Responde en un máximo de 5 puntos cortos, sin palabras difíciles." },
+      { id: "t3", title: "Deja que primero te haga preguntas", body: "¿No sabes qué contar? Deja que el chatbot te haga unas preguntas.", example: "Quiero organizar una fiesta. Hazme primero 3 preguntas fáciles para poder ayudarme bien." },
+      { id: "t4", title: "Pide 3 ejemplos", body: "Con ejemplos ves enseguida qué se puede hacer. Luego eliges tu favorito.", example: "Dame 3 ejemplos fáciles de un texto bonito para una tarjeta de cumpleaños." },
+      { id: "t5", title: "Añade un poco más de detalle", body: "Cuanto más sepa el chatbot, como tiempo, presupuesto o gusto, mejor será el resultado.", example: "Piensa una receta fácil para 2 personas, sin pescado, lista en 20 minutos." },
+      { id: "t6", title: "Una pregunta cada vez funciona mejor", body: "No mezcles cinco preguntas grandes. Paso a paso recibes mejores respuestas.", example: "Vamos paso a paso. Ayúdame primero solo con una buena idea para el título." },
+      { id: "t7", title: "Vuelve a preguntar", body: "¿La primera respuesta no está del todo bien? Di con sinceridad qué debe cambiar.", example: "¡Casi bien! Hazlo un poco más cálido y quita la última frase." },
+      { id: "t8", title: "Pide un plan paso a paso", body: "¿Tienes que hacer algo nuevo? Una lista del paso 1 al 5 lo deja todo claro.", example: "Haz un plan fácil de 5 pasos para ordenar rápido mi cobertizo." },
+      { id: "t9", title: "Deja que revisen tu propio texto", body: "Útil para un correo o una carta importante. Tu historia se queda, sin faltas.", example: "Corrige solo las faltas de ortografía de mi texto de abajo y mantén mi estilo:" },
+      { id: "t10", title: "Pide honestidad", body: "Un chatbot quiere ayudar y a veces adivina. Dile que sea honesto.", example: "Si no estás seguro de algo, dilo con honestidad y no inventes nada." },
+      { id: "t11", title: "Comprueba tú los datos importantes", body: "Revisa siempre horarios, precios, normas o noticias de salud en una web real.", example: "Dame una explicación corta y dime dónde puedo comprobarlo yo mismo." },
+      { id: "t12", title: "Guarda tus datos privados", body: "Nunca escribas contraseñas, PIN, cuentas bancarias o números de identidad en un chatbot.", example: "Escribe una carta de ejemplo con [NOMBRE] y [DIRECCIÓN], luego yo los relleno." }
+    ]
+  });
+
+  TALEN.tr = kopieTaal(TALEN.en, {
+    titel: "Yeni başlayanlar için yapay zekâ ipuçları — Kolay anlatım",
+    taalLabel: "Dil",
+    brand: "Yeni başlayanlar için YZ ipuçları",
+    navLabel: "Ana menü",
+    navRegels: "3 kural", navBouwer: "Soru kurucu", navDagtip: "Altın ipucu", navTips: "12 ipucu",
+    heroLabel: "Hoş geldiniz",
+    badge: "Sade ve anlaşılır",
+    heroTitle: "Yapay zekâyı rahatça kullan.",
+    heroGold: "O kadar kolay ki herkes bugün başlayabilir.",
+    heroSub: "Zor kelime yok. Ne istediğini seç, Kopyala’ya dokun ve sohbet botuna yapıştır. 10 saniyede net bir yanıt alırsın.",
+    heroCta1: "1 tıkla soru kurucuyu başlat",
+    heroCta2: "12 altın ipucunun hepsini gör",
+    note1: "Her yapay zekâ sohbetiyle çalışır", note2: "Ücretsiz, hesap gerekmez", note3: "İpuçlarını işaretle ve ilerle", note4: "Sürüm 2.1 • 25 Ara 2026",
+    regelsKicker: "Önce bu, 10 saniyede",
+    regelsTitle: "Yapay zekânın 3 altın kuralı",
+    regelsDesc: "Bu üç cümleyi aklında tut. Çoğu kişiden daha iyi soru sormuş olursun.",
+    regel1t: "Normal konuş",
+    regel1p: "Bilgisayar dili bilmen gerekmez. Bir arkadaşına veya komşuna sorar gibi yaz.",
+    regel2t: "Ne istediğini ve kimin için olduğunu söyle",
+    regel2p: "Nasıl duyulması gerektiğini de ekle. Örneğin: “Kısa ve nazik, komşum için.”",
+    regel3t: "Kendin de kontrol et",
+    regel3p: "Bir sohbet botu çoğu zaman çok emin konuşur. Önemli bilgileri, tarihleri veya fiyatları her zaman kendin kontrol et.",
+    bouwerKicker: "Hemen sonuç",
+    bouwerTitle: "1 tıkla soru kurucu",
+    bouwerDesc: "Ne istediğine dokun. Hazır sorun hemen görünür. Bir dokunuş, sonra sohbet botuna yapıştırırsın.",
+    stap1: "Adım 1 — Ne yapmak istediğini seç",
+    stap2: "Adım 2 — Konu ne? Kısa olması yeter.",
+    stap3: "Adım 3 — Üslubu seç",
+    catLabel: "Bir konu seç", toneLabel: "Üslubu seç",
+    catBrief: "Mektup yaz", catIdee: "Fikir bul", catUitleg: "Bir şeyi anlat", catPlaatje: "Resim yap", catKoken: "Yemek ve plan",
+    topicPlaceholder: "Örn. babaannenin doğum günü, lezzetli makarna, yeni hobi...",
+    toneMakkelijk: "Çok kolay", toneVriendelijk: "Nazik", toneKort: "Kısa ve net", toneGrappig: "Komik",
+    promptTag: "Hazır sorun",
+    copyBuilder: "Kopyala ve sohbet botuna yapıştır",
+    surpriseBtn: "Bana güzel bir örnek ver",
+    copiedChat: "Kopyalandı! Şimdi sohbet botuna yapıştır.",
+    copyFail: "Lütfen metni seç ve kendin kopyala.",
+    dagKicker: "Her gün biraz daha akıllı",
+    dagTitle: "Günün altın ipucu",
+    dagVan: "Bugünün altın ipucu",
+    dagTeller: "Altın ipucu {n} / {totaal}",
+    copyDaily: "Örneği kopyala",
+    nextDaily: "Sonraki altın ipucu →",
+    copiedShort: "Kopyalandı!",
+    tipsKicker: "Oynayarak öğren",
+    tipsTitle: "12 altın ipucu (işaretle!)",
+    tipsDesc: "Anladığın her ipucunda “Anladım!”a dokun ve üstteki altın çubuğun dolmasını izle.",
+    resetBtn: "Yeniden başla",
+    tipNum: "İpucu {n}",
+    checkNee: "İşaretle",
+    checkJa: "Anladım!",
+    voorbeeldTag: "Kopyala-yapıştır örneği",
+    copyMini: "Kopyala ve yapıştır",
+    toastAf: "Güzel! İpucu {n} işaretlendi.",
+    toastReset: "İlerleme silindi. Yeniden başlayabilirsin.",
+    rank0: "Başlamaya hazır", rank1: "Aferin!", rank4: "İyi başlangıç", rank8: "YZ bilen", rank12: "Altın usta",
+    overKicker: "Dürüst ve net",
+    overTitle: "Yapay zekâ nerede güçlü, sen nerede dikkat etmelisin?",
+    sterkKicker: "Burada yapay zekâ güçlü", sterkTitle: "Her gün işe yarar",
+    sterk1: "<strong>Mektup ve mesajlar:</strong> Düzgün, nazik ve yazım hatasız yazmak.",
+    sterk2: "<strong>Kolay anlatmak:</strong> Zor kelimeleri günlük dile çevirmek.",
+    sterk3: "<strong>Fikir bulmak:</strong> Hediyeler, partiler, tarifler ve güzel geziler.",
+    sterk4: "<strong>Plan yapmak:</strong> Alışveriş listeleri, haftalık menüler ve adım adım planlar.",
+    baasKicker: "Burada patron sensin", baasTitle: "Kendin kontrol et",
+    baas1: "<strong>Bilgi ve haber:</strong> Önemli sayıları, tarihleri ve fiyatları her zaman kendin kontrol et.",
+    baas2: "<strong>Sağlık ve para:</strong> Yapay zekâyı anlatım için kullan, doktor veya danışman gibi değil.",
+    baas3: "<strong>Özel bilgiler:</strong> Sohbete asla şifre, PIN veya banka numarası yazma.",
+    baas4: "<strong>Güzel duyulmak doğru olmak değildir:</strong> Bir şey fazla güzel geliyorsa yeniden sor.",
+    rechten: "Tüm hakları saklıdır",
+    voetVersie: "Sürüm 2.1 • 25 Aralık 2026’da güncellendi",
+    defaultTopics: {
+      brief: "komşularıma nazik bir teşekkür",
+      idee: "güzel ve uygun fiyatlı bir doğum günü hediyesi",
+      uitleg: "güneş panellerinin nasıl çalıştığı",
+      plaatje: "gece yağmurda altın ışıklı havalı bir spor araba",
+      koken: "4 kişilik 20 dakikada kolay bir akşam yemeği"
+    },
+    surprises: [
+      { cat: "brief", topic: "birine geçmiş olsun diyen nazik bir mesaj" },
+      { cat: "idee", topic: "yağmurlu bir pazar için 5 eğlenceli gezi" },
+      { cat: "uitleg", topic: "akıllı saatin nabzı nasıl ölçtüğü" },
+      { cat: "plaatje", topic: "gün batımında ormanda sıcak bir ağaç ev, gerçek fotoğraf gibi" },
+      { cat: "koken", topic: "hazır sos olmadan tavuklu ve sebzeli lezzetli makarna" },
+      { cat: "brief", topic: "iyi bir arkadaş için kısa ve sıcak bir doğum günü mesajı" },
+      { cat: "uitleg", topic: "hatırlaması kolay güçlü bir şifre nasıl seçilir" },
+      { cat: "koken", topic: "5 hızlı yemek ve bir alışveriş listesi olan sade bir haftalık menü" }
+    ],
+    toneMap: {
+      makkelijk: "Herkesin hemen anlayacağı kısa cümlelerle çok kolay Türkçe yaz.",
+      vriendelijk: "Sıcak, neşeli ve nazik yaz.",
+      kort: "Çok kısa ve net tut, sade maddeler kullan.",
+      grappig: "Hafif ve nazik bir espriyle keyifli hale getir."
+    },
+    prompts: {
+      brief: "Şu konuda net bir metin veya mektup yaz: {topic}. {tone} Seçmem için hemen 2 sürüm ver.",
+      idee: "Şunun için 5 özgün ve kolay fikir bul: {topic}. {tone} Her fikre neden güzel olduğunu 1 cümleyle ekle.",
+      uitleg: "Adım adım anlat: {topic}. {tone} Zor uzman kelimeleri kullanma ve günlük hayattan 1 tanıdık örnek ver.",
+      plaatje: "Şunun resmi için çok net bir tarif yaz: {topic}. Gerçek ışık, güzel yansımalar olsun, oyuncak gibi durmasın. {tone}",
+      koken: "Şunun için çok kolay bir plan veya tarif yap: {topic}. {tone} Önce kısa bir alışveriş listesi, sonra 1’den 5’e kolay adımlar ver."
+    },
+    dailyTips: [
+      { title: "Sohbet botu önce sana 3 soru sorsun", body: "Nasıl başlayacağını bilmiyor musun? Yapay zekâ sana yardım etsin. Sonra çoğu zaman tek seferde daha iyi bir yanıt gelir.", quote: "[konun] hakkında yardıma ihtiyacım var. Cevap vermeden önce bana 3 kısa soru sor." },
+      { title: "Kısa cümleler ve zor kelime olmamasını iste", body: "Bazen sohbet botu fazla resmi konuşur. Bir ek cümle yanıtı çok daha kolay okunur yapar.", quote: "Bunu 10 yaşındaki bir çocuğa anlatır gibi çok kolay Türkçe ile yeniden anlat." },
+      { title: "3 farklı seçenek iste", body: "Bir yanıt güzeldir ama üç seçenekle en iyisini daha hızlı seçersin.", quote: "Bana 3 farklı sürüm ver: biri kısa, biri sıcak ve nazik, biri de daha cesur." },
+      { title: "Kendi metnini kontrol ettir", body: "Bir şey yazdın ama yazım veya üsluptan emin değil misin? Yapıştır ve düzeltilmesini iste.", quote: "Aşağıdaki metnimdeki yazım hatalarını düzelt ve biraz daha akıcı yap, ama benim gibi kalsın:" },
+      { title: "Sadece söyle: daha kısa yap", body: "Uzun bir metin mi geldi? 5 kısa madde iste.", quote: "Bu çok uzun. En fazla 5 kısa, birer cümlelik maddeyle özetle." },
+      { title: "Uzun bir e-postayı kısa listeye çevir", body: "Uzun bir e-posta veya mektup mu aldın? Önce özünü çıkarttır.", quote: "Bu metni 3 kısa satırda özetle: haber ne, ne yapmalıyım ve hangi tarihe kadar?" },
+      { title: "Gerçek hayattan bir örnek iste", body: "Bir anlatımı hâlâ anlamadın mı? Günlük bir örnek çoğu şeyi hemen netleştirir.", quote: "Buna günlük hayattan basit bir örnek ver, zor kelime kullanma." }
+    ],
+    tips: [
+      { id: "t1", title: "Ne istediğini ve kimin için olduğunu söyle", body: "Kimin okuyacağını kısaca söyle. Sohbet botu hemen doğru üslubu seçer.", example: "Komşuma pasta için teşekkür eden kısa ve neşeli bir mesaj yaz." },
+      { id: "t2", title: "Kısa ve sade tut", body: "Kısa cümle istemekten çekinme. Uzun bir hikâye değil, net bir yanıt alırsın.", example: "Zor kelime kullanmadan en fazla 5 kısa maddeyle yanıt ver." },
+      { id: "t3", title: "Önce sana soru sorsun", body: "Ne anlatacağını bilmiyor musun? Sohbet botu sana birkaç soru sorsun.", example: "Bir parti planlamak istiyorum. Bana iyi yardım edebilmen için önce 3 kolay soru sor." },
+      { id: "t4", title: "3 örnek iste", body: "Örneklerle neyin mümkün olduğunu hemen görürsün. Sonra favorini seçersin.", example: "Bir doğum günü kartı için 3 kolay ve güzel metin örneği ver." },
+      { id: "t5", title: "Biraz daha ayrıntı ekle", body: "Sohbet botu zaman, bütçe veya zevk gibi şeyleri ne kadar çok bilirse sonuç o kadar iyi olur.", example: "2 kişilik, balıksız, 20 dakikada hazır kolay bir tarif düşün." },
+      { id: "t6", title: "Bir seferde bir soru en iyisidir", body: "Beş büyük soruyu karıştırma. Adım adım daha iyi yanıt alırsın.", example: "Bunu adım adım yapalım. Önce sadece başlık için iyi bir fikirde yardım et." },
+      { id: "t7", title: "Yeniden sor", body: "İlk yanıt tam olmadıysa neyin değişmesi gerektiğini dürüstçe söyle.", example: "Neredeyse iyi! Biraz daha sıcak yap ve son cümleyi çıkar." },
+      { id: "t8", title: "Adım adım plan iste", body: "Yeni bir şey mi yapman gerekiyor? 1’den 5’e bir liste her şeyi netleştirir.", example: "Kulübemi hızlıca toplamak için 5 adımlık kolay bir plan yap." },
+      { id: "t9", title: "Kendi metnini kontrol ettir", body: "Önemli bir e-posta veya mektup için kullanışlıdır. Hikâyen kalır, hatalar gider.", example: "Aşağıdaki metnimde yalnızca yazım hatalarını düzelt ve kendi üslubumu koru:" },
+      { id: "t10", title: "Dürüstlük iste", body: "Sohbet botu yardım etmek ister ve bazen tahmin eder. Dürüst olmasını söyle.", example: "Bir şeyden emin değilsen bunu dürüstçe söyle ve bir şey uydurma." },
+      { id: "t11", title: "Önemli bilgileri kendin kontrol et", body: "Açılış saatlerini, fiyatları, kuralları veya sağlık haberlerini her zaman gerçek bir sitede kontrol et.", example: "Bana kısa bir açıklama ver ve bunu kendim nerede kontrol edebileceğimi söyle." },
+      { id: "t12", title: "Özel bilgilerini kendine sakla", body: "Sohbet botuna asla şifre, PIN, banka hesabı veya kimlik numarası yazma.", example: "[AD] ve [ADRES] ile örnek bir mektup yaz, onları sonra kendim doldururum." }
+    ]
+  });
+
+  TALEN.ar = kopieTaal(TALEN.en, {
+    rtl: true,
+    titel: "نصائح الذكاء الاصطناعي للمبتدئين — شرح سهل",
+    taalLabel: "اللغة",
+    brand: "نصائح الذكاء الاصطناعي للمبتدئين",
+    navLabel: "القائمة الرئيسية",
+    navRegels: "٣ قواعد", navBouwer: "صانع السؤال", navDagtip: "نصيحة ذهبية", navTips: "١٢ نصيحة",
+    heroLabel: "أهلاً بك",
+    badge: "واضح وبسيط",
+    heroTitle: "استخدم الذكاء الاصطناعي بثقة.",
+    heroGold: "سهل جداً، ويمكن لأي شخص أن يبدأ اليوم.",
+    heroSub: "بدون كلمات صعبة. اختر ما تريد، اضغط نسخ، ثم الصقه في روبوت المحادثة. خلال ١٠ ثوانٍ تحصل على جواب واضح.",
+    heroCta1: "ابدأ صانع السؤال بنقرة واحدة",
+    heroCta2: "شاهد النصائح الذهبية الـ١٢",
+    note1: "يعمل مع أي محادثة ذكاء اصطناعي", note2: "مجاني وبدون حساب", note3: "علّم النصائح وتقدّم", note4: "الإصدار ٢٫١ • ٢٥ ديسمبر ٢٠٢٦",
+    regelsKicker: "أولاً هذا، في ١٠ ثوانٍ",
+    regelsTitle: "القواعد الذهبية الثلاث للذكاء الاصطناعي",
+    regelsDesc: "احفظ هذه الجمل الثلاث. ستسأل أفضل من معظم الناس.",
+    regel1t: "تكلّم بشكل طبيعي",
+    regel1p: "لست بحاجة إلى لغة الحاسوب. اكتب كما تسأل صديقاً أو جاراً.",
+    regel2t: "قل ماذا تريد ولمن",
+    regel2p: "أضف كيف يجب أن يبدو الكلام. مثلاً: «قصير ولطيف، لجارتي.»",
+    regel3t: "تحقق بنفسك",
+    regel3p: "روبوت المحادثة يبدو واثقاً جداً غالباً. تحقق دائماً بنفسك من الحقائق أو التواريخ أو الأسعار المهمة.",
+    bouwerKicker: "نتيجة فورية",
+    bouwerTitle: "صانع السؤال بنقرة واحدة",
+    bouwerDesc: "اضغط على ما تريد. يظهر سؤالك الجاهز فوراً. نقرة واحدة، ثم تلصقه في روبوت المحادثة.",
+    stap1: "الخطوة ١ — اختر ما تريد صنعه",
+    stap2: "الخطوة ٢ — عن ماذا الموضوع؟ يكفي كلام قصير.",
+    stap3: "الخطوة ٣ — اختر الأسلوب",
+    catLabel: "اختر موضوعاً", toneLabel: "اختر الأسلوب",
+    catBrief: "كتابة رسالة", catIdee: "فكرة جديدة", catUitleg: "شرح شيء", catPlaatje: "صنع صورة", catKoken: "طبخ وتخطيط",
+    topicPlaceholder: "مثلاً عيد ميلاد الجدة، معكرونة لذيذة، هواية جديدة...",
+    toneMakkelijk: "سهل جداً", toneVriendelijk: "لطيف", toneKort: "قصير وواضح", toneGrappig: "مرح",
+    promptTag: "سؤالك الجاهز",
+    copyBuilder: "انسخ والصق في روبوت المحادثة",
+    surpriseBtn: "أعطني مثالاً جميلاً",
+    copiedChat: "تم النسخ! الصقه الآن في روبوت المحادثة.",
+    copyFail: "حدّد النص وانسخه بنفسك.",
+    dagKicker: "كل يوم أكثر ذكاءً قليلاً",
+    dagTitle: "النصيحة الذهبية اليومية",
+    dagVan: "النصيحة الذهبية لليوم",
+    dagTeller: "النصيحة الذهبية {n} من {totaal}",
+    copyDaily: "انسخ المثال",
+    nextDaily: "النصيحة الذهبية التالية ←",
+    copiedShort: "تم النسخ!",
+    tipsKicker: "تعلّم وأنت تلعب",
+    tipsTitle: "١٢ نصيحة ذهبية (علّمها!)",
+    tipsDesc: "اضغط «فهمت!» عند كل نصيحة تفهمها، وشاهد الشريط الذهبي في الأعلى يمتلئ.",
+    resetBtn: "ابدأ من جديد",
+    tipNum: "نصيحة {n}",
+    checkNee: "علّم",
+    checkJa: "فهمت!",
+    voorbeeldTag: "مثال للنسخ واللصق",
+    copyMini: "انسخ والصق",
+    toastAf: "أحسنت! تم تعليم النصيحة {n}.",
+    toastReset: "تم مسح التقدّم. يمكنك البدء من جديد.",
+    rank0: "جاهز للبدء", rank1: "عمل رائع!", rank4: "بداية ذكية", rank8: "خبير مبتدئ", rank12: "أستاذ ذهبي",
+    overKicker: "صادق وواضح",
+    overTitle: "أين يكون الذكاء الاصطناعي قوياً، وأين تنتبه أنت؟",
+    sterkKicker: "هنا الذكاء الاصطناعي قوي", sterkTitle: "مفيد كل يوم",
+    sterk1: "<strong>الرسائل:</strong> الكتابة بشكل مرتب ولطيف وبدون أخطاء.",
+    sterk2: "<strong>الشرح السهل:</strong> تحويل الكلمات الصعبة إلى لغة يومية.",
+    sterk3: "<strong>الأفكار:</strong> هدايا وحفلات ووصفات ونزهات جميلة.",
+    sterk4: "<strong>التخطيط:</strong> قوائم تسوق وقوائم طعام أسبوعية وخطط خطوة بخطوة.",
+    baasKicker: "هنا أنت صاحب القرار", baasTitle: "تحقق بنفسك",
+    baas1: "<strong>الحقائق والأخبار:</strong> تحقق دائماً بنفسك من الأرقام والتواريخ والأسعار المهمة.",
+    baas2: "<strong>الصحة والمال:</strong> استخدم الذكاء الاصطناعي للشرح، وليس كطبيب أو مستشار.",
+    baas3: "<strong>الأمور الخاصة:</strong> لا تكتب أبداً كلمات السر أو الرموز أو أرقام البنك في المحادثة.",
+    baas4: "<strong>الكلام الجميل ليس دائماً صحيحاً:</strong> اسأل مرة أخرى إذا بدا الأمر أجمل من الحقيقة.",
+    rechten: "جميع الحقوق محفوظة",
+    voetVersie: "الإصدار ٢٫١ • تم التحديث في ٢٥ ديسمبر ٢٠٢٦",
+    defaultTopics: {
+      brief: "شكر لطيف لجيراني",
+      idee: "هدية عيد ميلاد جميلة وغير مكلفة",
+      uitleg: "كيف تعمل الألواح الشمسية",
+      plaatje: "سيارة رياضية تحت المطر ليلاً مع ضوء ذهبي",
+      koken: "عشاء سهل لأربعة أشخاص في ٢٠ دقيقة"
+    },
+    surprises: [
+      { cat: "brief", topic: "رسالة لطيفة لتمني الشفاء لشخص ما" },
+      { cat: "idee", topic: "٥ نزهات ممتعة ليوم أحد ممطر" },
+      { cat: "uitleg", topic: "كيف تقيس الساعة الذكية نبض القلب" },
+      { cat: "plaatje", topic: "بيت شجرة دافئ في الغابة عند الغروب، يبدو كصورة حقيقية" },
+      { cat: "koken", topic: "معكرونة لذيذة بالدجاج والخضار بدون صلصة جاهزة" },
+      { cat: "brief", topic: "رسالة عيد ميلاد قصيرة ودافئة لصديق عزيز" },
+      { cat: "uitleg", topic: "كيف تختار كلمة سر قوية وسهلة التذكر" },
+      { cat: "koken", topic: "قائمة طعام أسبوعية بسيطة مع ٥ وجبات سريعة وقائمة تسوق واحدة" }
+    ],
+    toneMap: {
+      makkelijk: "اكتب بعربية سهلة جداً، بجمل قصيرة يفهمها الجميع فوراً.",
+      vriendelijk: "اكتب بأسلوب دافئ ومرح ولطيف.",
+      kort: "اجعل النص قصيراً وواضحاً جداً، مع نقاط بسيطة.",
+      grappig: "اجعل النص لطيفاً مع نكتة خفيفة وودودة."
+    },
+    prompts: {
+      brief: "اكتب نصاً أو رسالة واضحة عن: {topic}. {tone} أعطني فوراً نسختين لأختار منهما.",
+      idee: "اقترح ٥ أفكار أصلية وسهلة من أجل: {topic}. {tone} أضف لكل فكرة جملة واحدة توضح لماذا هي جميلة.",
+      uitleg: "اشرح خطوة بخطوة: {topic}. {tone} لا تستخدم كلمات تقنية صعبة، وأعط مثالاً واحداً مألوفاً من الحياة اليومية.",
+      plaatje: "اكتب وصفاً واضحاً جداً لصورة عن: {topic}. استخدم ضوءاً حقيقياً وانعكاسات جميلة، وليس أسلوب الألعاب. {tone}",
+      koken: "ضع خطة أو وصفة سهلة جداً من أجل: {topic}. {tone} أعط أولاً قائمة تسوق قصيرة، ثم خطوات سهلة من ١ إلى ٥."
+    },
+    dailyTips: [
+      { title: "دع روبوت المحادثة يسألك أولاً ٣ أسئلة", body: "لا تعرف كيف تبدأ؟ دع الذكاء الاصطناعي يساعدك. بعد ذلك غالباً تحصل على جواب أفضل دفعة واحدة.", quote: "أحتاج مساعدة في [موضوعك]. اسألني أولاً ٣ أسئلة قصيرة قبل أن تجيب." },
+      { title: "اطلب جملاً قصيرة بدون كلمات صعبة", body: "أحياناً يتكلم روبوت المحادثة بأسلوب رسمي جداً. جملة إضافية تجعل الجواب أسهل بكثير.", quote: "اشرح هذا مرة أخرى بعربية سهلة جداً، كأنك تكلم طفلاً عمره ١٠ سنوات." },
+      { title: "اطلب ٣ خيارات مختلفة", body: "جواب واحد جيد، لكن مع ثلاثة خيارات تختار الأفضل بسرعة أكبر.", quote: "أعطني ٣ نسخ مختلفة: واحدة قصيرة، وواحدة دافئة ولطيفة، وواحدة أكثر جرأة." },
+      { title: "دع نصك يُراجع", body: "كتبت شيئاً لكنك غير متأكد من الإملاء أو الأسلوب؟ الصقه واطلب تحسينه.", quote: "راجع نصي أدناه وصحح أخطاء الإملاء واجعله أسلس قليلاً، لكن أبقه بأسلوبي:" },
+      { title: "قل ببساطة: اجعله أقصر", body: "هل وصلك نص طويل؟ اطلب ٥ نقاط قصيرة.", quote: "هذا طويل جداً. لخّصه في ٥ نقاط قصيرة كحد أقصى، كل نقطة جملة واحدة." },
+      { title: "حوّل رسالة طويلة إلى قائمة قصيرة", body: "هل وصلتك رسالة طويلة؟ اطلب أولاً استخراج الفكرة الأساسية.", quote: "لخّص هذا النص في ٣ أسطر قصيرة: ما الخبر، ماذا يجب أن أفعل، ولأي تاريخ؟" },
+      { title: "اطلب مثالاً من الحياة الواقعية", body: "هل ما زال الشرح غير واضح؟ مثال يومي يجعل معظم الأمور واضحة فوراً.", quote: "أعط مثالاً بسيطاً من الحياة اليومية، بدون كلمات صعبة." }
+    ],
+    tips: [
+      { id: "t1", title: "قل ماذا تريد ولمن", body: "قل باختصار من سيقرأ النص. عندها يختار روبوت المحادثة الأسلوب المناسب فوراً.", example: "اكتب رسالة قصيرة ومرحة لجارتي لأشكرها على الكعكة." },
+      { id: "t2", title: "اجعله قصيراً وبسيطاً", body: "اطلب جملاً قصيرة بلا تردد. هكذا تحصل على جواب واضح، وليس قصة طويلة.", example: "أجب في ٥ نقاط قصيرة كحد أقصى، بدون كلمات صعبة." },
+      { id: "t3", title: "دعه يسألك أولاً", body: "لست متأكداً ماذا تقول؟ دع روبوت المحادثة يسألك بعض الأسئلة.", example: "أريد تنظيم حفلة. اسألني أولاً ٣ أسئلة سهلة حتى تساعدني جيداً." },
+      { id: "t4", title: "اطلب ٣ أمثلة", body: "مع الأمثلة ترى فوراً ما يمكن فعله. ثم تختار المفضل لديك.", example: "أعطني ٣ أمثلة سهلة لنص جميل على بطاقة عيد ميلاد." },
+      { id: "t5", title: "أضف قليلاً من التفاصيل", body: "كلما عرف روبوت المحادثة أكثر، مثل الوقت أو الميزانية أو الذوق، كانت النتيجة أفضل.", example: "اقترح وصفة سهلة لشخصين، بدون سمك، وجاهزة خلال ٢٠ دقيقة." },
+      { id: "t6", title: "سؤال واحد في كل مرة أفضل", body: "لا تخلط خمسة أسئلة كبيرة. خطوة بخطوة تحصل على أجوبة أفضل.", example: "لنفعل ذلك خطوة بخطوة. ساعدني أولاً فقط بفكرة جيدة للعنوان." },
+      { id: "t7", title: "اسأل مرة أخرى", body: "إذا لم يكن الجواب الأول مثالياً، قل بصراحة ما الذي يجب تغييره.", example: "قريب من المطلوب! اجعله أدفأ قليلاً واحذف الجملة الأخيرة." },
+      { id: "t8", title: "اطلب خطة خطوة بخطوة", body: "هل عليك فعل شيء جديد؟ قائمة من الخطوة ١ إلى ٥ تجعل كل شيء واضحاً.", example: "ضع خطة سهلة من ٥ خطوات لترتيب مخزني بسرعة." },
+      { id: "t9", title: "دع نصك يُراجع", body: "مفيد لرسالة مهمة. تبقى قصتك، بدون أخطاء.", example: "صحح فقط أخطاء الإملاء في نصي أدناه وأبق أسلوبي:" },
+      { id: "t10", title: "اطلب الصدق", body: "روبوت المحادثة يريد المساعدة وأحياناً يخمّن. قل له أن يكون صادقاً.", example: "إذا لم تكن متأكداً من شيء، فقل ذلك بصدق ولا تختلق شيئاً." },
+      { id: "t11", title: "تحقق بنفسك من الحقائق المهمة", body: "تحقق دائماً من ساعات العمل والأسعار والقواعد أو أخبار الصحة على موقع حقيقي.", example: "أعطني شرحاً قصيراً وأخبرني أين يمكنني التحقق من ذلك بنفسي." },
+      { id: "t12", title: "احتفظ بمعلوماتك الخاصة لنفسك", body: "لا تكتب أبداً كلمات السر أو الرموز أو الحسابات البنكية أو أرقام الهوية في روبوت المحادثة.", example: "اكتب رسالة نموذجية مع [الاسم] و[العنوان]، ثم أملأهما بنفسي لاحقاً." }
+    ]
+  });
+
+  var TAAL_VOLGORDE = ["nl","en","de","fr","es","tr","ar"];
+  var OPSLAG_TAAL = "ai-tips-taal-v21";
   var taalNu = "nl";
-  var voorbeeldNr = 0;
-  var veldAangepast = false;
   var keuze = document.getElementById("taalKeuze");
 
-  function zetTekst(id, tekst){ var el = document.getElementById(id); if (el) el.textContent = tekst; }
+  function tNu(){ return TALEN[taalNu] || TALEN.nl; }
+  function vul(sjabloon, kaart){
+    return String(sjabloon).replace(/\{(\w+)\}/g, function(_, k){ return kaart[k] != null ? kaart[k] : ""; });
+  }
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg || tNu().copiedChat;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function copyText(text, onDone){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        showToast(tNu().copiedChat);
+        if (onDone) onDone();
+      }).catch(function(){ fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+  function fallbackCopy(text, onDone){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    ta.style.fontSize = "16px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      showToast(tNu().copiedChat);
+      if (onDone) onDone();
+    } else {
+      showToast(tNu().copyFail);
+    }
+  }
+
+  var currentCat = "brief";
+  var currentTone = "makkelijk";
+  var topicInput = document.getElementById("topicInput");
+  var promptOutput = document.getElementById("promptOutput");
+  var builderStatus = document.getElementById("builderStatus");
+  var builderStatusTimer = null;
+  var dailyBtnTimer = null;
+  var surpriseIdx = 0;
+  var topicDoorGebruiker = false;
+
+  function buildPrompt(){
+    var t = tNu();
+    var topic = (topicInput.value || "").replace(/\s+/g, " ").trim() || t.defaultTopics[currentCat];
+    var tone = t.toneMap[currentTone] || t.toneMap.makkelijk;
+    var sjabloon = t.prompts[currentCat] || t.prompts.brief;
+    var text = vul(sjabloon, { topic: topic, tone: tone });
+    promptOutput.textContent = text;
+    return text;
+  }
+
+  document.getElementById("catGrid").addEventListener("click", function(e){
+    var btn = e.target.closest(".cat-btn");
+    if (!btn) return;
+    currentCat = btn.getAttribute("data-cat");
+    var all = document.querySelectorAll(".cat-btn");
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove("active"); all[i].setAttribute("aria-pressed", "false"); }
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
+    if (!topicDoorGebruiker) topicInput.value = "";
+    buildPrompt();
+  });
+
+  document.getElementById("toneRow").addEventListener("click", function(e){
+    var btn = e.target.closest(".tone-btn");
+    if (!btn) return;
+    currentTone = btn.getAttribute("data-tone");
+    var all = document.querySelectorAll(".tone-btn");
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove("active"); all[i].setAttribute("aria-pressed", "false"); }
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
+    buildPrompt();
+  });
+
+  topicInput.addEventListener("input", function(){
+    topicDoorGebruiker = !!(topicInput.value || "").trim();
+    buildPrompt();
+  });
+
+  document.getElementById("copyBuilderBtn").addEventListener("click", function(){
+    copyText(buildPrompt(), function(){
+      builderStatus.classList.add("show");
+      clearTimeout(builderStatusTimer);
+      builderStatusTimer = setTimeout(function(){ builderStatus.classList.remove("show"); }, 2400);
+    });
+  });
+
+  document.getElementById("surpriseBtn").addEventListener("click", function(){
+    var lijst = tNu().surprises;
+    var s = lijst[surpriseIdx % lijst.length];
+    surpriseIdx++;
+    currentCat = s.cat;
+    topicInput.value = s.topic;
+    topicDoorGebruiker = true;
+    var all = document.querySelectorAll(".cat-btn");
+    for (var i = 0; i < all.length; i++) {
+      var isMatch = all[i].getAttribute("data-cat") === currentCat;
+      all[i].classList.toggle("active", isMatch);
+      all[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
+    }
+    buildPrompt();
+  });
+
+  var dayIndex = Math.floor(Date.now() / 86400000) % 7;
+  function renderDaily(){
+    var t = tNu();
+    var item = t.dailyTips[dayIndex % t.dailyTips.length];
+    document.getElementById("dailyCounter").textContent = vul(t.dagTeller, { n: (dayIndex % t.dailyTips.length) + 1, totaal: t.dailyTips.length });
+    document.getElementById("dailyTitle").textContent = item.title;
+    document.getElementById("dailyBody").textContent = item.body;
+    document.getElementById("dailyQuote").textContent = "“" + item.quote + "”";
+  }
+  document.getElementById("nextDailyBtn").addEventListener("click", function(){
+    dayIndex = (dayIndex + 1) % tNu().dailyTips.length;
+    renderDaily();
+  });
+  document.getElementById("copyDailyBtn").addEventListener("click", function(){
+    var btn = this;
+    var item = tNu().dailyTips[dayIndex % tNu().dailyTips.length];
+    copyText(item.quote, function(){
+      btn.textContent = tNu().copiedShort;
+      clearTimeout(dailyBtnTimer);
+      dailyBtnTimer = setTimeout(function(){ btn.textContent = tNu().copyDaily; }, 1800);
+    });
+  });
+
+  var STORAGE_KEY = "ct58_ai_tips_done_v1";
+  var doneMap = {};
+  try {
+    doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+  } catch(e){ doneMap = {}; }
+
+  function saveDone(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch(e){}
+  }
+
+  function updateProgress(pulse){
+    var tipsData = tNu().tips;
+    var count = 0;
+    for (var i = 0; i < tipsData.length; i++) {
+      if (doneMap[tipsData[i].id]) count++;
+    }
+    var pct = Math.round((count / tipsData.length) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressCount").textContent = count + " / " + tipsData.length;
+
+    var t = tNu();
+    var rank = t.rank0;
+    if (count >= 12) rank = t.rank12;
+    else if (count >= 8) rank = t.rank8;
+    else if (count >= 4) rank = t.rank4;
+    else if (count >= 1) rank = t.rank1;
+    document.getElementById("rankLabel").textContent = rank;
+
+    if (pulse) {
+      var pill = document.getElementById("progressPill");
+      pill.classList.remove("glow");
+      void pill.offsetWidth;
+      pill.classList.add("glow");
+    }
+  }
+
+  var tipsGrid = document.getElementById("tipsGrid");
+  function renderTips(){
+    var t = tNu();
+    var tipsData = t.tips;
+    tipsGrid.innerHTML = "";
+    for (var i = 0; i < tipsData.length; i++) {
+      (function(tip, idx){
+        var isDone = !!doneMap[tip.id];
+        var card = document.createElement("article");
+        card.className = "card tip-card" + (isDone ? " done" : "");
+
+        var top = document.createElement("div");
+        top.className = "tip-top";
+
+        var num = document.createElement("span");
+        num.className = "tip-num";
+        num.textContent = vul(t.tipNum, { n: idx + 1 });
+
+        var chk = document.createElement("button");
+        chk.type = "button";
+        chk.className = "check-btn";
+        chk.textContent = isDone ? t.checkJa : t.checkNee;
+        chk.addEventListener("click", function(){
+          doneMap[tip.id] = !doneMap[tip.id];
+          saveDone();
+          card.classList.toggle("done", !!doneMap[tip.id]);
+          chk.textContent = doneMap[tip.id] ? tNu().checkJa : tNu().checkNee;
+          updateProgress(true);
+          if (doneMap[tip.id]) showToast(vul(tNu().toastAf, { n: idx + 1 }));
+        });
+
+        top.appendChild(num);
+        top.appendChild(chk);
+
+        var h3 = document.createElement("h3");
+        h3.textContent = tip.title;
+
+        var p = document.createElement("p");
+        p.textContent = tip.body;
+
+        var ex = document.createElement("div");
+        ex.className = "tip-example";
+        var exTag = document.createElement("span");
+        exTag.textContent = t.voorbeeldTag;
+        ex.appendChild(exTag);
+        ex.appendChild(document.createTextNode("“" + tip.example + "”"));
+
+        var cbtn = document.createElement("button");
+        cbtn.type = "button";
+        cbtn.className = "copy-mini";
+        cbtn.textContent = t.copyMini;
+        cbtn.addEventListener("click", function(){
+          copyText(tip.example, function(){
+            cbtn.classList.add("copied");
+            cbtn.textContent = tNu().copiedShort;
+            setTimeout(function(){
+              cbtn.classList.remove("copied");
+              cbtn.textContent = tNu().copyMini;
+            }, 1800);
+          });
+        });
+
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(p);
+        card.appendChild(ex);
+        card.appendChild(cbtn);
+        tipsGrid.appendChild(card);
+      })(tipsData[i], i);
+    }
+    updateProgress(false);
+  }
+
+  document.getElementById("resetProgressBtn").addEventListener("click", function(){
+    doneMap = {};
+    saveDone();
+    renderTips();
+    showToast(tNu().toastReset);
+  });
+
+  function pasTekstenToe(){
+    var t = tNu();
+    var html = document.documentElement;
+    html.setAttribute("lang", taalNu);
+    html.setAttribute("dir", t.rtl ? "rtl" : "ltr");
+    html.setAttribute("translate", "yes");
+    document.title = t.titel;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (t[key] != null) nodes[i].textContent = t[key];
+    }
+    var htmlNodes = document.querySelectorAll("[data-i18n-html]");
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hkey = htmlNodes[j].getAttribute("data-i18n-html");
+      if (t[hkey] != null) htmlNodes[j].innerHTML = t[hkey];
+    }
+    var ph = document.querySelectorAll("[data-i18n-placeholder]");
+    for (var p = 0; p < ph.length; p++) {
+      var pkey = ph[p].getAttribute("data-i18n-placeholder");
+      if (t[pkey] != null) ph[p].setAttribute("placeholder", t[pkey]);
+    }
+    var aria = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < aria.length; a++) {
+      var akey = aria[a].getAttribute("data-i18n-aria");
+      if (t[akey] != null) aria[a].setAttribute("aria-label", t[akey]);
+    }
+    var lbl = document.querySelector('label[for="taalKeuze"]');
+    if (lbl) lbl.textContent = t.taalLabel;
+    if (keuze) { keuze.setAttribute("aria-label", t.taalLabel); keuze.value = taalNu; }
+    if (toastEl && !toastEl.classList.contains("show")) toastEl.textContent = t.copiedChat;
+  }
 
   function pasTaalToe(code){
     if (!TALEN[code]) code = "nl";
-    var vorige = TALEN[taalNu] || TALEN.nl;
-    var t = TALEN[code];
-    var html = document.documentElement;
-    html.setAttribute("lang", code);
-    html.setAttribute("dir", t.rtl ? "rtl" : "ltr");
-    document.title = t.titel;
-    zetTekst("kop", t.kop);
-    zetTekst("zin1", t.zinnen[0]);
-    zetTekst("zin2", t.zinnen[1]);
-    zetTekst("zin3", t.zinnen[2]);
-    zetTekst("scrollhint", t.scroll);
-    zetTekst("kaartKop", t.kaartKop);
-    zetTekst("hulp", t.hulp);
-    zetTekst("vraagLabel", t.label);
-    zetTekst("anderVoorbeeld", t.ander);
-    zetTekst("versie", t.versie);
-    var boven = document.getElementById("deelBoven"); if (boven) boven.setAttribute("aria-label", t.kop);
-    var midden = document.getElementById("deelMidden"); if (midden) midden.setAttribute("aria-label", t.kaartKop);
-    var lbl = document.querySelector('label[for="taalKeuze"]'); if (lbl) lbl.textContent = t.taalLabel;
-    if (keuze) { keuze.setAttribute("aria-label", t.taalLabel); keuze.value = code; }
-    clearTimeout(knopTimer);
-    knop.textContent = t.kopieer;
-    knop.classList.remove("gelukt");
-    status.textContent = "";
-    // Voorbeeldtekst: alleen mee-vertalen als de bezoeker zelf niets heeft aangepast
-    if (!veldAangepast || veld.value === vorige.voorbeelden[voorbeeldNr]) {
-      veld.value = t.voorbeelden[voorbeeldNr];
-      veldAangepast = false;
-    }
+    var vorige = tNu();
     taalNu = code;
+    pasTekstenToe();
+    if (!topicDoorGebruiker) topicInput.value = "";
+    else if (topicInput.value === (vorige.surprises[(surpriseIdx + vorige.surprises.length - 1) % vorige.surprises.length] || {}).topic) {
+      /* laat het voorbeeld staan; de bouwer vertaalt de zin eromheen */
+    }
+    buildPrompt();
+    renderDaily();
+    renderTips();
+    var dailyBtn = document.getElementById("copyDailyBtn");
+    if (dailyBtn) dailyBtn.textContent = tNu().copyDaily;
   }
-
-  veld.addEventListener("input", function(){ veldAangepast = true; });
 
   if (keuze) {
     keuze.addEventListener("change", function(){
-      var code = keuze.value;
-      pasTaalToe(code);
-      try { localStorage.setItem(OPSLAG, taalNu); } catch(e){}
+      pasTaalToe(keuze.value);
+      try { localStorage.setItem(OPSLAG_TAAL, taalNu); } catch(e){}
     });
   }
 
   var bewaard = "nl";
-  try { bewaard = localStorage.getItem(OPSLAG) || "nl"; } catch(e){ bewaard = "nl"; }
+  try { bewaard = localStorage.getItem(OPSLAG_TAAL) || "nl"; } catch(e){ bewaard = "nl"; }
   pasTaalToe(TAAL_VOLGORDE.indexOf(bewaard) >= 0 ? bewaard : "nl");
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
 })();
 </script>
 </body>

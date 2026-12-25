@@ -1,12 +1,13 @@
 {
-  "name": "Simpele AI-uitleg",
+  "name": "AI-Tips voor Beginners",
   "short_name": "AI-Tips",
-  "description": "Simpele uitleg in gewoon Nederlands: hoe je een goede vraag aan een AI stelt, met één voorbeeld om te kopiëren (versie 3.0).",
+  "description": "Makkelijke AI-tips in gewoon Nederlands, met 1-klik Vraag-Bouwer, Dagelijkse Gouden Tip en 12 tips om af te vinken (versie 2.1).",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#05070A",
   "theme_color": "#05070A",
   "lang": "nl",
+  "dir": "ltr",
   "icons": [
     {
       "src": "iconen/icoon-192.png",
