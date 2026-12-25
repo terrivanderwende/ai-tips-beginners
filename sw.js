@@ -1,5 +1,5 @@
-/* Bijwerken op de achtergrond: eerst het netwerk, oude versies worden opgeruimd */
-const CACHE_NAME = "ai-tips-v3-20261224";
+/* AI-Tips voor Beginners v2.1 — eerst het netwerk, daarna de opslag. Oude caches gaan weg. */
+const CACHE_NAME = "ai-tips-beginners-v21-20261225";
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
